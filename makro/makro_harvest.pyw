@@ -113,7 +113,7 @@ SAVE_FILE = os.path.join(HERE, "makro_harvest_ustawienia.json")
 LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")
 
-APP_VERSION = "1.2.1"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.2.2"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -427,6 +427,7 @@ EN = {
     "Anuluj": "Cancel",
     "start %s · test %s · nagrywanie %s · w grze %s, %s": "start %s · test %s · record %s · in game %s, %s",
     "Zmień…": "Change…",
+    "Nagrywanie (%s): tylko chodzisz i się obracasz. Nie zbierasz (%s) i nie otwierasz sejfu ani ekwipunku - to makro robi samo.": "Recording (%s): you only walk and turn. You don't harvest (%s) or open the safe or the inventory - the macro does that itself.",
     "Tylko chodź i obracaj się. Nie zbieraj (%s) i nie otwieraj sejfu ani ekwipunku - to makro zrobi samo.": "Just walk and turn. Don't harvest (%s) and don't open the safe or the inventory - the macro does that itself.",
     "UWAGA: przy nagrywaniu NIE zbieraj (%s), NIE otwieraj sejfu ani ekwipunku i nie przekładaj woreczków - zbieranie i sejf makro robi samo. Ruch kursora w ekwipunku zapisałby się jako obrót kamery i trasa by się rozjechała.": "WARNING: while recording, DON'T harvest (%s), DON'T open the safe or the inventory and don't move the bags - the macro does the harvesting and the safe itself. Moving the cursor in the inventory would be saved as camera turning and the route would drift.",
     "GOTOWE TRASY": "READY-MADE ROUTES",
@@ -2871,6 +2872,13 @@ class App:
                            wraplength=S(310))
             lab.pack(side="left", fill="x")
             self.steps.append([dot, lab, None])
+        # widoczne od razu: co sie nagrywa, a czego przy nagrywaniu nie robic (w trakcie nagrywania - podpowiedz nizej)
+        self.rec_note = tk.Label(g, text=_("Nagrywanie (%s): tylko chodzisz i się obracasz. Nie zbierasz (%s) i nie "
+                                           "otwierasz sejfu ani ekwipunku - to makro robi samo.")
+                                 % (KEY_RECORD, KEY_INTERACT), bg=CARD, fg=SUB, font=self.F(11), anchor="w",
+                                 justify="left", wraplength=S(350))
+        self.rec_note.pack(fill="x", pady=(S(6), 0))
+        self._rec_note_on = True
         self.hint = tk.Label(g, text="", bg=CARD, fg=WARN, font=self.F(12), anchor="w", justify="left",
                              wraplength=S(350))
 
@@ -3262,6 +3270,15 @@ class App:
                 dot.create_oval(1, 1, d, d, fill=CARD, outline=FAINT)
                 dot.create_text(d // 2 + 1, d // 2 + 1, text=str(i + 1), fill=FAINT, font=self.F(12, True))
                 lab.configure(fg=FAINT, font=self.F(13))
+        if self._rec_note_on == bool(m.recording):          # przy nagrywaniu chowamy - mowi o tym podpowiedz
+            self._rec_note_on = not m.recording
+            if self._rec_note_on:
+                if self.hint.winfo_manager():
+                    self.rec_note.pack(fill="x", pady=(S(6), 0), before=self.hint)
+                else:
+                    self.rec_note.pack(fill="x", pady=(S(6), 0))
+            else:
+                self.rec_note.pack_forget()
         hint = ""
         if m.recording:
             hint = (_("NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem "
