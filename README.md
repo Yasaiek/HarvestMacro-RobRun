@@ -3,9 +3,9 @@
 <p align="center">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys, just like you would. It never touches the game itself.</p>
 <p align="center"><a href="README.md" title="English"><img src="docs/flags/en.svg" width="24" alt="English"></a> <a href="docs/readme/README.pl.md" title="Polski"><img src="docs/flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/Harvest-Makro/releases/latest/download/Harvest_Makro.zip"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
-  <a href="https://yasaiek.github.io/Harvest-Makro/"><b>🌐 Website</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Harvest-Makro/issues/new">Report a bug</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Makro.zip"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://yasaiek.github.io/HarvestMacro-RobRun/"><b>🌐 Website</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
 </p>
 

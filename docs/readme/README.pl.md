@@ -3,9 +3,9 @@
 <p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/Harvest-Makro/releases/latest/download/Harvest_Makro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
-  <a href="https://yasaiek.github.io/Harvest-Makro/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Harvest-Makro/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Makro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
+  <a href="https://yasaiek.github.io/HarvestMacro-RobRun/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wsparcie</a>
 </p>
 
