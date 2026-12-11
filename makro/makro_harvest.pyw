@@ -113,7 +113,7 @@ SAVE_FILE = os.path.join(HERE, "makro_harvest_ustawienia.json")
 LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")
 
-APP_VERSION = "1.2.0"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.2.1"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -427,6 +427,8 @@ EN = {
     "Anuluj": "Cancel",
     "start %s · test %s · nagrywanie %s · w grze %s, %s": "start %s · test %s · record %s · in game %s, %s",
     "Zmień…": "Change…",
+    "Tylko chodź i obracaj się. Nie zbieraj (%s) i nie otwieraj sejfu ani ekwipunku - to makro zrobi samo.": "Just walk and turn. Don't harvest (%s) and don't open the safe or the inventory - the macro does that itself.",
+    "UWAGA: przy nagrywaniu NIE zbieraj (%s), NIE otwieraj sejfu ani ekwipunku i nie przekładaj woreczków - zbieranie i sejf makro robi samo. Ruch kursora w ekwipunku zapisałby się jako obrót kamery i trasa by się rozjechała.": "WARNING: while recording, DON'T harvest (%s), DON'T open the safe or the inventory and don't move the bags - the macro does the harvesting and the safe itself. Moving the cursor in the inventory would be saved as camera turning and the route would drift.",
     "GOTOWE TRASY": "READY-MADE ROUTES",
     "Bez nagrywania": "No recording needed",
     "WKRÓTCE": "SOON",
@@ -1835,6 +1837,9 @@ class Macro:
             log(_("NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być "
                 "dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.")
                 % (KEY_RECORD, KEY_FINISH))
+            log(_("UWAGA: przy nagrywaniu NIE zbieraj (%s), NIE otwieraj sejfu ani ekwipunku i nie przekładaj "
+                  "woreczków - zbieranie i sejf makro robi samo. Ruch kursora w ekwipunku zapisałby się jako "
+                  "obrót kamery i trasa by się rozjechała.") % KEY_INTERACT)
             while True:
                 self.status = _("Nagrywa: punkt %d") % (len(route["stops"]) + 1)
                 seg, kind = self._record_segment()
@@ -3260,7 +3265,9 @@ class App:
         hint = ""
         if m.recording:
             hint = (_("NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem "
-                    "zbierany. %s przerywa bez zapisu.") % (KEY_RECORD, KEY_START))
+                    "zbierany. %s przerywa bez zapisu.") % (KEY_RECORD, KEY_START)
+                    + "\n" + _("Tylko chodź i obracaj się. Nie zbieraj (%s) i nie otwieraj sejfu ani ekwipunku - "
+                                "to makro zrobi samo.") % KEY_INTERACT)
         elif have and not run:
             w, h = self.screen.W, self.screen.H
             if abs(w / float(h) - 16 / 9.0) >= 0.02:

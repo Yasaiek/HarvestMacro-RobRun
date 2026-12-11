@@ -45,6 +45,10 @@ Everyone's tables stand in different places, so the macro has to see how you wal
 3. Walk back to the first table and press F3.
 4. Press F5 to check the route works. Then F8 and the macro runs by itself.
 
+While recording, ONLY walk and turn. DON'T harvest (E), DON'T open the safe or the
+inventory and don't move the bags - the macro does that itself. Moving the cursor in the
+inventory would be saved as camera turning and the route would drift.
+
 
 WHEN SOMETHING DOESN'T WORK
 ---------------------------

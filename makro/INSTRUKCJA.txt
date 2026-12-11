@@ -45,6 +45,10 @@ Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
 3. Wróć pod pierwszy stół i wciśnij F3.
 4. Wciśnij F5, żeby sprawdzić, czy trasa działa. Potem F8 i makro chodzi samo.
 
+Przy nagrywaniu TYLKO chodzisz i się obracasz. NIE zbierasz (E), NIE otwierasz sejfu
+ani ekwipunku i nie przekładasz woreczków - makro robi to samo. Ruch kursora w ekwipunku
+zapisałby się jako obrót kamery i trasa by się rozjechała.
+
 
 GDY COŚ NIE DZIAŁA
 ------------------

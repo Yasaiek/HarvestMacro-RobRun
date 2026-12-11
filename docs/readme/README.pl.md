@@ -43,6 +43,8 @@ Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
 3. Wróć pod pierwszy stół i wciśnij **F3**.
 4. Wciśnij **F5**, żeby sprawdzić trasę, a potem **F8**.
 
+**Przy nagrywaniu tylko chodzisz i się obracasz.** Nie zbierasz (E), nie otwierasz sejfu ani ekwipunku i nie przekładasz woreczków – makro robi to wszystko samo. Każdy ruch myszy zapisuje się jako obrót kamery, więc ruszanie kursorem w ekwipunku rozjechałoby trasę.
+
 ### Klawisze
 
 | Klawisz | Co robi |

@@ -132,6 +132,18 @@ h2 span { background: linear-gradient(100deg, var(--text), var(--mint)); -webkit
 .tstep h3 { margin: 4px 0 6px; font-size: 16px; } .tstep p { margin: 0; color: var(--sub); font-size: 14.5px; }
 .tstep.warn { border-color: rgba(255,110,80,.4); } .tstep.warn h3 { color: #ffb4a0; } .tstep.warn { --c1: #ff6a4d; --c2: #e0115f; }
 /* keys */
+/* what to record */
+.recbox { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.recbox > div { padding: 20px 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.recbox .yes { border-color: rgba(143,245,168,.4); } .recbox .no { border-color: rgba(255,110,80,.4); }
+.recbox h3 { margin: 0 0 10px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+.recbox .yes h3 { color: var(--mint); } .recbox .no h3 { color: #ffb4a0; }
+.recbox h3 i { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 15px; color: #06150c; }
+.recbox .yes h3 i { background: var(--mint); } .recbox .no h3 i { background: #ff6a4d; color: #fff; }
+.recbox ul { margin: 0; padding-left: 18px; color: var(--sub); font-size: 14.5px; line-height: 1.6; }
+.recbox li b { color: var(--text); font-weight: 600; }
+.recbox p { margin: 12px 0 0; color: var(--dim); font-size: 13.5px; }
+@media (max-width: 760px) { .recbox { grid-template-columns: 1fr; } }
 /* keyboard */
 .kb { --u: min(50px, calc((100vw - 64px) / 17.6)); --g: calc(var(--u) * .12); display: flex; flex-direction: column; gap: var(--g); width: max-content; max-width: 100%; margin: 0 auto; padding: calc(var(--u) * .34); border-radius: 18px; background: linear-gradient(180deg, #121a16, #0a0f0c); border: 1px solid var(--line-2); box-shadow: 0 40px 100px -40px rgba(0,0,0,.9), 0 0 80px -40px rgba(47,196,160,.45); }
 .kb-row { display: flex; gap: var(--g); }
@@ -260,6 +272,13 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <div class="tstep g4 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div><span class="tnum">04</span><h3 data-i="s4t">Press F8</h3><p data-i="s4">Stand at the first table so the “Harvest” prompt shows and press F8. Press F8 again to stop.</p></div>
     <div class="tstep warn rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div><span class="tnum">!</span><h3 data-i="s5t">Remember the risk</h3><p data-i="s5">Games forbid macros like this and can ban the account. Educational use only.</p></div>
   </div>
+  <div class="recbox">
+    <div class="yes rv"><h3><i>✓</i><span data-i="recYT">What you record</span></h3>
+      <ul data-i="recY" data-html><li><b>Walking and turning</b> between the tables and the safe – W A S D, the mouse, Shift, Space, crouch.</li><li><b>F4</b> at every table and at the safe, when the prompt shows.</li><li><b>F3</b> when you're back at the first table.</li></ul></div>
+    <div class="no rv"><h3><i>✕</i><span data-i="recNT">What you don't do</span></h3>
+      <ul data-i="recN" data-html><li><b>Don't harvest</b> (E) – the macro harvests by itself.</li><li><b>Don't open the safe or the inventory</b> and don't move the bags – the macro does that at every safe.</li><li><b>Don't wait</b> for the plants – just walk the route once.</li></ul>
+      <p data-i="recNP">Why? While recording, every mouse movement is saved as a camera turn. Moving the cursor in the inventory would make the route drift.</p></div>
+  </div>
 </section>
 
 <section id="keys">
@@ -344,6 +363,9 @@ const T = {
     s3t: 'Nagraj trasę', s3: 'Przy pierwszym stole F4, przy każdym kolejnym stole i sejfie F4, wróć i wciśnij F3. Sprawdź klawiszem F5.',
     s4t: 'Wciśnij F8', s4: 'Stań przy pierwszym stole tak, żeby było widać ramkę „Harvest”, i wciśnij F8. Drugi raz F8 – stop.',
     s5t: 'Pamiętaj o ryzyku', s5: 'Gry zabraniają takich makr i mogą zbanować konto. Tylko w celach edukacyjnych.',
+    recYT: 'Co nagrywasz', recY: '<li><b>Chodzenie i obracanie się</b> między stołami i sejfem – W A S D, mysz, Shift, Spacja, kucanie.</li><li><b>F4</b> przy każdym stole i przy sejfie, gdy widać ramkę.</li><li><b>F3</b> po powrocie pod pierwszy stół.</li>',
+    recNT: 'Czego nie robisz', recN: '<li><b>Nie zbierasz</b> (E) – makro zbiera samo.</li><li><b>Nie otwierasz sejfu ani ekwipunku</b> i nie przekładasz woreczków – makro robi to samo przy każdym sejfie.</li><li><b>Nie czekasz</b> na rośliny – po prostu raz przechodzisz trasę.</li>',
+    recNP: 'Dlaczego? Przy nagrywaniu każdy ruch myszy zapisuje się jako obrót kamery. Ruszanie kursorem w ekwipunku rozjechałoby trasę.',
     keysT: 'Klawisze',
     kbLm: 'Klawisze makra – naciskasz Ty', kbLg: 'Klawisze, które makro naciska w grze', kbLv: 'Zapisywane z Twoją trasą',
     kbNote: 'Kliknij albo najedź na kolorowy klawisz, żeby zobaczyć, co robi. Klawisze makra F3–F9 i klawisze gry E i Z zmienisz w programie: Ustawienia → Klawisze → Zmień…',
