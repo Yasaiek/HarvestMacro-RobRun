@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-🌱  HARVEST MAKRO  —  samo zbiera ze stołów i odkłada do sejfu
+🌱  HARVEST MACRO  —  samo zbiera ze stołów i odkłada do sejfu
 
 ──────────────────────────────────────────────────────────────
  JAK URUCHOMIĆ
 ──────────────────────────────────────────────────────────────
-  1. Kliknij dwa razy URUCHOM.bat (za pierwszym razem sam doinstaluje Pythona, jeśli go nie masz).
+  1. Kliknij dwa razy START.bat (za pierwszym razem sam doinstaluje Pythona, jeśli go nie masz).
   2. Wejdź do gry i stań przy pierwszym stole, tak żeby widać było ramkę „Harvest”.
   3. Wciśnij F8. Gotowe — makro działa.
 
-  Gra działa jako administrator? Kliknij URUCHOM.bat prawym → „Uruchom jako administrator”.
+  Gra działa jako administrator? Kliknij START.bat prawym → „Uruchom jako administrator”.
 
 ──────────────────────────────────────────────────────────────
  CO ROBI
@@ -57,6 +57,7 @@ import math
 import os
 import queue
 import random
+import re
 import sys
 import threading
 import time
@@ -111,6 +112,312 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SAVE_FILE = os.path.join(HERE, "makro_harvest_ustawienia.json")
 LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")
+
+APP_VERSION = "1.1.0"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
+
+
+# =====================================================================================
+#  JEZYK / LANGUAGE  -  polski albo angielski, zmienia sie flagami w okienku
+#  Teksty w kodzie sa po polsku; slownik EN na dole tego bloku ma ich angielskie wersje.
+# =====================================================================================
+def _pick_lang():
+    try:
+        with open(SAVE_FILE, encoding="utf-8") as f:
+            v = json.load(f).get("lang")
+        if v in ("pl", "en"):
+            return v
+    except Exception:
+        pass
+    try:            # pierwsze uruchomienie: jezyk Windowsa (polski -> pl, kazdy inny -> en)
+        if os.name == "nt" and ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF == 0x15:
+            return "pl"
+    except Exception:
+        pass
+    return "en"
+
+
+LANG = _pick_lang()
+
+
+def _(text):
+    """Tekst w wybranym jezyku."""
+    return EN.get(text, text) if LANG == "en" else text
+
+
+EN = {
+    "odbiornik myszy nie wystartowal": "mouse listener did not start",
+    "CreateWindowExW: blad %d": "CreateWindowExW: error %d",
+    "RegisterRawInputDevices: blad %d": "RegisterRawInputDevices: error %d",
+    "Nie udalo sie zrobic zrzutu ekranu (GetDIBits).": "Could not take a screenshot (GetDIBits).",
+    "zatrzymane klawiszem": "stopped with the hotkey",
+    "okno gry straciło fokus (alt-tab)": "the game window lost focus (alt-tab)",
+    "Kalibracja: mierze czulosc myszy na kompasie (kilka malych ruchow kamera)...": "Calibration: measuring mouse sensitivity on the compass (a few small camera moves)...",
+    "nie widze kompasu u gory okna gry (zasloniety? zla rozdzielczosc okna?)": "can't see the compass at the top of the game window (covered? wrong window size?)",
+    "kalibracja sie nie udala (kompas nie reaguje na ruch myszy) - ustaw COUNTS_PER_360 recznie": "calibration failed (the compass doesn't react to mouse movement) - set COUNTS_PER_360 by hand",
+    "kalibracja niepewna (za malo dobrych pomiarow) - sprobuj F7 jeszcze raz, stojac w miejscu": "calibration uncertain (too few good measurements) - try F7 again while standing still",
+    "Kalibracja OK: %.0f kroków myszy na pełny obrót (zapisane).": "Calibration OK: %.0f mouse steps per full turn (saved).",
+    "Wraca: stół 1": "Returning: table 1",
+    "Powrót: ostatnia prosta do stołu 1 %s (%.2f s + do ramki)": "Return: last stretch to table 1 %s (%.2f s + until the prompt)",
+    "bez ramki": "without the prompt",
+    "Powrót: po śladach %.2f s": "Return: retracing steps %.2f s",
+    "nie znalazłem stołu 1 przy powrocie - wklej dziennik, poprawię trasę": "couldn't find table 1 on the way back - share the log so the route can be fixed",
+    "Nie widzę ramki na wprost - szukam krokiem w bok...": "Can't see the prompt straight ahead - looking with a side step...",
+    "Idzie: ": "Walking: ",
+    "Nie widzę ramki (%s) - rozglądam się...": "Can't see the prompt (%s) - looking around...",
+    "nie znalazłem: %s. Popraw kąty obrotu w ustawieniach albo stań jak na nagraniu i wystartuj ponownie": "couldn't find: %s. Fix the turn angles in the settings, or stand like in the recording and start again",
+    "Zbieram: %s": "Harvesting: %s",
+    "Zbiera: ": "Harvesting: ",
+    "Harvest nie przechodzi (napis dalej jasny). Sprobuj HARVEST_MODE = 'tap' albo 'hold'": "Harvest doesn't go through (the text is still bright). Try HARVEST_MODE = 'tap' or 'hold'",
+    "Klikam %s (co %g min).": "Pressing %s (every %g min).",
+    "Nie widzę ramki stołu (stan: %s) - czekam; jeśli celownik zjechał, ustaw go na stole.": "Can't see the table prompt (state: %s) - waiting; if the crosshair slipped, aim it at the table.",
+    "Sejf: odkłada": "Safe: storing",
+    "sejf się nie otworzył": "the safe didn't open",
+    "Sejf: przełożone %d, zostało w plecaku %d.": "Safe: moved %d, left in the bag %d.",
+    "woreczki nie chcą wejść do sejfu (pełny sejf?)": "the bags won't go into the safe (safe full?)",
+    "Ten sejf jest pełny - resztę zaniosę do następnego.": "This safe is full - taking the rest to the next one.",
+    "stół %d": "table %d",
+    "sejf %d": "safe %d",
+    "stół 1": "table 1",
+    "stół 2": "table 2",
+    "sejf": "safe",
+    "stół": "table",
+    "SEJF": "SAFE",
+    "Ustawia kamerę": "Setting the camera",
+    "UWAGA: kamera patrzy w inną stronę niż przy nagrywaniu (albo nie widzę kompasu) - nie obracam jej na siłę. Stań i wyceluj jak na początku nagrywania.": "WARNING: the camera faces a different way than when recording (or I can't see the compass) - I won't force-turn it. Stand and aim like at the start of the recording.",
+    "Punkty kontrolne w drodze do: %s - zapamiętane z tego przejścia (%d).": "Checkpoints on the way to: %s - remembered from this walk (%d).",
+    "Korekta kroku w drodze do: %s: %s s (punkty kontrolne %d/%d).": "Step correction on the way to: %s: %s s (checkpoints %d/%d).",
+    "Po odtworzeniu nie widzę ramki (%s) - poprawiam pozycję...": "After playback I can't see the prompt (%s) - fixing the position...",
+    "po nagranej trasie nie znalazłem: %s. Nagraj trasę jeszcze raz (F4) albo wklej dziennik": "after the recorded route I couldn't find: %s. Record the route again (F4) or share the log",
+    "nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4": "recording starts at table 1: aim at the table so the 'Harvest' prompt shows, then F4",
+    "nie mogę odbierać ruchów myszy do nagrania: %s": "can't receive mouse movement for recording: %s",
+    "NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.": "RECORDING: your turn (remember where you stand now - the macro will start from here). At every next table and at the safe press %s (any number of tables; for a neighbouring one just turning is enough). At the end go back to table 1 and press %s.",
+    "Nagrywa: punkt %d": "Recording: point %d",
+    "Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. Następny: %s, koniec pod stołem 1: %s.": "Saved point %d: %s (walk %.1f s, checkpoints %d). Total tables: %d, safes: %d. Next: %s, finish at table 1: %s.",
+    "STÓŁ nr %d": "TABLE no. %d",
+    "TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie.": "ROUTE RECORDED OK: tables %d, safes %d. You're at table 1 - press %s to watch it played back.",
+    "Uwaga: w tej trasie nie ma sejfu - makro będzie tylko zbierać.": "Note: this route has no safe - the macro will only harvest.",
+    "UWAGA: w tej trasie jest tylko stół 1 - żadnego innego stołu nie zapisałeś klawiszem %s, więc makro będzie zbierać tylko stół 1. Jeśli ma zbierać kolejne: nagraj trasę jeszcze raz i przy KAŻDYM stole wciśnij %s, gdy widać ramkę 'Harvest'.": "WARNING: this route has only table 1 - you didn't save any other table with %s, so the macro will harvest only table 1. If it should harvest more: record the route again and press %s at EVERY table while the 'Harvest' prompt shows.",
+    "To jeszcze ten sam punkt. Podejdź albo obróć się do następnego stołu / sejfu i dopiero wtedy wciśnij %s.": "This is still the same point. Walk or turn to the next table / safe and only then press %s.",
+    "Nie widzę tu ramki stołu ani sejfu. Podejdź bliżej, wyceluj i wciśnij %s jeszcze raz.": "I can't see a table or safe prompt here. Move closer, aim and press %s again.",
+    "%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s.": "%s finishes the recording only once you're back at table 1. First save the tables and the safe with %s.",
+    "Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.": "The recording ends at table 1: aim at the table ('Harvest' prompt) and press %s.",
+    "nagrywanie odcinka trwało ponad 5 minut - przerwane": "recording a leg took over 5 minutes - stopped",
+    "stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s": "stand at table 1 with the crosshair on the table (the 'Harvest' prompt must show); now I see: %s",
+    "Ta trasa jest nagrana bez punktów kontrolnych - za wzorzec biorę pierwsze okrążenie. Po nagraniu od nowa (%s) wzorcem będzie samo nagranie.": "This route was recorded without checkpoints - the first lap becomes the reference. After recording again (%s) the recording itself will be the reference.",
+    "Chodzę po NAGRANEJ trasie (stołów %d, sejfów %d). Ustawiam kamerę jak na nagraniu...": "Walking the RECORDED route (tables %d, safes %d). Setting the camera like in the recording...",
+    "TEST TRASY: %d okrążenia bez czekania (zbieram tylko to, co już gotowe).": "ROUTE TEST: %d laps without waiting (harvesting only what's already ready).",
+    "Start. Czekam, aż stół 1 będzie gotowy...": "Start. Waiting until table 1 is ready...",
+    "Czeka na stół 1": "Waiting for table 1",
+    "Test: w drodze do: %s punkty kontrolne: widziane %d, we wzorcu %d, zgodne %d, poprawek kroku %d.": "Test: on the way to: %s checkpoints: seen %d, in the reference %d, matching %d, step corrections %d.",
+    "Test: %s - mijam, NIE zbieram (włączone 'Tylko jeden stół')": "Test: %s - passing, NOT harvesting ('Only one table' is on)",
+    "Test: %s - OK": "Test: %s - OK",
+    "%s: nie mam nic do odłożenia - idę dalej.": "%s: nothing to store - moving on.",
+    "Test: sejf - OK": "Test: safe - OK",
+    "Test: okrążenie %d/%d OK - wróciłem pod stół 1.": "Test: lap %d/%d OK - back at table 1.",
+    "TEST TRASY OK: cała trasa przeszła %d razy.": "ROUTE TEST OK: the whole route went through %d times.",
+    "Cykl %d zrobiony. Czekam na stół 1...": "Cycle %d done. Waiting for table 1...",
+    "PLAN (%s): %s.": "PLAN (%s): %s.",
+    "nagrana trasa": "recorded route",
+    "trasa wyliczana z obrotów": "route calculated from turns",
+    "PLAN: stoły do zbierania (%d): %s.": "PLAN: tables to harvest (%d): %s.",
+    "UWAGA: mijam bez zbierania, bo włączone jest 'Tylko jeden stół': %s.": "WARNING: passing without harvesting because 'Only one table' is on: %s.",
+    "UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie zbieram (przełącznik 'Tylko jeden stół' nic tu nie zmienia). Żeby je zbierać: nagraj trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s.": "WARNING: the recorded route has only table 1 - no other tables in it, so I don't harvest them (the 'Only one table' switch changes nothing here). To harvest them: record the route again (%s) and press %s at EVERY table.",
+    "widzę stół, Harvest gotowy - zbieram teraz": "I see the table, Harvest ready - harvesting now",
+    "poczekam tu, aż urośnie, i zbiorę": "I'll wait here until it grows, then harvest",
+    "poczekam do %d s i zbiorę, jeśli zdąży urosnąć": "I'll wait up to %d s and harvest if it grows in time",
+    "widzę stół, jeszcze rośnie - teraz go nie zbieram; w normalnej pracy (%s) %s": "I see the table, still growing - not harvesting it now; in normal work (%s) %s",
+    "UWAGA: nie widzę tu ramki stołu (%s) - tego stołu nie zbiorę": "WARNING: I can't see a table prompt here (%s) - I won't harvest this table",
+    "Test: %s - %s%s": "Test: %s - %s%s",
+    "doszedłem OK; ": "arrived OK; ",
+    "Test: UWAGA - w drodze do: %s celownik trafił na stół %d× (ok. %s s od ruszenia). Trasa nie ma tam postoju, więc go mijam.": "Test: WARNING - on the way to: %s the crosshair hit a table %d× (about %s s after setting off). The route has no stop there, so I pass it.",
+    "%s - ramka widoczna %d/%d, zebrany %d×": "%s - prompt seen %d/%d, harvested %d×",
+    "PODSUMOWANIE TESTU: %s.": "TEST SUMMARY: %s.",
+    "UWAGA: po drodze celownik trafiał na stół, przy którym trasa nie ma postoju (%s). Jeśli te stoły też mają być zbierane, nagraj trasę od nowa (%s) i przy KAŻDYM wciśnij %s.": "WARNING: on the way the crosshair hit a table where the route has no stop (%s). If these tables should be harvested too, record the route again (%s) and press %s at EVERY one.",
+    "Po drodze celownik nie trafił na żaden stół bez postoju (widzę tylko to, w co celuje kamera).": "On the way the crosshair didn't hit any table without a stop (I only see what the camera aims at).",
+    "Czeka na ": "Waiting for ",
+    "%s jeszcze nie gotowy - %s": "%s not ready yet - %s",
+    "czekam tu, aż będzie.": "waiting here until it is.",
+    "czekam chwilę.": "waiting a moment.",
+    "%s dalej nie gotowy - pomijam.": "%s still not ready - skipping.",
+    "Zatrzymane": "Stopped",
+    "Kalibracja": "Calibration",
+    "Nagrywanie": "Recording",
+    "--- DIAGNOZA --- okno gry %dx%d, czulosc: %s": "--- DIAGNOSIS --- game window %dx%d, sensitivity: %s",
+    "%.0f krokow/360": "%.0f steps/360",
+    "nie zmierzona": "not measured",
+    "ramka: %s | ekwipunek otwarty: %s | kompas widoczny: %s": "prompt: %s | inventory open: %s | compass visible: %s",
+    "sloty z woreczkami (rzad, kolumna): %s": "slots with bags (row, column): %s",
+    "nie zapisalem %s: %s": "couldn't save %s: %s",
+    "zapisane obok pliku: debug_ramka.bmp, debug_kompas.bmp (to, co makro widzi w tych miejscach)": "saved next to the file: debug_ramka.bmp, debug_kompas.bmp (what the macro sees in those places)",
+    "Harvest gotowy": "Harvest ready",
+    "stół rośnie": "table growing",
+    "sejf (jedna opcja)": "safe (one option)",
+    "ramka przygaszona": "prompt dimmed",
+    "brak ramki": "no prompt",
+    "Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy).": "Ready. Go into the game, stand at table 1 and press F8 (or F5 = route test).",
+    "czyta ekran  ·  zwykła klawiatura i mysz": "reads the screen  ·  plain keyboard and mouse",
+    "CO ZROBIĆ PO KOLEI": "WHAT TO DO, STEP BY STEP",
+    "Kliknij w okno gry (makro zapamięta, które to okno)": "Click the game window (the macro remembers which window it is)",
+    "W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”": "In the game, stand at table 1 and aim at it until the “Harvest” prompt shows",
+    "F8 = start (drugi raz stop)  ·  F5 = próbne okrążenia  ·  F4 = nagraj własną trasę (ile chcesz stołów i sejfów)": "F8 = start (again = stop)  ·  F5 = test laps  ·  F4 = record your own route (any number of tables and safes)",
+    "Start   F8": "Start   F8",
+    "Stop   F8": "Stop   F8",
+    "Test trasy   F5": "Test route   F5",
+    "Nagraj trasę  F4": "Record route  F4",
+    "Kalibracja  F7": "Calibrate  F7",
+    "Diagnoza  F6": "Diagnose  F6",
+    "CO WIDZĘ W GRZE": "WHAT I SEE IN THE GAME",
+    "Ramka opcji": "Option prompt",
+    "Ekwipunek": "Inventory",
+    "Kompas": "Compass",
+    "Okno gry": "Game window",
+    "Czułość myszy": "Mouse sensitivity",
+    "Trasa": "Route",
+    "cykle": "cycles",
+    "zbiory": "harvests",
+    "do sejfu": "to safe",
+    "czas pracy": "run time",
+    "USTAWIENIA": "SETTINGS",
+    "DZIENNIK": "LOG",
+    "Tylko jeden stół": "Only one table",
+    "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów": "only table 1; turns off when you record more tables",
+    "Trzymaj E przy zbiorze": "Hold E to harvest",
+    "wyłącz, jeśli wystarcza jedno kliknięcie E": "turn off if a single E press is enough",
+    "Chodź po nagranej trasie": "Walk the recorded route",
+    "F4 nagrywa (dowolna liczba stołów i sejfów)": "F4 records (any number of tables and safes)",
+    "Czekaj przy każdym stole": "Wait at every table",
+    "stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej": "stays at a table until it's ready, then moves on",
+    "Nie usypiaj komputera": "Keep the PC awake",
+    "co minutę daje Windowsowi znak życia; postać stoi w miejscu": "pings Windows every minute; the character stands still",
+    "Tryb mini": "Mini mode",
+    "małe okienko zawsze na wierzchu": "small window, always on top",
+    "Aktualizuj automatycznie": "Update automatically",
+    "przy starcie pobiera nową wersję z GitHuba": "gets the new version from GitHub at start",
+    "Klikaj %s co": "Press %s every",
+    "w spokojnej chwili; 0 = wyłączone": "at a calm moment; 0 = off",
+    "Obrót do stołu 2": "Turn to table 2",
+    "stopnie, minus = w lewo": "degrees, minus = left",
+    "Obrót do sejfu": "Turn to the safe",
+    "liczony od stołu 2": "counted from table 2",
+    "Tempo pauz": "Pause pace",
+    "więcej = wolniej i spokojniej": "more = slower and calmer",
+    "Okrążenia w teście": "Laps in the test",
+    "ile razy F5 przechodzi całą trasę": "how many times F5 walks the whole route",
+    "F8 start/stop  ·  F5 test  ·  F4 nagraj trasę / zapisz punkt  ·  F3 koniec nagrania  ·  F7 kalibracja  ·  F6 diagnoza  ·  F9 wyjście": "F8 start/stop  ·  F5 test  ·  F4 record route / save point  ·  F3 finish recording  ·  F7 calibrate  ·  F6 diagnose  ·  F9 quit",
+    "Pełne okno": "Full window",
+    "Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak aktywności podczas czekania.": "Keeping Windows from sleeping: a request to the system%s + a sign of activity about every minute while waiting.",
+    " (odrzucona)": " (refused)",
+    "STOP: %s": "STOP: %s",
+    "BŁĄD: %r": "ERROR: %r",
+    "Tryb demo - bez gry nic nie uruchamiam.": "Demo mode - nothing to run without the game.",
+    "Nie wiem, które okno to gra. Kliknij w grę i wciśnij tam F8.": "I don't know which window is the game. Click the game and press F8 there.",
+    "Tryb demo - brak gry do diagnozy.": "Demo mode - no game to diagnose.",
+    "diagnoza: %r": "diagnosis: %r",
+    "ramkę opcji": "the option prompt",
+    "kompas": "the compass",
+    "ekwipunek": "the inventory",
+    "To okienko zasłania %s w grze - przesuń je (np. w lewy dolny róg).": "This window covers %s in the game - move it (e.g. to the bottom-left corner).",
+    "stół 1 (start)": "table 1 (start)",
+    "Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać": "I see a SAFE. Release the keys and press %s to save it",
+    "Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s": "I see a TABLE. Next table (no. %d)? Press %s. Back at table 1? Press %s",
+    "Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać": "I see TABLE no. %d. Release the keys and press %s to save it",
+    "Podejdź albo obróć się do następnego stołu lub sejfu i wyceluj w niego, aż pokaże się ramka. Wtedy %s": "Walk or turn to the next table or safe and aim at it until the prompt shows. Then %s",
+    "   (stołów: %d, sejfów: %d)": "   (tables: %d, safes: %d)",
+    "Zapisane: ": "Saved: ",
+    "Koniec trasy: wróć pod stół 1 (ramka „Harvest”) i wciśnij %s": "End of route: go back to table 1 (“Harvest” prompt) and press %s",
+    "NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem zbierany. %s przerywa bez zapisu.": "RECORDING IN PROGRESS: you walk, the macro only records the movement. Every table saved with %s will be harvested later. %s stops without saving.",
+    "Okno gry ma %d × %d - to nie 16:9. Ustaw w grze np. 1920×1080 albo 1600×900.": "The game window is %d × %d - not 16:9. Set the game to e.g. 1920×1080 or 1600×900.",
+    "Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), nic nie może jej zasłaniać.": "I can't see the compass at the top of the game. The game must be visible on screen (windowed or borderless), with nothing covering it.",
+    "Teraz celujesz w sejf - makro startuje spod stołu 1.": "You're aiming at the safe now - the macro starts from table 1.",
+    "otwarty": "open",
+    "zamknięty": "closed",
+    "widoczny": "visible",
+    "nie widzę": "not visible",
+    "  (nie 16:9!)": "  (not 16:9!)",
+    "kliknij w grę": "click the game",
+    "%.0f / obrót": "%.0f / turn",
+    "zmierzę przy starcie": "measured at start",
+    "nagrywam...": "recording...",
+    "brak nagrania (wyliczana)": "not recorded (calculated)",
+    "nagrana: stołów %d, sejfów %d%s": "recorded: tables %d, safes %d%s",
+    " (wył.)": " (off)",
+    "Kalibracja OK: 9085 kroków myszy na pełny obrót (zapisane).": "Calibration OK: 9085 mouse steps per full turn (saved).",
+    "Zbieram: stół 1": "Harvesting: table 1",
+    "Zbieram: stół 2": "Harvesting: table 2",
+    "Sejf: przełożone 5, zostało w plecaku 0.": "Safe: moved 5, left in the bag 0.",
+    "Cykl 12 zrobiony. Czekam na stół 1...": "Cycle 12 done. Waiting for table 1...",
+    "Zbiera: stół 1": "Harvesting: table 1",
+    "Nagrywa: punkt 4": "Recording: point 4",
+    "Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie.": "The recorded route has more tables - I turned off 'Only one table', all of them will be harvested.",
+    "Masz za stary Python (%d.%d). Potrzebny jest 3.8 albo nowszy.\n\nOdpal START.bat - sam zainstaluje nowy.": "Your Python is too old (%d.%d). You need 3.8 or newer.\n\nRun START.bat - it installs a new one.",
+    "Brakuje części Pythona do wyświetlania okienek (tkinter).\n\nZainstaluj Pythona jeszcze raz z python.org i zostaw zaznaczone „tcl/tk and IDLE”,\nalbo odinstaluj obecnego i odpal START.bat - zainstaluje pełną wersję.": "Part of Python needed for windows (tkinter) is missing.\n\nInstall Python again from python.org and keep “tcl/tk and IDLE” ticked,\nor uninstall the current one and run START.bat - it installs the full version.",
+    "Harvest Macro - czegoś brakuje": "Harvest Macro - something is missing",
+    "Harvest Macro - błąd przy starcie": "Harvest Macro - startup error",
+    "suma kontrolna się nie zgadza": "the checksum doesn't match",
+    "wersja w pliku się nie zgadza": "the version in the file doesn't match",
+    "Jest nowa wersja %s. Włącz „Aktualizuj automatycznie” albo pobierz ją z GitHuba.": "Version %s is out. Turn on “Update automatically” or download it from GitHub.",
+    "Jest nowa wersja %s - pobieram...": "Version %s is out - downloading...",
+    "UWAGA: aktualizacja się nie udała (%s). Działam dalej na starej wersji.": "WARNING: the update failed (%s). Carrying on with the old version.",
+    "Zainstalowane. Uruchamiam nową wersję, gdy makro nie pracuje...": "Installed. Starting the new version as soon as the macro isn't running...",
+    "BŁĄD: nie mogę uruchomić programu ponownie (%r). Zamknij go i otwórz jeszcze raz.": "ERROR: can't restart the program (%r). Close it and open it again.",
+    "Zatrzymaj makro (F8), zanim zmienisz język.": "Stop the macro (F8) before changing the language.",
+}
+
+
+# =====================================================================================
+#  AKTUALIZACJE  -  nowa wersja z wydan (releases) na GitHubie
+# =====================================================================================
+def _ver(v):
+    return tuple(int(x) for x in re.findall(r"\d+", str(v))[:3])
+
+
+def _http_get(url, timeout=20):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "HarvestMacro/" + APP_VERSION,
+                                               "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def check_update():
+    """Najnowsze wydanie: (wersja, adres .pyw, adres SHA256SUMS.txt) albo None, gdy nie ma nowszego."""
+    rel = json.loads(_http_get("https://api.github.com/repos/%s/releases/latest" % GITHUB_REPO, 10).decode("utf-8"))
+    tag = str(rel.get("tag_name", ""))
+    if not _ver(tag) or _ver(tag) <= _ver(APP_VERSION):
+        return None
+    assets = {a.get("name"): a.get("browser_download_url") for a in rel.get("assets", [])}
+    if not assets.get("makro_harvest.pyw") or not assets.get("SHA256SUMS.txt"):
+        return None
+    return tag.lstrip("vV"), assets["makro_harvest.pyw"], assets["SHA256SUMS.txt"]
+
+
+def install_update(info, target=None):
+    """Pobiera nowa wersje, sprawdza sume SHA-256, wersje i skladnie, i dopiero wtedy podmienia ten plik.
+    Poprzednia wersja zostaje obok jako makro_harvest.pyw.bak."""
+    import hashlib
+    import shutil
+    ver, url, sums_url = info
+    data = _http_get(url, 60)
+    sums = _http_get(sums_url).decode("utf-8", "replace")
+    want = next((ln.split()[0].lower() for ln in sums.splitlines()
+                 if ln.strip().endswith("makro_harvest.pyw") and ln.split()), None)
+    if not want or hashlib.sha256(data).hexdigest() != want:
+        raise ValueError(_("suma kontrolna się nie zgadza"))
+    src = data.decode("utf-8")
+    compile(src, "makro_harvest.pyw", "exec")                       # nie podmieniaj na plik, ktory sie nie wczyta
+    m = re.search(r'^APP_VERSION = "([^"]+)"', src, re.M)
+    if not m or _ver(m.group(1)) != _ver(ver):
+        raise ValueError(_("wersja w pliku się nie zgadza"))
+    me = target or os.path.abspath(__file__)
+    tmp = me + ".new"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    try:
+        shutil.copyfile(me, me + ".bak")
+    except Exception:
+        pass
+    os.replace(tmp, me)
 
 # ---- geometria interfejsu gry (1920x1080) -------------------------------------------------------------------------
 PROMPT_REGION = (980, 596, 290, 190)        # tu szukana jest limonkowa ramka opcji (x, y, szer, wys)
@@ -317,7 +624,7 @@ class GateTracker:
         if self.pend is None or self.pend[0] != c:
             self.pend = (c, t, self.press if ok else None)       # pierwszy odczyt nowego rodzaju
             return None
-        _, pt, pp = self.pend                                    # drugi odczyt z rzedu: zmiana potwierdzona
+        _unused, pt, pp = self.pend                                    # drugi odczyt z rzedu: zmiana potwierdzona
         frm, self.cls, self.pend = self.cls, c, None
         if pp is None or not ok or pp != self.press:
             return None                                          # zmiana od obrotu kamery albo na postoju - nie liczy sie
@@ -536,7 +843,7 @@ if IS_WIN:
             self.ready = threading.Event()
             threading.Thread(target=self._run, daemon=True).start()
             if not self.ready.wait(3.0) and not self.err:
-                self.err = "odbiornik myszy nie wystartowal"
+                self.err = _("odbiornik myszy nie wystartowal")
 
         def take(self):
             with self.lock:
@@ -568,15 +875,15 @@ if IS_WIN:
                 wc = WNDCLASSW()
                 wc.lpfnWndProc = self._proc
                 wc.hInstance = hinst
-                wc.lpszClassName = "HarvestMakroRawInput%d" % id(self)
+                wc.lpszClassName = "HarvestMacroRawInput%d" % id(self)
                 user32.RegisterClassW(ctypes.byref(wc))
                 hwnd = user32.CreateWindowExW(0, wc.lpszClassName, "raw", 0, 0, 0, 0, 0, wintypes.HWND(-3), None,
                                               hinst, None)       # HWND_MESSAGE: okno tylko na komunikaty
                 if not hwnd:
-                    raise OSError("CreateWindowExW: blad %d" % ctypes.get_last_error())
+                    raise OSError(_("CreateWindowExW: blad %d") % ctypes.get_last_error())
                 rid = RAWINPUTDEVICE(1, 2, 0x00000100, hwnd)     # mysz, RIDEV_INPUTSINK
                 if not user32.RegisterRawInputDevices(ctypes.byref(rid), 1, ctypes.sizeof(RAWINPUTDEVICE)):
-                    raise OSError("RegisterRawInputDevices: blad %d" % ctypes.get_last_error())
+                    raise OSError(_("RegisterRawInputDevices: blad %d") % ctypes.get_last_error())
             except Exception as e:
                 self.err = repr(e)
                 self.ready.set()
@@ -663,7 +970,7 @@ if IS_WIN:
                 buf = ctypes.create_string_buffer(w * h * 4)
                 got = gdi32.GetDIBits(self.sdc, bmp, 0, h, buf, ctypes.byref(bmi), 0)
                 if got != h:
-                    raise RuntimeError("Nie udalo sie zrobic zrzutu ekranu (GetDIBits).")
+                    raise RuntimeError(_("Nie udalo sie zrobic zrzutu ekranu (GetDIBits)."))
                 return buf.raw
 
         def grab(self, x, y, w, h):
@@ -847,7 +1154,7 @@ class Macro:
         self.c360 = COUNTS_PER_360   # kroki myszy na 360 stopni
         self.cur = None              # pozycja kursora w trybie UI_MOUSE = "rel"
         self.cycles = self.harvests = self.deposited = 0
-        self.status = "Zatrzymane"
+        self.status = _("Zatrzymane")
         self.last_state = None
         self.on_calibrated = None    # wywolywane po udanej kalibracji (zapis ustawien)
         self.on_recorded = None      # wywolywane po zapisaniu nagranej trasy
@@ -863,9 +1170,9 @@ class Macro:
         end = self.now() + max(0.0, t)
         while True:
             if self.stop_evt.is_set():
-                raise Stop("zatrzymane klawiszem")
+                raise Stop(_("zatrzymane klawiszem"))
             if self.hwnd is not None and self.foreground() != self.hwnd:
-                raise Stop("okno gry straciło fokus (alt-tab)")
+                raise Stop(_("okno gry straciło fokus (alt-tab)"))
             left = end - self.now()
             if left <= 0:
                 return
@@ -922,15 +1229,15 @@ class Macro:
 
     # ---- kalibracja czulosci z kompasu ----------------------------------------------
     def calibrate(self):
-        self.status = "Kalibracja"
-        log("Kalibracja: mierze czulosc myszy na kompasie (kilka malych ruchow kamera)...")
+        self.status = _("Kalibracja")
+        log(_("Kalibracja: mierze czulosc myszy na kompasie (kilka malych ruchow kamera)..."))
         p0 = self.rd.compass()
         if sum(p0) < 150:
-            raise Stop("nie widze kompasu u gory okna gry (zasloniety? zla rozdzielczosc okna?)")
+            raise Stop(_("nie widze kompasu u gory okna gry (zasloniety? zla rozdzielczosc okna?)"))
         moved = 0
         n = 4
         ok = False
-        for _ in range(16):
+        for _try in range(16):
             p0 = self.rd.compass()
             self.inp.move_rel(n, 0)
             moved += n
@@ -944,7 +1251,7 @@ class Macro:
                 break
         if not ok:
             self.inp.move_rel(-moved, 0)
-            raise Stop("kalibracja sie nie udala (kompas nie reaguje na ruch myszy) - ustaw COUNTS_PER_360 recznie")
+            raise Stop(_("kalibracja sie nie udala (kompas nie reaguje na ruch myszy) - ustaw COUNTS_PER_360 recznie"))
         samples = []
         for direction in (-1, -1, -1, 1, 1, 1, 1, -1, -1, 1):
             p0 = self.rd.compass()
@@ -957,14 +1264,14 @@ class Macro:
         self.inp.move_rel(-moved, 0)          # wracamy dokladnie tam, gdzie kamera byla
         self.sleep(0.15)
         if len(samples) < 4:
-            raise Stop("kalibracja niepewna (za malo dobrych pomiarow) - sprobuj F7 jeszcze raz, stojac w miejscu")
+            raise Stop(_("kalibracja niepewna (za malo dobrych pomiarow) - sprobuj F7 jeszcze raz, stojac w miejscu"))
         med = sorted(samples)[len(samples) // 2]
         good = [v for v in samples if abs(v - med) <= 0.25 * med]      # odrzuc odstajace pomiary
         px_per_count = sum(good) / (n * len(good))
         self.c360 = 360.0 * PX_PER_DEG / px_per_count
         if self.on_calibrated:
             self.on_calibrated()
-        log("Kalibracja OK: %.0f kroków myszy na pełny obrót (zapisane)." % self.c360)
+        log(_("Kalibracja OK: %.0f kroków myszy na pełny obrót (zapisane).") % self.c360)
 
     # ---- dochodzenie do celu --------------------------------------------------------
     def state(self):
@@ -998,7 +1305,7 @@ class Macro:
         """Powrot pod stol 1 PO WLASNYCH SLADACH: kazdy odcinek, ktorym makro przyszlo, przechodzi z powrotem
         w odwrotnej kolejnosci i przez tyle samo czasu (ta sama droga, wiec na pewno wolna i tej samej dlugosci).
         Ostatni odcinek - ten w strone stolu 1 - konczy ramka stolu, a nie zegar, wiec nie da sie stolu minac."""
-        self.status = "Wraca: stół 1"
+        self.status = _("Wraca: stół 1")
         legs = [(d, t) for d, t in self.legs if t > 0.05]
         found = False
         for i, (d, t) in enumerate(reversed(legs)):
@@ -1008,11 +1315,11 @@ class Macro:
             if i == len(legs) - 1 and abs(back) <= 35:            # to juz prosta do stolu 1
                 self.walk_for(t * 0.55)                           # pierwsza polowa na pewno (tu stolu jeszcze nie ma)
                 found = self.walk_until(self.TABLE, t * 0.45 + 0.4)   # reszta: az pojawi sie ramka
-                log("Powrót: ostatnia prosta do stołu 1 %s (%.2f s + do ramki)" % ("OK" if found else "bez ramki",
+                log(_("Powrót: ostatnia prosta do stołu 1 %s (%.2f s + do ramki)") % ("OK" if found else _("bez ramki"),
                                                                                  t * 0.55))
             else:
                 self.walk_for(t * RETURN_PART)
-                log("Powrót: po śladach %.2f s" % (t * RETURN_PART))
+                log(_("Powrót: po śladach %.2f s") % (t * RETURN_PART))
             self.pause(0.05, 0.15)
         self.turn_to(0.0)
         self.pause(0.1, 0.2)
@@ -1020,12 +1327,12 @@ class Macro:
             if not found:
                 self.walk_for(random.uniform(*WALK_EXTRA))        # zeby nie stac na samej granicy zasiegu
         elif not (self.walk_until(self.TABLE, 0.8) or self.side_search(self.TABLE) or self.seek(self.TABLE)):
-            raise Stop("nie znalazłem stołu 1 przy powrocie - wklej dziennik, poprawię trasę")
+            raise Stop(_("nie znalazłem stołu 1 przy powrocie - wklej dziennik, poprawię trasę"))
         self.legs = []
 
     def side_search(self, want):
         """Stol nie jest na wprost: szukaj go krokiem w bok, coraz szerzej w obie strony."""
-        log("Nie widzę ramki na wprost - szukam krokiem w bok...")
+        log(_("Nie widzę ramki na wprost - szukam krokiem w bok..."))
         for key, t in ((KEY_RIGHT, 0.35), (KEY_LEFT, 0.7), (KEY_RIGHT, 1.05), (KEY_LEFT, 1.4)):
             t0 = self.now()
             self.inp.key_down(key)
@@ -1056,7 +1363,7 @@ class Macro:
         return False
 
     def goto(self, deg, want, name):
-        self.status = "Idzie: " + name
+        self.status = _("Idzie: ") + name
         self.turn_to(deg)
         self.pause(0.12, 0.25)
         if self.state() in want:
@@ -1068,18 +1375,18 @@ class Macro:
         if self.walk_until(want, cap):
             self.leg_time[name] = self.now() - t0
             return
-        log("Nie widzę ramki (%s) - rozglądam się..." % name)
+        log(_("Nie widzę ramki (%s) - rozglądam się...") % name)
         if self.seek(want) or self.walk_until(want, 1.2):
             return
-        raise Stop("nie znalazłem: %s. Popraw kąty obrotu w ustawieniach albo stań jak na nagraniu i wystartuj ponownie" % name)
+        raise Stop(_("nie znalazłem: %s. Popraw kąty obrotu w ustawieniach albo stań jak na nagraniu i wystartuj ponownie") % name)
 
     # ---- zbior ----------------------------------------------------------------------
     def harvest(self, name):
         for attempt in range(3):
             if self.state() != "grow_ready":
                 return attempt > 0
-            log("Zbieram: %s" % name)
-            self.status = "Zbiera: " + name
+            log(_("Zbieram: %s") % name)
+            self.status = _("Zbiera: ") + name
             self.harvests += 1
             self.carrying = True
             t0 = self.now()
@@ -1103,7 +1410,7 @@ class Macro:
             self.pause(0.3, 0.65)
             if self.state() != "grow_ready":
                 return True
-        raise Stop("Harvest nie przechodzi (napis dalej jasny). Sprobuj HARVEST_MODE = 'tap' albo 'hold'")
+        raise Stop(_("Harvest nie przechodzi (napis dalej jasny). Sprobuj HARVEST_MODE = 'tap' albo 'hold'"))
 
     def keep_awake_tick(self):
         """Podczas dlugiego czekania: co ok. minute daj Windowsowi znak zycia, zeby nie uspil komputera."""
@@ -1130,7 +1437,7 @@ class Macro:
         self._z_last = self.now()
         self.pause(0.1, 0.25)
         self.tap(KEY_PERIODIC)
-        log("Klikam %s (co %g min)." % (KEY_PERIODIC, Z_EVERY_MIN))
+        log(_("Klikam %s (co %g min).") % (KEY_PERIODIC, Z_EVERY_MIN))
         self.pause(0.15, 0.3)
 
     def wait_ready(self, max_t=None):
@@ -1153,7 +1460,7 @@ class Macro:
                     continue
                 if lost_since and self.now() - lost_since > 4 and not warned:
                     warned = True
-                    log("Nie widzę ramki stołu (stan: %s) - czekam; jeśli celownik zjechał, ustaw go na stole." % st)
+                    log(_("Nie widzę ramki stołu (stan: %s) - czekam; jeśli celownik zjechał, ustaw go na stole.") % st)
             else:
                 lost_since = None
             if max_t is not None and self.now() - t0 > max_t:
@@ -1213,13 +1520,13 @@ class Macro:
     def deposit(self, must_fit=True):
         """Otworz sejf i przeloz woreczki. Zwraca, ile zostalo w plecaku.
         must_fit=False: to nie ostatni sejf na trasie - reszta pojdzie do nastepnego."""
-        self.status = "Sejf: odkłada"
+        self.status = _("Sejf: odkłada")
         for attempt in range(2):
             self.tap(KEY_INTERACT)
             if self.wait_inventory(True, 2.5):
                 break
         else:
-            raise Stop("sejf się nie otworzył")
+            raise Stop(_("sejf się nie otworzył"))
         self.cur = self.s.to_screen(960, 540)         # po otwarciu kursor jest na srodku okna gry
         self.pause(0.25, 0.5)
         moved = 0
@@ -1245,7 +1552,7 @@ class Macro:
             self.cursor_to(*self.s.to_screen(px + random.uniform(-40, 40), py + random.uniform(-25, 25)))
             self.pause(0.25, 0.45)
         left = self.rd.bag_slots()
-        log("Sejf: przełożone %d, zostało w plecaku %d." % (moved, len(left)))
+        log(_("Sejf: przełożone %d, zostało w plecaku %d.") % (moved, len(left)))
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
             self.tap(KEY_CLOSE)
@@ -1253,9 +1560,9 @@ class Macro:
         self.pause(0.15, 0.35)
         self.carrying = bool(left)
         if left and must_fit:
-            raise Stop("woreczki nie chcą wejść do sejfu (pełny sejf?)")
+            raise Stop(_("woreczki nie chcą wejść do sejfu (pełny sejf?)"))
         if left:
-            log("Ten sejf jest pełny - resztę zaniosę do następnego.")
+            log(_("Ten sejf jest pełny - resztę zaniosę do następnego."))
         return len(left)
 
     # ---- petla glowna ---------------------------------------------------------------
@@ -1280,12 +1587,12 @@ class Macro:
         for st in stops:
             if st["type"] == "table":
                 t += 1
-                names.append("stół %d" % t)
+                names.append(_("stół %d") % t)
             elif st["type"] == "safe":
                 sf += 1
-                names.append("sejf %d" % sf if sum(1 for x in stops if x["type"] == "safe") > 1 else "sejf")
+                names.append(_("sejf %d") % sf if sum(1 for x in stops if x["type"] == "safe") > 1 else _("sejf"))
             else:
-                names.append("stół 1")
+                names.append(_("stół 1"))
         return names
 
     def route_ok(self):
@@ -1299,7 +1606,7 @@ class Macro:
         w przypadkowa strone, bo pomylil sasiednie liczby na kompasie."""
         if not ref or not self.c360:
             return False
-        for _ in range(3):
+        for _try in range(3):
             self.sleep(0.12)
             s, c, margin = profile_match(ref, self.rd.compass(), 100)
             if c < HEADING_MIN or margin < HEADING_MARGIN:
@@ -1311,14 +1618,14 @@ class Macro:
 
     def home_align(self, after_lap=False):
         """Pod stolem 1: ten sam kierunek kamery co przy nagrywaniu (wg kompasu). Bez krokow w bok / w tyl."""
-        self.status = "Ustawia kamerę"
+        self.status = _("Ustawia kamerę")
         ref = self.route.get("start_compass")
         if not self.fix_heading(ref, 1.0 if after_lap else 2.2):
             if after_lap and self.yaw:
                 self.turn_counts(-self.yaw)          # kompas nieczytelny: cofnij dokladnie tyle, ile obrocono
             else:
-                log("UWAGA: kamera patrzy w inną stronę niż przy nagrywaniu (albo nie widzę kompasu) - nie obracam "
-                    "jej na siłę. Stań i wyceluj jak na początku nagrywania.")
+                log(_("UWAGA: kamera patrzy w inną stronę niż przy nagrywaniu (albo nie widzę kompasu) - nie obracam "
+                    "jej na siłę. Stań i wyceluj jak na początku nagrywania."))
         if after_lap:                                # kamera gora/dol: cofnij sume ruchow z calej trasy
             dy = -sum(e[3] for seg in self.route["stops"] for e in seg["events"] if e[1] == "m")
             steps = max(1, min(12, abs(dy) // 40))
@@ -1336,7 +1643,7 @@ class Macro:
         i postac staje w tym samym miejscu wzgledem stolu / sejfu. Wzorzec = nagranie, a dla starych nagran bez
         punktow - pierwsze okrazenie po starcie.
         watch (lista, test trasy): dopisywane sa pary (czas, stan ramki)."""
-        self.status = "Idzie: " + name
+        self.status = _("Idzie: ") + name
         ev = seg["events"]
         i, n = 0, len(ev)
         turned = 0
@@ -1410,9 +1717,9 @@ class Macro:
             if ref is None and done:
                 refs[idx] = seen                     # stare nagranie bez punktow: wzorcem jest to przejscie
                 if seen:
-                    log("Punkty kontrolne w drodze do: %s - zapamiętane z tego przejścia (%d)." % (name, len(seen)))
+                    log(_("Punkty kontrolne w drodze do: %s - zapamiętane z tego przejścia (%d).") % (name, len(seen)))
             elif fixes:
-                log("Korekta kroku w drodze do: %s: %s s (punkty kontrolne %d/%d)."
+                log(_("Korekta kroku w drodze do: %s: %s s (punkty kontrolne %d/%d).")
                     % (name, ", ".join("%+.2f" % d for d in fixes), sum(1 for g in seen if g in ref), len(ref)))
             self._gate_stats = (len(seen), len(ref) if ref else 0, sum(1 for g in seen if ref and g in ref), len(fixes))
 
@@ -1422,36 +1729,36 @@ class Macro:
         self.fix_heading(seg.get("compass"))
         if self.state() in want:
             return
-        log("Po odtworzeniu nie widzę ramki (%s) - poprawiam pozycję..." % name)
+        log(_("Po odtworzeniu nie widzę ramki (%s) - poprawiam pozycję...") % name)
         if self.walk_until(want, 0.7) or self.side_search(want) or self.seek(want):
             self.fix_heading(seg.get("compass"))
             if self.state() in want or self.walk_until(want, 0.5):
                 return
-        raise Stop("po nagranej trasie nie znalazłem: %s. Nagraj trasę jeszcze raz (F4) albo wklej dziennik" % name)
+        raise Stop(_("po nagranej trasie nie znalazłem: %s. Nagraj trasę jeszcze raz (F4) albo wklej dziennik") % name)
 
     def record_route(self):
         """Nagrywanie trasy z dowolna liczba stolow i sejfow. Uzytkownik sam chodzi; przy kazdym stole/sejfie
         wciska KEY_RECORD (typ punktu makro rozpoznaje po ramce), a po powrocie pod stol 1 - KEY_FINISH."""
         self.rec_stops = []
         self.rec_phase = "walk"
-        self.status = "Nagrywanie"
+        self.status = _("Nagrywanie")
         if self.state() not in self.TABLE:
-            raise Stop("nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4")
+            raise Stop(_("nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4"))
         if self.c360 is None:
             self.calibrate()
         err = self.inp.raw_start()
         if err:
-            raise Stop("nie mogę odbierać ruchów myszy do nagrania: %s" % err)
+            raise Stop(_("nie mogę odbierać ruchów myszy do nagrania: %s") % err)
         self.recording = True
         try:
             self.pause(0.3, 0.4)
             route = {"version": 2, "start_compass": self.rd.compass(), "stops": []}
             beep(1200, 90)
-            log("NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być "
-                "dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s."
+            log(_("NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być "
+                "dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.")
                 % (KEY_RECORD, KEY_FINISH))
             while True:
-                self.status = "Nagrywa: punkt %d" % (len(route["stops"]) + 1)
+                self.status = _("Nagrywa: punkt %d") % (len(route["stops"]) + 1)
                 seg, kind = self._record_segment()
                 self.pause(0.15, 0.2)
                 seg["compass"] = self.rd.compass()
@@ -1462,9 +1769,9 @@ class Macro:
                 self.rec_stops.append(kind)
                 beep(1200, 90)
                 nt = 1 + self.rec_stops.count("table")
-                log("Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. "
-                    "Następny: %s, koniec pod stołem 1: %s."
-                    % (len(route["stops"]), "STÓŁ nr %d" % nt if kind == "table" else "SEJF", seg["dur"],
+                log(_("Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. "
+                    "Następny: %s, koniec pod stołem 1: %s.")
+                    % (len(route["stops"]), _("STÓŁ nr %d") % nt if kind == "table" else _("SEJF"), seg["dur"],
                        len(seg.get("gates") or ()), nt, self.rec_stops.count("safe"), KEY_RECORD, KEY_FINISH))
         finally:
             self.recording = False
@@ -1478,14 +1785,14 @@ class Macro:
         beep(1800, 140)
         nt = 1 + sum(1 for x in route["stops"] if x["type"] == "table")
         ns = sum(1 for x in route["stops"] if x["type"] == "safe")
-        log("TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie."
+        log(_("TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie.")
             % (nt, ns, KEY_TEST))
         if not ns:
-            log("Uwaga: w tej trasie nie ma sejfu - makro będzie tylko zbierać.")
+            log(_("Uwaga: w tej trasie nie ma sejfu - makro będzie tylko zbierać."))
         if nt == 1:
-            log("UWAGA: w tej trasie jest tylko stół 1 - żadnego innego stołu nie zapisałeś klawiszem %s, więc makro "
+            log(_("UWAGA: w tej trasie jest tylko stół 1 - żadnego innego stołu nie zapisałeś klawiszem %s, więc makro "
                 "będzie zbierać tylko stół 1. Jeśli ma zbierać kolejne: nagraj trasę jeszcze raz i przy KAŻDYM stole "
-                "wciśnij %s, gdy widać ramkę 'Harvest'." % (KEY_RECORD, KEY_RECORD))
+                "wciśnij %s, gdy widać ramkę 'Harvest'.") % (KEY_RECORD, KEY_RECORD))
 
     def _record_segment(self):
         """Zapisuj ruch, az uzytkownik oznaczy punkt. Zwraca (odcinek, typ): 'table', 'safe' albo 'home'."""
@@ -1526,30 +1833,30 @@ class Macro:
                 st = self.state()
                 if not walked:
                     beep(400, 150)
-                    log("To jeszcze ten sam punkt. Podejdź albo obróć się do następnego stołu / sejfu "
-                        "i dopiero wtedy wciśnij %s." % KEY_RECORD)
+                    log(_("To jeszcze ten sam punkt. Podejdź albo obróć się do następnego stołu / sejfu "
+                        "i dopiero wtedy wciśnij %s.") % KEY_RECORD)
                 elif st in self.TABLE:
                     kind = "table"
                 elif st == "single":
                     kind = "safe"
                 else:
                     beep(400, 150)
-                    log("Nie widzę tu ramki stołu ani sejfu. Podejdź bliżej, wyceluj i wciśnij %s jeszcze raz."
+                    log(_("Nie widzę tu ramki stołu ani sejfu. Podejdź bliżej, wyceluj i wciśnij %s jeszcze raz.")
                         % KEY_RECORD)
             elif fin and not fin_was:
                 if not self.rec_stops or not walked:
                     beep(400, 150)
-                    log("%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s."
+                    log(_("%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s.")
                         % (KEY_FINISH, KEY_RECORD))
                 elif self.state() in self.TABLE:
                     kind = "home"
                 else:
                     beep(400, 150)
-                    log("Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s."
+                    log(_("Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.")
                         % KEY_FINISH)
             mark_was, fin_was = mark, fin
             if t > 300:
-                raise Stop("nagrywanie odcinka trwało ponad 5 minut - przerwane")
+                raise Stop(_("nagrywanie odcinka trwało ponad 5 minut - przerwane"))
         for k in REC_KEYS:
             if k in down:
                 ev.append([t, "u", k])
@@ -1568,7 +1875,7 @@ class Macro:
             self.calibrate()
         st = self.state()
         if st not in self.TABLE:
-            raise Stop("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s" % st)
+            raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
         beep(1000, 80)
         self._z_last = self.now()        # pierwsze Z po pelnym odstepie od startu
         self.leg_time = {}
@@ -1580,9 +1887,9 @@ class Macro:
             safes = [i for i, x in enumerate(stops) if x["type"] == "safe"]
             self._gate_ref = {i: x["gates"] for i, x in enumerate(stops) if isinstance(x.get("gates"), dict)}
             if GATE_SYNC and len(self._gate_ref) < len(stops):
-                log("Ta trasa jest nagrana bez punktów kontrolnych - za wzorzec biorę pierwsze okrążenie. Po nagraniu "
-                    "od nowa (%s) wzorcem będzie samo nagranie." % KEY_RECORD)
-            log("Chodzę po NAGRANEJ trasie (stołów %d, sejfów %d). Ustawiam kamerę jak na nagraniu..."
+                log(_("Ta trasa jest nagrana bez punktów kontrolnych - za wzorzec biorę pierwsze okrążenie. Po nagraniu "
+                    "od nowa (%s) wzorcem będzie samo nagranie.") % KEY_RECORD)
+            log(_("Chodzę po NAGRANEJ trasie (stołów %d, sejfów %d). Ustawiam kamerę jak na nagraniu...")
                 % (1 + sum(1 for x in stops if x["type"] == "table"), len(safes)))
             self.home_align()
         self.legs = []
@@ -1592,18 +1899,18 @@ class Macro:
             log(ln)
         self._test = {"seen": {}, "got": {}, "passed": {}}
         if test:
-            log("TEST TRASY: %d okrążenia bez czekania (zbieram tylko to, co już gotowe)." % TEST_LAPS)
+            log(_("TEST TRASY: %d okrążenia bez czekania (zbieram tylko to, co już gotowe).") % TEST_LAPS)
         else:
-            log("Start. Czekam, aż stół 1 będzie gotowy...")
+            log(_("Start. Czekam, aż stół 1 będzie gotowy..."))
         while True:
             self.periodic_key_tick()
             if not test:
-                self.status = "Czeka na stół 1"
+                self.status = _("Czeka na stół 1")
                 self.wait_ready()
             if test:
-                self.test_table("stół 1")
+                self.test_table(_("stół 1"))
             else:
-                self.harvest("stół 1")
+                self.harvest(_("stół 1"))
             if rec:
                 for i, stp in enumerate(stops):
                     name, kind = names[i], stp["type"]
@@ -1614,55 +1921,55 @@ class Macro:
                         self.test_passed(stp, watch, name)
                         gs = getattr(self, "_gate_stats", None)
                         if GATE_SYNC and gs:
-                            log("Test: w drodze do: %s punkty kontrolne: widziane %d, we wzorcu %d, zgodne %d, "
-                                "poprawek kroku %d." % ((name,) + gs))
+                            log(_("Test: w drodze do: %s punkty kontrolne: widziane %d, we wzorcu %d, zgodne %d, "
+                                "poprawek kroku %d.") % ((name,) + gs))
                     if kind == "table" and not USE_TABLE2:
                         # tryb jednego stolu: ten stol tylko mijamy - nie musi tam byc zadnej ramki
                         self.pause(0.1, 0.2)
                         self.fix_heading(stp.get("compass"))
                         if test:
-                            log("Test: %s - mijam, NIE zbieram (włączone 'Tylko jeden stół')" % name)
+                            log(_("Test: %s - mijam, NIE zbieram (włączone 'Tylko jeden stół')") % name)
                         continue
                     self.arrive(stp, ("single",) if kind == "safe" else self.TABLE, name)
                     if kind == "table":
                         self.visit_table(name, test)
                     elif kind == "safe":
                         if test:
-                            log("Test: %s - OK" % name)
+                            log(_("Test: %s - OK") % name)
                         if self.carrying or test:
                             self.deposit(must_fit=(i == safes[-1]))
                         else:
-                            log("%s: nie mam nic do odłożenia - idę dalej." % name.capitalize())
+                            log(_("%s: nie mam nic do odłożenia - idę dalej.") % name.capitalize())
                     else:
                         self.home_align(after_lap=True)
                         self.legs = []
             else:
                 if USE_TABLE2:
-                    self.goto(TURN_TABLE2, self.TABLE, "stół 2")
-                    self.visit_table("stół 2", test)
+                    self.goto(TURN_TABLE2, self.TABLE, _("stół 2"))
+                    self.visit_table(_("stół 2"), test)
                 self.periodic_key_tick()
-                self.goto(TURN_TABLE2 + TURN_SAFE, ("single",), "sejf")
+                self.goto(TURN_TABLE2 + TURN_SAFE, ("single",), _("sejf"))
                 if test:
-                    log("Test: sejf - OK")
+                    log(_("Test: sejf - OK"))
                 self.deposit()
                 self.periodic_key_tick()
                 self.go_home()
             if test:
                 lap += 1
-                log("Test: okrążenie %d/%d OK - wróciłem pod stół 1." % (lap, TEST_LAPS))
+                log(_("Test: okrążenie %d/%d OK - wróciłem pod stół 1.") % (lap, TEST_LAPS))
                 if lap >= TEST_LAPS:
-                    log("TEST TRASY OK: cała trasa przeszła %d razy." % lap)
+                    log(_("TEST TRASY OK: cała trasa przeszła %d razy.") % lap)
                     self.test_summary(plan, rec)
                     return
                 self.pause(0.6, 1.0)
                 continue
             self.cycles += 1
-            log("Cykl %d zrobiony. Czekam na stół 1..." % self.cycles)
+            log(_("Cykl %d zrobiony. Czekam na stół 1...") % self.cycles)
 
     # ---- test trasy: co makro zbiera, a co mija ---------------------------------------
     def plan_lines(self, rec, stops=None, names=None, test=False):
         """Opis trasy do dziennika: kolejnosc punktow oraz ktore stoly beda zbierane, a ktore mijane."""
-        path, take, skip = ["stół 1"], ["stół 1"], []
+        path, take, skip = [_("stół 1")], [_("stół 1")], []
         if rec:
             for name, stp in zip(names, stops):
                 path.append(name)
@@ -1670,33 +1977,33 @@ class Macro:
                     (take if USE_TABLE2 else skip).append(name)
         else:
             if USE_TABLE2:
-                path.append("stół 2")
-                take.append("stół 2")
-            path += ["sejf", "stół 1"]
-        lines = ["PLAN (%s): %s." % ("nagrana trasa" if rec else "trasa wyliczana z obrotów", " → ".join(path)),
-                 "PLAN: stoły do zbierania (%d): %s." % (len(take), ", ".join(take))]
+                path.append(_("stół 2"))
+                take.append(_("stół 2"))
+            path += [_("sejf"), _("stół 1")]
+        lines = [_("PLAN (%s): %s.") % (_("nagrana trasa") if rec else _("trasa wyliczana z obrotów"), " → ".join(path)),
+                 _("PLAN: stoły do zbierania (%d): %s.") % (len(take), ", ".join(take))]
         if skip:
-            lines.append("UWAGA: mijam bez zbierania, bo włączone jest 'Tylko jeden stół': %s." % ", ".join(skip))
+            lines.append(_("UWAGA: mijam bez zbierania, bo włączone jest 'Tylko jeden stół': %s.") % ", ".join(skip))
         elif rec and test and len(take) == 1:
-            lines.append("UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie "
+            lines.append(_("UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie "
                          "zbieram (przełącznik 'Tylko jeden stół' nic tu nie zmienia). Żeby je zbierać: nagraj "
-                         "trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s." % (KEY_RECORD, KEY_RECORD))
+                         "trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s.") % (KEY_RECORD, KEY_RECORD))
         return lines
 
     def test_table(self, name, arrived=False):
         """Test trasy: zapisz, co widac przy stole i co makro z tym zrobi; zbierz, jesli gotowy."""
         st = self.state()
         if st == "grow_ready":
-            what = "widzę stół, Harvest gotowy - zbieram teraz"
+            what = _("widzę stół, Harvest gotowy - zbieram teraz")
         elif st == "grow_wait":
-            if WAIT_TABLES or name == "stół 1":
-                later = "poczekam tu, aż urośnie, i zbiorę"
+            if WAIT_TABLES or name == _("stół 1"):
+                later = _("poczekam tu, aż urośnie, i zbiorę")
             else:
-                later = "poczekam do %d s i zbiorę, jeśli zdąży urosnąć" % TABLE2_WAIT
-            what = "widzę stół, jeszcze rośnie - teraz go nie zbieram; w normalnej pracy (%s) %s" % (KEY_START, later)
+                later = _("poczekam do %d s i zbiorę, jeśli zdąży urosnąć") % TABLE2_WAIT
+            what = _("widzę stół, jeszcze rośnie - teraz go nie zbieram; w normalnej pracy (%s) %s") % (KEY_START, later)
         else:
-            what = "UWAGA: nie widzę tu ramki stołu (%s) - tego stołu nie zbiorę" % STATE_TEXT.get(st, STATE_TEXT[None])[0]
-        log("Test: %s - %s%s" % (name, "doszedłem OK; " if arrived else "", what))
+            what = _("UWAGA: nie widzę tu ramki stołu (%s) - tego stołu nie zbiorę") % STATE_TEXT.get(st, STATE_TEXT[None])[0]
+        log(_("Test: %s - %s%s") % (name, _("doszedłem OK; ") if arrived else "", what))
         got = self.harvest(name)
         self._test["seen"].setdefault(name, []).append(st)
         if got:
@@ -1725,8 +2032,8 @@ class Macro:
         p = self._test["passed"]
         p[name] = max(p.get(name, 0), len(times))
         if times:
-            log("Test: UWAGA - w drodze do: %s celownik trafił na stół %d× (ok. %s s od ruszenia). Trasa nie ma tam "
-                "postoju, więc go mijam." % (name, len(times), ", ".join("%.1f" % t for t in times)))
+            log(_("Test: UWAGA - w drodze do: %s celownik trafił na stół %d× (ok. %s s od ruszenia). Trasa nie ma tam "
+                "postoju, więc go mijam.") % (name, len(times), ", ".join("%.1f" % t for t in times)))
         return times
 
     def test_summary(self, plan, rec):
@@ -1735,19 +2042,19 @@ class Macro:
         parts = []
         for name, sts in t["seen"].items():
             vis = sum(1 for s in sts if s in self.TABLE)
-            parts.append("%s - ramka widoczna %d/%d, zebrany %d×" % (name, vis, len(sts), t["got"].get(name, 0)))
-        log("PODSUMOWANIE TESTU: %s." % "; ".join(parts))
+            parts.append(_("%s - ramka widoczna %d/%d, zebrany %d×") % (name, vis, len(sts), t["got"].get(name, 0)))
+        log(_("PODSUMOWANIE TESTU: %s.") % "; ".join(parts))
         for ln in plan[1:]:
             log(ln)
         if not rec:
             return
         passed = ["do: %s %d×" % (n, c) for n, c in t["passed"].items() if c]
         if passed:
-            log("UWAGA: po drodze celownik trafiał na stół, przy którym trasa nie ma postoju (%s). Jeśli te stoły też "
-                "mają być zbierane, nagraj trasę od nowa (%s) i przy KAŻDYM wciśnij %s."
+            log(_("UWAGA: po drodze celownik trafiał na stół, przy którym trasa nie ma postoju (%s). Jeśli te stoły też "
+                "mają być zbierane, nagraj trasę od nowa (%s) i przy KAŻDYM wciśnij %s.")
                 % (", ".join(passed), KEY_RECORD, KEY_RECORD))
         else:
-            log("Po drodze celownik nie trafił na żaden stół bez postoju (widzę tylko to, w co celuje kamera).")
+            log(_("Po drodze celownik nie trafił na żaden stół bez postoju (widzę tylko to, w co celuje kamera)."))
 
     def visit_table(self, name, test):
         """Przy kolejnym stole: zbierz, jesli gotowy (w tescie od razu, normalnie poczekaj chwile)."""
@@ -1755,14 +2062,14 @@ class Macro:
             self.pause(0.4, 0.7)
             self.test_table(name, arrived=True)
             return
-        self.status = "Czeka na " + name
+        self.status = _("Czeka na ") + name
         if self.state() != "grow_ready":
-            log("%s jeszcze nie gotowy - %s" % (name.capitalize(), "czekam tu, aż będzie." if WAIT_TABLES else
-                                                "czekam chwilę."))
+            log(_("%s jeszcze nie gotowy - %s") % (name.capitalize(), _("czekam tu, aż będzie.") if WAIT_TABLES else
+                                                _("czekam chwilę.")))
         if self.wait_ready(None if WAIT_TABLES else TABLE2_WAIT):
             self.harvest(name)
         else:
-            log("%s dalej nie gotowy - pomijam." % name.capitalize())
+            log(_("%s dalej nie gotowy - pomijam.") % name.capitalize())
 
 
 # =====================================================================================
@@ -1777,18 +2084,18 @@ def save_bmp(path, buf, w, h):
 
 
 def diagnose(screen, reader, macro):
-    log("--- DIAGNOZA --- okno gry %dx%d, czulosc: %s" % (
-        screen.W, screen.H, ("%.0f krokow/360" % macro.c360) if macro.c360 else "nie zmierzona"))
-    log("ramka: %s | ekwipunek otwarty: %s | kompas widoczny: %s" % (
+    log(_("--- DIAGNOZA --- okno gry %dx%d, czulosc: %s") % (
+        screen.W, screen.H, (_("%.0f krokow/360") % macro.c360) if macro.c360 else _("nie zmierzona")))
+    log(_("ramka: %s | ekwipunek otwarty: %s | kompas widoczny: %s") % (
         reader.prompt(), reader.inventory_open(), sum(reader.compass()) >= 150))
     if reader.inventory_open():
-        log("sloty z woreczkami (rzad, kolumna): %s" % reader.bag_slots())
+        log(_("sloty z woreczkami (rzad, kolumna): %s") % reader.bag_slots())
     for name, (x, y, w, h) in (("debug_ramka.bmp", PROMPT_REGION), ("debug_kompas.bmp", COMPASS_REGION)):
         try:
             save_bmp(os.path.join(HERE, name), screen.grab(x, y, w, h), w, h)
         except Exception as e:
-            log("nie zapisalem %s: %s" % (name, e))
-    log("zapisane obok pliku: debug_ramka.bmp, debug_kompas.bmp (to, co makro widzi w tych miejscach)")
+            log(_("nie zapisalem %s: %s") % (name, e))
+    log(_("zapisane obok pliku: debug_ramka.bmp, debug_kompas.bmp (to, co makro widzi w tych miejscach)"))
 
 
 # =====================================================================================
@@ -1800,11 +2107,11 @@ ACCENT, ACCENT_HOVER, ACCENT_TEXT = "#60CDFF", "#7DD7FF", "#000000"
 GOOD, WARN, BAD = "#6CCB5F", "#F2C744", "#FF7B7B"
 
 STATE_TEXT = {
-    "grow_ready": ("Harvest gotowy", GOOD),
-    "grow_wait": ("stół rośnie", WARN),
-    "single": ("sejf (jedna opcja)", ACCENT),
-    "dim": ("ramka przygaszona", SUB),
-    "none": ("brak ramki", FAINT),
+    "grow_ready": (_("Harvest gotowy"), GOOD),
+    "grow_wait": (_("stół rośnie"), WARN),
+    "single": (_("sejf (jedna opcja)"), ACCENT),
+    "dim": (_("ramka przygaszona"), SUB),
+    "none": (_("brak ramki"), FAINT),
     None: ("—", FAINT),
 }
 
@@ -1968,7 +2275,9 @@ class App:
         self.cfg = {"use_table2": USE_TABLE2, "hold": HARVEST_MODE == "hold", "turn_table2": TURN_TABLE2,
                     "test_laps": TEST_LAPS, "use_route": USE_ROUTE,
                     "keep_awake": KEEP_AWAKE, "wait_tables": WAIT_TABLES, "z_every": Z_EVERY_MIN,
-                    "turn_safe": TURN_SAFE, "speed": SPEED, "mini": False, "c360": None}
+                    "turn_safe": TURN_SAFE, "speed": SPEED, "mini": False, "c360": None,
+                    "lang": LANG, "auto_update": True}
+        self._restart_pending = False
         try:
             with open(SAVE_FILE, "r", encoding="utf-8") as f:
                 self.cfg.update(json.load(f))
@@ -1982,10 +2291,10 @@ class App:
 
         root = self.root = tk.Tk()
         root.withdraw()
-        root.title("Harvest Makro")
+        root.title("Harvest Macro")
         try:
             if IS_WIN:      # własna ikonka także na pasku zadań, a nie ikonka Pythona
-                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("HarvestMakro")
+                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("HarvestMacro")
             self._icons = [tk.PhotoImage(data=ICON_PNG_64), tk.PhotoImage(data=ICON_PNG_32)]
             root.iconphoto(True, *self._icons)
         except Exception:
@@ -2005,15 +2314,100 @@ class App:
             fit()
         root.protocol("WM_DELETE_WINDOW", self.quit)
         root.update_idletasks()
-        if IS_WIN and not demo:
-            self.top = user32.GetAncestor(root.winfo_id(), 2) or root.winfo_id()
-            self.dark_titlebar()
+        if IS_WIN:
+            top = user32.GetAncestor(root.winfo_id(), 2) or root.winfo_id()
+            self.dark_titlebar(top)                  # czarny pasek z X (takze w trybie demo)
+            if not demo:
+                self.top = top
         self.set_mini(self.cfg.get("mini", False), save=False)
         root.deiconify()
-        log("Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy).")
+        log(_("Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy)."))
         if demo:
             self.demo_fill()
+        else:
+            threading.Thread(target=self.update_worker, daemon=True).start()
         self.root.after(30, self.poll)
+
+    # ---- jezyk i aktualizacje ---------------------------------------------------------
+    def update_worker(self):
+        """W tle, przy starcie: czy na GitHubie jest nowsza wersja? Jesli tak - instaluje (albo tylko mowi)."""
+        try:
+            info = check_update()
+        except Exception:
+            return                                   # brak internetu / GitHub nie odpowiada - nic nie szkodzi
+        if not info:
+            return
+        if not self.cfg.get("auto_update", True):
+            log(_("Jest nowa wersja %s. Włącz „Aktualizuj automatycznie” albo pobierz ją z GitHuba.") % info[0])
+            return
+        log(_("Jest nowa wersja %s - pobieram...") % info[0])
+        try:
+            install_update(info)
+        except Exception as e:
+            log(_("UWAGA: aktualizacja się nie udała (%s). Działam dalej na starej wersji.") % (e,))
+            return
+        log(_("Zainstalowane. Uruchamiam nową wersję, gdy makro nie pracuje..."))
+        self._restart_pending = True
+
+    def restart(self):
+        import subprocess
+        try:
+            subprocess.Popen([sys.executable, os.path.abspath(__file__)] + sys.argv[1:], cwd=HERE)
+        except Exception as e:
+            log(_("BŁĄD: nie mogę uruchomić programu ponownie (%r). Zamknij go i otwórz jeszcze raz.") % (e,))
+            return
+        self.quit()
+
+    def set_lang(self, lang):
+        if lang == LANG:
+            return
+        if self.running():
+            log(_("Zatrzymaj makro (F8), zanim zmienisz język."))
+            return
+        self.set_cfg("lang", lang)
+        self.restart()                               # cale okno buduje sie od nowa w nowym jezyku
+
+    def flag(self, parent, lang):
+        """Mala flaga (rysowana, bo Windows nie pokazuje emoji flag w okienkach). Klik = zmiana jezyka."""
+        tk, S = self.tk, self.S
+        w, h = S(30), S(20)
+        pad = S(3)
+        on = lang == LANG
+        cv = tk.Canvas(parent, width=w + 2 * pad, height=h + 2 * pad, bg=BG, highlightthickness=0, bd=0,
+                       cursor="arrow" if on else "hand2")
+        x0, y0, x1, y1 = pad, pad, pad + w, pad + h
+
+        def c(hex_):                                 # nieaktywna flaga: kolory przygaszone w strone tla
+            if on:
+                return hex_
+            a, b = int(hex_[1:], 16), int(BG[1:], 16)
+            return "#%02X%02X%02X" % tuple(int(((a >> s) & 255) * 0.45 + ((b >> s) & 255) * 0.55) for s in (16, 8, 0))
+
+        if lang == "pl":
+            cv.create_rectangle(x0, y0, x1, y0 + h // 2, fill=c("#FFFFFF"), width=0)
+            cv.create_rectangle(x0, y0 + h // 2, x1, y1, fill=c("#DC143C"), width=0)
+        else:                                        # Union Jack
+            cv.create_rectangle(x0, y0, x1, y1, fill=c("#012169"), width=0)
+            for a, b in (((x0, y0), (x1, y1)), ((x0, y1), (x1, y0))):
+                cv.create_line(*a, *b, fill=c("#FFFFFF"), width=max(3, S(4)))
+                cv.create_line(*a, *b, fill=c("#C8102E"), width=max(1, S(1.4)))
+            cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+            cv.create_rectangle(cx - S(3.5), y0, cx + S(3.5), y1, fill=c("#FFFFFF"), width=0)
+            cv.create_rectangle(x0, cy - S(3.5), x1, cy + S(3.5), fill=c("#FFFFFF"), width=0)
+            cv.create_rectangle(cx - S(2), y0, cx + S(2), y1, fill=c("#C8102E"), width=0)
+            cv.create_rectangle(x0, cy - S(2), x1, cy + S(2), fill=c("#C8102E"), width=0)
+            # to, co wyszlo poza flage (grube linie), zakryj tlem
+            cv.create_rectangle(0, 0, w + 2 * pad, pad, fill=BG, width=0)
+            cv.create_rectangle(0, y1, w + 2 * pad, h + 2 * pad, fill=BG, width=0)
+            cv.create_rectangle(0, 0, pad, h + 2 * pad, fill=BG, width=0)
+            cv.create_rectangle(x1, 0, w + 2 * pad, h + 2 * pad, fill=BG, width=0)
+        frame = cv.create_rectangle(x0 - 2, y0 - 2, x1 + 1, y1 + 1, outline=ACCENT if on else BORDER,
+                                    width=2 if on else 1)
+        if not on:
+            cv.bind("<Enter>", lambda _e: cv.itemconfigure(frame, outline=SUB))
+            cv.bind("<Leave>", lambda _e: cv.itemconfigure(frame, outline=BORDER))
+            cv.bind("<ButtonRelease-1>", lambda _e: self.set_lang(lang))
+        return cv
 
     # ---- ustawienia -----------------------------------------------------------------
     def apply_cfg(self):
@@ -2215,13 +2609,17 @@ class App:
         head.pack(fill="x", pady=(0, S(10)))
         titles = tk.Frame(head, bg=BG)
         titles.pack(side="left")
-        tk.Label(titles, text="Harvest Makro", bg=BG, fg=TEXT, font=self.F(19, True), anchor="w").pack(fill="x")
-        self.sub = tk.Label(titles, text="czyta ekran  ·  zwykła klawiatura i mysz", bg=BG, fg=FAINT,
-                            font=self.F(11), anchor="w")
+        tk.Label(titles, text="Harvest Macro", bg=BG, fg=TEXT, font=self.F(19, True), anchor="w").pack(fill="x")
+        self.sub = tk.Label(titles, text=_("czyta ekran  ·  zwykła klawiatura i mysz") + "  ·  v" + APP_VERSION,
+                            bg=BG, fg=FAINT, font=self.F(11), anchor="w")
         self.sub.pack(fill="x")
         self.pill = tk.Canvas(head, width=S(150), height=S(28), bg=BG, highlightthickness=0, bd=0)
         self.pill.pack(side="right")
         self.pill_state = None
+        flags = tk.Frame(head, bg=BG)
+        flags.pack(side="right", padx=(0, S(10)))
+        for lang in ("pl", "en"):
+            self.flag(flags, lang).pack(side="left", padx=S(1))
 
         cols = tk.Frame(main, bg=BG)
         cols.pack(fill="both", expand=True)
@@ -2232,11 +2630,11 @@ class App:
         tk.Frame(right, bg=BG, width=S(388), height=1).pack()
 
         # co kliknac - kroki po kolei
-        self.c_guide, g = self.card(left, "CO ZROBIĆ PO KOLEI")
+        self.c_guide, g = self.card(left, _("CO ZROBIĆ PO KOLEI"))
         self.steps = []
-        self.step_texts = ("Kliknij w okno gry (makro zapamięta, które to okno)",
-                           "W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”",
-                           "F8 = start (drugi raz stop)  ·  F5 = próbne okrążenia  ·  F4 = nagraj własną trasę (ile chcesz stołów i sejfów)")
+        self.step_texts = (_("Kliknij w okno gry (makro zapamięta, które to okno)"),
+                           _("W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”"),
+                           _("F8 = start (drugi raz stop)  ·  F5 = próbne okrążenia  ·  F4 = nagraj własną trasę (ile chcesz stołów i sejfów)"))
         for txt in self.step_texts:
             row = tk.Frame(g, bg=CARD)
             row.pack(fill="x", pady=S(3))
@@ -2252,35 +2650,35 @@ class App:
         # przyciski
         btns = tk.Frame(left, bg=BG)
         btns.pack(fill="x", pady=(0, S(8)))
-        self.b_start = self.button(btns, "Start   F8", lambda: self.toggle_run(False), primary=True, width=150,
+        self.b_start = self.button(btns, _("Start   F8"), lambda: self.toggle_run(False), primary=True, width=150,
                                    height=40)
         self.b_start.pack(side="left", fill="x", expand=True)
-        self.b_test = self.button(btns, "Test trasy   F5", lambda: self.toggle_run(False, test=True), width=150,
+        self.b_test = self.button(btns, _("Test trasy   F5"), lambda: self.toggle_run(False, test=True), width=150,
                                   height=40)
         self.btns2 = tk.Frame(left, bg=BG)
-        self.b_rec = self.button(self.btns2, "Nagraj trasę  F4", self.record, width=130, height=34)
+        self.b_rec = self.button(self.btns2, _("Nagraj trasę  F4"), self.record, width=130, height=34)
         self.b_rec.pack(side="left", fill="x", expand=True)
-        self.b_cal = self.button(self.btns2, "Kalibracja  F7", self.calibrate, width=116, height=34)
+        self.b_cal = self.button(self.btns2, _("Kalibracja  F7"), self.calibrate, width=116, height=34)
         self.b_cal.pack(side="left", fill="x", expand=True, padx=(S(8), 0))
-        self.b_diag = self.button(self.btns2, "Diagnoza  F6", self.diagnose, width=110, height=34)
+        self.b_diag = self.button(self.btns2, _("Diagnoza  F6"), self.diagnose, width=110, height=34)
         self.b_diag.pack(side="left", fill="x", expand=True, padx=(S(8), 0))
 
         # podglad na zywo
-        self.c_live, live = self.card(left, "CO WIDZĘ W GRZE")
-        self.v_state = self.info_row(live, "Ramka opcji")
-        self.v_inv = self.info_row(live, "Ekwipunek")
-        self.v_comp = self.info_row(live, "Kompas")
-        self.v_win = self.info_row(live, "Okno gry")
-        self.v_sens = self.info_row(live, "Czułość myszy")
-        self.v_route = self.info_row(live, "Trasa")
+        self.c_live, live = self.card(left, _("CO WIDZĘ W GRZE"))
+        self.v_state = self.info_row(live, _("Ramka opcji"))
+        self.v_inv = self.info_row(live, _("Ekwipunek"))
+        self.v_comp = self.info_row(live, _("Kompas"))
+        self.v_win = self.info_row(live, _("Okno gry"))
+        self.v_sens = self.info_row(live, _("Czułość myszy"))
+        self.v_route = self.info_row(live, _("Trasa"))
         self.warn = tk.Label(live, text="", bg=CARD, fg=WARN, font=self.F(11), anchor="w", justify="left",
                              wraplength=S(350))
 
         # liczniki
         self.c_stats, stats = self.card(left)
         self.stat = {}
-        for i, (key, cap) in enumerate((("cycles", "cykle"), ("harvests", "zbiory"), ("deposited", "do sejfu"),
-                                        ("time", "czas pracy"))):
+        for i, (key, cap) in enumerate((("cycles", _("cykle")), ("harvests", _("zbiory")), ("deposited", _("do sejfu")),
+                                        ("time", _("czas pracy")))):
             col = tk.Frame(stats, bg=CARD)
             col.grid(row=0, column=i, sticky="ew")
             stats.grid_columnconfigure(i, weight=1, uniform="s")
@@ -2289,35 +2687,37 @@ class App:
             tk.Label(col, text=cap, bg=CARD, fg=FAINT, font=self.F(11)).pack()
 
         # ustawienia
-        self.c_set, st = self.card(right, "USTAWIENIA")
-        row = self.setting_row(st, "Tylko jeden stół", "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów")
+        self.c_set, st = self.card(right, _("USTAWIENIA"))
+        row = self.setting_row(st, _("Tylko jeden stół"), _("zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów"))
         self.t_one = self.toggle(row, not self.cfg["use_table2"], lambda v: self.set_cfg("use_table2", not v))
         self.t_one.pack(side="right")
-        row = self.setting_row(st, "Trzymaj E przy zbiorze", "wyłącz, jeśli wystarcza jedno kliknięcie E")
+        row = self.setting_row(st, _("Trzymaj E przy zbiorze"), _("wyłącz, jeśli wystarcza jedno kliknięcie E"))
         self.toggle(row, self.cfg["hold"], lambda v: self.set_cfg("hold", v)).pack(side="right")
-        row = self.setting_row(st, "Chodź po nagranej trasie", "F4 nagrywa (dowolna liczba stołów i sejfów)")
+        row = self.setting_row(st, _("Chodź po nagranej trasie"), _("F4 nagrywa (dowolna liczba stołów i sejfów)"))
         self.toggle(row, self.cfg["use_route"], lambda v: self.set_cfg("use_route", v)).pack(side="right")
-        row = self.setting_row(st, "Czekaj przy każdym stole", "stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej")
+        row = self.setting_row(st, _("Czekaj przy każdym stole"), _("stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej"))
         self.toggle(row, self.cfg["wait_tables"], lambda v: self.set_cfg("wait_tables", v)).pack(side="right")
-        row = self.setting_row(st, "Nie usypiaj komputera", "co minutę daje Windowsowi znak życia; postać stoi w miejscu")
+        row = self.setting_row(st, _("Nie usypiaj komputera"), _("co minutę daje Windowsowi znak życia; postać stoi w miejscu"))
         self.toggle(row, self.cfg["keep_awake"], lambda v: self.set_cfg("keep_awake", v)).pack(side="right")
-        row = self.setting_row(st, "Tryb mini", "małe okienko zawsze na wierzchu")
+        row = self.setting_row(st, _("Tryb mini"), _("małe okienko zawsze na wierzchu"))
         self.t_mini = self.toggle(row, self.cfg["mini"], self.set_mini)
         self.t_mini.pack(side="right")
+        row = self.setting_row(st, _("Aktualizuj automatycznie"), _("przy starcie pobiera nową wersję z GitHuba"))
+        self.toggle(row, self.cfg.get("auto_update", True), lambda v: self.set_cfg("auto_update", v)).pack(side="right")
         tk.Frame(st, bg=BORDER, height=1).pack(fill="x", pady=S(5))
-        self.stepper(self.setting_row(st, "Klikaj %s co" % KEY_PERIODIC, "w spokojnej chwili; 0 = wyłączone"),
+        self.stepper(self.setting_row(st, _("Klikaj %s co") % KEY_PERIODIC, _("w spokojnej chwili; 0 = wyłączone")),
                      "z_every", 1, 0, 60, "%.0f min")
-        self.stepper(self.setting_row(st, "Obrót do stołu 2", "stopnie, minus = w lewo"), "turn_table2", 2, -360,
+        self.stepper(self.setting_row(st, _("Obrót do stołu 2"), _("stopnie, minus = w lewo")), "turn_table2", 2, -360,
                      360, "%.0f°")
-        self.stepper(self.setting_row(st, "Obrót do sejfu", "liczony od stołu 2"), "turn_safe", 2, -360, 360,
+        self.stepper(self.setting_row(st, _("Obrót do sejfu"), _("liczony od stołu 2")), "turn_safe", 2, -360, 360,
                      "%.0f°")
-        self.stepper(self.setting_row(st, "Tempo pauz", "więcej = wolniej i spokojniej"), "speed", 0.1, 0.6, 2.5,
+        self.stepper(self.setting_row(st, _("Tempo pauz"), _("więcej = wolniej i spokojniej")), "speed", 0.1, 0.6, 2.5,
                      "%.1f×")
-        self.stepper(self.setting_row(st, "Okrążenia w teście", "ile razy F5 przechodzi całą trasę"), "test_laps",
+        self.stepper(self.setting_row(st, _("Okrążenia w teście"), _("ile razy F5 przechodzi całą trasę")), "test_laps",
                      1, 1, 10, "%.0f")
 
         # dziennik
-        self.c_log, lg = self.card(right, "DZIENNIK")
+        self.c_log, lg = self.card(right, _("DZIENNIK"))
         self.logbox = tk.Text(lg, height=4, bg=CARD, fg=SUB, font=(self.mono, -S(11)), bd=0, highlightthickness=0,
                               wrap="word", state="disabled", cursor="arrow", padx=0, pady=0)
         self.logbox.pack(fill="x")
@@ -2325,9 +2725,9 @@ class App:
         self.logbox.tag_configure("ok", foreground=TEXT)
         self.logbox.tag_configure("warn", foreground=WARN)
 
-        self.foot = tk.Label(main, text="F8 start/stop  ·  F5 test  ·  F4 nagraj trasę / zapisz punkt  ·  F3 koniec nagrania  ·  F7 kalibracja  ·  F6 diagnoza  ·  F9 wyjście",
+        self.foot = tk.Label(main, text=_("F8 start/stop  ·  F5 test  ·  F4 nagraj trasę / zapisz punkt  ·  F3 koniec nagrania  ·  F7 kalibracja  ·  F6 diagnoza  ·  F9 wyjście"),
                              bg=BG, fg=FAINT, font=self.F(11))
-        self.draw_pill("Zatrzymane", FAINT)
+        self.draw_pill(_("Zatrzymane"), FAINT)
 
     def draw_pill(self, text, color):
         if self.pill_state == (text, color):
@@ -2340,13 +2740,17 @@ class App:
         c.create_oval(S(12), h // 2 - S(4), S(20), h // 2 + S(4), fill=color, outline=color)
         c.create_text(S(28), h // 2, text=text, fill=TEXT, font=self.F(12), anchor="w")
 
-    def dark_titlebar(self):
+    def dark_titlebar(self, hwnd):
+        """Czarny pasek tytulu: tryb ciemny (Windows 10 i 11) + kolor paska, napisu i ramki (Windows 11)."""
         try:
             dwm = ctypes.WinDLL("dwmapi")
             dwm.DwmSetWindowAttribute.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
-            for attr, val in ((20, 1), (35, 0x000A0A0A), (34, 0x00262626)):   # ciemny pasek, kolor paska, ramka
+            v = ctypes.c_int(1)
+            if dwm.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(v), 4) != 0:     # starszy Windows 10: atrybut 19
+                dwm.DwmSetWindowAttribute(hwnd, 19, ctypes.byref(v), 4)
+            for attr, val in ((35, 0x00000000), (36, 0x00F0F0F0), (34, 0x00262626)):   # pasek, napis, ramka
                 v = ctypes.c_int(val)
-                dwm.DwmSetWindowAttribute(self.top, attr, ctypes.byref(v), 4)
+                dwm.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(v), 4)
         except Exception:
             pass
 
@@ -2363,7 +2767,7 @@ class App:
         self.b_test.pack_forget()
         if on:
             self.b_mini = getattr(self, "b_mini", None) or self.button(
-                self.b_start.master, "Pełne okno", lambda: (self.t_mini.setv(False), self.set_mini(False)),
+                self.b_start.master, _("Pełne okno"), lambda: (self.t_mini.setv(False), self.set_mini(False)),
                 width=110, height=40)
             self.b_mini.pack(side="left", padx=(self.S(8), 0))
         else:
@@ -2393,23 +2797,23 @@ class App:
                     # dopoki ten watek pracuje. Makro czyta ekran, wiec ekran musi zostac wlaczony.
                     awake = bool(kernel32.SetThreadExecutionState(
                         ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED))
-                    log("Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak "
-                        "aktywności podczas czekania." % ("" if awake else " (odrzucona)"))
+                    log(_("Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak "
+                        "aktywności podczas czekania.") % ("" if awake else _(" (odrzucona)")))
                 if user32.GetForegroundWindow() != target:
                     user32.SetForegroundWindow(target)
                     time.sleep(0.8)
                 self.macro.hwnd = target
                 fn()
             except Stop as e:
-                log("STOP: %s" % e)
+                log(_("STOP: %s") % e)
             except Exception as e:
-                log("BŁĄD: %r" % (e,))
+                log(_("BŁĄD: %r") % (e,))
             finally:
                 if awake:
                     kernel32.SetThreadExecutionState(ES_CONTINUOUS)      # oddaj systemowi normalne usypianie
                 self.inp.release_all()
                 self.macro.hwnd = None
-                self.macro.status = "Zatrzymane"
+                self.macro.status = _("Zatrzymane")
                 beep(500, 160)
 
         self.worker = threading.Thread(target=job, daemon=True)
@@ -2417,7 +2821,7 @@ class App:
 
     def pick_target(self, hotkey):
         if self.demo:
-            log("Tryb demo - bez gry nic nie uruchamiam.")
+            log(_("Tryb demo - bez gry nic nie uruchamiam."))
             return None
         target = None
         if hotkey:
@@ -2426,7 +2830,7 @@ class App:
                 target = fg
         target = target or self.target
         if not target or not user32.IsWindow(target):
-            log("Nie wiem, które okno to gra. Kliknij w grę i wciśnij tam F8.")
+            log(_("Nie wiem, które okno to gra. Kliknij w grę i wciśnij tam F8."))
             return None
         self.target, self.locked = target, True
         return target
@@ -2456,12 +2860,12 @@ class App:
 
     def diagnose(self):
         if self.demo:
-            log("Tryb demo - brak gry do diagnozy.")
+            log(_("Tryb demo - brak gry do diagnozy."))
             return
         try:
             diagnose(self.screen, self.reader, self.macro)
         except Exception as e:
-            log("diagnoza: %r" % (e,))
+            log(_("diagnoza: %r") % (e,))
 
     def quit(self):
         self.macro.stop_evt.set()
@@ -2506,8 +2910,8 @@ class App:
         box = self.logbox
         box.configure(state="normal")
         for ln in lines:
-            tag = "bad" if ("STOP" in ln or "BŁĄD" in ln or "BLAD" in ln) else (
-                "warn" if "UWAGA" in ln else ("ok" if "OK" in ln else ""))
+            tag = "bad" if any(w in ln for w in ("STOP", "BŁĄD", "BLAD", "ERROR")) else (
+                "warn" if ("UWAGA" in ln or "WARNING" in ln) else ("ok" if "OK" in ln else ""))
             box.insert("end", ("\n" if box.index("end-1c") != "1.0" else "") + ln, tag)
         n = int(box.index("end-1c").split(".")[0])
         if n > 200:
@@ -2522,12 +2926,12 @@ class App:
         rc = wintypes.RECT()
         if not user32.GetWindowRect(self.top, ctypes.byref(rc)):
             return ""
-        for name, (x, y, w, h) in (("ramkę opcji", PROMPT_REGION), ("kompas", COMPASS_REGION),
-                                   ("ekwipunek", INV_REGION)):
+        for name, (x, y, w, h) in ((_("ramkę opcji"), PROMPT_REGION), (_("kompas"), COMPASS_REGION),
+                                   (_("ekwipunek"), INV_REGION)):
             x1, y1 = self.screen.to_screen(x, y)
             x2, y2 = self.screen.to_screen(x + w, y + h)
             if rc.left < x2 and rc.right > x1 and rc.top < y2 and rc.bottom > y1:
-                return "To okienko zasłania %s w grze - przesuń je (np. w lewy dolny róg)." % name
+                return _("To okienko zasłania %s w grze - przesuń je (np. w lewy dolny róg).") % name
         return ""
 
     def refresh_live(self):
@@ -2555,7 +2959,7 @@ class App:
         m = self.macro
         hit = False
         if m.recording:
-            saved = " → ".join(["stół 1 (start)"] + ["stół" if k == "table" else "sejf" for k in m.rec_stops])
+            saved = " → ".join([_("stół 1 (start)")] + [_("stół") if k == "table" else _("sejf") for k in m.rec_stops])
             kind = "t" if st in ("grow_ready", "grow_wait") else ("s" if st == "single" else None)
             key = len(m.rec_stops)
             if getattr(self, "_rec_key", None) != key:
@@ -2564,18 +2968,18 @@ class App:
                 self._rec_moved = True
             nt = 1 + m.rec_stops.count("table")
             if kind == "s" and self._rec_moved:
-                now, hit = "Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać" % KEY_RECORD, True
+                now, hit = _("Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać") % KEY_RECORD, True
             elif kind == "t" and m.rec_stops:
-                now, hit = ("Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s"
+                now, hit = (_("Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s")
                             % (nt + 1, KEY_RECORD, KEY_FINISH)), True
             elif kind == "t" and self._rec_moved:
-                now, hit = "Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać" % (nt + 1, KEY_RECORD), True
+                now, hit = _("Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać") % (nt + 1, KEY_RECORD), True
             else:
-                now = ("Podejdź albo obróć się do następnego stołu lub sejfu i wyceluj w niego, aż pokaże się ramka. "
-                       "Wtedy %s" % KEY_RECORD)
-            saved += "   (stołów: %d, sejfów: %d)" % (nt, m.rec_stops.count("safe"))
-            texts = ["Zapisane: " + saved, now,
-                     "Koniec trasy: wróć pod stół 1 (ramka „Harvest”) i wciśnij %s" % KEY_FINISH]
+                now = (_("Podejdź albo obróć się do następnego stołu lub sejfu i wyceluj w niego, aż pokaże się ramka. "
+                       "Wtedy %s") % KEY_RECORD)
+            saved += _("   (stołów: %d, sejfów: %d)") % (nt, m.rec_stops.count("safe"))
+            texts = [_("Zapisane: ") + saved, now,
+                     _("Koniec trasy: wróć pod stół 1 (ramka „Harvest”) i wciśnij %s") % KEY_FINISH]
             done = [True, False, False]
             cur = 1
         else:
@@ -2612,17 +3016,17 @@ class App:
                 lab.configure(fg=FAINT, font=self.F(13))
         hint = ""
         if m.recording:
-            hint = ("NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem "
-                    "zbierany. %s przerywa bez zapisu." % (KEY_RECORD, KEY_START))
+            hint = (_("NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem "
+                    "zbierany. %s przerywa bez zapisu.") % (KEY_RECORD, KEY_START))
         elif have and not run:
             w, h = self.screen.W, self.screen.H
             if abs(w / float(h) - 16 / 9.0) >= 0.02:
-                hint = "Okno gry ma %d × %d - to nie 16:9. Ustaw w grze np. 1920×1080 albo 1600×900." % (w, h)
+                hint = _("Okno gry ma %d × %d - to nie 16:9. Ustaw w grze np. 1920×1080 albo 1600×900.") % (w, h)
             elif comp is False:
-                hint = ("Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), "
-                        "nic nie może jej zasłaniać.")
+                hint = (_("Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), "
+                        "nic nie może jej zasłaniać."))
             elif st == "single":
-                hint = "Teraz celujesz w sejf - makro startuje spod stołu 1."
+                hint = _("Teraz celujesz w sejf - makro startuje spod stołu 1.")
         if hint != getattr(self, "_hint", None):
             self._hint = hint
             self.hint.configure(text=hint)
@@ -2636,28 +3040,28 @@ class App:
         self.show_guide(run, st, comp)
         txt, col = STATE_TEXT.get(st, STATE_TEXT[None])
         self.v_state.configure(text=txt, fg=col)
-        self.v_inv.configure(text="—" if inv is None else ("otwarty" if inv else "zamknięty"),
+        self.v_inv.configure(text="—" if inv is None else (_("otwarty") if inv else _("zamknięty")),
                              fg=FAINT if inv is None else (ACCENT if inv else SUB))
-        self.v_comp.configure(text="—" if comp is None else ("widoczny" if comp else "nie widzę"),
+        self.v_comp.configure(text="—" if comp is None else (_("widoczny") if comp else _("nie widzę")),
                               fg=FAINT if comp is None else (GOOD if comp else BAD))
         if self.target or self.demo:
             w, h = self.screen.W, self.screen.H
             ok = abs(w / float(h) - 16 / 9.0) < 0.02
-            self.v_win.configure(text="%d × %d%s" % (w, h, "" if ok else "  (nie 16:9!)"), fg=TEXT if ok else WARN)
+            self.v_win.configure(text="%d × %d%s" % (w, h, "" if ok else _("  (nie 16:9!)")), fg=TEXT if ok else WARN)
         else:
-            self.v_win.configure(text="kliknij w grę", fg=FAINT)
-        self.v_sens.configure(text=("%.0f / obrót" % m.c360) if m.c360 else "zmierzę przy starcie",
+            self.v_win.configure(text=_("kliknij w grę"), fg=FAINT)
+        self.v_sens.configure(text=(_("%.0f / obrót") % m.c360) if m.c360 else _("zmierzę przy starcie"),
                               fg=TEXT if m.c360 else FAINT)
         if m.recording:
-            self.v_route.configure(text="nagrywam...", fg=ACCENT)
+            self.v_route.configure(text=_("nagrywam..."), fg=ACCENT)
         elif not m.route:
-            self.v_route.configure(text="brak nagrania (wyliczana)", fg=FAINT)
+            self.v_route.configure(text=_("brak nagrania (wyliczana)"), fg=FAINT)
         else:
             nt = 1 + sum(1 for x in m.route["stops"] if x["type"] == "table")
             ns = sum(1 for x in m.route["stops"] if x["type"] == "safe")
             if not USE_TABLE2:
                 nt = 1
-            self.v_route.configure(text="nagrana: stołów %d, sejfów %d%s" % (nt, ns, "" if USE_ROUTE else " (wył.)"),
+            self.v_route.configure(text=_("nagrana: stołów %d, sejfów %d%s") % (nt, ns, "" if USE_ROUTE else _(" (wył.)")),
                                    fg=GOOD if USE_ROUTE else SUB)
         warn = self.overlap_warning()
         if warn:
@@ -2667,12 +3071,12 @@ class App:
             self.warn.pack_forget()
         if run:
             self.draw_pill(m.status if len(m.status) <= 18 else m.status[:17] + "…",
-                           GOOD if m.status.startswith(("Zbiera", "Sejf")) else
-                           (BAD if m.status.startswith("Nagryw") else ACCENT))
-            self.b_start.restyle(text="Stop   F8", fill=BAD, hover="#FF9A9A")
+                           GOOD if m.status.startswith(("Zbiera", "Sejf", "Harvesting", "Safe")) else
+                           (BAD if m.status.startswith(("Nagryw", "Recording")) else ACCENT))
+            self.b_start.restyle(text=_("Stop   F8"), fill=BAD, hover="#FF9A9A")
         else:
-            self.draw_pill("Zatrzymane", FAINT)
-            self.b_start.restyle(text="Start   F8", fill=ACCENT, hover=ACCENT_HOVER)
+            self.draw_pill(_("Zatrzymane"), FAINT)
+            self.b_start.restyle(text=_("Start   F8"), fill=ACCENT, hover=ACCENT_HOVER)
         self.stat["cycles"].configure(text=str(m.cycles))
         self.stat["harvests"].configure(text=str(m.harvests))
         self.stat["deposited"].configure(text=str(m.deposited))
@@ -2687,18 +3091,18 @@ class App:
         m.cycles, m.harvests, m.deposited, m.c360 = 12, 24, 58, 9085.0
         self.elapsed = 47 * 60 + 12
         self.target = 1
-        log("Kalibracja OK: 9085 kroków myszy na pełny obrót (zapisane).")
-        log("Start. Czekam, aż stół 1 będzie gotowy...")
-        log("Zbieram: stół 1")
-        log("Zbieram: stół 2")
-        log("Sejf: przełożone 5, zostało w plecaku 0.")
-        log("Cykl 12 zrobiony. Czekam na stół 1...")
+        log(_("Kalibracja OK: 9085 kroków myszy na pełny obrót (zapisane)."))
+        log(_("Start. Czekam, aż stół 1 będzie gotowy..."))
+        log(_("Zbieram: stół 1"))
+        log(_("Zbieram: stół 2"))
+        log(_("Sejf: przełożone 5, zostało w plecaku 0."))
+        log(_("Cykl 12 zrobiony. Czekam na stół 1..."))
         self.refresh_live = lambda: self.show_live("--run" in sys.argv, "grow_ready" if "--run" in sys.argv
                                                    else "grow_wait", False, True)
         if "--run" in sys.argv:
-            m.status = "Zbiera: stół 1"
+            m.status = _("Zbiera: stół 1")
         if "--rec" in sys.argv:
-            m.recording, m.rec_phase, m.rec_stops, m.status = True, "walk", ["table", "table", "safe"], "Nagrywa: punkt 4"
+            m.recording, m.rec_phase, m.rec_stops, m.status = True, "walk", ["table", "table", "safe"], _("Nagrywa: punkt 4")
             self.refresh_live = lambda: self.show_live(True, "single", False, True)
 
     def poll(self):
@@ -2723,8 +3127,11 @@ class App:
                 if bool(self.cfg["use_table2"]) == one:
                     self.set_cfg("use_table2", not one)
                     self.t_one.setv(one)
-                    log("Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie.")
+                    log(_("Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie."))
             self.flush_log()
+            if self._restart_pending and not self.running():
+                self._restart_pending = False
+                self.root.after(1500, self.restart)  # chwila, zeby bylo widac wpis w dzienniku
             now = time.time()
             if now - self._live_t > 0.3:
                 self._live_t = now
@@ -2744,14 +3151,14 @@ class App:
 def check_requirements():
     """Sprawdza przy starcie, czy jest wszystko, czego makro potrzebuje. Zwraca opis problemu albo None."""
     if sys.version_info < (3, 8):
-        return ("Masz za stary Python (%d.%d). Potrzebny jest 3.8 albo nowszy.\n\n"
-                "Odpal URUCHOM.bat - sam zainstaluje nowy." % sys.version_info[:2])
+        return (_("Masz za stary Python (%d.%d). Potrzebny jest 3.8 albo nowszy.\n\n"
+                "Odpal START.bat - sam zainstaluje nowy.") % sys.version_info[:2])
     try:
         import tkinter  # noqa: F401  (okienko makra)
     except Exception:
-        return ("Brakuje części Pythona do wyświetlania okienek (tkinter).\n\n"
+        return (_("Brakuje części Pythona do wyświetlania okienek (tkinter).\n\n"
                 "Zainstaluj Pythona jeszcze raz z python.org i zostaw zaznaczone „tcl/tk and IDLE”,\n"
-                "albo odinstaluj obecnego i odpal URUCHOM.bat - zainstaluje pełną wersję.")
+                "albo odinstaluj obecnego i odpal START.bat - zainstaluje pełną wersję."))
     return None
 
 
@@ -2760,7 +3167,7 @@ def main():
     problem = check_requirements()
     if problem:
         if IS_WIN:
-            user32.MessageBoxW(None, problem, "Harvest Makro - czegoś brakuje", 0x30)
+            user32.MessageBoxW(None, problem, _("Harvest Macro - czegoś brakuje"), 0x30)
         else:
             print(problem)
         return 1
@@ -2775,7 +3182,7 @@ def main():
         except Exception:
             pass
         if IS_WIN:
-            user32.MessageBoxW(None, err[-1500:], "Harvest Makro - błąd przy starcie", 0x10)
+            user32.MessageBoxW(None, err[-1500:], _("Harvest Macro - błąd przy starcie"), 0x10)
         else:
             print(err)
         return 1

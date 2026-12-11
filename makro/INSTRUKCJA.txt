@@ -1,17 +1,24 @@
-🌱 HARVEST MAKRO
+🌱 HARVEST MACRO
 Samo zbiera ze stołów i odkłada do sejfu.
 
 
 JAK ZACZĄĆ
 ----------
 1. Rozpakuj cały folder (nie odpalaj ze środka zipa).
-2. Kliknij dwa razy URUCHOM.bat.
+2. Kliknij dwa razy START.bat.
    Za pierwszym razem może zapytać o instalację Pythona - wciśnij T i poczekaj chwilę.
 3. Wejdź do gry i stań przy pierwszym stole, tak żeby widać było ramkę „Harvest”.
 4. Wciśnij F8. Gotowe.
 
-Gra działa jako administrator? Kliknij URUCHOM.bat prawym przyciskiem
+Gra działa jako administrator? Kliknij START.bat prawym przyciskiem
 i wybierz „Uruchom jako administrator”.
+
+Język zmienisz flagami w prawym górnym rogu okienka (polski / angielski).
+Nowe wersje instalują się same przy starcie (można to wyłączyć w ustawieniach:
+„Aktualizuj automatycznie”). Poprzednia wersja zostaje jako makro_harvest.pyw.bak.
+
+UWAGA: tylko w celach edukacyjnych. Używanie makr w grach online łamie ich
+regulaminy i może skończyć się banem konta.
 
 
 KLAWISZE

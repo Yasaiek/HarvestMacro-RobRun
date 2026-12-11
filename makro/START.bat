@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Harvest Makro
+title Harvest Macro
 cd /d "%~dp0"
 
 set "SCRIPT=%~dp0makro_harvest.pyw"
@@ -11,32 +11,34 @@ if defined PYW goto run
 
 echo.
 echo  ============================================================
-echo    HARVEST MAKRO
+echo    HARVEST MACRO
 echo  ============================================================
 echo.
-echo   Do dzialania potrzebny jest Python (darmowy, ok. 30 MB).
-echo   Nie znalazlem go na tym komputerze.
+echo   PL: Do dzialania potrzebny jest Python (darmowy, ok. 30 MB).
+echo       Nie ma go na tym komputerze - moge go zainstalowac.
 echo.
-echo   Moge go teraz zainstalowac automatycznie.
+echo   EN: Harvest Macro needs Python (free, about 30 MB).
+echo       It is not on this PC - I can install it for you.
 echo.
-choice /c TN /n /m "  Zainstalowac Pythona? [T = tak, N = nie]: "
-if errorlevel 2 goto manual
+choice /c TYN /n /m "  Zainstalowac / Install? [T/Y = tak/yes, N = nie/no]: "
+if errorlevel 3 goto manual
 
 where winget >nul 2>nul || goto manual
 
 echo.
-echo   Instaluje Pythona... to potrwa minute lub dwie, nie zamykaj okna.
+echo   Instaluje Pythona... / Installing Python...
+echo   (minuta lub dwie / a minute or two)
 echo.
 winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
 echo.
 
 call :find_python
 if defined PYW (
-    echo   Gotowe! Uruchamiam makro...
+    echo   Gotowe! / Done!
     timeout /t 2 >nul
     goto run
 )
-echo   Automatyczna instalacja sie nie udala.
+echo   Automatyczna instalacja sie nie udala. / Automatic install failed.
 goto manual
 
 
@@ -47,12 +49,13 @@ exit /b 0
 
 :manual
 echo.
-echo   Zainstaluj Pythona recznie - otwieram strone pobierania.
+echo   PL: Zainstaluj Pythona recznie - otwieram strone pobierania.
+echo       Na pierwszym ekranie zaznacz "Add python.exe to PATH",
+echo       kliknij "Install Now", a potem odpal START.bat jeszcze raz.
 echo.
-echo   1. Pobierz i odpal instalator.
-echo   2. WAZNE: na pierwszym ekranie zaznacz "Add python.exe to PATH".
-echo   3. Kliknij "Install Now".
-echo   4. Potem odpal URUCHOM.bat jeszcze raz.
+echo   EN: Install Python by hand - opening the download page.
+echo       On the first screen tick "Add python.exe to PATH",
+echo       click "Install Now", then run START.bat again.
 echo.
 start "" https://www.python.org/downloads/
 pause

@@ -1,9 +1,9 @@
 <p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
-<h1 align="center">Harvest Makro</h1>
+<h1 align="center">Harvest Macro</h1>
 <p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Makro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/HarvestMacro-RobRun/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wsparcie</a>
@@ -12,7 +12,7 @@
 > [!WARNING]
 > **Tylko w celach edukacyjnych.** Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online **jest zabronione przez regulaminy większości gier** i **może skończyć się banem**, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za to, co stanie się z Twoim kontem. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.
 
-<p align="center"><img src="../img/panel.png" alt="Okno Harvest Makro" width="560"></p>
+<p align="center"><img src="../img/panel-pl.png" alt="Okno Harvest Macro" width="560"></p>
 
 ## Co robi
 
@@ -21,16 +21,18 @@
 - **Opróżnia plecak**: otwiera sejf i przekłada woreczki Ctrl+klikiem.
 - **Nagrywa własną trasę**: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
 - **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.
-- **Nic do instalowania**: zwykły Python, bez dodatkowych paczek. `URUCHOM.bat` sam zainstaluje Pythona, jeśli go nie ma.
+- **Nic do instalowania**: zwykły Python, bez dodatkowych paczek. `START.bat` sam zainstaluje Pythona, jeśli go nie ma.
+- **Polski i angielski**: przełączasz flagami w prawym górnym rogu okienka.
+- **Sam się aktualizuje**: przy starcie sprawdza nowe wydanie na GitHubie, weryfikuje sumę SHA-256, a poprzednią wersję zostawia jako `.bak`. Można to wyłączyć w ustawieniach.
 
 ## Jak zacząć
 
-1. **Pobierz** `Harvest_Makro.zip` i rozpakuj cały folder.
-2. **Odpal `URUCHOM.bat`**. Za pierwszym razem może zaproponować instalację Pythona: wciśnij **T** i poczekaj chwilę.
+1. **Pobierz** `Harvest_Macro.zip` i rozpakuj cały folder.
+2. **Odpal `START.bat`**. Za pierwszym razem może zaproponować instalację Pythona: wciśnij **T** i poczekaj chwilę.
 3. **W grze** stań przy pierwszym stole, tak żeby było widać ramkę „Harvest”.
 4. **Wciśnij F8.** Gotowe.
 
-Gra działa jako administrator? Kliknij `URUCHOM.bat` prawym → *Uruchom jako administrator*.
+Gra działa jako administrator? Kliknij `START.bat` prawym → *Uruchom jako administrator*.
 
 ### Nagraj swoją trasę (zrób to na początku)
 
@@ -76,4 +78,4 @@ Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Ci się 
 
 ## Zastrzeżenie
 
-Projekt powstał wyłącznie w celach edukacyjnych. Używanie go w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do jego używania i nie odpowiada za bany, utracone postępy ani inne skutki. Harvest Makro nie jest powiązane z żadną grą ani jej twórcami. Licencja MIT.
+Projekt powstał wyłącznie w celach edukacyjnych. Używanie go w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do jego używania i nie odpowiada za bany, utracone postępy ani inne skutki. Harvest Macro nie jest powiązane z żadną grą ani jej twórcami. Licencja MIT.

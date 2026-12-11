@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/img/icon.svg" width="104" alt=""></p>
-<h1 align="center">Harvest Makro</h1>
+<h1 align="center">Harvest Macro</h1>
 <p align="center">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys, just like you would. It never touches the game itself.</p>
 <p align="center"><a href="README.md" title="English"><img src="docs/flags/en.svg" width="24" alt="English"></a> <a href="docs/readme/README.pl.md" title="Polski"><img src="docs/flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Makro.zip"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/HarvestMacro-RobRun/"><b>🌐 Website</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
@@ -12,7 +12,7 @@
 > [!WARNING]
 > **For educational purposes only.** This project shows how screen reading and input automation work in Python. Using macros like this in online games **is against most games' rules** and **can get your account banned**, sometimes permanently. The author does not encourage using it in a game and takes no responsibility for what happens to your account. If you run it, that is your own decision and your own risk.
 
-<p align="center"><img src="docs/img/panel.png" alt="Harvest Makro window" width="560"></p>
+<p align="center"><img src="docs/img/panel.png" alt="Harvest Macro window" width="560"></p>
 
 ## What it does
 
@@ -21,16 +21,18 @@
 - **Empties the bag**: opens the safe and Ctrl+clicks the bags into it.
 - **Records your own route**: walk it once with F4, and it repeats the same steps.
 - **Corrects itself**: checks the compass and the on-screen prompts after every leg, so the route doesn't drift.
-- **Nothing to install**: plain Python, no extra packages. `URUCHOM.bat` installs Python for you if it's missing.
+- **Nothing to install**: plain Python, no extra packages. `START.bat` installs Python for you if it's missing.
+- **English and Polish**: switch with the flags in the top-right corner of the window.
+- **Updates itself**: at start it checks GitHub for a new release, verifies its SHA-256 and keeps the previous version as `.bak`. You can turn it off in the settings.
 
 ## How to start
 
-1. **Download** `Harvest_Makro.zip` and unpack the whole folder.
-2. **Run `URUCHOM.bat`**. The first time, it may offer to install Python; press **T** and wait a minute.
+1. **Download** `Harvest_Macro.zip` and unpack the whole folder.
+2. **Run `START.bat`**. The first time, it may offer to install Python; press **Y** and wait a minute.
 3. **In the game**, stand at your first table so the "Harvest" prompt shows.
 4. **Press F8.** That's it.
 
-If the game runs as administrator, right-click `URUCHOM.bat` → *Run as administrator*.
+If the game runs as administrator, right-click `START.bat` → *Run as administrator*.
 
 ### Record your route (do this first)
 
@@ -64,8 +66,8 @@ No. It takes a screenshot of part of the game window and looks at the pixels. In
 **It can't see the prompt / the compass.**  
 The game must be visible (windowed or borderless) and 16:9, e.g. 1920×1080 or 1600×900. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to `makro_harvest_log.txt`.
 
-**The window is in Polish.**  
-Yes, for now the app itself only speaks Polish.
+**Which languages does it speak?**  
+English and Polish. Click a flag in the top-right corner of the window; the first time it picks your Windows language.
 
 <h2 id="support">☕ Support the author</h2>
 
@@ -79,4 +81,4 @@ This is free and made by one person after hours. If you found it interesting, a 
 
 ## Disclaimer
 
-This project is for educational purposes only. Using it in an online game breaks that game's rules and can get your account banned. The author does not encourage using it and is not responsible for any bans, lost progress or other consequences. Harvest Makro is not affiliated with any game or its developers. MIT licence.
+This project is for educational purposes only. Using it in an online game breaks that game's rules and can get your account banned. The author does not encourage using it and is not responsible for any bans, lost progress or other consequences. Harvest Macro is not affiliated with any game or its developers. MIT licence.

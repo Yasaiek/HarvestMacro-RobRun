@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag like v1.0.0 and GitHub builds Harvest_Makro.zip and attaches it to a release.
+# Push a tag like v1.1.0 and GitHub builds Harvest_Macro.zip and attaches it to a release,
+# together with makro_harvest.pyw and SHA256SUMS.txt, which the app's auto-update downloads.
 on:
   push:
     tags: ["v*"]
@@ -13,15 +14,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the zip
+      - name: Check that the tag matches APP_VERSION
         run: |
-          mkdir -p out/Harvest_Makro
-          cp makro/makro_harvest.pyw makro/URUCHOM.bat makro/INSTRUKCJA.txt out/Harvest_Makro/
-          cd out && zip -r ../Harvest_Makro.zip Harvest_Makro
+          ver=$(grep -oP '^APP_VERSION = "\K[^"]+' makro/makro_harvest.pyw)
+          if [ "v$ver" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match APP_VERSION $ver in makro/makro_harvest.pyw"
+            exit 1
+          fi
+      - name: Build the zip and checksums
+        run: |
+          mkdir -p out/Harvest_Macro
+          cp makro/makro_harvest.pyw makro/START.bat makro/INSTRUKCJA.txt makro/INSTRUCTIONS.txt out/Harvest_Macro/
+          cp makro/makro_harvest.pyw .
+          (cd out && zip -r ../Harvest_Macro.zip Harvest_Macro)
+          sha256sum makro_harvest.pyw Harvest_Macro.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" Harvest_Makro.zip \
-            --title "Harvest Makro $GITHUB_REF_NAME" \
-            --notes "Download **Harvest_Makro.zip**, unpack it and run **URUCHOM.bat**. For educational purposes only - using it in a game breaks the game's rules and can get your account banned."
+          printf '%s\n' \
+            "Download **Harvest_Macro.zip**, unpack it and run **START.bat**. Already have it? It updates itself at start." \
+            "" \
+            "English and Polish (flags in the top-right corner) · automatic updates from GitHub · black title bar." \
+            "" \
+            "**For educational purposes only** - using it in a game breaks the game's rules and can get your account banned." \
+            > notes.md
+          gh release create "$GITHUB_REF_NAME" Harvest_Macro.zip makro_harvest.pyw SHA256SUMS.txt \
+            --title "Harvest Macro $GITHUB_REF_NAME" --notes-file notes.md

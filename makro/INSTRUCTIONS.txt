@@ -1,0 +1,50 @@
+🌱 HARVEST MACRO
+Harvests your tables by itself and stores the bags in the safe.
+
+
+HOW TO START
+------------
+1. Unpack the whole folder (don't run it from inside the zip).
+2. Double-click START.bat.
+   The first time it may offer to install Python - press Y and wait a moment.
+3. Go into the game and stand at your first table so the "Harvest" prompt shows.
+4. Press F8. That's it.
+
+Does the game run as administrator? Right-click START.bat
+and choose "Run as administrator".
+
+Change the language with the flags in the top-right corner of the window.
+New versions install themselves at start (you can turn this off in the settings:
+"Update automatically"). The previous version is kept as makro_harvest.pyw.bak.
+
+WARNING: for educational purposes only. Using macros in online games breaks
+their rules and can get your account banned.
+
+
+KEYS
+----
+F8   start / stop
+F4   record your own route (and save the next table / safe)
+F3   finish recording
+F5   test the route
+F7   mouse calibration
+F6   diagnosis, when something doesn't work
+F9   quit
+
+
+RECORD YOUR ROUTE (do this the first time)
+------------------------------------------
+Everyone's tables stand in different places, so the macro has to see how you walk.
+1. Stand at the first table and press F4.
+2. Walk to every next table and to the safe - press F4 at each.
+3. Walk back to the first table and press F3.
+4. Press F5 to check the route works. Then F8 and the macro runs by itself.
+
+
+WHEN SOMETHING DOESN'T WORK
+---------------------------
+- The game must be visible on screen (windowed or borderless fullscreen).
+- Game resolution 16:9, e.g. 1920x1080 or 1600x900.
+- Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass.
+- Press F6 - the macro shows in its window what it sees.
+- Details are in makro_harvest_log.txt, which appears in this folder.
