@@ -113,7 +113,7 @@ SAVE_FILE = os.path.join(HERE, "makro_harvest_ustawienia.json")
 LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")
 
-APP_VERSION = "1.1.0"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.2.0"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -140,9 +140,42 @@ def _pick_lang():
 LANG = _pick_lang()
 
 
+# ---- wlasne klawisze (okno "Klawisze" w programie) ------------------------------------
+# (klucz w ustawieniach, zmienna, domyslny klawisz)
+HOTKEY_ACTIONS = (("start", "KEY_START", "F8"), ("test", "KEY_TEST", "F5"), ("record", "KEY_RECORD", "F4"),
+                  ("finish", "KEY_FINISH", "F3"), ("calib", "KEY_CALIB", "F7"), ("diag", "KEY_DIAG", "F6"),
+                  ("quit", "KEY_QUIT", "F9"))
+GAME_KEY_ACTIONS = (("interact", "KEY_INTERACT", "E"), ("periodic", "KEY_PERIODIC", "Z"))
+HOTKEY_NAMES = tuple("F%d" % i for i in range(1, 13)) + ("INSERT", "HOME", "END", "PGUP", "PGDN", "PAUSE",
+                                                          "SCROLL") + tuple("NUM%d" % i for i in range(10))
+GAME_KEY_NAMES = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+
+
+def _load_keys():
+    """Wczytuje przypisane klawisze z ustawien. Zle albo powtorzone -> zostaja domyslne."""
+    try:
+        with open(SAVE_FILE, encoding="utf-8") as f:
+            saved = json.load(f).get("keys") or {}
+    except Exception:
+        return
+    for actions, allowed in ((HOTKEY_ACTIONS, HOTKEY_NAMES), (GAME_KEY_ACTIONS, GAME_KEY_NAMES)):
+        chosen = {k: str(saved.get(k, d)).upper() for k, _var, d in actions}
+        if all(v in allowed for v in chosen.values()) and len(set(chosen.values())) == len(chosen):
+            for k, var, _d in actions:
+                globals()[var] = chosen[k]
+
+
+_load_keys()
+_KEYMAP = {d: globals()[var] for _k, var, d in HOTKEY_ACTIONS}      # "F8" w tekstach -> klawisz, ktory to robi
+_KEY_RE = re.compile(r"\bF(?:1[0-2]|[1-9])\b")
+
+
 def _(text):
-    """Tekst w wybranym jezyku."""
-    return EN.get(text, text) if LANG == "en" else text
+    """Tekst w wybranym jezyku, z klawiszami takimi, jakie sa przypisane (F8 -> np. F10)."""
+    t = EN.get(text, text) if LANG == "en" else text
+    if any(k != v for k, v in _KEYMAP.items()):
+        t = _KEY_RE.sub(lambda m: _KEYMAP.get(m.group(0), m.group(0)), t)
+    return t
 
 
 EN = {
@@ -282,8 +315,8 @@ EN = {
     "DZIENNIK": "LOG",
     "Tylko jeden stół": "Only one table",
     "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów": "only table 1; turns off when you record more tables",
-    "Trzymaj E przy zbiorze": "Hold E to harvest",
-    "wyłącz, jeśli wystarcza jedno kliknięcie E": "turn off if a single E press is enough",
+    "Trzymaj %s przy zbiorze": "Hold %s to harvest",
+    "wyłącz, jeśli wystarcza jedno kliknięcie %s": "turn off if a single %s press is enough",
     "Chodź po nagranej trasie": "Walk the recorded route",
     "F4 nagrywa (dowolna liczba stołów i sejfów)": "F4 records (any number of tables and safes)",
     "Czekaj przy każdym stole": "Wait at every table",
@@ -327,14 +360,14 @@ EN = {
     "Zapisane: ": "Saved: ",
     "Koniec trasy: wróć pod stół 1 (ramka „Harvest”) i wciśnij %s": "End of route: go back to table 1 (“Harvest” prompt) and press %s",
     "NAGRYWANIE TRWA: chodzisz Ty, makro tylko zapisuje ruch. Każdy stół zapisany %s będzie potem zbierany. %s przerywa bez zapisu.": "RECORDING IN PROGRESS: you walk, the macro only records the movement. Every table saved with %s will be harvested later. %s stops without saving.",
-    "Okno gry ma %d × %d - to nie 16:9. Ustaw w grze np. 1920×1080 albo 1600×900.": "The game window is %d × %d - not 16:9. Set the game to e.g. 1920×1080 or 1600×900.",
+    "Okno gry ma %d × %d (nie 16:9). Makro dopasuje obraz, ale jeśli nie widzi ramki albo kompasu, ustaw w grze proporcje 16:9 (np. 1280×720, 1920×1080, 2560×1440).": "The game window is %d × %d (not 16:9). The macro adapts, but if it can't see the prompt or the compass, set the game to 16:9 (e.g. 1280×720, 1920×1080, 2560×1440).",
     "Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), nic nie może jej zasłaniać.": "I can't see the compass at the top of the game. The game must be visible on screen (windowed or borderless), with nothing covering it.",
     "Teraz celujesz w sejf - makro startuje spod stołu 1.": "You're aiming at the safe now - the macro starts from table 1.",
     "otwarty": "open",
     "zamknięty": "closed",
     "widoczny": "visible",
     "nie widzę": "not visible",
-    "  (nie 16:9!)": "  (not 16:9!)",
+    "  (nie 16:9)": "  (not 16:9)",
     "kliknij w grę": "click the game",
     "%.0f / obrót": "%.0f / turn",
     "zmierzę przy starcie": "measured at start",
@@ -362,6 +395,44 @@ EN = {
     "Zainstalowane. Uruchamiam nową wersję, gdy makro nie pracuje...": "Installed. Starting the new version as soon as the macro isn't running...",
     "BŁĄD: nie mogę uruchomić programu ponownie (%r). Zamknij go i otwórz jeszcze raz.": "ERROR: can't restart the program (%r). Close it and open it again.",
     "Zatrzymaj makro (F8), zanim zmienisz język.": "Stop the macro (F8) before changing the language.",
+    "Zatrzymaj makro (F8), zanim zmienisz klawisze.": "Stop the macro (F8) before changing the keys.",
+    "Klawisze": "Keys",
+    "Start / stop": "Start / stop",
+    "Test trasy": "Route test",
+    "Nagraj trasę / zapisz punkt": "Record route / save point",
+    "Koniec nagrywania": "Finish recording",
+    "Kalibracja myszy": "Mouse calibration",
+    "Diagnoza": "Diagnosis",
+    "Wyjście z programu": "Quit the program",
+    "Zbieranie / interakcja w grze": "Harvest / interact in the game",
+    "Klikany co kilka minut": "Pressed every few minutes",
+    "zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)": "starts working; again stops everything (test and recording too)",
+    "przechodzi trasę kilka razy bez czekania i pisze, co widzi": "walks the route a few times without waiting and says what it sees",
+    "zaczyna nagrywanie; potem zapisuje każdy stół i sejf": "starts recording; then saves every table and safe",
+    "kończy nagrywanie po powrocie pod pierwszy stół": "finishes recording once you're back at the first table",
+    "mierzy czułość myszy na kompasie - stój w miejscu": "measures mouse sensitivity on the compass - stand still",
+    "pisze w dzienniku i zapisuje obrazki: co makro widzi": "logs and saves pictures of what the macro sees",
+    "zamyka program": "closes the program",
+    "trzymany / klikany przy stole i sejfie": "held / pressed at the tables and the safe",
+    "naciskany co kilka minut w spokojnej chwili": "pressed every few minutes at a calm moment",
+    "Kliknij klawisz po prawej i naciśnij nowy. Esc = anuluj.": "Click a key on the right and press the new one. Esc = cancel.",
+    "KLAWISZE MAKRA": "MACRO KEYS",
+    "KLAWISZE W GRZE": "GAME KEYS",
+    "naciśnij…": "press…",
+    "Klawisz w grze musi być literą albo cyfrą.": "A game key must be a letter or a digit.",
+    "Klawisz makra: F1–F12, Insert, Home, End, PgUp, PgDn, Pause, Scroll Lock albo Num 0–9 (nie litery - te są potrzebne w grze).": "Macro key: F1–F12, Insert, Home, End, PgUp, PgDn, Pause, Scroll Lock or Num 0–9 (no letters - the game needs those).",
+    "Zamienione: „%s” ma teraz %s.": "Swapped: “%s” now has %s.",
+    "Domyślne": "Defaults",
+    "Zapisz": "Save",
+    "Anuluj": "Cancel",
+    "start %s · test %s · nagrywanie %s · w grze %s, %s": "start %s · test %s · record %s · in game %s, %s",
+    "Zmień…": "Change…",
+    "GOTOWE TRASY": "READY-MADE ROUTES",
+    "Bez nagrywania": "No recording needed",
+    "WKRÓTCE": "SOON",
+    "Wybierzesz gotową trasę dla swojego ustawienia stołów i od razu wciśniesz %s. Trasy będą pobierane z GitHuba, tak jak aktualizacje.": "Pick a ready-made route for your table layout and just press %s. Routes will be downloaded from GitHub, like updates.",
+    "Wkrótce…": "Coming soon…",
+    "Gotowe trasy będą w jednej z następnych wersji - program sam się zaktualizuje.": "Ready-made routes are coming in one of the next versions - the program will update itself.",
 }
 
 
@@ -705,9 +776,13 @@ SCAN = {"ESC": 0x01, "1": 0x02, "2": 0x03, "3": 0x04, "4": 0x05, "5": 0x06, "6":
         "E": 0x12, "R": 0x13, "T": 0x14, "A": 0x1E, "S": 0x1F, "D": 0x20, "F": 0x21, "G": 0x22, "H": 0x23,
         "CTRL": 0x1D, "SHIFT": 0x2A, "ALT": 0x38, "SPACE": 0x39, "TAB": 0x0F, "Z": 0x2C, "X": 0x2D, "C": 0x2E,
         "V": 0x2F}
+# reszta liter i cyfr (scancody = fizyczne miejsce klawisza, niezaleznie od ukladu klawiatury)
+SCAN.update({"7": 0x08, "8": 0x09, "9": 0x0A, "0": 0x0B, "Y": 0x15, "U": 0x16, "I": 0x17, "O": 0x18, "P": 0x19,
+             "J": 0x24, "K": 0x25, "L": 0x26, "B": 0x30, "N": 0x31, "M": 0x32})
 VK = {"F1": 0x70, "F2": 0x71, "F3": 0x72, "F4": 0x73, "F5": 0x74, "F6": 0x75, "F7": 0x76, "F8": 0x77,
       "F9": 0x78, "F10": 0x79, "F11": 0x7A, "F12": 0x7B, "END": 0x23, "HOME": 0x24, "INSERT": 0x2D,
-      "PAUSE": 0x13}
+      "PAUSE": 0x13, "PGUP": 0x21, "PGDN": 0x22, "SCROLL": 0x91}
+VK.update({"NUM%d" % i: 0x60 + i for i in range(10)})
 
 if IS_WIN:
     from ctypes import wintypes
@@ -927,11 +1002,14 @@ if IS_WIN:
             self._set(0, 0, self.SW, self.SH)
 
         def _set(self, cx, cy, cw, ch):
+            # Dowolna rozdzielczosc: obraz gry przeliczany z 1920x1080. Okno 16:9 (720p, 900p, 1440p, 4K...)
+            # skaluje sie dokladnie. Szersze (21:9) - interfejs wg wysokosci, wysrodkowany w poziomie;
+            # wezsze (16:10, 4:3) - wg szerokosci, wysrodkowany w pionie.
             self.cx, self.cy, self.W, self.H = cx, cy, cw, ch
-            self.k = ch / 1080.0
+            self.k = min(cw / 1920.0, ch / 1080.0)
             self.ox = cx + (cw - 1920 * self.k) / 2.0
-            self.oy = float(cy)
-            self.native = (abs(self.k - 1.0) < 1e-6 and float(self.ox).is_integer())
+            self.oy = cy + (ch - 1080 * self.k) / 2.0
+            self.native = (abs(self.k - 1.0) < 1e-6 and float(self.ox).is_integer() and float(self.oy).is_integer())
 
         def set_window(self, hwnd):
             self.hwnd = hwnd
@@ -2367,6 +2445,150 @@ class App:
         self.set_cfg("lang", lang)
         self.restart()                               # cale okno buduje sie od nowa w nowym jezyku
 
+    # keysym z Tk -> nazwa klawisza w makrze
+    TK_KEYS = {"Insert": "INSERT", "Home": "HOME", "End": "END", "Prior": "PGUP", "Next": "PGDN",
+               "Pause": "PAUSE", "Scroll_Lock": "SCROLL"}
+
+    def open_keys(self):
+        """Okno do przypisania wlasnych klawiszy. Zapis = restart programu (wszystkie teksty od nowa)."""
+        if self.running():
+            log(_("Zatrzymaj makro (F8), zanim zmienisz klawisze."))
+            return
+        if getattr(self, "keys_win", None):
+            self.keys_win.lift()
+            return
+        tk, S = self.tk, self.S
+        win = self.keys_win = tk.Toplevel(self.root, bg=BG, padx=S(16), pady=S(14))
+        win.withdraw()
+        win.title(_("Klawisze"))
+        win.resizable(False, False)
+        win.transient(self.root)
+        cur = {k: globals()[var] for k, var, _d in HOTKEY_ACTIONS + GAME_KEY_ACTIONS}
+        state = {"wait": None}
+        labels = {"start": _("Start / stop"), "test": _("Test trasy"), "record": _("Nagraj trasę / zapisz punkt"),
+                  "finish": _("Koniec nagrywania"), "calib": _("Kalibracja myszy"), "diag": _("Diagnoza"),
+                  "quit": _("Wyjście z programu"), "interact": _("Zbieranie / interakcja w grze"),
+                  "periodic": _("Klikany co kilka minut")}
+        about = {"start": _("zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)"),
+                 "test": _("przechodzi trasę kilka razy bez czekania i pisze, co widzi"),
+                 "record": _("zaczyna nagrywanie; potem zapisuje każdy stół i sejf"),
+                 "finish": _("kończy nagrywanie po powrocie pod pierwszy stół"),
+                 "calib": _("mierzy czułość myszy na kompasie - stój w miejscu"),
+                 "diag": _("pisze w dzienniku i zapisuje obrazki: co makro widzi"),
+                 "quit": _("zamyka program"),
+                 "interact": _("trzymany / klikany przy stole i sejfie"),
+                 "periodic": _("naciskany co kilka minut w spokojnej chwili")}
+        game = {k for k, _v, _d in GAME_KEY_ACTIONS}
+        btn = {}
+
+        tk.Frame(win, bg=BG, width=S(500), height=1).pack()
+        tk.Label(win, text=_("Kliknij klawisz po prawej i naciśnij nowy. Esc = anuluj."), bg=BG, fg=SUB,
+                 font=self.F(12), anchor="w", justify="left").pack(fill="x", pady=(0, S(8)))
+
+        def section(title, actions):
+            cv, box = self.card(win, title)
+            for k, _var, _d in actions:
+                row = tk.Frame(box, bg=CARD)
+                row.pack(fill="x", pady=S(3))
+                b = self.button(row, cur[k], lambda k=k: pick(k), width=96, height=30, bg=CARD)
+                b.pack(side="right", padx=(S(12), 0))
+                txt = tk.Frame(row, bg=CARD)
+                txt.pack(side="left", fill="x", expand=True)
+                tk.Label(txt, text=labels[k], bg=CARD, fg=TEXT, font=self.F(13), anchor="w").pack(fill="x")
+                tk.Label(txt, text=about[k], bg=CARD, fg=FAINT, font=self.F(11), anchor="w", justify="left",
+                         wraplength=S(340)).pack(fill="x")
+                btn[k] = b
+
+        section(_("KLAWISZE MAKRA"), HOTKEY_ACTIONS)
+        section(_("KLAWISZE W GRZE"), GAME_KEY_ACTIONS)
+        msg = tk.Label(win, text="", bg=BG, fg=WARN, font=self.F(11), anchor="w", justify="left",
+                       wraplength=S(490))
+        msg.pack(fill="x")
+
+        def refresh():
+            for k, b in btn.items():
+                if state["wait"] == k:
+                    b.restyle(text=_("naciśnij…"), fill=ACCENT, hover=ACCENT_HOVER, fg=ACCENT_TEXT)
+                else:
+                    b.restyle(text=cur[k], fill=CTRL, hover=CTRL_HOVER, fg=TEXT)
+
+        def pick(k):
+            state["wait"] = k
+            msg.configure(text="")
+            refresh()
+            win.focus_force()
+
+        def key(e):
+            k = state["wait"]
+            if not k:
+                return "break"
+            if e.keysym == "Escape":
+                state["wait"] = None
+                refresh()
+                return "break"
+            sym = e.keysym
+            if k in game:
+                name = sym.upper() if len(sym) == 1 and sym.isalnum() and sym.isascii() else None
+                allowed, group = GAME_KEY_NAMES, game
+                bad = _("Klawisz w grze musi być literą albo cyfrą.")
+            else:
+                name = sym.upper() if re.fullmatch(r"F(1[0-2]|[1-9])", sym) else self.TK_KEYS.get(sym)
+                if not name and re.fullmatch(r"KP_[0-9]", sym):
+                    name = "NUM" + sym[-1]
+                allowed, group = HOTKEY_NAMES, {a for a, _v, _d in HOTKEY_ACTIONS}
+                bad = _("Klawisz makra: F1–F12, Insert, Home, End, PgUp, PgDn, Pause, Scroll Lock albo Num 0–9 "
+                        "(nie litery - te są potrzebne w grze).")
+            if name not in allowed:
+                msg.configure(text=bad)
+                return "break"
+            other = next((o for o in group if o != k and cur[o] == name), None)
+            if other:                                # ten klawisz juz cos robi - zamien je miejscami
+                cur[other] = cur[k]
+                msg.configure(text=_("Zamienione: „%s” ma teraz %s.") % (labels[other], cur[other]), fg=SUB)
+            cur[k] = name
+            state["wait"] = None
+            refresh()
+            return "break"
+
+        def close():
+            self.keys_win = None
+            win.destroy()
+
+        def defaults():
+            for k, _var, d in HOTKEY_ACTIONS + GAME_KEY_ACTIONS:
+                cur[k] = d
+            state["wait"] = None
+            msg.configure(text="")
+            refresh()
+
+        def save():
+            if self.running():
+                msg.configure(text=_("Zatrzymaj makro (F8), zanim zmienisz klawisze."), fg=WARN)
+                return
+            self.set_cfg("keys", dict(cur))
+            close()
+            if any(cur[k] != globals()[var] for k, var, _d in HOTKEY_ACTIONS + GAME_KEY_ACTIONS):
+                self.restart()                       # teksty w calym okienku od nowa, z nowymi klawiszami
+
+        bar = tk.Frame(win, bg=BG)
+        bar.pack(fill="x", pady=(S(10), 0))
+        self.button(bar, _("Domyślne"), defaults, width=100, height=34).pack(side="left")
+        self.button(bar, _("Zapisz"), save, primary=True, width=100, height=34).pack(side="right")
+        self.button(bar, _("Anuluj"), close, width=90, height=34).pack(side="right", padx=(0, S(8)))
+        win.bind("<KeyPress>", key)
+        win.protocol("WM_DELETE_WINDOW", close)
+        win.update_idletasks()
+        for fit in self.fits:
+            fit()
+        win.update_idletasks()
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - win.winfo_reqwidth()) // 2
+        y = self.root.winfo_rooty() + S(60)
+        win.geometry("+%d+%d" % (max(0, x), max(0, y)))
+        if IS_WIN:
+            self.dark_titlebar(user32.GetAncestor(win.winfo_id(), 2) or win.winfo_id())
+        win.deiconify()
+        win.focus_force()
+
     def flag(self, parent, lang):
         """Mala flaga (rysowana, bo Windows nie pokazuje emoji flag w okienkach). Klik = zmiana jezyka."""
         tk, S = self.tk, self.S
@@ -2686,12 +2908,29 @@ class App:
             self.stat[key].pack()
             tk.Label(col, text=cap, bg=CARD, fg=FAINT, font=self.F(11)).pack()
 
+        # gotowe trasy - zapowiedz
+        self.c_soon, soon = self.card(left, _("GOTOWE TRASY"))
+        top = tk.Frame(soon, bg=CARD)
+        top.pack(fill="x")
+        tk.Label(top, text=_("Bez nagrywania"), bg=CARD, fg=TEXT, font=self.F(14, True), anchor="w").pack(side="left")
+        badge = tk.Canvas(top, width=S(78), height=S(22), bg=CARD, highlightthickness=0, bd=0)
+        pill(badge, 1, 1, S(77), S(21), "#C8F560", "#C8F560")
+        badge.create_text(S(39), S(11), text=_("WKRÓTCE"), fill="#0A1A05", font=self.F(10, True))
+        badge.pack(side="right")
+        tk.Label(soon, text=_("Wybierzesz gotową trasę dla swojego ustawienia stołów i od razu wciśniesz %s. "
+                              "Trasy będą pobierane z GitHuba, tak jak aktualizacje.") % KEY_START,
+                 bg=CARD, fg=SUB, font=self.F(12), anchor="w", justify="left", wraplength=S(350)).pack(
+            fill="x", pady=(S(4), S(8)))
+        self.button(soon, _("Wkrótce…"), lambda: log(_("Gotowe trasy będą w jednej z następnych wersji - "
+                                                         "program sam się zaktualizuje.")),
+                    width=120, height=32, bg=CARD).pack(anchor="w")
+
         # ustawienia
         self.c_set, st = self.card(right, _("USTAWIENIA"))
         row = self.setting_row(st, _("Tylko jeden stół"), _("zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów"))
         self.t_one = self.toggle(row, not self.cfg["use_table2"], lambda v: self.set_cfg("use_table2", not v))
         self.t_one.pack(side="right")
-        row = self.setting_row(st, _("Trzymaj E przy zbiorze"), _("wyłącz, jeśli wystarcza jedno kliknięcie E"))
+        row = self.setting_row(st, _("Trzymaj %s przy zbiorze") % KEY_INTERACT, _("wyłącz, jeśli wystarcza jedno kliknięcie %s") % KEY_INTERACT)
         self.toggle(row, self.cfg["hold"], lambda v: self.set_cfg("hold", v)).pack(side="right")
         row = self.setting_row(st, _("Chodź po nagranej trasie"), _("F4 nagrywa (dowolna liczba stołów i sejfów)"))
         self.toggle(row, self.cfg["use_route"], lambda v: self.set_cfg("use_route", v)).pack(side="right")
@@ -2704,6 +2943,9 @@ class App:
         self.t_mini.pack(side="right")
         row = self.setting_row(st, _("Aktualizuj automatycznie"), _("przy starcie pobiera nową wersję z GitHuba"))
         self.toggle(row, self.cfg.get("auto_update", True), lambda v: self.set_cfg("auto_update", v)).pack(side="right")
+        row = self.setting_row(st, _("Klawisze"), _("start %s · test %s · nagrywanie %s · w grze %s, %s")
+                               % (KEY_START, KEY_TEST, KEY_RECORD, KEY_INTERACT, KEY_PERIODIC))
+        self.button(row, _("Zmień…"), self.open_keys, width=78, height=28, bg=CARD).pack(side="right")
         tk.Frame(st, bg=BORDER, height=1).pack(fill="x", pady=S(5))
         self.stepper(self.setting_row(st, _("Klikaj %s co") % KEY_PERIODIC, _("w spokojnej chwili; 0 = wyłączone")),
                      "z_every", 1, 0, 60, "%.0f min")
@@ -2756,12 +2998,13 @@ class App:
 
     def set_mini(self, on, save=True):
         on = bool(on)
-        for cv in (self.btns2, self.c_live, self.c_stats, self.right, self.foot):
+        for cv in (self.btns2, self.c_live, self.c_stats, self.c_soon, self.right, self.foot):
             cv.pack_forget()
         if not on:
             self.btns2.pack(fill="x", pady=(0, self.S(8)))
             self.c_live.pack(fill="x", pady=(0, self.S(8)))
             self.c_stats.pack(fill="x", pady=(0, self.S(8)))
+            self.c_soon.pack(fill="x", pady=(0, self.S(8)))
             self.right.pack(side="left", anchor="n", padx=(self.S(12), 0))
             self.foot.pack(pady=(self.S(2), 0))
         self.b_test.pack_forget()
@@ -3021,7 +3264,7 @@ class App:
         elif have and not run:
             w, h = self.screen.W, self.screen.H
             if abs(w / float(h) - 16 / 9.0) >= 0.02:
-                hint = _("Okno gry ma %d × %d - to nie 16:9. Ustaw w grze np. 1920×1080 albo 1600×900.") % (w, h)
+                hint = _("Okno gry ma %d × %d (nie 16:9). Makro dopasuje obraz, ale jeśli nie widzi ramki albo kompasu, ustaw w grze proporcje 16:9 (np. 1280×720, 1920×1080, 2560×1440).") % (w, h)
             elif comp is False:
                 hint = (_("Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), "
                         "nic nie może jej zasłaniać."))
@@ -3047,7 +3290,7 @@ class App:
         if self.target or self.demo:
             w, h = self.screen.W, self.screen.H
             ok = abs(w / float(h) - 16 / 9.0) < 0.02
-            self.v_win.configure(text="%d × %d%s" % (w, h, "" if ok else _("  (nie 16:9!)")), fg=TEXT if ok else WARN)
+            self.v_win.configure(text="%d × %d%s" % (w, h, "" if ok else _("  (nie 16:9)")), fg=TEXT if ok else WARN)
         else:
             self.v_win.configure(text=_("kliknij w grę"), fg=FAINT)
         self.v_sens.configure(text=(_("%.0f / obrót") % m.c360) if m.c360 else _("zmierzę przy starcie"),
@@ -3108,19 +3351,21 @@ class App:
     def poll(self):
         try:
             if IS_WIN and not self.demo:
-                if self.pressed(KEY_QUIT):
-                    self.quit()
-                    return
-                if self.pressed(KEY_START):
-                    self.toggle_run(True)
-                if self.pressed(KEY_TEST):
-                    self.toggle_run(True, test=True)
-                if self.pressed(KEY_RECORD):
-                    self.record(True)
-                if self.pressed(KEY_CALIB):
-                    self.calibrate(True)
-                if self.pressed(KEY_DIAG):
-                    self.diagnose()
+                hit = {k: self.pressed(k) for k in (KEY_QUIT, KEY_START, KEY_TEST, KEY_RECORD, KEY_CALIB, KEY_DIAG)}
+                if not getattr(self, "keys_win", None):  # w oknie "Klawisze" naciskanie klawiszy niczego nie odpala
+                    if hit[KEY_QUIT]:
+                        self.quit()
+                        return
+                    if hit[KEY_START]:
+                        self.toggle_run(True)
+                    if hit[KEY_TEST]:
+                        self.toggle_run(True, test=True)
+                    if hit[KEY_RECORD]:
+                        self.record(True)
+                    if hit[KEY_CALIB]:
+                        self.calibrate(True)
+                    if hit[KEY_DIAG]:
+                        self.diagnose()
                 self.track_target()
             if self._pending_one is not None:
                 one, self._pending_one = self._pending_one, None

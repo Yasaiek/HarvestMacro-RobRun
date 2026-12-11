@@ -36,7 +36,7 @@ jobs:
           printf '%s\n' \
             "Download **Harvest_Macro.zip**, unpack it and run **START.bat**. Already have it? It updates itself at start." \
             "" \
-            "English and Polish (flags in the top-right corner) · automatic updates from GitHub · black title bar." \
+            "English and Polish · keys you can change (Settings → Keys) · any resolution from 720p to 4K · automatic updates from GitHub." \
             "" \
             "**For educational purposes only** - using it in a game breaks the game's rules and can get your account banned." \
             > notes.md

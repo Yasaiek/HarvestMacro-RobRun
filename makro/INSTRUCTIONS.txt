@@ -31,6 +31,11 @@ F7   mouse calibration
 F6   diagnosis, when something doesn't work
 F9   quit
 
+Change the keys in the program: Settings -> Keys -> Change...
+(macro keys F3-F9 and the game keys E and Z).
+
+Coming soon: ready-made routes - no recording needed, pick one and press F8.
+
 
 RECORD YOUR ROUTE (do this the first time)
 ------------------------------------------
@@ -44,7 +49,8 @@ Everyone's tables stand in different places, so the macro has to see how you wal
 WHEN SOMETHING DOESN'T WORK
 ---------------------------
 - The game must be visible on screen (windowed or borderless fullscreen).
-- Game resolution 16:9, e.g. 1920x1080 or 1600x900.
+- Any resolution works (1280x720, 1920x1080, 2560x1440, 4K). 16:9 is the safest;
+  other shapes (16:10, 21:9) are adapted.
 - Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass.
 - Press F6 - the macro shows in its window what it sees.
 - Details are in makro_harvest_log.txt, which appears in this folder.

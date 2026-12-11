@@ -47,13 +47,23 @@ Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
 
 | Klawisz | Co robi |
 |---|---|
-| **F8** | start / stop |
-| **F4** | nagraj trasę / zapisz kolejny stół lub sejf |
-| **F3** | zakończ nagrywanie |
-| **F5** | test trasy |
-| **F7** | kalibracja myszy |
-| **F6** | diagnoza, gdy coś nie działa |
-| **F9** | wyjście |
+| **F8** | **Start / stop.** Czeka przy stole 1, aż roślina urośnie, zbiera, idzie Twoją trasą, przekłada woreczki do sejfu i zaczyna od nowa. Drugie naciśnięcie zatrzymuje to, co działa – pracę, test albo nagrywanie (tak przerwane nagranie się nie zapisuje). |
+| **F5** | **Test trasy.** Przechodzi całą trasę kilka razy bez czekania na rośliny, zbiera tylko to, co gotowe, i pisze w dzienniku, co widzi przy każdym przystanku. |
+| **F4** | **Nagraj trasę / zapisz punkt.** Przy stole 1 zaczyna nagrywanie (Ty chodzisz, makro zapisuje ruch); potem naciskasz go przy każdym kolejnym stole i przy sejfie. |
+| **F3** | **Koniec nagrywania** po powrocie pod stół 1. |
+| **F7** | **Kalibracja myszy** na kompasie, żeby obroty były dokładne. Stój w miejscu. |
+| **F6** | **Diagnoza:** pisze w dzienniku, co makro widzi, i zapisuje obok programu obrazki do sprawdzenia. |
+| **F9** | **Wyjście.** |
+| **E** | W grze: trzymany przy stole do zbioru, naciskany do otwarcia sejfu. |
+| **Z** | W grze: naciskany co kilka minut w spokojnej chwili (0 = wyłączone). |
+| **Esc**, **Ctrl** | W grze: Ctrl+klik przenosi woreczki do sejfu, Esc zamyka ekwipunek. |
+| **W A S D**, **Shift**, **Spacja**, **C**, **Ctrl** | Zapisywane z Twoją trasą przy nagrywaniu i odtwarzane 1:1. |
+
+**Klawisze możesz zmienić:** w programie *Ustawienia → Klawisze → Zmień…* – klawisze makra F3–F9 i klawisze gry E i Z.
+
+### Wkrótce: gotowe trasy
+
+Nie trzeba będzie niczego nagrywać: wybierzesz gotową trasę dla swojego ustawienia stołów i od razu wciśniesz F8. Trasy będą pobierane z GitHuba, tak jak aktualizacje.
 
 ## Pytania
 
@@ -64,7 +74,7 @@ W większości gier online nie. Automatyzowanie gry łamie regulamin i może sko
 Nie. Robi zrzut fragmentu okna gry i patrzy na piksele. Klawisze i mysz idą zwykłą drogą przez Windowsa.
 
 **Nie widzi ramki / kompasu.**  
-Gra musi być widoczna (w oknie albo pełny ekran bez ramki) i mieć proporcje 16:9, np. 1920×1080 albo 1600×900. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do `makro_harvest_log.txt`.
+Gra musi być widoczna (w oknie albo pełny ekran bez ramki). Działa w każdej rozdzielczości – 1280×720, 1920×1080, 2560×1440, 4K; najpewniej w proporcjach 16:9, inne (16:10, 21:9) makro dopasowuje. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do `makro_harvest_log.txt`.
 
 <h2 id="support">☕ Wesprzyj autora</h2>
 

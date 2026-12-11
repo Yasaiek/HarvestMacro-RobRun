@@ -47,13 +47,23 @@ Everyone's tables stand in different places, so the macro has to see how you wal
 
 | Key | What it does |
 |---|---|
-| **F8** | start / stop |
-| **F4** | record a route / save the next table or safe |
-| **F3** | finish recording |
-| **F5** | test the route |
-| **F7** | mouse calibration |
-| **F6** | diagnosis, when something doesn't work |
-| **F9** | quit |
+| **F8** | **Start / stop.** Waits at table 1 until the plant is ready, harvests, walks your route, puts the bags into the safe and starts again. Pressed again, it stops whatever is running – the work, the test or a recording (a recording stopped like this isn't saved). |
+| **F5** | **Route test.** Walks the whole route a few times without waiting for the plants, harvests only what is ready and writes in the log what it sees at every stop. |
+| **F4** | **Record a route / save a point.** At table 1 it starts recording (you walk, the macro saves the movement); then press it at every next table and at the safe. |
+| **F3** | **Finish recording** once you're back at table 1. |
+| **F7** | **Mouse calibration** on the compass, so turns are exact. Stand still. |
+| **F6** | **Diagnosis:** writes in the log what the macro sees and saves debug pictures next to the program. |
+| **F9** | **Quit.** |
+| **E** | In the game: held at a table to harvest, pressed to open the safe. |
+| **Z** | In the game: pressed every few minutes at a calm moment (0 = off). |
+| **Esc**, **Ctrl** | In the game: Ctrl+click moves the bags into the safe, Esc closes the inventory. |
+| **W A S D**, **Shift**, **Space**, **C**, **Ctrl** | Saved with your route while recording and played back 1:1. |
+
+**You can change the keys:** in the program, *Settings → Keys → Change…* – the macro keys F3–F9 and the game keys E and Z.
+
+### Coming soon: ready-made routes
+
+You won't have to record anything: you'll pick a ready-made route for your table layout and just press F8. Routes will come from GitHub, like updates.
 
 ## Questions
 
@@ -64,7 +74,7 @@ In most online games, no. Automating gameplay breaks their rules and can get the
 No. It takes a screenshot of part of the game window and looks at the pixels. Input goes through the normal Windows keyboard and mouse.
 
 **It can't see the prompt / the compass.**  
-The game must be visible (windowed or borderless) and 16:9, e.g. 1920×1080 or 1600×900. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to `makro_harvest_log.txt`.
+The game must be visible (windowed or borderless). Any resolution works – 1280×720, 1920×1080, 2560×1440, 4K; 16:9 is the safest, other shapes (16:10, 21:9) are adapted. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to `makro_harvest_log.txt`.
 
 **Which languages does it speak?**  
 English and Polish. Click a flag in the top-right corner of the window; the first time it picks your Windows language.

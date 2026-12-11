@@ -132,9 +132,39 @@ h2 span { background: linear-gradient(100deg, var(--text), var(--mint)); -webkit
 .tstep h3 { margin: 4px 0 6px; font-size: 16px; } .tstep p { margin: 0; color: var(--sub); font-size: 14.5px; }
 .tstep.warn { border-color: rgba(255,110,80,.4); } .tstep.warn h3 { color: #ffb4a0; } .tstep.warn { --c1: #ff6a4d; --c2: #e0115f; }
 /* keys */
-.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
-.key { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; color: var(--sub); font-size: 14.5px; }
-.key kbd { flex-shrink: 0; min-width: 44px; text-align: center; font: 700 14px/1 "Segoe UI", system-ui, sans-serif; color: var(--text); padding: 9px 10px; border-radius: 9px; background: linear-gradient(180deg, #222b26, #161d19); border: 1px solid var(--line-2); box-shadow: 0 3px 0 #0a0f0c, inset 0 1px 0 rgba(255,255,255,.1); }
+/* keyboard */
+.kb { --u: min(50px, calc((100vw - 64px) / 17.6)); --g: calc(var(--u) * .12); display: flex; flex-direction: column; gap: var(--g); width: max-content; max-width: 100%; margin: 0 auto; padding: calc(var(--u) * .34); border-radius: 18px; background: linear-gradient(180deg, #121a16, #0a0f0c); border: 1px solid var(--line-2); box-shadow: 0 40px 100px -40px rgba(0,0,0,.9), 0 0 80px -40px rgba(47,196,160,.45); }
+.kb-row { display: flex; gap: var(--g); }
+.kb-row.fn { justify-content: space-between; margin-bottom: calc(var(--u) * .22); }
+.kb-row.fn > div { display: flex; gap: var(--g); }
+.kc { position: relative; width: calc(var(--u) * var(--w, 1) + var(--g) * (var(--w, 1) - 1)); height: var(--u); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: calc(var(--u) * .1) calc(var(--u) * .13); border-radius: calc(var(--u) * .16); border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, #19201c, #111613); box-shadow: 0 3px 0 #060907, inset 0 1px 0 rgba(255,255,255,.05); color: #4a554f; font: 600 calc(var(--u) * .27)/1 "Segoe UI", system-ui, sans-serif; text-align: left; cursor: default; transition: transform .15s, box-shadow .2s, border-color .2s, background .2s; }
+.kc small { font-size: calc(var(--u) * .175); font-weight: 600; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: .95; }
+.kc.on { cursor: pointer; color: #fff; }
+.kc.m { --c: 143,245,168; } .kc.g { --c: 255,198,92; } .kc.v { --c: 111,182,255; }
+.kc.on { border-color: rgba(var(--c), .55); background: linear-gradient(180deg, rgba(var(--c), .24), rgba(var(--c), .07)); box-shadow: 0 3px 0 #060907, inset 0 1px 0 rgba(255,255,255,.12), 0 0 22px -10px rgba(var(--c), .9); }
+.kc.on small { color: rgb(var(--c)); }
+.kc.on:hover { transform: translateY(-2px); }
+.kc.sel { transform: translateY(2px); box-shadow: 0 1px 0 #060907, 0 0 0 2px rgba(var(--c), .95), 0 0 30px -4px rgba(var(--c), .8); }
+.kb-legend { display: flex; gap: 10px 22px; justify-content: center; flex-wrap: wrap; margin: 18px 0 0; font-size: 14px; color: var(--sub); }
+.kb-legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; background: rgb(var(--c)); box-shadow: 0 0 10px rgba(var(--c), .6); }
+.kb-legend .m { --c: 143,245,168; } .kb-legend .g { --c: 255,198,92; } .kb-legend .v { --c: 111,182,255; }
+.kb-info { --c: 143,245,168; display: flex; gap: 20px; align-items: flex-start; max-width: 780px; margin: 20px auto 0; padding: 20px 24px; border-radius: 16px; background: var(--panel); border: 1px solid rgba(var(--c), .35); box-shadow: 0 20px 60px -34px rgba(var(--c), .7); transition: border-color .25s, box-shadow .25s; }
+.kb-info.g { --c: 255,198,92; } .kb-info.v { --c: 111,182,255; }
+.kb-info kbd { flex-shrink: 0; min-width: 64px; height: 64px; padding: 0 12px; display: grid; place-items: center; border-radius: 13px; font: 700 20px/1 "Segoe UI", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, rgba(var(--c), .3), rgba(var(--c), .08)); border: 1px solid rgba(var(--c), .6); box-shadow: 0 4px 0 #060907, 0 0 30px -8px rgba(var(--c), .8); }
+.kb-info h3 { margin: 2px 0 6px; font-size: 18px; color: rgb(var(--c)); }
+.kb-info p { margin: 0; color: var(--sub); font-size: 15px; }
+.kb-info.swap { animation: rise .35s var(--ease); }
+.kb-note { text-align: center; color: var(--dim); font-size: 14px; margin: 14px auto 0; max-width: 760px; }
+@media (max-width: 760px) { .kc small { display: none; } .kb-info { flex-direction: column; } }
+/* coming soon */
+.soon { position: relative; overflow: hidden; display: flex; gap: 22px; align-items: center; padding: 28px 30px; border-radius: 22px; border: 1px dashed rgba(143,245,168,.45); background: linear-gradient(135deg, rgba(143,245,168,.1), rgba(47,196,160,.05) 50%, rgba(200,245,96,.06)), var(--panel); }
+.soon::after { content: ""; position: absolute; top: -40%; bottom: -40%; width: 120px; left: -160px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); transform: skewX(-20deg); animation: shine 5s ease-in-out infinite; }
+.soon .sic { flex-shrink: 0; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, var(--mint), var(--sky)); box-shadow: 0 14px 34px -12px rgba(47,196,160,.8); }
+.soon .sic svg { width: 32px; height: 32px; fill: none; stroke: #052014; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.soon h3 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.soon h3 b { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #052014; background: var(--violet); border-radius: 99px; padding: 3px 10px; animation: glow 3.2s ease-in-out infinite; }
+.soon p { margin: 0; color: var(--sub); font-size: 15px; max-width: 700px; }
+@media (max-width: 700px) { .soon { flex-direction: column; align-items: flex-start; } }
 /* faq */
 .faq { max-width: 760px; margin: 0 auto; }
 details { border: 1px solid var(--line); border-radius: 13px; background: var(--panel); margin-bottom: 10px; transition: border-color .2s, background .2s; }
@@ -199,7 +229,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   <div class="stage">
     <div class="shot"><div class="frame">
       <div class="chrome"><i></i><i></i><i></i><img src="img/icon.svg" alt=""><span>Harvest Macro</span></div>
-      <img id="shotImg" src="img/panel.png" alt="Harvest Macro window" width="820" height="898" loading="eager">
+      <img id="shotImg" src="img/panel.png" alt="Harvest Macro window" width="820" height="948" loading="eager">
     </div></div>
     <p class="livenote" data-i="shotNote">The real window, in demo mode. English or Polish – switch with the flags.</p>
   </div>
@@ -234,14 +264,19 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
 
 <section id="keys">
   <h2><span data-i="keysT">Keys</span></h2>
-  <div class="keys">
-    <div class="key rv"><kbd>F8</kbd><span data-i="k8">start / stop</span></div>
-    <div class="key rv"><kbd>F4</kbd><span data-i="k4">record a route / save a point</span></div>
-    <div class="key rv"><kbd>F3</kbd><span data-i="k3">finish recording</span></div>
-    <div class="key rv"><kbd>F5</kbd><span data-i="k5">test the route</span></div>
-    <div class="key rv"><kbd>F7</kbd><span data-i="k7">mouse calibration</span></div>
-    <div class="key rv"><kbd>F6</kbd><span data-i="k6">diagnosis</span></div>
-    <div class="key rv"><kbd>F9</kbd><span data-i="k9">quit</span></div>
+  <div class="kb rv" id="kb"></div>
+  <div class="kb-legend"><span class="m" data-i="kbLm">Macro keys – you press them</span><span class="g" data-i="kbLg">Keys the macro presses in the game</span><span class="v" data-i="kbLv">Saved with your route</span></div>
+  <div class="kb-info" id="kbInfo"></div>
+  <p class="kb-note" data-i="kbNote">Click or point at a coloured key to see what it does. You can change the macro keys F3–F9 and the game keys E and Z in the program: Settings → Keys → Change…</p>
+</section>
+
+<section id="soon">
+  <div class="soon rv">
+    <div class="sic"><svg viewBox="0 0 24 24"><path d="M4 6.5h11M4 12h8M4 17.5h6"/><path d="m15 15 2.5 2.5L22 13"/></svg></div>
+    <div>
+      <h3><span data-i="soonT">Ready-made routes</span><b data-i="soonB">Coming soon</b></h3>
+      <p data-i="soonD">Soon you won't have to record anything: pick a ready-made route for your table layout in the program and press F8. The routes will be downloaded from GitHub, just like updates.</p>
+    </div>
   </div>
 </section>
 
@@ -250,7 +285,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   <div class="faq">
     <details name="faq"><summary data-i="q1">Is it allowed?</summary><p data-i="a1">In most online games, no. Automating gameplay breaks their rules and can get the account banned. This project is here to show how such tools work.</p></details>
     <details name="faq"><summary data-i="q2">Does it inject into the game or read its memory?</summary><p data-i="a2">No. It takes a screenshot of part of the game window and looks at the pixels. Keys and mouse go the normal way through Windows.</p></details>
-    <details name="faq"><summary data-i="q3">It can't see the prompt or the compass.</summary><p data-i="a3">The game must be visible (windowed or borderless) and 16:9, e.g. 1920×1080 or 1600×900. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to makro_harvest_log.txt.</p></details>
+    <details name="faq"><summary data-i="q3">It can't see the prompt or the compass.</summary><p data-i="a3">The game must be visible (windowed or borderless). Any resolution works, from 1280×720 to 4K; 16:9 is the safest, other shapes are adapted. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to makro_harvest_log.txt.</p></details>
     <details name="faq"><summary data-i="q4">Windows warns about the .bat file.</summary><p data-i="a4">It is a plain text file – open it in Notepad to see exactly what it does: it looks for Python, offers to install it with winget and starts the macro.</p></details>
   </div>
 </section>
@@ -282,7 +317,7 @@ const $ = (id) => document.getElementById(id);
 const LANGS = { en: 'English', pl: 'Polski' };
 const T = {
   en: {
-    ticker: [['Reads', 'the screen, not the game'], ['Plain', 'Python, no packages'], ['Records', 'your own route'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['EN / PL', 'with flags'], ['Auto-update', 'from GitHub'], ['Educational', 'use only']],
+    ticker: [['Reads', 'the screen, not the game'], ['Plain', 'Python, no packages'], ['Records', 'your own route'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['Languages', 'English and Polish'], ['Auto-update', 'from GitHub'], ['Educational', 'use only']],
     dlN: (n) => n.toLocaleString('en') + (n === 1 ? ' download' : ' downloads'),
   },
   pl: {
@@ -310,16 +345,18 @@ const T = {
     s4t: 'Wciśnij F8', s4: 'Stań przy pierwszym stole tak, żeby było widać ramkę „Harvest”, i wciśnij F8. Drugi raz F8 – stop.',
     s5t: 'Pamiętaj o ryzyku', s5: 'Gry zabraniają takich makr i mogą zbanować konto. Tylko w celach edukacyjnych.',
     keysT: 'Klawisze',
-    k8: 'start / stop', k4: 'nagraj trasę / zapisz punkt', k3: 'zakończ nagrywanie', k5: 'test trasy', k7: 'kalibracja myszy', k6: 'diagnoza', k9: 'wyjście',
+    kbLm: 'Klawisze makra – naciskasz Ty', kbLg: 'Klawisze, które makro naciska w grze', kbLv: 'Zapisywane z Twoją trasą',
+    kbNote: 'Kliknij albo najedź na kolorowy klawisz, żeby zobaczyć, co robi. Klawisze makra F3–F9 i klawisze gry E i Z zmienisz w programie: Ustawienia → Klawisze → Zmień…',
+    soonT: 'Gotowe trasy', soonB: 'Wkrótce', soonD: 'Już niedługo nie trzeba będzie niczego nagrywać: w programie wybierzesz gotową trasę dla swojego ustawienia stołów i wciśniesz F8. Trasy będą pobierane z GitHuba, tak jak aktualizacje.',
     faqT: 'Pytania',
     q1: 'Czy to dozwolone?', a1: 'W większości gier online nie. Automatyzowanie gry łamie regulamin i może skończyć się banem konta. Ten projekt pokazuje, jak takie narzędzia działają.',
     q2: 'Czy wpina się w grę albo czyta jej pamięć?', a2: 'Nie. Robi zrzut fragmentu okna gry i patrzy na piksele. Klawisze i mysz idą zwykłą drogą przez Windowsa.',
-    q3: 'Nie widzi ramki albo kompasu.', a3: 'Gra musi być widoczna (w oknie albo pełny ekran bez ramki) i mieć proporcje 16:9, np. 1920×1080 albo 1600×900. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do makro_harvest_log.txt.',
+    q3: 'Nie widzi ramki albo kompasu.', a3: 'Gra musi być widoczna (w oknie albo pełny ekran bez ramki). Działa w każdej rozdzielczości, od 1280×720 do 4K; najpewniej w 16:9, inne proporcje makro dopasowuje. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do makro_harvest_log.txt.',
     q4: 'Windows ostrzega przed plikiem .bat.', a4: 'To zwykły plik tekstowy – otwórz go w Notatniku i zobacz, co robi: szuka Pythona, proponuje instalację przez winget i uruchamia makro.',
     supT: 'Wesprzyj autora', supD: 'Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Cię zaciekawił, kawa bardzo pomaga. Dzięki! ♥',
     foot1: 'Tylko w celach edukacyjnych. Używanie tego w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do używania i nie odpowiada za bany, utracone postępy ani inne skutki.',
     foot2: 'Niepowiązane z żadną grą ani jej twórcami. Licencja MIT.',
-    ticker: [['Czyta', 'ekran, nie grę'], ['Zwykły', 'Python, bez paczek'], ['Nagrywa', 'Twoją trasę'], ['Dowolna', 'liczba stołów'], ['Kompas', 'pilnuje kierunku'], ['F8', 'start, F8 stop'], ['PL / EN', 'z flagami'], ['Aktualizacje', 'z GitHuba'], ['Tylko', 'w celach edukacyjnych']],
+    ticker: [['Czyta', 'ekran, nie grę'], ['Zwykły', 'Python, bez paczek'], ['Nagrywa', 'Twoją trasę'], ['Dowolna', 'liczba stołów'], ['Kompas', 'pilnuje kierunku'], ['F8', 'start, F8 stop'], ['Języki', 'polski i angielski'], ['Aktualizacje', 'z GitHuba'], ['Tylko', 'w celach edukacyjnych']],
     dlN: (n) => n.toLocaleString('pl') + (n === 1 ? ' pobranie' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? ' pobrania' : ' pobrań')),
   },
 };
@@ -356,6 +393,7 @@ function setLang(l) {
   const tk = (d.ticker || T.en.ticker).map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('');
   $('ticker').innerHTML = tk + tk;
   showCount();
+  renderKb();
 }
 $('langBtn').onclick = (e) => { e.stopPropagation(); $('lang').classList.toggle('open'); };
 $('langMenu').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) { setLang(b.dataset.l); $('lang').classList.remove('open'); } };
@@ -399,6 +437,67 @@ if (!calm) {
     requestAnimationFrame(tick);
   })(0);
 }
+
+// ---- keyboard ----
+const MOVE = { c: 'v',
+  en: ['move', 'Movement – saved with the route', 'While you record a route (F4) the macro saves these keys and the mouse, and later plays them back 1:1. It walks exactly the way you walked.'],
+  pl: ['ruch', 'Ruch – zapisywany z trasą', 'Gdy nagrywasz trasę (F4), makro zapisuje te klawisze i ruch myszy, a potem odtwarza je 1:1. Chodzi dokładnie tak, jak Ty chodziłeś.'] };
+const KI = {
+  F8: { c: 'm', en: ['start / stop', 'Start / stop', 'Starts the macro: it waits at table 1 until the plant is ready, harvests, walks your route, puts the bags into the safe and starts again. Press it again to stop whatever is running – the work, the route test or a recording (a recording stopped like this is not saved).'],
+               pl: ['start / stop', 'Start / stop', 'Uruchamia makro: czeka przy stole 1, aż roślina urośnie, zbiera, idzie Twoją trasą, przekłada woreczki do sejfu i zaczyna od nowa. Drugie naciśnięcie zatrzymuje to, co akurat działa – pracę, test trasy albo nagrywanie (tak przerwane nagranie się nie zapisuje).'] },
+  F5: { c: 'm', en: ['test', 'Route test', 'Walks the whole route a few times without waiting for the plants (setting “Laps in the test”). It harvests only what is ready, writes in the log what it sees at every stop and ends with a TEST SUMMARY.'],
+               pl: ['test', 'Test trasy', 'Przechodzi całą trasę kilka razy bez czekania na rośliny (ustawienie „Okrążenia w teście”). Zbiera tylko to, co gotowe, przy każdym przystanku pisze w dzienniku, co widzi, i kończy PODSUMOWANIEM TESTU.'] },
+  F4: { c: 'm', en: ['record', 'Record a route / save a point', 'The first press, at table 1 with the “Harvest” prompt visible, starts recording – you walk, the macro saves the movement. Then press it at every next table and at the safe; the macro tells by the prompt whether it is a table or a safe.'],
+               pl: ['nagraj', 'Nagraj trasę / zapisz punkt', 'Pierwsze naciśnięcie, przy stole 1 z widoczną ramką „Harvest”, zaczyna nagrywanie – Ty chodzisz, makro zapisuje ruch. Potem naciskasz go przy każdym kolejnym stole i przy sejfie; makro samo rozpozna po ramce, czy to stół, czy sejf.'] },
+  F3: { c: 'm', en: ['finish', 'Finish recording', 'When you are back at table 1, press it to finish and save the recorded route. Then F5 tests it and F8 starts the work.'],
+               pl: ['koniec', 'Koniec nagrywania', 'Gdy wrócisz pod stół 1, naciśnij go, żeby zakończyć i zapisać trasę. Potem F5 ją przetestuje, a F8 zacznie pracę.'] },
+  F7: { c: 'm', en: ['calibrate', 'Mouse calibration', 'Measures your mouse sensitivity on the compass with a few small camera moves, so the turns are exact. Stand still while it works. It also runs by itself on the first start.'],
+               pl: ['kalibracja', 'Kalibracja myszy', 'Mierzy czułość myszy na kompasie kilkoma małymi ruchami kamery, żeby obroty były dokładne. Stój wtedy w miejscu. Przy pierwszym starcie robi się sama.'] },
+  F6: { c: 'm', en: ['diagnose', 'Diagnosis', 'Writes in the log what the macro sees right now – the prompt, the inventory, the compass, the bags – and saves debug_ramka.bmp and debug_kompas.bmp next to the program. Handy when something does not work.'],
+               pl: ['diagnoza', 'Diagnoza', 'Pisze w dzienniku, co makro właśnie widzi – ramkę, ekwipunek, kompas, woreczki – i zapisuje obok programu debug_ramka.bmp i debug_kompas.bmp. Przydaje się, gdy coś nie działa.'] },
+  F9: { c: 'm', en: ['quit', 'Quit', 'Closes the program and lets go of every key it was holding.'],
+               pl: ['wyjście', 'Wyjście', 'Zamyka program i puszcza wszystkie klawisze, które trzymał.'] },
+  E:  { c: 'g', en: ['harvest', 'Interact (harvest, open the safe)', 'The macro holds it at a table until the harvest bar is full (or presses it once if “Hold E to harvest” is off) and presses it to open the safe.'],
+               pl: ['zbieranie', 'Interakcja (zbieranie, sejf)', 'Makro trzyma go przy stole, aż pasek zbioru dojdzie do końca (albo klika raz, jeśli „Trzymaj E przy zbiorze” jest wyłączone), i naciska go, żeby otworzyć sejf.'] },
+  Z:  { c: 'g', en: ['every 3 min', 'Pressed every few minutes', 'Pressed every few minutes, always at a calm moment – while waiting at a table, never while harvesting or walking. Set how often in “Press Z every” (0 = off).'],
+               pl: ['co 3 min', 'Naciskany co kilka minut', 'Naciskany co kilka minut, zawsze w spokojnej chwili – gdy czeka przy stole, nigdy w trakcie zbierania ani marszu. Jak często – ustawienie „Klikaj Z co” (0 = wyłączone).'] },
+  Esc:{ c: 'g', en: ['close', 'Close the inventory', 'After the bags are in the safe, the macro presses Esc to close the inventory and walks back.'],
+               pl: ['zamknij', 'Zamknięcie ekwipunku', 'Gdy woreczki są już w sejfie, makro naciska Esc, żeby zamknąć ekwipunek, i wraca.'] },
+  Ctrl:{ c: 'g', en: ['Ctrl+click', 'Ctrl + click', 'The macro holds Ctrl and clicks the bags to move them into the safe at once. While you record a route, crouching with Ctrl is saved too.'],
+               pl: ['Ctrl+klik', 'Ctrl + klik', 'Makro trzyma Ctrl i klika woreczki, żeby od razu przenieść je do sejfu. Przy nagrywaniu trasy zapisuje się też kucanie z Ctrl.'] },
+  W: MOVE, A: MOVE, S: MOVE, D: MOVE, C: MOVE, Shift: MOVE, Space: MOVE,
+};
+const ROWS = [
+  [['`'], ['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0'], ['-'], ['='], ['⌫', 2]],
+  [['Tab', 1.5], ['Q'], ['W'], ['E'], ['R'], ['T'], ['Y'], ['U'], ['I'], ['O'], ['P'], ['['], [']'], ['\\', 1.5]],
+  [['Caps', 1.75], ['A'], ['S'], ['D'], ['F'], ['G'], ['H'], ['J'], ['K'], ['L'], [';'], ["'"], ['Enter', 2.25]],
+  [['Shift', 2.25], ['Z'], ['X'], ['C'], ['V'], ['B'], ['N'], ['M'], [','], ['.'], ['/'], ['Shift ', 2.75]],
+  [['Ctrl', 1.25], ['Win', 1.25], ['Alt', 1.25], ['Space', 6.25], ['Alt ', 1.25], ['Win ', 1.25], ['Menu', 1.25], ['Ctrl ', 1.25]],
+];
+let kbSel = 'F8';
+function kc(id, w) {
+  const k = KI[id], lab = id === 'Space' ? '' : id.trim();
+  return `<button type="button" class="kc${k ? ' on ' + k.c : ''}${id === kbSel ? ' sel' : ''}" data-k="${k ? id : ''}" style="--w:${w || 1}" tabindex="${k ? 0 : -1}">${lab.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}${k ? `<small>${k[lang][0]}</small>` : ''}</button>`;
+}
+function showKey(id) {
+  const k = KI[id]; if (!k) return;
+  kbSel = id;
+  document.querySelectorAll('.kc.sel').forEach((n) => n.classList.remove('sel'));
+  document.querySelectorAll(`.kc[data-k="${id}"]`).forEach((n) => n.classList.add('sel'));
+  const box = $('kbInfo');
+  box.className = 'kb-info ' + k.c;
+  box.innerHTML = `<kbd>${id === 'Space' ? '␣' : id}</kbd><div><h3>${k[lang][1]}</h3><p>${k[lang][2]}</p></div>`;
+  box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+}
+function renderKb() {
+  const cluster = (ids) => `<div>${ids.map((i) => kc(i)).join('')}</div>`;
+  let h = `<div class="kb-row fn">${cluster(['Esc'])}${cluster(['F1', 'F2', 'F3', 'F4'])}${cluster(['F5', 'F6', 'F7', 'F8'])}${cluster(['F9', 'F10', 'F11', 'F12'])}</div>`;
+  for (const r of ROWS) h += `<div class="kb-row">${r.map(([id, w]) => kc(id, w)).join('')}</div>`;
+  $('kb').innerHTML = h;
+  showKey(kbSel);
+}
+$('kb').addEventListener('click', (e) => { const b = e.target.closest('.kc.on'); if (b) showKey(b.dataset.k); });
+$('kb').addEventListener('pointerover', (e) => { const b = e.target.closest('.kc.on'); if (b && e.pointerType === 'mouse') showKey(b.dataset.k); });
 
 setLang(pick());
 </script>

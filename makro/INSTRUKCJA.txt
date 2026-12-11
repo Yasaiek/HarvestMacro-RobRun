@@ -31,6 +31,11 @@ F7   kalibracja myszy
 F6   diagnoza, gdy coś nie działa
 F9   wyjście
 
+Klawisze zmienisz w programie: Ustawienia → Klawisze → Zmień…
+(klawisze makra F3–F9 oraz klawisze gry E i Z).
+
+Wkrótce: gotowe trasy - nie trzeba będzie nagrywać, wybierzesz gotową i wciśniesz F8.
+
 
 NAGRAJ SWOJĄ TRASĘ (zrób to za pierwszym razem)
 -----------------------------------------------
@@ -44,7 +49,8 @@ Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
 GDY COŚ NIE DZIAŁA
 ------------------
 - Gra musi być widoczna na ekranie (okno albo pełny ekran bez ramki).
-- Rozdzielczość gry 16:9, np. 1920x1080 albo 1600x900.
+- Działa w każdej rozdzielczości (1280x720, 1920x1080, 2560x1440, 4K). Najpewniej w proporcjach 16:9;
+  inne (16:10, 21:9) makro dopasowuje.
 - Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu u góry.
 - Wciśnij F6 - makro napisze w okienku, co widzi.
 - Szczegóły są w pliku makro_harvest_log.txt, który pojawi się w tym folderze.
