@@ -1,0 +1,79 @@
+<p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
+<h1 align="center">Harvest Makro</h1>
+<p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
+<p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a></p>
+<p align="center">
+  <a href="https://github.com/Yasaiek/Harvest-Makro/releases/latest/download/Harvest_Makro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
+  <a href="https://yasaiek.github.io/Harvest-Makro/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/Harvest-Makro/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
+  <a href="#support">☕ Wsparcie</a>
+</p>
+
+> [!WARNING]
+> **Tylko w celach edukacyjnych.** Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online **jest zabronione przez regulaminy większości gier** i **może skończyć się banem**, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za to, co stanie się z Twoim kontem. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.
+
+<p align="center"><img src="../img/panel.png" alt="Okno Harvest Makro" width="560"></p>
+
+## Co robi
+
+- **Czeka na zbiór**: patrzy na ramkę „Harvest” i rusza dopiero, gdy roślina jest gotowa.
+- **Chodzi po Twojej trasie**: stół → stół → sejf → z powrotem, dowolna liczba stołów i sejfów.
+- **Opróżnia plecak**: otwiera sejf i przekłada woreczki Ctrl+klikiem.
+- **Nagrywa własną trasę**: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
+- **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.
+- **Nic do instalowania**: zwykły Python, bez dodatkowych paczek. `URUCHOM.bat` sam zainstaluje Pythona, jeśli go nie ma.
+
+## Jak zacząć
+
+1. **Pobierz** `Harvest_Makro.zip` i rozpakuj cały folder.
+2. **Odpal `URUCHOM.bat`**. Za pierwszym razem może zaproponować instalację Pythona: wciśnij **T** i poczekaj chwilę.
+3. **W grze** stań przy pierwszym stole, tak żeby było widać ramkę „Harvest”.
+4. **Wciśnij F8.** Gotowe.
+
+Gra działa jako administrator? Kliknij `URUCHOM.bat` prawym → *Uruchom jako administrator*.
+
+### Nagraj swoją trasę (zrób to na początku)
+
+Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
+
+1. Stań pod pierwszym stołem i wciśnij **F4**.
+2. Podejdź do każdego kolejnego stołu i do sejfu, przy każdym wciśnij **F4**.
+3. Wróć pod pierwszy stół i wciśnij **F3**.
+4. Wciśnij **F5**, żeby sprawdzić trasę, a potem **F8**.
+
+### Klawisze
+
+| Klawisz | Co robi |
+|---|---|
+| **F8** | start / stop |
+| **F4** | nagraj trasę / zapisz kolejny stół lub sejf |
+| **F3** | zakończ nagrywanie |
+| **F5** | test trasy |
+| **F7** | kalibracja myszy |
+| **F6** | diagnoza, gdy coś nie działa |
+| **F9** | wyjście |
+
+## Pytania
+
+**Czy to dozwolone?**  
+W większości gier online nie. Automatyzowanie gry łamie regulamin i może skończyć się banem konta. To repozytorium służy do nauki, jak takie narzędzia działają.
+
+**Czy wpina się w grę albo czyta jej pamięć?**  
+Nie. Robi zrzut fragmentu okna gry i patrzy na piksele. Klawisze i mysz idą zwykłą drogą przez Windowsa.
+
+**Nie widzi ramki / kompasu.**  
+Gra musi być widoczna (w oknie albo pełny ekran bez ramki) i mieć proporcje 16:9, np. 1920×1080 albo 1600×900. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do `makro_harvest_log.txt`.
+
+<h2 id="support">☕ Wesprzyj autora</h2>
+
+Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Ci się przydał, kawa bardzo pomaga. Dzięki! ♥
+
+<p align="center">
+  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;
+  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;
+  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+</p>
+
+## Zastrzeżenie
+
+Projekt powstał wyłącznie w celach edukacyjnych. Używanie go w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do jego używania i nie odpowiada za bany, utracone postępy ani inne skutki. Harvest Makro nie jest powiązane z żadną grą ani jej twórcami. Licencja MIT.

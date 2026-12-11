@@ -1,0 +1,43 @@
+🌱 HARVEST MAKRO
+Samo zbiera ze stołów i odkłada do sejfu.
+
+
+JAK ZACZĄĆ
+----------
+1. Rozpakuj cały folder (nie odpalaj ze środka zipa).
+2. Kliknij dwa razy URUCHOM.bat.
+   Za pierwszym razem może zapytać o instalację Pythona - wciśnij T i poczekaj chwilę.
+3. Wejdź do gry i stań przy pierwszym stole, tak żeby widać było ramkę „Harvest”.
+4. Wciśnij F8. Gotowe.
+
+Gra działa jako administrator? Kliknij URUCHOM.bat prawym przyciskiem
+i wybierz „Uruchom jako administrator”.
+
+
+KLAWISZE
+--------
+F8   start / stop
+F4   nagraj własną trasę (i zapisz kolejny stół / sejf)
+F3   zakończ nagrywanie
+F5   test trasy
+F7   kalibracja myszy
+F6   diagnoza, gdy coś nie działa
+F9   wyjście
+
+
+NAGRAJ SWOJĄ TRASĘ (zrób to za pierwszym razem)
+-----------------------------------------------
+Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
+1. Stań pod pierwszym stołem i wciśnij F4.
+2. Podejdź do każdego kolejnego stołu i do sejfu - przy każdym wciśnij F4.
+3. Wróć pod pierwszy stół i wciśnij F3.
+4. Wciśnij F5, żeby sprawdzić, czy trasa działa. Potem F8 i makro chodzi samo.
+
+
+GDY COŚ NIE DZIAŁA
+------------------
+- Gra musi być widoczna na ekranie (okno albo pełny ekran bez ramki).
+- Rozdzielczość gry 16:9, np. 1920x1080 albo 1600x900.
+- Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu u góry.
+- Wciśnij F6 - makro napisze w okienku, co widzi.
+- Szczegóły są w pliku makro_harvest_log.txt, który pojawi się w tym folderze.

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest Makro – a screen-reading harvest macro (educational)</title>
+<meta name="description" content="A small Windows macro that waits for Grow Tables, harvests them and moves the bags to the safe – by reading the screen. For educational purposes only.">
+<meta property="og:title" content="Harvest Makro">
+<meta property="og:description" content="Screen reading + input automation in plain Python. For educational purposes only – using it in a game can get you banned.">
+<meta property="og:image" content="https://yasaiek.github.io/Harvest-Makro/img/panel.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg">
+<style>
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root { --bg: #060a08; --panel: #0f1512; --panel-2: #151d19; --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.15); --text: #f1f6f3; --sub: #a0aca6; --dim: #6c7872; --mint: #8ff5a8; --sky: #2fc4a0; --violet: #c8f560; --warn: #ffb547; --red: #ff5a4f; --ease: cubic-bezier(.2,.8,.2,1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+#bar { position: fixed; left: 0; top: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--mint), var(--sky), var(--violet)); z-index: 60; }
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; will-change: transform; }
+.aurora i:nth-child(1) { width: 620px; height: 420px; left: -8%; top: -6%; background: rgba(47,196,160,.3); animation: float1 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width: 560px; height: 420px; right: -10%; top: 2%; background: rgba(143,245,168,.2); animation: float2 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width: 520px; height: 380px; left: 30%; top: 46%; background: rgba(200,245,96,.1); animation: float3 30s ease-in-out infinite alternate; }
+@keyframes float1 { to { transform: translate3d(14vw, 8vh, 0) scale(1.15); } }
+@keyframes float2 { to { transform: translate3d(-12vw, 12vh, 0) scale(.9); } }
+@keyframes float3 { to { transform: translate3d(-10vw, -14vh, 0) scale(1.2); } }
+#sparks { position: fixed; inset: 0; z-index: 0; pointer-events: none; width: 100%; height: 100%; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%); }
+.wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+/* header */
+.top { position: sticky; top: 0; z-index: 40; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.top.stuck { background: rgba(6,10,8,.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+header img.logo { width: 36px; height: 36px; border-radius: 9px; animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+header strong { font-size: 18px; letter-spacing: -.2px; margin-right: auto; }
+header a.gh { color: var(--sub); text-decoration: none; font-size: 14px; position: relative; }
+header a.gh::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--mint); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s var(--ease); }
+header a.gh:hover { color: var(--text); } header a.gh:hover::after { transform: scaleX(1); }
+header a.supl { color: #ffc993; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,170,90,.3); background: linear-gradient(135deg, rgba(255,140,60,.14), rgba(255,90,140,.1)); transition: background .25s, border-color .25s, transform .25s; }
+header a.supl:hover { transform: translateY(-1px); border-color: rgba(255,170,90,.6); }
+.lang { position: relative; }
+.lang-btn { display: flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; color: var(--text); background: rgba(15,21,18,.8); border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 11px; cursor: pointer; transition: border-color .2s; }
+.lang-btn:hover { border-color: var(--mint); }
+.lang-btn svg { width: 12px; height: 12px; fill: none; stroke: var(--sub); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.lang.open .lang-btn svg { transform: rotate(180deg); }
+.flag { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.18); flex-shrink: 0; display: block; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.6); opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: 100% 0; pointer-events: none; transition: opacity .2s, transform .25s var(--ease); }
+.lang.open .lang-menu { opacity: 1; transform: none; pointer-events: auto; }
+.lang-item { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 14px; color: var(--text); background: none; border: 0; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.lang-item:hover { background: rgba(255,255,255,.07); }
+.lang-item.on { background: rgba(143,245,168,.1); color: var(--mint); }
+/* hero */
+.hero { padding: 50px 0 20px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mint); border: 1px solid rgba(143,245,168,.3); background: rgba(143,245,168,.07); border-radius: 99px; padding: 4px 13px; animation: rise .8s var(--ease) both; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(143,245,168,.7); } 100% { box-shadow: 0 0 0 9px rgba(143,245,168,0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.08; letter-spacing: -.03em; margin: 20px auto 16px; max-width: 900px; font-weight: 700; text-wrap: balance; }
+h1 .w { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(4deg); filter: blur(6px); animation: word .8s var(--ease) forwards; background: linear-gradient(100deg, #fff 20%, var(--mint) 45%, var(--sky) 60%, #fff 85%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1.done .w { animation: word .8s var(--ease) forwards, sheen 7s linear 1s infinite; }
+@keyframes word { to { opacity: 1; transform: none; filter: none; } }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+.lead { color: var(--sub); font-size: clamp(16px, 1.6vw, 19px); max-width: 720px; margin: 0 auto; text-wrap: pretty; animation: rise .9s var(--ease) .35s both; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 30px 0 10px; animation: rise .9s var(--ease) .5s both; }
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 22px; border: 1px solid var(--line-2); background: var(--panel); transition: transform .2s var(--ease), box-shadow .25s, background .2s; cursor: pointer; font-size: 16px; color: var(--text); font-family: inherit; }
+.btn:hover { transform: translateY(-3px); background: var(--panel-2); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.primary { color: #052014; border: 0; background: linear-gradient(135deg, var(--mint), var(--sky)); box-shadow: 0 10px 34px -10px rgba(47,196,160,.6); animation: glow 3.2s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 14px 50px -8px rgba(143,245,168,.7); } }
+.btn.primary::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 46px; left: -80px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); animation: shine 3.6s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { left: -80px; } 100% { left: calc(100% + 80px); } }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.primary svg { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+.count { color: var(--dim); font-size: 13.5px; min-height: 20px; font-variant-numeric: tabular-nums; }
+/* warning */
+.warnbox { display: flex; gap: 18px; align-items: flex-start; max-width: 860px; margin: 26px auto 0; padding: 22px 26px; border-radius: 18px; text-align: left; background: linear-gradient(135deg, rgba(255,90,79,.14), rgba(255,181,71,.07)); border: 1px solid rgba(255,110,80,.45); box-shadow: 0 20px 60px -30px rgba(255,90,79,.6); animation: rise .9s var(--ease) .6s both; }
+.warnbox .wic { flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, #ff6a4d, #e0115f); box-shadow: 0 10px 24px -10px rgba(255,60,60,.8); }
+.warnbox .wic svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.warnbox h3 { margin: 0 0 6px; font-size: 18px; color: #ffb4a0; }
+.warnbox p { margin: 0; color: var(--sub); font-size: 15px; }
+.warnbox p b { color: var(--text); }
+.warnbox.pulse { animation: wPulse 1.9s ease; }
+@keyframes wPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,110,80,0); } 25%, 60% { box-shadow: 0 0 0 4px rgba(255,110,80,.55), 0 0 40px rgba(255,110,80,.35); } }
+/* the app window */
+.stage { margin: 40px auto 0; max-width: 620px; animation: rise 1.1s var(--ease) .75s both; }
+.shot { position: relative; border-radius: 16px; padding: 1px; text-align: left; background: conic-gradient(from var(--ang), rgba(143,245,168,.9), rgba(47,196,160,.15) 25%, rgba(200,245,96,.8) 50%, rgba(47,196,160,.15) 75%, rgba(143,245,168,.9)); animation: spin 9s linear infinite; box-shadow: 0 50px 140px -30px rgba(0,0,0,.95), 0 0 90px -30px rgba(47,196,160,.5); }
+@keyframes spin { to { --ang: 360deg; } }
+.shot .frame { border-radius: 15px; overflow: hidden; background: #0b0b0d; }
+.chrome { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #0b0b0d; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--sub); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: #2a2d38; }
+.chrome img { width: 16px; height: 16px; border-radius: 4px; margin-left: 6px; }
+.shot .frame > img { display: block; width: 100%; height: auto; }
+.livenote { color: var(--dim); font-size: 13.5px; margin: 14px 0 0; text-align: center; }
+/* ticker */
+.ticker { margin: 54px 0 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ticker div { display: flex; gap: 12px; width: max-content; animation: slide 36s linear infinite; }
+.ticker:hover div { animation-play-state: paused; }
+.ticker span { white-space: nowrap; font-size: 14px; color: var(--sub); border: 1px solid var(--line); background: rgba(15,21,18,.7); border-radius: 99px; padding: 7px 16px; }
+.ticker span b { color: var(--mint); font-weight: 600; margin-right: 6px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+section { padding: 78px 0 0; }
+h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; margin: 0 0 26px; text-align: center; }
+h2 span { background: linear-gradient(100deg, var(--text), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* cards */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color .25s, transform .3s var(--ease); }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(143,245,168,.14), transparent 65%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.card:hover { border-color: rgba(143,245,168,.35); transform: translateY(-5px); }
+.card:hover::before { opacity: 1; }
+.card .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(143,245,168,.16), rgba(47,196,160,.16)); margin-bottom: 14px; transition: transform .4s var(--ease); }
+.card:hover .ic { transform: scale(1.12) rotate(-6deg); }
+.card .ic svg { width: 20px; height: 20px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card .ic svg * { stroke-dasharray: 120; stroke-dashoffset: 120; }
+.card.in .ic svg * { animation: draw 1.4s var(--ease) .25s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--sub); font-size: 14.5px; }
+/* tutorial */
+.tut { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.tstep { position: relative; padding: 20px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: border-color .25s, transform .3s var(--ease); }
+.tstep:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.tstep .tn { margin: 0 0 12px; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -12px var(--c2), inset 0 1px 0 rgba(255,255,255,.3); }
+.tstep .tn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tstep .tnum { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--sub); opacity: .7; }
+.tstep::before { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, var(--c2), transparent 70%); opacity: .14; pointer-events: none; }
+.tstep.g1 { --c1: #2ed39a; --c2: #18a0c9; } .tstep.g2 { --c1: #6d7dff; --c2: #9b5cff; } .tstep.g3 { --c1: #8ff5a8; --c2: #2fc4a0; } .tstep.g4 { --c1: #ffcc4d; --c2: #ff8a3d; }
+.tstep h3 { margin: 4px 0 6px; font-size: 16px; } .tstep p { margin: 0; color: var(--sub); font-size: 14.5px; }
+.tstep.warn { border-color: rgba(255,110,80,.4); } .tstep.warn h3 { color: #ffb4a0; } .tstep.warn { --c1: #ff6a4d; --c2: #e0115f; }
+/* keys */
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
+.key { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; color: var(--sub); font-size: 14.5px; }
+.key kbd { flex-shrink: 0; min-width: 44px; text-align: center; font: 700 14px/1 "Segoe UI", system-ui, sans-serif; color: var(--text); padding: 9px 10px; border-radius: 9px; background: linear-gradient(180deg, #222b26, #161d19); border: 1px solid var(--line-2); box-shadow: 0 3px 0 #0a0f0c, inset 0 1px 0 rgba(255,255,255,.1); }
+/* faq */
+.faq { max-width: 760px; margin: 0 auto; }
+details { border: 1px solid var(--line); border-radius: 13px; background: var(--panel); margin-bottom: 10px; transition: border-color .2s, background .2s; }
+details:hover { border-color: var(--line-2); }
+details[open] { border-color: rgba(143,245,168,.3); background: var(--panel-2); }
+summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 20px; font-weight: 600; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 20px; top: 12px; font-size: 22px; font-weight: 400; color: var(--sub); transition: transform .3s var(--ease), color .2s; }
+details[open] summary::after { transform: rotate(135deg); color: var(--mint); }
+details p { margin: 0; padding: 0 20px 18px; color: var(--sub); font-size: 15px; animation: rise .4s var(--ease); }
+/* support */
+.support .supwrap { position: relative; overflow: hidden; text-align: center; padding: 42px 28px 38px; border-radius: 26px; border: 1px solid rgba(255,170,110,.26); background: linear-gradient(135deg, rgba(255,140,60,.13), rgba(255,80,140,.09) 55%, rgba(47,196,160,.09)), rgba(14,18,16,.6); }
+.support .supwrap::before { content: ""; position: absolute; left: 50%; top: -120px; width: 420px; height: 260px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(255,150,80,.25), transparent 70%); pointer-events: none; }
+.support .supcup { display: block; font-size: 64px; line-height: 1; animation: bob 4s ease-in-out infinite; position: relative; }
+.support h2 { margin: 12px 0 8px; }
+.support p { max-width: 560px; margin: 0 auto; color: var(--sub); line-height: 1.6; }
+.support .supbtns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; position: relative; }
+.support .supbtns a { display: inline-block; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .2s var(--ease), box-shadow .2s, filter .2s; }
+.support .supbtns a:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.07); }
+.support .supbtns img { height: 46px; width: auto; display: block; border-radius: 12px; }
+footer { margin: 90px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13.5px; text-align: center; }
+footer p { max-width: 760px; margin: 0 auto 6px; }
+.rv { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .8s var(--ease), transform .8s var(--ease), border-color .25s; }
+.rv.in { opacity: 1; transform: none; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .hero { padding-top: 26px; } header a.gh { display: none; } .lang-name { display: none; } .warnbox { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv, h1 .w { opacity: 1; transform: none; filter: none; } html { scroll-behavior: auto; } #sparks { display: none; } .card .ic svg * { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="sparks"></canvas>
+<div class="top" id="top"><div class="wrap">
+<header>
+  <img class="logo" src="img/icon.svg" alt="">
+  <strong>Harvest Makro</strong>
+  <a class="supl" href="#support">☕ <span data-i="supN">Support</span></a>
+  <a class="gh" href="https://github.com/Yasaiek/Harvest-Makro" data-i="gh">Source on GitHub</a>
+  <div class="lang" id="lang"><button type="button" class="lang-btn" id="langBtn" aria-label="Language"></button><div class="lang-menu" id="langMenu"></div></div>
+</header>
+</div></div>
+<div class="wrap">
+
+<div class="hero">
+  <span class="eyebrow" data-i="eyebrow">Windows · free · open source · educational</span>
+  <h1 id="title" data-i="title">Grow Tables that harvest themselves</h1>
+  <p class="lead" data-i="lead">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys – it never touches the game itself.</p>
+  <div class="cta">
+    <a class="btn primary" id="dl" href="https://github.com/Yasaiek/Harvest-Makro/releases/latest/download/Harvest_Makro.zip"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="dl">Download for Windows</span></a>
+    <a class="btn" href="https://github.com/Yasaiek/Harvest-Makro"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span data-i="src">Source code</span></a>
+  </div>
+  <div class="count" id="count"></div>
+
+  <div class="warnbox" id="warn">
+    <div class="wic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div>
+    <div>
+      <h3 data-i="wT">For educational purposes only</h3>
+      <p data-i="w" data-html>This project shows how screen reading and input automation work in Python. Using macros like this in online games <b>is against most games' rules</b> and <b>can get your account banned</b>, sometimes for good. The author does not encourage using it in a game and takes no responsibility for your account. If you run it, it is your decision and your risk.</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="shot"><div class="frame">
+      <div class="chrome"><i></i><i></i><i></i><img src="img/icon.svg" alt=""><span>Harvest Makro</span></div>
+      <img src="img/panel.png" alt="Harvest Makro window" width="822" height="816" loading="eager">
+    </div></div>
+    <p class="livenote" data-i="shotNote">The real window, in demo mode. The app itself is in Polish.</p>
+  </div>
+</div>
+
+<div class="ticker"><div id="ticker"></div></div>
+
+<section id="features">
+  <h2><span data-i="featT">What it does</span></h2>
+  <div class="grid">
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 13c-.5-4.5-4-7-9-6.5 0 4.5 3.5 7.5 9 6.5z"/><path d="M12 12c.5-5 4.5-8 9.5-7.5 0 5-4 8.5-9.5 7.5z"/></svg></div><h3 data-i="f1t">Waits for the harvest</h3><p data-i="f1">Watches the “Harvest” prompt and acts only when the plant is ready.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></div><h3 data-i="f2t">Walks your route</h3><p data-i="f2">Table → table → safe → back. As many tables and safes as you like.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M10 14h4"/></svg></div><h3 data-i="f3t">Empties the bag</h3><p data-i="f3">Opens the safe and Ctrl+clicks the bags into it, then goes back to the first table.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3 data-i="f4t">Records your route</h3><p data-i="f4">Walk it once with F4 and it repeats the same steps, lap after lap.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><h3 data-i="f5t">Corrects itself</h3><p data-i="f5">Checks the compass and the prompts after every leg, so the route doesn't drift.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3 data-i="f6t">Nothing to install</h3><p data-i="f6">Plain Python, no extra packages. URUCHOM.bat installs Python for you if it's missing.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2><span data-i="tutT">How to start</span></h2>
+  <div class="tut">
+    <div class="tstep g1 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><span class="tnum">01</span><h3 data-i="s1t">Download and unpack</h3><p data-i="s1">Get Harvest_Makro.zip and unpack the whole folder – don't run it from inside the zip.</p></div>
+    <div class="tstep g2 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></div><span class="tnum">02</span><h3 data-i="s2t">Run URUCHOM.bat</h3><p data-i="s2">The first time it may offer to install Python. Press T and wait a minute – then the window opens.</p></div>
+    <div class="tstep g3 rv"><div class="tn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><span class="tnum">03</span><h3 data-i="s3t">Record your route</h3><p data-i="s3">At the first table press F4, press F4 at every next table and the safe, walk back and press F3. Test it with F5.</p></div>
+    <div class="tstep g4 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div><span class="tnum">04</span><h3 data-i="s4t">Press F8</h3><p data-i="s4">Stand at the first table so the “Harvest” prompt shows and press F8. Press F8 again to stop.</p></div>
+    <div class="tstep warn rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div><span class="tnum">!</span><h3 data-i="s5t">Remember the risk</h3><p data-i="s5">Games forbid macros like this and can ban the account. Educational use only.</p></div>
+  </div>
+</section>
+
+<section id="keys">
+  <h2><span data-i="keysT">Keys</span></h2>
+  <div class="keys">
+    <div class="key rv"><kbd>F8</kbd><span data-i="k8">start / stop</span></div>
+    <div class="key rv"><kbd>F4</kbd><span data-i="k4">record a route / save a point</span></div>
+    <div class="key rv"><kbd>F3</kbd><span data-i="k3">finish recording</span></div>
+    <div class="key rv"><kbd>F5</kbd><span data-i="k5">test the route</span></div>
+    <div class="key rv"><kbd>F7</kbd><span data-i="k7">mouse calibration</span></div>
+    <div class="key rv"><kbd>F6</kbd><span data-i="k6">diagnosis</span></div>
+    <div class="key rv"><kbd>F9</kbd><span data-i="k9">quit</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2><span data-i="faqT">Questions</span></h2>
+  <div class="faq">
+    <details name="faq"><summary data-i="q1">Is it allowed?</summary><p data-i="a1">In most online games, no. Automating gameplay breaks their rules and can get the account banned. This project is here to show how such tools work.</p></details>
+    <details name="faq"><summary data-i="q2">Does it inject into the game or read its memory?</summary><p data-i="a2">No. It takes a screenshot of part of the game window and looks at the pixels. Keys and mouse go the normal way through Windows.</p></details>
+    <details name="faq"><summary data-i="q3">It can't see the prompt or the compass.</summary><p data-i="a3">The game must be visible (windowed or borderless) and 16:9, e.g. 1920×1080 or 1600×900. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to makro_harvest_log.txt.</p></details>
+    <details name="faq"><summary data-i="q4">Windows warns about the .bat file.</summary><p data-i="a4">It is a plain text file – open it in Notepad to see exactly what it does: it looks for Python, offers to install it with winget and starts the macro.</p></details>
+  </div>
+</section>
+
+<section id="support" class="support">
+  <div class="supwrap rv">
+    <span class="supcup">☕</span>
+    <h2 data-i="supT">Support the author</h2>
+    <p data-i="supD">This is free and made by one person after hours. If you found it interesting, a coffee helps. Thank you! ♥</p>
+    <div class="supbtns">
+      <a href="https://buycoffee.to/yasai" target="_blank" rel="noopener" title="buycoffee.to"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="46"></a>
+      <a href="https://ko-fi.com/E1E411UW1V" target="_blank" rel="noopener" title="Ko-fi"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="46"></a>
+      <a href="https://buymeacoffee.com/qvhowcvxc3" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="46"></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i="foot1">For educational purposes only. Using this in an online game breaks its rules and can get your account banned. The author does not encourage using it and is not responsible for bans, lost progress or any other consequences.</p>
+  <p data-i="foot2">Not affiliated with any game or its developers. MIT licence.</p>
+</footer>
+</div>
+
+<script>
+const REPO = 'Yasaiek/Harvest-Makro';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (id) => document.getElementById(id);
+
+const LANGS = { en: 'English', pl: 'Polski' };
+const T = {
+  en: {
+    ticker: [['Reads', 'the screen, not the game'], ['Plain', 'Python, no packages'], ['Records', 'your own route'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['Educational', 'use only']],
+    dlN: (n) => n.toLocaleString('en') + ' downloads',
+  },
+  pl: {
+    supN: 'Wsparcie', gh: 'Kod na GitHubie',
+    eyebrow: 'Windows · za darmo · open source · edukacyjnie',
+    title: 'Stoły, które zbierają się same',
+    lead: 'Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze – nie dotyka samej gry.',
+    dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
+    wT: 'Tylko w celach edukacyjnych',
+    w: 'Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online <b>jest zabronione przez regulaminy większości gier</b> i <b>może skończyć się banem</b>, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za Twoje konto. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.',
+    shotNote: 'Prawdziwe okno, w trybie demo.',
+    featT: 'Co robi',
+    f1t: 'Czeka na zbiór', f1: 'Patrzy na ramkę „Harvest” i rusza dopiero, gdy roślina jest gotowa.',
+    f2t: 'Chodzi po Twojej trasie', f2: 'Stół → stół → sejf → z powrotem. Dowolna liczba stołów i sejfów.',
+    f3t: 'Opróżnia plecak', f3: 'Otwiera sejf, przekłada woreczki Ctrl+klikiem i wraca pod pierwszy stół.',
+    f4t: 'Nagrywa trasę', f4: 'Przejdź ją raz z F4, a makro będzie powtarzać te same kroki, okrążenie za okrążeniem.',
+    f5t: 'Samo się poprawia', f5: 'Po każdym odcinku sprawdza kompas i ramki, żeby trasa się nie rozjeżdżała.',
+    f6t: 'Nic do instalowania', f6: 'Zwykły Python, bez dodatkowych paczek. URUCHOM.bat sam zainstaluje Pythona, jeśli go nie ma.',
+    tutT: 'Jak zacząć',
+    s1t: 'Pobierz i rozpakuj', s1: 'Ściągnij Harvest_Makro.zip i rozpakuj cały folder – nie odpalaj ze środka zipa.',
+    s2t: 'Odpal URUCHOM.bat', s2: 'Za pierwszym razem może zaproponować instalację Pythona. Wciśnij T i poczekaj chwilę – potem otworzy się okienko.',
+    s3t: 'Nagraj trasę', s3: 'Przy pierwszym stole F4, przy każdym kolejnym stole i sejfie F4, wróć i wciśnij F3. Sprawdź klawiszem F5.',
+    s4t: 'Wciśnij F8', s4: 'Stań przy pierwszym stole tak, żeby było widać ramkę „Harvest”, i wciśnij F8. Drugi raz F8 – stop.',
+    s5t: 'Pamiętaj o ryzyku', s5: 'Gry zabraniają takich makr i mogą zbanować konto. Tylko w celach edukacyjnych.',
+    keysT: 'Klawisze',
+    k8: 'start / stop', k4: 'nagraj trasę / zapisz punkt', k3: 'zakończ nagrywanie', k5: 'test trasy', k7: 'kalibracja myszy', k6: 'diagnoza', k9: 'wyjście',
+    faqT: 'Pytania',
+    q1: 'Czy to dozwolone?', a1: 'W większości gier online nie. Automatyzowanie gry łamie regulamin i może skończyć się banem konta. Ten projekt pokazuje, jak takie narzędzia działają.',
+    q2: 'Czy wpina się w grę albo czyta jej pamięć?', a2: 'Nie. Robi zrzut fragmentu okna gry i patrzy na piksele. Klawisze i mysz idą zwykłą drogą przez Windowsa.',
+    q3: 'Nie widzi ramki albo kompasu.', a3: 'Gra musi być widoczna (w oknie albo pełny ekran bez ramki) i mieć proporcje 16:9, np. 1920×1080 albo 1600×900. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do makro_harvest_log.txt.',
+    q4: 'Windows ostrzega przed plikiem .bat.', a4: 'To zwykły plik tekstowy – otwórz go w Notatniku i zobacz, co robi: szuka Pythona, proponuje instalację przez winget i uruchamia makro.',
+    supT: 'Wesprzyj autora', supD: 'Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Cię zaciekawił, kawa bardzo pomaga. Dzięki! ♥',
+    foot1: 'Tylko w celach edukacyjnych. Używanie tego w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do używania i nie odpowiada za bany, utracone postępy ani inne skutki.',
+    foot2: 'Niepowiązane z żadną grą ani jej twórcami. Licencja MIT.',
+    ticker: [['Czyta', 'ekran, nie grę'], ['Zwykły', 'Python, bez paczek'], ['Nagrywa', 'Twoją trasę'], ['Dowolna', 'liczba stołów'], ['Kompas', 'pilnuje kierunku'], ['F8', 'start, F8 stop'], ['Tylko', 'w celach edukacyjnych']],
+    dlN: (n) => n.toLocaleString('pl') + ' pobrań',
+  },
+};
+// English texts are the ones in the HTML
+const EN = {};
+document.querySelectorAll('[data-i]').forEach((n) => { EN[n.dataset.i] = n.innerHTML; });
+let lang = 'en', downloads = null;
+
+function pick() {
+  const q = new URLSearchParams(location.search).get('lang'); if (q && LANGS[q]) return q;
+  try { const s = localStorage.getItem('lang'); if (s && LANGS[s]) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) { const b = l.toLowerCase().split('-')[0]; if (LANGS[b]) return b; }
+  return 'en';
+}
+const flag = (l) => `<img class="flag" src="flags/${l}.svg" alt="">`;
+function words(el) {
+  const text = el.textContent.trim();
+  el.classList.remove('done');
+  el.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" style="animation-delay:${i * 70}ms">${w.replace(/[&<>]/g, '')}</span>`).join(' ');
+  setTimeout(() => el.classList.add('done'), text.split(/\s+/).length * 70 + 900);
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  const d = T[l];
+  document.querySelectorAll('[data-i]').forEach((n) => {
+    const k = n.dataset.i, v = (l !== 'en' && d[k]) || EN[k];
+    if (n.hasAttribute('data-html')) n.innerHTML = v; else n.textContent = v.replace(/<[^>]+>/g, '');
+  });
+  words($('title'));
+  $('langBtn').innerHTML = `${flag(l)}<span class="lang-name">${LANGS[l]}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+  $('langMenu').innerHTML = Object.entries(LANGS).map(([k, v]) => `<button type="button" class="lang-item${k === l ? ' on' : ''}" data-l="${k}">${flag(k)}${v}</button>`).join('');
+  const tk = (d.ticker || T.en.ticker).map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('');
+  $('ticker').innerHTML = tk + tk;
+  showCount();
+}
+$('langBtn').onclick = (e) => { e.stopPropagation(); $('lang').classList.toggle('open'); };
+$('langMenu').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) { setLang(b.dataset.l); $('lang').classList.remove('open'); } };
+document.addEventListener('click', () => $('lang').classList.remove('open'));
+
+// download counter from GitHub releases (shown only when there is something to show)
+function showCount() { $('count').textContent = downloads ? T[lang].dlN(downloads) : ''; }
+fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then((r) => r.ok ? r.json() : []).then((rs) => {
+  downloads = rs.reduce((s, r) => s + (r.assets || []).reduce((a, x) => a + x.download_count, 0), 0); showCount();
+}).catch(() => {});
+
+// clicking download makes the warning pulse once, as a reminder
+$('dl').addEventListener('click', () => { const w = $('warn'); w.classList.remove('pulse'); void w.offsetWidth; w.classList.add('pulse'); });
+
+// sticky header, progress bar, reveal on scroll, card glow
+const topEl = $('top'), bar = $('bar');
+addEventListener('scroll', () => {
+  topEl.classList.toggle('stuck', scrollY > 10);
+  const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+}, { passive: true });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach((n, i) => { n.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(n); });
+document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+// rising seeds / sparks in the background
+if (!calm) {
+  const cv = $('sparks'), cx = cv.getContext('2d'); let W, H, P = [];
+  const size = () => { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  const make = (y) => ({ x: Math.random() * W, y: y ?? H + 10, r: Math.random() * 1.8 + .6, v: Math.random() * .35 + .15, s: Math.random() * 6.28, a: Math.random() * .5 + .2, g: Math.random() < .5 });
+  for (let i = 0; i < 46; i++) P.push(make(Math.random() * H));
+  (function tick(t) {
+    cx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.v; p.x += Math.sin(t / 1400 + p.s) * .25;
+      if (p.y < -10) Object.assign(p, make());
+      cx.globalAlpha = p.a * Math.min(1, p.y / H + .2);
+      cx.fillStyle = p.g ? '#8ff5a8' : '#c8f560';
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    requestAnimationFrame(tick);
+  })(0);
+}
+
+setLang(pick());
+</script>
+</body>
+</html>
