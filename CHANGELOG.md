@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.4
+
+- **New ready-made routes**: All 6 ready-made routes are recorded again, with an exactly measured mouse sensitivity. The macro now lines up the camera at the start and after every lap, so it reaches the next tables.
+
 ## 1.5.3
 
 - **Calibration first, then the route**: On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings.
