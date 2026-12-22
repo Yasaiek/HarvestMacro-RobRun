@@ -126,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.6"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.7"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2780,13 +2780,13 @@ MORE = {
         "Цены из игры: прочитано %d из %d, всего $%s.",
         "Ціни з гри: прочитано %d із %d, разом $%s.",
     ),
-    "Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu.": (
-        "Ich sehe den Preis im Spiel-Tooltip nicht - ich schätze die Beutel.",
-        "No veo el precio en la ventanita del juego: calculo las bolsas más o menos.",
-        "Je ne vois pas le prix dans l'infobulle du jeu : je compte les sachets à peu près.",
-        "Não vejo o preço na dica do jogo - conto os sacos por alto.",
-        "Не вижу цену в подсказке игры - считаю пакеты примерно.",
-        "Не бачу ціни в підказці гри - рахую пакети приблизно.",
+    "Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu.": (
+        "Ich sehe die Stückzahlen im Rucksack nicht - ich schätze die Beutel.",
+        "No veo las cantidades en la mochila: calculo las bolsas más o menos.",
+        "Je ne vois pas les quantités dans le sac : je compte les sachets à peu près.",
+        "Não vejo as quantidades na mochila - conto os sacos por alto.",
+        "Не вижу количества в рюкзаке - считаю пакеты примерно.",
+        "Не бачу кількості в рюкзаку - рахую пакети приблизно.",
     ),
 }
 
@@ -3559,8 +3559,8 @@ EN = {
         "snow, rain, leaves and everything else that falls in the window",
     "Ceny z gry: odczytane %d z %d, razem $%s.":
         "Prices from the game: read %d of %d, $%s in total.",
-    "Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu.":
-        "I can't see the price in the game's tooltip - counting the bags roughly.",
+    "Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu.":
+        "I can't see the amounts in the bag - counting the bags roughly.",
 }
 
 
@@ -3896,10 +3896,13 @@ def _patch_mean(buf, w, x0, y0, x1, y1):
 
 
 # =====================================================================================
-#  DYMEK W GRZE: roslina (kolor naglowka) i cena stosu, na ktory najechal kursor
+#  EKWIPUNEK: roslina (kolor slotu), ile sztuk (liczba w rogu slotu) i wartosc plecaka
 # =====================================================================================
 TAG_PRICE = (4000, 6000, 8000)           # cena jednego woreczka: zielony, fioletowy, zloty
-TAG_DATA = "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"
+BAR_Y = (212, 272)                       # szary pasek z komunikatem gry zaslania pierwszy rzad slotow
+TOTAL_X, TOTAL_Y = 1537, 158             # ostatnia cyfra wartosci plecaka (pole 8x13)
+TAG_DATA = "eNqdk/tTE1cUx/8YJXeXvBMSyNlNQtisBadpbUUqVRyovLQKIiIYUAGF8KxFM1F5WR6RFBFCJIBAiIlLYEetjLTTDhWLgNj7X/TuOtT+4E89Mzuf3XvueXzPvWuAPWsdHO7iAbzCVFjsB5gPHcufWcyHQC/AaPSUtCNnOpQl8aZ4U8KV+NhnBEXhmSKCLx8kGqXVfrG7vLz8BCyKQiwW64R22aogda9O/YhsrfVjxGbEa9Kaazx8RGKN0CPv6RdqJHw7O26T6PlQEAKxcxLOxkflT5/YIeHz8MJJicXt7RKM8NE6/YPS2l1xKrzSDcfnQ9n50/NQ2u4BeBghjkNVbdEhwsa4OJYjKWzsin7ITWqBe4Ro9wtwYn6mrj46RdItLifmrhPnaU/Td2D6t0z2sKSoHr6LPA4Gg/VwPu7NcDoBLsc7Co/J/QfmHnsBbkze6Qgv1ckxbaJPppsMu3fkLFwjDXaJPedGV+oh6/6SEO+VvJfbyCD0/1F04GqfNJgbITFA2LTgl1lz+kw0IPv/L/Ok4e0nL1+E5LMu7on1FwLkhoSx5eAhaCHddost0LnSCZ6AD9yJ0Bk57nZssTdPeqkeSgRzoYQEd5NjGZ07DddXfHBHvH1uRGyF3LFlYem+nfTfEHYDpJAAhvmgqG1EUgRfh0TpJOCGKA4Sz7GwNzFItnhnLy4RFsz6qpcGSbn5IolMJDzkF+d6mPGJiZAYG2BYlq1ODDEkKUMogSlpb2aYNJArkUTue35vDsFi5KEYYJge0eMYTVRC//IlGBBroEkYuDwdPAik4+XoWfI3CP1NM5NHIBAtBe9yM/Mwks90iZ3MPfHW+YmlOqZgMiEIfSRvToOniuTXfVR0fWioVfqf4uFHQgeQyNKCuWD6yQi5WCPRU2UxP8CAUFERl3l+j9/HRgCGY2W5s0Hyw80fh2HB0yiQtYqp5cRsFTCQ5/GQE9FRiNLpaERRapvTadcgxPAsw1uRmstQqRycWs/bEbLxBgNvQ8jKG/eo36PTThG/XpXBqaWHxFtZnkGUiuU4q4qiKaTRIIo2IkTrtBRCCkO602nTImU6DyxvUxg5q0IO1qoVGs6hRMjA2J1mBULmDJ4jYUhBG5wOZbJehxR2Xm9yWhVKh1OrdvCslcQjg53LYNVkH6VRkyiLpEhLvpCGKGKVFOmSsfEWpHM6VFIBI1GH7E6dgSijHVLnvMnE8zqUyvMcz2koZEw1culS57SFxFE0Y+ftRAltdzAaAkqrIou02WBQJpU1JukNyeXRjVdHdaq8F1gMuXRJ43jalaw2Jr146xsfOKiu2MCvMV5AV7ZxX8fG7tWr79YVaAH3X9paNdAzeND1aquWEfEP+0bxagS/yKa4R+tvVtwqrY4qvqBWmwyHMg/UXXHR+oMNz3Z2fmlIPrqKwxH8PKULC/tL1v+60BwYpHJ+2yxTK1VKL07sS0nRFK6++5HS69l5PEHmTz3ATxmdTnF759fKZDq5ch3PTk1N/dTxZmuTmD+zWjanCQqaJdOnDf+9u7v7e2lqEE+Hw+FC0yxuSTGbwfh0q3ey18Syz/BbjMMpZv9cw63NTbeDNbOmp/ju4ZZrZvMT3F29/keJ6zluMT3BwiJ+/pW96Mmfb4SL1qx0c3llqi0rhePS9c3NLjvHWXzvXteynN0qYjIFLrXn/fZWLdi+ebm0tlWblubf8a1t1VlOronHCdmfcV/j2lar6yXe3sZ4o3wiFAqtvw8Vg8VymPhTMzP57LX1uoysrMy0GjfL6yliiCbnRa5DWnoauRXA8bxEG2uRqUYyyYZPkaZpidQn6ZRJKbVa6h9l09R/"
+_TAG = []
 
 
 def _unit(p):
@@ -3911,116 +3914,90 @@ def _unit(p):
 
 
 def _tag_glyphs():
-    raw = zlib.decompress(base64.b64decode(TAG_DATA))
-    cut = [raw[i * 126:i * 126 + 126] for i in range(33)]
-    digits = {str(d): [_unit(p) for p in cut[d * 3:d * 3 + 3]] for d in range(10)}
-    for d, p in zip("036", cut[30:]):
-        digits[d].append(_unit(p))
-    return digits, _unit(raw[33 * 126:33 * 126 + 162]), _unit(raw[33 * 126 + 162:])
+    if not _TAG:
+        raw = zlib.decompress(base64.b64decode(TAG_DATA))
+        _TAG.extend((chr(raw[i]), _unit(raw[i + 1:i + 105])) for i in range(0, len(raw), 105))
+    return _TAG
 
 
-_TAG = []
-
-
-def tag_kind(r, g, b):
-    """Kolor naglowka dymka albo tla slotu: 0 zielony, 1 fioletowy, 2 zloty, None = szary lub inny."""
-    hi, lo = max(r, g, b), min(r, g, b)
-    if hi - lo < 18:
-        return None
-    if g == hi and g - r > 0.3 * (hi - lo):
+def tag_kind(r, g, b, least=18):
+    """Kolor slotu: 0 zielony, 1 fioletowy, 2 zloty, None = pusty lub cos innego."""
+    if g - max(r, b) >= least * 0.3 and g - min(r, b) >= least * 0.4:
         return 0
-    if g == lo and b - g > 0.35 * (hi - lo):
+    if min(r, b) - g >= least * 0.5:
         return 1
-    if b == lo and g - b > 0.35 * (hi - lo):
+    if min(r, g) - b >= least and r - g < 0.5 * (r - b):
         return 2
     return None
 
 
-def read_tag(buf, w, h, kind=None):
-    """Znajdz dymek na wycinku ekranu (BGRA, skala 1080p) i przeczytaj cene.
-    Zwraca (roslina, ile woreczkow, cena, pewnosc) albo None. Szukamy koncowki '.000': trzy zera to szesc pionowych kresek."""
-    if not _TAG:
-        _TAG.extend(_tag_glyphs())
-    digits, dollar, zeros = _TAG
-    green = bytes(buf[1::4])
-    mask = green.translate(bytes(1 if i >= 150 else 0 for i in range(256)))
-    rows = [int.from_bytes(mask[y * w:y * w + w], "big") for y in range(h)]
+def read_glyph(green, w, h, x, y, only=None):
+    """Najlepiej pasujacy znak w polu 8x13 (z luzem 1 px): (zgodnosc, przewaga nad drugim znakiem, znak, x)."""
+    best = {}
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            xx, yy = x + dx, y + dy
+            if xx < 0 or yy < 0 or xx + 8 > w or yy + 13 > h:
+                continue
+            p = b"".join(green[(yy + j) * w + xx:(yy + j) * w + xx + 8] for j in range(13))
+            m = sum(p) / 104.0
+            var = sum(v * v for v in p) - m * m * 104
+            if var < 2500:                           # prawie jednolite tlo
+                continue
+            n = math.sqrt(var)
+            for c, t in _tag_glyphs():
+                if only is None or c in only:
+                    s = sum(map(operator.mul, p, t)) / n
+                    if s > best.get(c, (0, 0))[0]:
+                        best[c] = (s, xx)
+    if not best:
+        return 0.0, 0.0, "", x
+    top = sorted(((s, c, xx) for c, (s, xx) in best.items()), reverse=True)
+    return top[0][0], top[0][0] - (top[1][0] if len(top) > 1 else 0.0), top[0][1], top[0][2]
 
-    def fit(x, y, cw, tpl):
-        if x < 0 or y < 0 or x + cw > w or y + 18 > h:
-            return -1.0
-        p = b"".join(green[(y + j) * w + x:(y + j) * w + x + cw] for j in range(18))
-        m = sum(p) / float(len(p))
-        var = sum(v * v for v in p) - m * m * len(p)
-        return sum(map(operator.mul, p, tpl)) / math.sqrt(var) if var > 3000 else -1.0
 
-    best = (0.0, 0, 0)
-    seen = set()
-    for y in range(6, h - 12):                       # kreski zer: 8 jasnych wierszy pod rzad
-        v = rows[y]
-        for j in range(1, 8):
-            v &= rows[y + j]
-            if not v:
-                break
-        if not v:
-            continue
-        line = v.to_bytes(w, "big")
-        x = line.find(1)
-        while x >= 0:
-            if line.count(1, x, x + 18) >= 5 and line.count(1, x, x + 18) <= 12:
-                for yy in (y - 7, y - 6, y - 5, y - 4):
-                    for xx in (x - 2, x - 1, x):
-                        if (xx, yy) not in seen:
-                            seen.add((xx, yy))
-                            best = max(best, (fit(xx, yy, 19, zeros), xx, yy))
-            x = line.find(1, x + 1)
-    if best[0] < 0.8:
+def read_count(green, w, h, x, y):
+    """Liczba sztuk w rogu slotu o srodku (x, y): 1-10, 0 = nic tam nie jest napisane, None = nieczytelne."""
+    s, lead, c, xx = read_glyph(green, w, h, x + 25, y + 17, "0123456789")
+    if not c:
+        return 0
+    if s < 0.84 or lead < 0.02:
         return None
-    _s, ax, ay = best
-    head = None                                      # naglowek jest nad cena; najmocniejszy kolor na tej wysokosci
-    x0, x1, stop = max(0, ax - 40), min(w, ax + 16), max(0, ay - 190)
-    yy = ay - 30
-    while yy > stop:                                 # od ceny w gore, az tlo dymka zrobi sie kolorowe
-        c = _patch_mean(buf, w, x0, yy, x1, yy + 2)
-        if tag_kind(*c) is not None:
-            stop = max(stop, yy - 22) if head is None else stop
-            head = max(head or (0, 0), (max(c) - min(c), tag_kind(*c)))
-        yy -= 3
-    if head:
-        kind = head[1]
-    if kind is None:
-        return None
+    if c != "0":
+        return int(c)
+    s, lead, c, _x = read_glyph(green, w, h, xx - 8, y + 17, "0123456789")
+    return 10 if c == "1" and s >= 0.8 else None
 
-    def digit(d, x, spread):
-        return max((fit(xx, ay + dy, 7, t), xx) for t in digits[d] for xx in range(x - spread, x + spread + 1) for dy in (-1, 0, 1))
 
-    memo, score = {}, []
-    for n in range(1, STACK_MAX + 1):
-        text = str(TAG_PRICE[kind] * n // 1000)
-        x, got = ax - 11, []
-        for i, d in enumerate(reversed(text)):
-            key = (d, x)
-            if key not in memo:
-                memo[key] = digit(d, x, 1 if i == 0 else 2)
-            got.append(memo[key][0])
-            x = memo[key][1] - (7 if d != "1" else 5)
-        got.append(max(fit(x - 2 + dx, ay + dy, 9, dollar) for dx in (-2, -1, 0, 1, 2) for dy in (-1, 0, 1)))
-        score.append((sum(got) / len(got), n, text))
-    score.sort(reverse=True)
-    top, n, text = score[0]
-    if top < 0.72:
-        return None
-    for s, _n, other in score[1:4]:                  # drugi wynik musi byc wyraznie gorszy, na miare roznicy miedzy cyframi
-        far = 0.08
-        if len(other) == len(text):
-            far = sum(1 - max(sum(map(operator.mul, p, q)) for p in digits[a] for q in digits[b])
-                      for a, b in zip(text, other) if a != b) / (len(text) + 1)
-        if top - s < 0.35 * far:
+def read_total(green, w, h, x, y):
+    """Kwota wyrownana do prawej, np. $115.372. None = nieczytelna."""
+    out = ""
+    for i in range(9):
+        s, lead, c, xx = read_glyph(green, w, h, x, y)
+        if s < 0.8 or lead < 0.015:
             return None
-    return kind, n, TAG_PRICE[kind] * n, round(top, 2)
+        if c == "$":
+            return int(out) if out else None
+        out = c + out
+        x = xx - (12 if i % 3 == 2 else 8)
+        if i % 3 == 2:                               # po trzech cyfrach moze byc kropka albo od razu znak $
+            t = read_glyph(green, w, h, xx - 8, y)
+            if t[2] == "$" and t[0] >= 0.8 and t[0] > read_glyph(green, w, h, x, y)[0]:
+                return int(out)
+    return None
 
 
-STACK_MAX = 10
+def solve_stacks(kinds, money):
+    """Ile sztuk jest w stosach, ktorych liczby nie widac, skoro razem sa warte `money`. None = nie da sie tak zlozyc."""
+    if not kinds:
+        return [] if money == 0 else None
+    for n in range(10, 0, -1):
+        rest = money - n * TAG_PRICE[kinds[0]]
+        if rest >= 0:
+            got = solve_stacks(kinds[1:], rest)
+            if got is not None:
+                return [n] + got
+    return None
 
 
 class Reader:
@@ -4070,26 +4047,48 @@ class Reader:
         w = BAG_PITCH * BAG_COLS + 10
         h = BAG_PITCH * BAG_ROWS + 10
         buf = self.s.grab(x0, y0, w, h)
+        bar = self.bar()
         found = []
         for r in range(BAG_ROWS):
             for c in range(BAG_COLS):
                 cx = 40 + BAG_PITCH * c
                 cy = 40 + BAG_PITCH * r
+                if r == 0 and bar:                            # pod szarym paskiem widac tylko gore slotu
+                    if tag_kind(*_patch_mean(buf, w, cx - 34, cy - 24, cx - 22, cy - 18), least=16) is not None:
+                        found.append((r, c))
+                    continue
                 m = _patch_mean(buf, w, cx - 32, cy + 22, cx - 22, cy + 31)   # lewy dolny rog slotu
                 if max(m) - min(m) >= 18 and max(m) >= 55:
                     found.append((r, c))
         return found
 
 
-    def tag(self, x, y, slot, full=False):
-        """Dymek gry przy kursorze (x, y w skali 1080p): (roslina, ile, cena, pewnosc) albo None."""
-        r, c = slot
-        cx, cy = BAG_SLOT0[0] + BAG_PITCH * c, BAG_SLOT0[1] + BAG_PITCH * r
-        kind = tag_kind(*_patch_mean(self.s.grab(cx - 32, cy + 22, 10, 9), 10, 0, 0, 10, 9))      # kolor tla slotu
-        self.tag_box = (0, 0, 1920, 1080) if full else (
-            int(max(0, min(1920 - 680, x - 340))), int(max(0, min(1080 - 500, y - 250))), 680, 500)
-        self.tag_buf = self.s.grab(*self.tag_box)
-        return read_tag(self.tag_buf, self.tag_box[2], self.tag_box[3], kind)
+    def bar(self):
+        """Czy przez pierwszy rzad slotow idzie teraz szary pasek z komunikatem (np. ktos zbiera podatek)?"""
+        buf = self.s.grab(1101, 200, 10, 26)                  # margines panelu: nad paskiem i pod nim
+        return sum(_patch_mean(buf, 10, 0, 0, 10, 8)) - sum(_patch_mean(buf, 10, 0, 16, 10, 26)) > 24
+
+    def stacks(self, slots):
+        """slot -> (roslina albo None, ile sztuk: 1-10, 0 = brak liczby, None = nieczytelna)."""
+        x0, y0 = BAG_SLOT0[0] - 40, BAG_SLOT0[1] - 40
+        w, h = BAG_PITCH * BAG_COLS + 10, BAG_PITCH * BAG_ROWS + 10
+        buf = self.s.grab(x0, y0, w, h)
+        green = bytes(buf[1::4])
+        bar = self.bar()
+        out = {}
+        for r, c in slots:
+            cx, cy = 40 + BAG_PITCH * c, 40 + BAG_PITCH * r
+            if r == 0 and bar:
+                kind = tag_kind(*_patch_mean(buf, w, cx - 34, cy - 24, cx - 22, cy - 18), least=16)
+            else:
+                kind = tag_kind(*_patch_mean(buf, w, cx - 32, cy + 22, cx - 22, cy + 31))
+            out[(r, c)] = (kind, read_count(green, w, h, cx, cy))
+        return out
+
+    def bag_total(self):
+        """Wartosc calego plecaka, ktora pokazuje gra (albo None)."""
+        x0, y0, w, h = TOTAL_X - 100, TOTAL_Y - 4, 114, 22
+        return read_total(bytes(self.s.grab(x0, y0, w, h)[1::4]), w, h, TOTAL_X - x0, TOTAL_Y - y0)
 
 
 # =====================================================================================
@@ -5062,8 +5061,6 @@ class Macro:
         self.act = ""                # co robi: harvest / deposit / "" (dla mapki)
         self.on_harvest = None
         self.on_deposit = None
-        self.tag_miss = 0                # ile razy z rzedu nie dalo sie przeczytac ceny z dymka
-        self.tag_full = False
         self.play = None             # ta sama trasa przeliczona na te czulosc myszy (w trakcie pracy)
         self.at = None               # do mapki: (nr punktu, czy idzie, kiedy ruszyl, ile s trwa odcinek)
         self.recording = False
@@ -5531,33 +5528,53 @@ class Macro:
             self.sleep(0.05)
         return False
 
-    def look_tag(self, x, y, slot):
-        """Kursor stoi na woreczku: przeczytaj z dymka gry, co to za roslina i ile kosztuje stos."""
-        end = self.now() + (0.5 if self.tag_miss < 3 else 0.1)    # gdy dymkow nie widac, nie trac czasu na czekanie
-        last = None
-        while True:
-            try:
-                full = self.tag_full or self.tag_miss == 1     # nie ma go obok kursora? poszukaj na calym ekranie
-                got = self.rd.tag(x, y, slot, full)
-            except Exception:                                  # liczenie nie moze zatrzymac odkladania
-                got = None
-            if got and last and got[:3] == last[:3]:
-                self.tag_miss, self.tag_full = 0, full
-                return got
-            last = got
-            if self.now() >= end:
-                break
-            self.sleep(0.04)
-        self.tag_miss += 1
-        if self.tag_miss == 2:
-            self.save_tag()
-        return None
-
-    def save_tag(self):
-        """Nieodczytany dymek zapisz obok programu - na jego podstawie mozna poprawic czytanie."""
+    def look_bag(self, slots, tags):
+        """Zapisz, co lezy w slotach: roslina i ile sztuk. Tylko czyta ekran; blad nie moze zatrzymac odkladania."""
         try:
-            w, h = self.rd.tag_box[2:]
-            buf = self.rd.tag_buf
+            for k, (kind, n) in self.rd.stacks(slots).items():
+                old = tags.get(k, (None, None))
+                tags[k] = (old[0] if kind is None else kind, n or old[1] or (0 if n == 0 else None))
+        except Exception:
+            pass
+
+    def look_total(self):
+        try:
+            return self.rd.bag_total()
+        except Exception:
+            return None
+
+    @staticmethod
+    def count_bags(tags, gone, before, after):
+        """Co trafilo do sejfu: [(roslina, ile, cena)]. Czego nie widac na slotach, wynika z tego, o ile
+        spadla wartosc plecaka. None = nie da sie policzyc dokladnie."""
+        known = [tags[k] for k in gone if tags.get(k, (None, None))[0] is not None and tags[k][1]]
+        blind = [tags.get(k, (None, None)) for k in gone if not (tags.get(k, (None, None))[0] is not None and tags[k][1])]
+        if blind:
+            diff = before - after if before is not None and after is not None else None
+            kinds = [t[0] for t in blind]
+            got = None
+            if diff is not None and None not in kinds:
+                got = solve_stacks(kinds, diff - sum(n * TAG_PRICE[i] for i, n in known))
+            if got is None and all(t[0] is not None and t[1] == 0 for t in blind):
+                got = [1] * len(blind)                         # jedna sztuka: gra nie pisze liczby
+            if got is None:
+                return None
+            known += list(zip(kinds, got))
+        return [(i, n, n * TAG_PRICE[i]) for i, n in known]
+
+    def save_bag(self):
+        """Plecak, ktorego nie udalo sie policzyc, zapisz obok programu - na tej podstawie mozna poprawic czytanie."""
+        try:
+            w, h = 490, 340
+            self.bag_shot = (w, h, self.s.grab(1090, 130, w, h))
+        except Exception:
+            self.bag_shot = None
+
+    def write_shot(self):
+        if not self.bag_shot:
+            return
+        try:
+            w, h, buf = self.bag_shot
             raw = bytearray(w * h * 3)
             raw[0::3], raw[1::3], raw[2::3] = buf[2::4], buf[1::4], buf[0::4]
             rows = b"".join(b"\0" + bytes(raw[y * w * 3:(y + 1) * w * 3]) for y in range(h))
@@ -5565,7 +5582,7 @@ class Macro:
             for name, data in ((b"IHDR", w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x02\0\0\0"),
                                (b"IDAT", zlib.compress(rows, 6)), (b"IEND", b"")):
                 out += len(data).to_bytes(4, "big") + name + data + zlib.crc32(name + data).to_bytes(4, "big")
-            with open(os.path.join(HERE, "makro_harvest_dymek.png"), "wb") as f:
+            with open(os.path.join(HERE, "makro_harvest_plecak.png"), "wb") as f:
                 f.write(out)
         except Exception:
             pass
@@ -5591,12 +5608,15 @@ class Macro:
         self.cur = self.s.to_screen(960, 540)         # po otwarciu kursor jest na srodku okna gry
         self.pause(0.25, 0.5)
         moved = had = 0
-        tags = {}                                     # slot -> (roslina, ile, cena, pewnosc) z dymka gry
+        tags = {}                                     # slot -> (roslina, ile sztuk) z ekranu gry
+        before = self.look_total()
+        self.save_bag()
         for attempt in range(2):
             slots = sorted(self.rd.bag_slots(), reverse=True)        # od prawej, od dolu - jak na nagraniu
             had = max(had, len(slots))
             if not slots:
                 break
+            self.look_bag(slots, tags)
             self.inp.key_down(KEY_QUICK)
             try:
                 self.pause(0.08, 0.2)
@@ -5605,9 +5625,8 @@ class Macro:
                     y = BAG_SLOT0[1] + BAG_PITCH * r + random.uniform(-13, 13)
                     self.cursor_to(*self.s.to_screen(x, y))
                     self.pause(0.05, 0.14)
-                    tag = self.look_tag(x, y, (r, c))
-                    if tag:
-                        tags[(r, c)] = tag
+                    if not tags.get((r, c), (None, None))[1]:      # przedtem cos zaslanialo liczbe: moze juz ja widac
+                        self.look_bag([(r, c)], tags)
                     self.click()
                     moved += 1
                     self.deposited += 1
@@ -5620,14 +5639,15 @@ class Macro:
         left = self.rd.bag_slots()
         log(_("Sejf: przełożone %d, zostało w plecaku %d.") % (moved, len(left)))
         self.deposited += max(0, had - len(left)) - moved      # tylko to, co naprawde zniknelo z plecaka
-        gone = max(0, had - len(left))
-        read = [t[:3] for k, t in tags.items() if k not in left][:gone]
+        gone = [k for k in tags if k not in left]
+        read = self.count_bags(tags, gone, before, self.look_total()) if gone else []
         if read:
-            log(_("Ceny z gry: odczytane %d z %d, razem $%s.") % (len(read), gone, "{:,}".format(sum(t[2] for t in read)).replace(",", ".")))
+            log(_("Ceny z gry: odczytane %d z %d, razem $%s.") % (len(read), len(gone), "{:,}".format(sum(t[2] for t in read)).replace(",", ".")))
         elif gone:
-            log(_("Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu."))
+            log(_("Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu."))
+            self.write_shot()
         if self.on_deposit:
-            self.on_deposit(gone, read)                        # do podsumowania w oknie (makro z tego nie korzysta)
+            self.on_deposit(max(0, had - len(left)), read or ())      # do podsumowania w oknie (makro z tego nie korzysta)
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
             self.tap(KEY_CLOSE)
@@ -6189,7 +6209,8 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
-        ("1.5.6", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z dymka gry, co to za roślina i ile kosztuje cały stos. Gdy czegoś nie odczyta, liczy w przybliżeniu jak dotąd."), ("fix", "Ostra ikonka", "Ikonka programu na pasku zadań nie jest już rozmazana."))),
+        ("1.5.7", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z plecaka rośliny i liczbę sztuk, a w razie potrzeby porównuje jego wartość przed i po. Szary pasek z komunikatem gry już w tym nie przeszkadza."),)),
+        ("1.5.6", (("fix", "Ostra ikonka", "Ikonka programu na pasku zadań nie jest już rozmazana."),)),
         ("1.5.5", (("new", "Małe okno pamięta swoje miejsce", "Przesuń małe okno, gdzie chcesz. Następnym razem otworzy się w tym samym miejscu, także na drugim monitorze."),)),
         ("1.5.4", (("fix", "Nowe gotowe trasy", "Wszystkie 6 gotowych tras jest nagranych od nowa, z dokładnie zmierzoną czułością myszy. Makro wyrównuje teraz kamerę na starcie i po każdym okrążeniu, więc trafia do kolejnych stołów."),)),
         ("1.5.3", (("fix", "Najpierw kalibracja, potem trasa", "Przy pierwszym F8 albo F5 po włączeniu programu makro robi kamerą pełny obrót, mierzy czułość myszy i przelicza na nią trasę. Dzięki temu nie skręca w złą stronę po zmianie ustawień w grze."), ("new", "Śnieg już się nie zbiera", "Śnieg i liście nie osiadają na kafelkach. W Ustawieniach i w zakładce Wygląd jest wyłącznik, który całkiem usuwa padający śnieg, deszcz i resztę pogody."))),
@@ -6236,7 +6257,8 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
-        ("1.5.6", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plant and the price of the whole stack from the game's tooltip. If it can't read one, it counts roughly as before."), ("fix", "A sharp icon", "The program's icon on the taskbar is no longer blurry."))),
+        ("1.5.7", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way."),)),
+        ("1.5.6", (("fix", "A sharp icon", "The program's icon on the taskbar is no longer blurry."),)),
         ("1.5.5", (("new", "The small window remembers its place", "Move the small window wherever you like. Next time it opens in the same place, on a second monitor too."),)),
         ("1.5.4", (("fix", "New ready-made routes", "All 6 ready-made routes are recorded again, with an exactly measured mouse sensitivity. The macro now lines up the camera at the start and after every lap, so it reaches the next tables."),)),
         ("1.5.3", (("fix", "Calibration first, then the route", "On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings."), ("new", "Snow no longer piles up", "Snow and leaves no longer settle on the tiles. Settings and the Look tab have a switch that turns off falling snow, rain and all other weather."))),
@@ -6285,7 +6307,8 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
-    ("1.5.6", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro im Tooltip des Spiels, welche Pflanze es ist und was der ganze Stapel kostet. Klappt das nicht, schätzt es wie bisher."), ("fix", "Scharfes Symbol", "Das Programmsymbol in der Taskleiste ist nicht mehr verschwommen."))),
+    ("1.5.7", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro Pflanzen und Stückzahlen aus dem Rucksack und vergleicht bei Bedarf dessen Wert vorher und nachher. Der graue Balken mit Spielmeldungen stört dabei nicht mehr."),)),
+    ("1.5.6", (("fix", "Scharfes Symbol", "Das Programmsymbol in der Taskleiste ist nicht mehr verschwommen."),)),
     ("1.5.5", (("new", "Das kleine Fenster merkt sich seinen Platz", "Schieb das kleine Fenster, wohin du willst. Beim nächsten Mal öffnet es sich an derselben Stelle, auch auf dem zweiten Monitor."),)),
     ("1.5.4", (("fix", "Neue fertige Routen", "Alle 6 fertigen Routen sind neu aufgenommen, mit genau gemessener Mausempfindlichkeit. Das Makro richtet die Kamera jetzt am Start und nach jeder Runde aus und trifft so die nächsten Tische."),)),
     ("1.5.3", (("fix", "Erst kalibrieren, dann die Route", "Beim ersten F8 oder F5 nach dem Programmstart dreht das Makro die Kamera einmal ganz herum, misst die Mausempfindlichkeit und passt die Route daran an. So dreht es sich nach geänderten Spieleinstellungen nicht mehr falsch."), ("new", "Schnee bleibt nicht mehr liegen", "Schnee und Blätter sammeln sich nicht mehr auf den Kacheln. In den Optionen und im Tab für das Aussehen gibt es einen Schalter, der Schnee, Regen und das übrige Wetter ganz ausschaltet."))),
@@ -6338,7 +6361,8 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
-    ("1.5.6", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la ventanita del juego qué planta es y cuánto vale todo el montón. Si no lo consigue, calcula más o menos como antes."), ("fix", "Icono nítido", "El icono del programa en la barra de tareas ya no se ve borroso."))),
+    ("1.5.7", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la mochila las plantas y las cantidades y, si hace falta, compara su valor antes y después. La barra gris de avisos del juego ya no molesta."),)),
+    ("1.5.6", (("fix", "Icono nítido", "El icono del programa en la barra de tareas ya no se ve borroso."),)),
     ("1.5.5", (("new", "La ventana pequeña recuerda su sitio", "Mueve la ventana pequeña donde quieras. La próxima vez se abrirá en el mismo sitio, también en un segundo monitor."),)),
     ("1.5.4", (("fix", "Nuevas rutas listas", "Las 6 rutas listas están grabadas de nuevo, con la sensibilidad del ratón medida con exactitud. La macro alinea ahora la cámara al empezar y tras cada vuelta, así que llega bien a las siguientes mesas."),)),
     ("1.5.3", (("fix", "Primero calibrar, luego la ruta", "Con el primer F8 o F5 tras abrir el programa, la macro da un giro completo de cámara, mide la sensibilidad del ratón y adapta la ruta. Así ya no gira mal cuando cambias los ajustes del juego."), ("new", "La nieve ya no se acumula", "La nieve y las hojas ya no se quedan sobre las tarjetas. En Ajustes y en la pestaña de aspecto hay un interruptor que apaga del todo la nieve, la lluvia y el resto del clima."))),
@@ -6391,7 +6415,8 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
-    ("1.5.6", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans l'infobulle du jeu la plante et le prix de toute la pile. Si elle n'y arrive pas, elle compte à peu près comme avant."), ("fix", "Icône nette", "L'icône du programme dans la barre des tâches n'est plus floue."))),
+    ("1.5.7", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans le sac les plantes et les quantités et, si besoin, compare sa valeur avant et après. La barre grise des annonces du jeu ne gêne plus."),)),
+    ("1.5.6", (("fix", "Icône nette", "L'icône du programme dans la barre des tâches n'est plus floue."),)),
     ("1.5.5", (("new", "La petite fenêtre retient sa place", "Mets la petite fenêtre où tu veux. La prochaine fois, elle s'ouvrira au même endroit, même sur un deuxième écran."),)),
     ("1.5.4", (("fix", "Nouveaux trajets prêts", "Les 6 trajets prêts sont réenregistrés, avec une sensibilité de souris mesurée précisément. La macro aligne maintenant la caméra au départ et après chaque tour, et arrive donc bien aux tables suivantes."),)),
     ("1.5.3", (("fix", "D'abord le calibrage, puis le trajet", "Au premier F8 ou F5 après l'ouverture du programme, la macro fait un tour complet de caméra, mesure la sensibilité de la souris et adapte le trajet. Elle ne tourne plus du mauvais côté quand tu changes les réglages du jeu."), ("new", "La neige ne s'accumule plus", "La neige et les feuilles ne se posent plus sur les cartes. Dans les Options et dans l'onglet d'apparence, un interrupteur coupe entièrement la neige, la pluie et le reste de la météo."))),
@@ -6444,7 +6469,8 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
-    ("1.5.6", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na dica do jogo qual é a planta e quanto custa a pilha toda. Se não conseguir, calcula por alto como antes."), ("fix", "Ícone nítido", "O ícone do programa na barra de tarefas não fica mais borrado."))),
+    ("1.5.7", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na mochila as plantas e as quantidades e, se preciso, compara o valor dela antes e depois. A barra cinza de avisos do jogo não atrapalha mais."),)),
+    ("1.5.6", (("fix", "Ícone nítido", "O ícone do programa na barra de tarefas não fica mais borrado."),)),
     ("1.5.5", (("new", "A janela pequena lembra o lugar", "Coloque a janela pequena onde quiser. Da próxima vez ela abre no mesmo lugar, também no segundo monitor."),)),
     ("1.5.4", (("fix", "Novas rotas prontas", "As 6 rotas prontas foram gravadas de novo, com a sensibilidade do mouse medida com precisão. A macro agora alinha a câmera no início e depois de cada volta, então chega certo às próximas mesas."),)),
     ("1.5.3", (("fix", "Primeiro a calibração, depois a rota", "No primeiro F8 ou F5 depois de abrir o programa, a macro dá um giro completo com a câmera, mede a sensibilidade do mouse e adapta a rota. Assim ela não vira mais para o lado errado quando você muda os ajustes do jogo."), ("new", "A neve não acumula mais", "A neve e as folhas não ficam mais sobre os blocos. Nos Ajustes e na aba de aparência há uma chave que desliga de vez a neve, a chuva e o resto do clima."))),
@@ -6497,7 +6523,8 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
-    ("1.5.6", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в подсказке игры, что это за растение и сколько стоит вся стопка. Если не получилось, считает примерно, как раньше."), ("fix", "Чёткий значок", "Значок программы на панели задач больше не размытый."))),
+    ("1.5.7", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в рюкзаке растения и количество, а при необходимости сравнивает его стоимость до и после. Серая полоса с сообщениями игры больше не мешает."),)),
+    ("1.5.6", (("fix", "Чёткий значок", "Значок программы на панели задач больше не размытый."),)),
     ("1.5.5", (("new", "Маленькое окно помнит своё место", "Поставь маленькое окно куда хочешь. В следующий раз оно откроется там же, в том числе на втором мониторе."),)),
     ("1.5.4", (("fix", "Новые готовые маршруты", "Все 6 готовых маршрутов записаны заново, с точно измеренной чувствительностью мыши. Макрос теперь выравнивает камеру на старте и после каждого круга, поэтому попадает к следующим столам."),)),
     ("1.5.3", (("fix", "Сначала калибровка, потом маршрут", "При первом F8 или F5 после запуска программы макрос делает полный оборот камерой, измеряет чувствительность мыши и подстраивает под неё маршрут. Теперь он не поворачивает не туда после смены настроек в игре."), ("new", "Снег больше не скапливается", "Снег и листья больше не оседают на плитках. В настройках и на вкладке оформления есть переключатель, который полностью убирает снег, дождь и остальную погоду."))),
@@ -6550,7 +6577,8 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
-    ("1.5.6", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в підказці гри, що це за рослина і скільки коштує вся стопка. Якщо не вдалося, рахує приблизно, як раніше."), ("fix", "Чіткий значок", "Значок програми на панелі завдань більше не розмитий."))),
+    ("1.5.7", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в рюкзаку рослини й кількість, а за потреби порівнює його вартість до і після. Сіра смуга з повідомленнями гри більше не заважає."),)),
+    ("1.5.6", (("fix", "Чіткий значок", "Значок програми на панелі завдань більше не розмитий."),)),
     ("1.5.5", (("new", "Маленьке вікно пам'ятає своє місце", "Постав маленьке вікно куди хочеш. Наступного разу воно відкриється там само, зокрема й на другому моніторі."),)),
     ("1.5.4", (("fix", "Нові готові маршрути", "Усі 6 готових маршрутів записані заново, з точно виміряною чутливістю миші. Макрос тепер вирівнює камеру на старті й після кожного кола, тому потрапляє до наступних столів."),)),
     ("1.5.3", (("fix", "Спершу калібрування, потім маршрут", "Під час першого F8 або F5 після запуску програми макрос робить повний оберт камерою, вимірює чутливість миші й підлаштовує під неї маршрут. Тепер він не повертає не туди після зміни налаштувань у грі."), ("new", "Сніг більше не накопичується", "Сніг і листя більше не осідають на плитках. В опціях і на вкладці вигляду є перемикач, який повністю прибирає сніг, дощ та решту погоди."))),

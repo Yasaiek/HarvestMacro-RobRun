@@ -1,8 +1,11 @@
 # Changelog
 
+## 1.5.7
+
+- **Value straight from the game**: While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way.
+
 ## 1.5.6
 
-- **Value straight from the game**: While putting bags into the safe, the macro reads the plant and the price of the whole stack from the game's tooltip. If it can't read one, it counts roughly as before.
 - **A sharp icon**: The program's icon on the taskbar is no longer blurry.
 
 ## 1.5.5
