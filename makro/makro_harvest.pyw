@@ -56,6 +56,7 @@
 """
 import collections
 import array
+import base64
 import ctypes
 import json
 import math
@@ -68,6 +69,7 @@ import secrets
 import sys
 import threading
 import time
+import zlib
 
 # =====================================================================================
 #  USTAWIENIA  (wspolrzedne dla okna 1920x1080; inne rozmiary 16:9 skaluja sie same)
@@ -124,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.5"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.6"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2770,6 +2772,22 @@ MORE = {
         "снег, дождь, листья и всё, что падает в окне",
         "сніг, дощ, листя і все, що падає у вікні",
     ),
+    "Ceny z gry: odczytane %d z %d, razem $%s.": (
+        "Preise aus dem Spiel: %d von %d gelesen, zusammen $%s.",
+        "Precios del juego: leídos %d de %d, en total $%s.",
+        "Prix du jeu : %d lus sur %d, $%s au total.",
+        "Preços do jogo: lidos %d de %d, total de $%s.",
+        "Цены из игры: прочитано %d из %d, всего $%s.",
+        "Ціни з гри: прочитано %d із %d, разом $%s.",
+    ),
+    "Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu.": (
+        "Ich sehe den Preis im Spiel-Tooltip nicht - ich schätze die Beutel.",
+        "No veo el precio en la ventanita del juego: calculo las bolsas más o menos.",
+        "Je ne vois pas le prix dans l'infobulle du jeu : je compte les sachets à peu près.",
+        "Não vejo o preço na dica do jogo - conto os sacos por alto.",
+        "Не вижу цену в подсказке игры - считаю пакеты примерно.",
+        "Не бачу ціни в підказці гри - рахую пакети приблизно.",
+    ),
 }
 
 EN = {
@@ -3539,6 +3557,10 @@ EN = {
         "Falling snow and weather",
     "śnieg, deszcz, liście i wszystko, co pada w oknie":
         "snow, rain, leaves and everything else that falls in the window",
+    "Ceny z gry: odczytane %d z %d, razem $%s.":
+        "Prices from the game: read %d of %d, $%s in total.",
+    "Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu.":
+        "I can't see the price in the game's tooltip - counting the bags roughly.",
 }
 
 
@@ -3873,6 +3895,134 @@ def _patch_mean(buf, w, x0, y0, x1, y1):
     return sr / n, sg / n, sb / n
 
 
+# =====================================================================================
+#  DYMEK W GRZE: roslina (kolor naglowka) i cena stosu, na ktory najechal kursor
+# =====================================================================================
+TAG_PRICE = (4000, 6000, 8000)           # cena jednego woreczka: zielony, fioletowy, zloty
+TAG_DATA = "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"
+
+
+def _unit(p):
+    """Wzorzec bez sredniej i o dlugosci 1 - zgodnosc to potem zwykla suma iloczynow."""
+    m = sum(p) / float(len(p))
+    d = [x - m for x in p]
+    n = math.sqrt(sum(x * x for x in d)) or 1.0
+    return [x / n for x in d]
+
+
+def _tag_glyphs():
+    raw = zlib.decompress(base64.b64decode(TAG_DATA))
+    cut = [raw[i * 126:i * 126 + 126] for i in range(33)]
+    digits = {str(d): [_unit(p) for p in cut[d * 3:d * 3 + 3]] for d in range(10)}
+    for d, p in zip("036", cut[30:]):
+        digits[d].append(_unit(p))
+    return digits, _unit(raw[33 * 126:33 * 126 + 162]), _unit(raw[33 * 126 + 162:])
+
+
+_TAG = []
+
+
+def tag_kind(r, g, b):
+    """Kolor naglowka dymka albo tla slotu: 0 zielony, 1 fioletowy, 2 zloty, None = szary lub inny."""
+    hi, lo = max(r, g, b), min(r, g, b)
+    if hi - lo < 18:
+        return None
+    if g == hi and g - r > 0.3 * (hi - lo):
+        return 0
+    if g == lo and b - g > 0.35 * (hi - lo):
+        return 1
+    if b == lo and g - b > 0.35 * (hi - lo):
+        return 2
+    return None
+
+
+def read_tag(buf, w, h, kind=None):
+    """Znajdz dymek na wycinku ekranu (BGRA, skala 1080p) i przeczytaj cene.
+    Zwraca (roslina, ile woreczkow, cena, pewnosc) albo None. Szukamy koncowki '.000': trzy zera to szesc pionowych kresek."""
+    if not _TAG:
+        _TAG.extend(_tag_glyphs())
+    digits, dollar, zeros = _TAG
+    green = bytes(buf[1::4])
+    mask = green.translate(bytes(1 if i >= 150 else 0 for i in range(256)))
+    rows = [int.from_bytes(mask[y * w:y * w + w], "big") for y in range(h)]
+
+    def fit(x, y, cw, tpl):
+        if x < 0 or y < 0 or x + cw > w or y + 18 > h:
+            return -1.0
+        p = b"".join(green[(y + j) * w + x:(y + j) * w + x + cw] for j in range(18))
+        m = sum(p) / float(len(p))
+        var = sum(v * v for v in p) - m * m * len(p)
+        return sum(map(operator.mul, p, tpl)) / math.sqrt(var) if var > 3000 else -1.0
+
+    best = (0.0, 0, 0)
+    seen = set()
+    for y in range(6, h - 12):                       # kreski zer: 8 jasnych wierszy pod rzad
+        v = rows[y]
+        for j in range(1, 8):
+            v &= rows[y + j]
+            if not v:
+                break
+        if not v:
+            continue
+        line = v.to_bytes(w, "big")
+        x = line.find(1)
+        while x >= 0:
+            if line.count(1, x, x + 18) >= 5 and line.count(1, x, x + 18) <= 12:
+                for yy in (y - 7, y - 6, y - 5, y - 4):
+                    for xx in (x - 2, x - 1, x):
+                        if (xx, yy) not in seen:
+                            seen.add((xx, yy))
+                            best = max(best, (fit(xx, yy, 19, zeros), xx, yy))
+            x = line.find(1, x + 1)
+    if best[0] < 0.8:
+        return None
+    _s, ax, ay = best
+    head = None                                      # naglowek jest nad cena; najmocniejszy kolor na tej wysokosci
+    x0, x1, stop = max(0, ax - 40), min(w, ax + 16), max(0, ay - 190)
+    yy = ay - 30
+    while yy > stop:                                 # od ceny w gore, az tlo dymka zrobi sie kolorowe
+        c = _patch_mean(buf, w, x0, yy, x1, yy + 2)
+        if tag_kind(*c) is not None:
+            stop = max(stop, yy - 22) if head is None else stop
+            head = max(head or (0, 0), (max(c) - min(c), tag_kind(*c)))
+        yy -= 3
+    if head:
+        kind = head[1]
+    if kind is None:
+        return None
+
+    def digit(d, x, spread):
+        return max((fit(xx, ay + dy, 7, t), xx) for t in digits[d] for xx in range(x - spread, x + spread + 1) for dy in (-1, 0, 1))
+
+    memo, score = {}, []
+    for n in range(1, STACK_MAX + 1):
+        text = str(TAG_PRICE[kind] * n // 1000)
+        x, got = ax - 11, []
+        for i, d in enumerate(reversed(text)):
+            key = (d, x)
+            if key not in memo:
+                memo[key] = digit(d, x, 1 if i == 0 else 2)
+            got.append(memo[key][0])
+            x = memo[key][1] - (7 if d != "1" else 5)
+        got.append(max(fit(x - 2 + dx, ay + dy, 9, dollar) for dx in (-2, -1, 0, 1, 2) for dy in (-1, 0, 1)))
+        score.append((sum(got) / len(got), n, text))
+    score.sort(reverse=True)
+    top, n, text = score[0]
+    if top < 0.72:
+        return None
+    for s, _n, other in score[1:4]:                  # drugi wynik musi byc wyraznie gorszy, na miare roznicy miedzy cyframi
+        far = 0.08
+        if len(other) == len(text):
+            far = sum(1 - max(sum(map(operator.mul, p, q)) for p in digits[a] for q in digits[b])
+                      for a, b in zip(text, other) if a != b) / (len(text) + 1)
+        if top - s < 0.35 * far:
+            return None
+    return kind, n, TAG_PRICE[kind] * n, round(top, 2)
+
+
+STACK_MAX = 10
+
+
 class Reader:
     """Laczy zrzut ekranu z funkcjami czytajacymi. screen.grab(x, y, w, h) -> bajty BGRA (wspolrzedne 1080p)."""
 
@@ -3929,6 +4079,17 @@ class Reader:
                 if max(m) - min(m) >= 18 and max(m) >= 55:
                     found.append((r, c))
         return found
+
+
+    def tag(self, x, y, slot, full=False):
+        """Dymek gry przy kursorze (x, y w skali 1080p): (roslina, ile, cena, pewnosc) albo None."""
+        r, c = slot
+        cx, cy = BAG_SLOT0[0] + BAG_PITCH * c, BAG_SLOT0[1] + BAG_PITCH * r
+        kind = tag_kind(*_patch_mean(self.s.grab(cx - 32, cy + 22, 10, 9), 10, 0, 0, 10, 9))      # kolor tla slotu
+        self.tag_box = (0, 0, 1920, 1080) if full else (
+            int(max(0, min(1920 - 680, x - 340))), int(max(0, min(1080 - 500, y - 250))), 680, 500)
+        self.tag_buf = self.s.grab(*self.tag_box)
+        return read_tag(self.tag_buf, self.tag_box[2], self.tag_box[3], kind)
 
 
 # =====================================================================================
@@ -4901,6 +5062,8 @@ class Macro:
         self.act = ""                # co robi: harvest / deposit / "" (dla mapki)
         self.on_harvest = None
         self.on_deposit = None
+        self.tag_miss = 0                # ile razy z rzedu nie dalo sie przeczytac ceny z dymka
+        self.tag_full = False
         self.play = None             # ta sama trasa przeliczona na te czulosc myszy (w trakcie pracy)
         self.at = None               # do mapki: (nr punktu, czy idzie, kiedy ruszyl, ile s trwa odcinek)
         self.recording = False
@@ -5368,6 +5531,45 @@ class Macro:
             self.sleep(0.05)
         return False
 
+    def look_tag(self, x, y, slot):
+        """Kursor stoi na woreczku: przeczytaj z dymka gry, co to za roslina i ile kosztuje stos."""
+        end = self.now() + (0.5 if self.tag_miss < 3 else 0.1)    # gdy dymkow nie widac, nie trac czasu na czekanie
+        last = None
+        while True:
+            try:
+                full = self.tag_full or self.tag_miss == 1     # nie ma go obok kursora? poszukaj na calym ekranie
+                got = self.rd.tag(x, y, slot, full)
+            except Exception:                                  # liczenie nie moze zatrzymac odkladania
+                got = None
+            if got and last and got[:3] == last[:3]:
+                self.tag_miss, self.tag_full = 0, full
+                return got
+            last = got
+            if self.now() >= end:
+                break
+            self.sleep(0.04)
+        self.tag_miss += 1
+        if self.tag_miss == 2:
+            self.save_tag()
+        return None
+
+    def save_tag(self):
+        """Nieodczytany dymek zapisz obok programu - na jego podstawie mozna poprawic czytanie."""
+        try:
+            w, h = self.rd.tag_box[2:]
+            buf = self.rd.tag_buf
+            raw = bytearray(w * h * 3)
+            raw[0::3], raw[1::3], raw[2::3] = buf[2::4], buf[1::4], buf[0::4]
+            rows = b"".join(b"\0" + bytes(raw[y * w * 3:(y + 1) * w * 3]) for y in range(h))
+            out = b"\x89PNG\r\n\x1a\n"
+            for name, data in ((b"IHDR", w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x02\0\0\0"),
+                               (b"IDAT", zlib.compress(rows, 6)), (b"IEND", b"")):
+                out += len(data).to_bytes(4, "big") + name + data + zlib.crc32(name + data).to_bytes(4, "big")
+            with open(os.path.join(HERE, "makro_harvest_dymek.png"), "wb") as f:
+                f.write(out)
+        except Exception:
+            pass
+
     def deposit(self, must_fit=True):
         self.act = "deposit"
         try:
@@ -5389,6 +5591,7 @@ class Macro:
         self.cur = self.s.to_screen(960, 540)         # po otwarciu kursor jest na srodku okna gry
         self.pause(0.25, 0.5)
         moved = had = 0
+        tags = {}                                     # slot -> (roslina, ile, cena, pewnosc) z dymka gry
         for attempt in range(2):
             slots = sorted(self.rd.bag_slots(), reverse=True)        # od prawej, od dolu - jak na nagraniu
             had = max(had, len(slots))
@@ -5402,6 +5605,9 @@ class Macro:
                     y = BAG_SLOT0[1] + BAG_PITCH * r + random.uniform(-13, 13)
                     self.cursor_to(*self.s.to_screen(x, y))
                     self.pause(0.05, 0.14)
+                    tag = self.look_tag(x, y, (r, c))
+                    if tag:
+                        tags[(r, c)] = tag
                     self.click()
                     moved += 1
                     self.deposited += 1
@@ -5414,8 +5620,14 @@ class Macro:
         left = self.rd.bag_slots()
         log(_("Sejf: przełożone %d, zostało w plecaku %d.") % (moved, len(left)))
         self.deposited += max(0, had - len(left)) - moved      # tylko to, co naprawde zniknelo z plecaka
+        gone = max(0, had - len(left))
+        read = [t[:3] for k, t in tags.items() if k not in left][:gone]
+        if read:
+            log(_("Ceny z gry: odczytane %d z %d, razem $%s.") % (len(read), gone, "{:,}".format(sum(t[2] for t in read)).replace(",", ".")))
+        elif gone:
+            log(_("Nie widzę ceny w dymku gry - liczę woreczki w przybliżeniu."))
         if self.on_deposit:
-            self.on_deposit(max(0, had - len(left)))           # do podsumowania w oknie (makro z tego nie korzysta)
+            self.on_deposit(gone, read)                        # do podsumowania w oknie (makro z tego nie korzysta)
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
             self.tap(KEY_CLOSE)
@@ -5977,6 +6189,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.6", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z dymka gry, co to za roślina i ile kosztuje cały stos. Gdy czegoś nie odczyta, liczy w przybliżeniu jak dotąd."), ("fix", "Ostra ikonka", "Ikonka programu na pasku zadań nie jest już rozmazana."))),
         ("1.5.5", (("new", "Małe okno pamięta swoje miejsce", "Przesuń małe okno, gdzie chcesz. Następnym razem otworzy się w tym samym miejscu, także na drugim monitorze."),)),
         ("1.5.4", (("fix", "Nowe gotowe trasy", "Wszystkie 6 gotowych tras jest nagranych od nowa, z dokładnie zmierzoną czułością myszy. Makro wyrównuje teraz kamerę na starcie i po każdym okrążeniu, więc trafia do kolejnych stołów."),)),
         ("1.5.3", (("fix", "Najpierw kalibracja, potem trasa", "Przy pierwszym F8 albo F5 po włączeniu programu makro robi kamerą pełny obrót, mierzy czułość myszy i przelicza na nią trasę. Dzięki temu nie skręca w złą stronę po zmianie ustawień w grze."), ("new", "Śnieg już się nie zbiera", "Śnieg i liście nie osiadają na kafelkach. W Ustawieniach i w zakładce Wygląd jest wyłącznik, który całkiem usuwa padający śnieg, deszcz i resztę pogody."))),
@@ -6023,6 +6236,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.6", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plant and the price of the whole stack from the game's tooltip. If it can't read one, it counts roughly as before."), ("fix", "A sharp icon", "The program's icon on the taskbar is no longer blurry."))),
         ("1.5.5", (("new", "The small window remembers its place", "Move the small window wherever you like. Next time it opens in the same place, on a second monitor too."),)),
         ("1.5.4", (("fix", "New ready-made routes", "All 6 ready-made routes are recorded again, with an exactly measured mouse sensitivity. The macro now lines up the camera at the start and after every lap, so it reaches the next tables."),)),
         ("1.5.3", (("fix", "Calibration first, then the route", "On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings."), ("new", "Snow no longer piles up", "Snow and leaves no longer settle on the tiles. Settings and the Look tab have a switch that turns off falling snow, rain and all other weather."))),
@@ -6071,6 +6285,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.6", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro im Tooltip des Spiels, welche Pflanze es ist und was der ganze Stapel kostet. Klappt das nicht, schätzt es wie bisher."), ("fix", "Scharfes Symbol", "Das Programmsymbol in der Taskleiste ist nicht mehr verschwommen."))),
     ("1.5.5", (("new", "Das kleine Fenster merkt sich seinen Platz", "Schieb das kleine Fenster, wohin du willst. Beim nächsten Mal öffnet es sich an derselben Stelle, auch auf dem zweiten Monitor."),)),
     ("1.5.4", (("fix", "Neue fertige Routen", "Alle 6 fertigen Routen sind neu aufgenommen, mit genau gemessener Mausempfindlichkeit. Das Makro richtet die Kamera jetzt am Start und nach jeder Runde aus und trifft so die nächsten Tische."),)),
     ("1.5.3", (("fix", "Erst kalibrieren, dann die Route", "Beim ersten F8 oder F5 nach dem Programmstart dreht das Makro die Kamera einmal ganz herum, misst die Mausempfindlichkeit und passt die Route daran an. So dreht es sich nach geänderten Spieleinstellungen nicht mehr falsch."), ("new", "Schnee bleibt nicht mehr liegen", "Schnee und Blätter sammeln sich nicht mehr auf den Kacheln. In den Optionen und im Tab für das Aussehen gibt es einen Schalter, der Schnee, Regen und das übrige Wetter ganz ausschaltet."))),
@@ -6123,6 +6338,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.6", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la ventanita del juego qué planta es y cuánto vale todo el montón. Si no lo consigue, calcula más o menos como antes."), ("fix", "Icono nítido", "El icono del programa en la barra de tareas ya no se ve borroso."))),
     ("1.5.5", (("new", "La ventana pequeña recuerda su sitio", "Mueve la ventana pequeña donde quieras. La próxima vez se abrirá en el mismo sitio, también en un segundo monitor."),)),
     ("1.5.4", (("fix", "Nuevas rutas listas", "Las 6 rutas listas están grabadas de nuevo, con la sensibilidad del ratón medida con exactitud. La macro alinea ahora la cámara al empezar y tras cada vuelta, así que llega bien a las siguientes mesas."),)),
     ("1.5.3", (("fix", "Primero calibrar, luego la ruta", "Con el primer F8 o F5 tras abrir el programa, la macro da un giro completo de cámara, mide la sensibilidad del ratón y adapta la ruta. Así ya no gira mal cuando cambias los ajustes del juego."), ("new", "La nieve ya no se acumula", "La nieve y las hojas ya no se quedan sobre las tarjetas. En Ajustes y en la pestaña de aspecto hay un interruptor que apaga del todo la nieve, la lluvia y el resto del clima."))),
@@ -6175,6 +6391,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.6", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans l'infobulle du jeu la plante et le prix de toute la pile. Si elle n'y arrive pas, elle compte à peu près comme avant."), ("fix", "Icône nette", "L'icône du programme dans la barre des tâches n'est plus floue."))),
     ("1.5.5", (("new", "La petite fenêtre retient sa place", "Mets la petite fenêtre où tu veux. La prochaine fois, elle s'ouvrira au même endroit, même sur un deuxième écran."),)),
     ("1.5.4", (("fix", "Nouveaux trajets prêts", "Les 6 trajets prêts sont réenregistrés, avec une sensibilité de souris mesurée précisément. La macro aligne maintenant la caméra au départ et après chaque tour, et arrive donc bien aux tables suivantes."),)),
     ("1.5.3", (("fix", "D'abord le calibrage, puis le trajet", "Au premier F8 ou F5 après l'ouverture du programme, la macro fait un tour complet de caméra, mesure la sensibilité de la souris et adapte le trajet. Elle ne tourne plus du mauvais côté quand tu changes les réglages du jeu."), ("new", "La neige ne s'accumule plus", "La neige et les feuilles ne se posent plus sur les cartes. Dans les Options et dans l'onglet d'apparence, un interrupteur coupe entièrement la neige, la pluie et le reste de la météo."))),
@@ -6227,6 +6444,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.6", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na dica do jogo qual é a planta e quanto custa a pilha toda. Se não conseguir, calcula por alto como antes."), ("fix", "Ícone nítido", "O ícone do programa na barra de tarefas não fica mais borrado."))),
     ("1.5.5", (("new", "A janela pequena lembra o lugar", "Coloque a janela pequena onde quiser. Da próxima vez ela abre no mesmo lugar, também no segundo monitor."),)),
     ("1.5.4", (("fix", "Novas rotas prontas", "As 6 rotas prontas foram gravadas de novo, com a sensibilidade do mouse medida com precisão. A macro agora alinha a câmera no início e depois de cada volta, então chega certo às próximas mesas."),)),
     ("1.5.3", (("fix", "Primeiro a calibração, depois a rota", "No primeiro F8 ou F5 depois de abrir o programa, a macro dá um giro completo com a câmera, mede a sensibilidade do mouse e adapta a rota. Assim ela não vira mais para o lado errado quando você muda os ajustes do jogo."), ("new", "A neve não acumula mais", "A neve e as folhas não ficam mais sobre os blocos. Nos Ajustes e na aba de aparência há uma chave que desliga de vez a neve, a chuva e o resto do clima."))),
@@ -6279,6 +6497,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.6", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в подсказке игры, что это за растение и сколько стоит вся стопка. Если не получилось, считает примерно, как раньше."), ("fix", "Чёткий значок", "Значок программы на панели задач больше не размытый."))),
     ("1.5.5", (("new", "Маленькое окно помнит своё место", "Поставь маленькое окно куда хочешь. В следующий раз оно откроется там же, в том числе на втором мониторе."),)),
     ("1.5.4", (("fix", "Новые готовые маршруты", "Все 6 готовых маршрутов записаны заново, с точно измеренной чувствительностью мыши. Макрос теперь выравнивает камеру на старте и после каждого круга, поэтому попадает к следующим столам."),)),
     ("1.5.3", (("fix", "Сначала калибровка, потом маршрут", "При первом F8 или F5 после запуска программы макрос делает полный оборот камерой, измеряет чувствительность мыши и подстраивает под неё маршрут. Теперь он не поворачивает не туда после смены настроек в игре."), ("new", "Снег больше не скапливается", "Снег и листья больше не оседают на плитках. В настройках и на вкладке оформления есть переключатель, который полностью убирает снег, дождь и остальную погоду."))),
@@ -6331,6 +6550,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.6", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в підказці гри, що це за рослина і скільки коштує вся стопка. Якщо не вдалося, рахує приблизно, як раніше."), ("fix", "Чіткий значок", "Значок програми на панелі завдань більше не розмитий."))),
     ("1.5.5", (("new", "Маленьке вікно пам'ятає своє місце", "Постав маленьке вікно куди хочеш. Наступного разу воно відкриється там само, зокрема й на другому моніторі."),)),
     ("1.5.4", (("fix", "Нові готові маршрути", "Усі 6 готових маршрутів записані заново, з точно виміряною чутливістю миші. Макрос тепер вирівнює камеру на старті й після кожного кола, тому потрапляє до наступних столів."),)),
     ("1.5.3", (("fix", "Спершу калібрування, потім маршрут", "Під час першого F8 або F5 після запуску програми макрос робить повний оберт камерою, вимірює чутливість миші й підлаштовує під неї маршрут. Тепер він не повертає не туди після зміни налаштувань у грі."), ("new", "Сніг більше не накопичується", "Сніг і листя більше не осідають на плитках. В опціях і на вкладці вигляду є перемикач, який повністю прибирає сніг, дощ та решту погоди."))),
@@ -6511,11 +6731,15 @@ class Usage:
         return (round(c / n, 2), int(m / n), round(100.0 * m / n / self.total, 2)) if n else (0.0, 0, 0.0)
 
 
+ICONS = {16: 'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAC4UlEQVR42i2SS29bVRSFv73PsZ04cVLi2FJqWpKgkIKUQpUWIZXHIBID1AHzCsbMkcqgEpAhRfwGBvQnwB+g7QgqUUQFVds8ZIIaEiftzcO+vvfszcAM1mh9a7CWlgCc++iNT7USvxSVeYmqElQ0KOYOgIpgyfBk7qWZJ9+yZOvdn/74Qc5fu3gd7LZWAqKCVAIaFVcYkyoAAx8iBlYaXiTcHCsSoNc1DYtvEHD3RBQ0KlpRTrKClbUOK2sdTrICrSgaFaKMWIE0LG6pCB0cJGiQEopBiQRFI7Qvz9K+PItGkKAjrxyxOIjQ0f9L0j/JWV5d4OxKmxfdjMbcONIcqTE3zotuxtmVFsurC/RPclAZRZ3RUFI4e0XG2s33aV5qgsAwRIYhgkDz0kus3fyAvSJDilHGcaKbY8mo1as8e7xP999jrnz2Dr/98oijrARg/L02b769THf3mGdP9qnVq6Q0GlM9OSQjz3P6v/d4+OsmMdSpL7XI+omsn6gvtahonYf3N+k/6JHnOSTDkxMtGZw6S+9eIIs5O3e2OXOxw3SvymkrAdDoVdk6c8TOnW1e/vh1psoaT+7+hYkj7auL7qXRmJ9h9dtrMEhsPO0yXasTKgEAKxIHw1NeXTyHjAXuf/EjRxsHSFRk9sorrtVAeZxDa5yFz6/SHGtwtJcxk6oIwkHMmZydYn9wxPZ39/C9PnGyhg0TakUi5SVxskbsDdhZv8vh8SlTnSa6WxB3SxqdJofHp/yz/jOhNyBO1kh5iRWJaEVCzMEcU5hpjDO8t8Oj3p9wYYrhxnPGHleYnpxgojHBQfEc7RejWydDpl5r/y1BO6KSJGpIlvBBiWdDzt/6kN73D+hv7OO1gIxFgga8tOTmwZPtaDK7YWXCSguWl6gLISj1t+ZI/SH9zUPC7ASxXkNNsLwcsWUimd0QgPpi6xPFvhKReVRUREQUHIHkEATccXPH3Nx9y8W+Pnl6ePs/ddSC2FuoMDIAAAAASUVORK5CYII=', 20: 'iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAEQElEQVR42kWUTWxe1RGGn5lzvz9/v05sJ0BUOz+KVYUqIolE20CkCpVWokqFxIZtuwUJ2NFNuio71HUX3bJoN1S0UqV2CYq6oKQLSJASxwji+DeO3e/e+917zgyLa8iRRudopHk15513XgE4/8sz4zL0/yCB1yToogQVCYKoIKq4OADigpvh5nhyPJl7sm1P/te5UL17+29fHsjply5P6lbxj2yu9RM3R4MimSJBERVQQZIA4MHB/AjQ8GhYMkSFOK0+acX8ldA/N34/67Ze9Wi1BlXNVOQIVDMlL2tWz59k/lifB5v7dDoZDXpzYbjVKWo7W6mjjjNEXreYTDPNUBFXQTNtOgtKXUZWf/UMAP/9bB0ZdMEdyRRzBxURlczqZIi8nglMEEAazrSGOkY6kw6pcgYnevSe7gMwONEjlY62ldn+jGACQXARQRCBifLdUSjziktXV5lfHpHvFFhKjFcGWLeFdVvNOyXynYL55SGXf7pKmVfwBAX9jgpESEVkr19y/cbPGV4cMb0/ZXhuTFFBUcHw3LjJXRxx/cbL7A1LUhFB5HtaFXfcm+m1Oxn3vtjgcVHz4tsvMLw0JKHMjiKhDC8NufrOCzzOa+59sUG7kzWTdwd31P2JDLJeRr2ec/tgi85WmzNvPAcn55jmkWke4eQcZ964SO9hmy8Pt6jXc7Je1kjoCFQ9GZhTVTXlYUH6asqDmxtszRvDvQ75ODCbObOZk48Dw70uW8ecr29uYF9NKQ8Lqio2XSZD3aAqKxYHE1aunIULQ7Y/usfadI+hdgn7wsydmTu67wy1x/3DXbY/uoddGLBy5SyLgxFVWeHmhP6pye81KPlBzvKrP+LKmz+j9cyQjbub2Ok5Fu475QBiTEw2hO1lePi/B5y/9kOe/801qrxi7V+3IQhEQxafX3HNFBCm05zlt37Ms794DrlzyNreJt1Bhw4ZAsxITP9fcPbYU/jqgM//eYu1P35Cv99rliYacvzyD1yDIK2AIsTDEn3lNIsvneXErEuxl7M0baEIW/0Z3eMDttoFm/++i/19jWzYxXCsTnhy1GPComFVIrmh4w7Zh+u0b+5i8x3mFyZQJqQwxgvHSfMtws1dsg/X0XGX5E2tR8NjIrNoiDvSaIjoxujUhHYJ+58+4O5nX5NdXaK4tUn7TuDYs0/TLWHu1Jjd3X2CKJaskU5yZHR+6ZEEHUkQkaAiqiSL1EVNQOBRycqffs3unz9leush1guk5LT6LYJmjT8mc0/unuxAPdkHuKvVKVqd3OqIovRGPYIGBtdW0FGL/M4O2dKA9qBLd9RDUayONDUp4q6e7IMwN2l9HBPXRHUFM3F7YqLx8YzexSWqbx4z/c9DpBsaU63T0RcNzMSRkKr0cebxtwKwMFkYFfP2niCvicoi2my7qJDKBO6EuRZ4YyVuR1Zg7m6+Df6X7iP93c7+zsG3TDtfPoCmnVkAAAAASUVORK5CYII=', 24: 'iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFjUlEQVR42lWVz28dVxXHP+feefN+5L3nF/+I29iOpcZuCY3LD1GVOqpEVKGgAEJCSGXRDVIqNvwDRUiBZgGsWMACCRaskNhVCKQghFCBBFVFCEGK4sopduw4dmy/Zz/bb37dew+LebbbkUZzZubM59w7Ouf7FW68YfnlL/zsl59/RY28KcZcESMtsSJiDGIEjCACIJSHogoERYOiIaBeVUPoa+COBP3R6u/v/ZUbb1gBmPnaC98Srz83VmJEECuI/Qh8eNVQ4sWcwk+K+IB6BVWCD7ma8O213/73VzL9lUuL4uWOWAMi3kTGSmTKAraEizXkruCpegeAzWSPOKqU0KCoHxZwgeCCR9WqD6oRV4xm+gMxBlX1YsTKcMVi4Dg2RkgHjsvXp7l8fZp04DAneR/PFSO2ZBnRNLwVCSxqUJWohKsABky5o/LXIESxMPWZcQCi35TPMAIKYg1BPSqcFnGqAotGRRoIAoKiWGuwhVBkDhOVq8qPHJMLZwmNCqFRYXLhLPmRK3cXDXNzwVqDMmwGQVSkYWTYFQggQp45Pr94mbgTk3RTbNXgU09nro1DcAiduTY+9diqIemmRJ2Yl1++TJ65IadkCmC0xKOAMcLRQUp+UXntrWtEMzHpVoatCc1nR0iSQJIEms+OYGtCupURzcS8dusa+bxydJBijPAxJqrDO0VVaZgK995/iEqVV29dJZ6rUXRTTKdBUkBSgOk0KLop8VyNq7euYrXKvfcf0jAVVMtWPWYaVcr+Vsq+joV0ZcAHukNzpconvvc5WgujZAi5U3KnZAithdHy3UqFJd0hXRlALCVjyFQFU0bhZGiiekT+4JDHO/scVgraW1XGX58nGQRyhVwhGQTOvT5P80mVo4pno7tP/uCQqB6dDuCQa9SfjnuSpBSDHDJH7w8brFwMNLctPoM0KHmAPJRxkUF707J6MdC9vQGZww9yBklaSsdwAI0GJfiAuMDczAXsRJ1kzLD79jL7Sz02Jjwz+2fo+YLgIXjouYLp/hkeTwZ6Sz26by+TjBlkosHc9HQ50cMpjzQExBjyQU4ew/Wb32Cn12N54xHdf2wQrtVYkJjWZiB/uhSj1pPAGWL+Uxuw985jzn33Jeanpphod/jnj/+ES3JMxaIhYBvnO98XwMQRm0vrrG5ucf4L88zXJ6hVajy6v076QovR+w7XNnjvaT/0PPp0hd2/r/Hc1AU+eX6WpGX4809us/6XD6i26kNdUmT8xVk9Vk8bW9xOgixOMvWdF3mmOUHjX0c8SLYx7Zi2r6AKg6igOMi5WB8j+dQIHx5usfaz9+DuFtF4HZ/7E3WVsc/O6Kk8G6RqYDdDz1XRL83QeWmGp/s1/OMBU3sVrAjrIxn2qSYbIwm9d9eQ22vIkwwZqxKyMPSHskAUfEBUEAWxikkVOjF2zzF5PzB+qYkFKpMdksMDIgydyTFy67jQb1K7H9jec/hOjKaeUJrPiZRH6sJQFRWCIVjFFQXj7RFGpkfpP+mTxJ7dPy5T++osh3fXif4dGH91nloujE6PMfjfDjv7+0TGou54B2X7S/u5c0dibV0MJxYpVnDBUwwyBMFikaOCZ379dbZ/+h6H764RWjHeORSl0qiW8I/MlAZUvR9EGvSOSPiiejxWrRqDBMEaQ9Q8gxghJDmV5yfRmmGwvIudbBIJEOJSdnwgFMdqEFCvHsFq0LsG3M3gvKqqDS54dZ4wPH3u8N5TbA8Y/eYlsqUuxXof9YrPPD4vc47zy2+DL1lewd20eTddj842Vgl6HaGieipWp4aumJGYg3dW8f0MrJzIAcdmf6xBYNRrFoQbR8vd3wlgAd+aPfuKGvMmcEWMtBApfU4EBFwvw9YtUq9ACSqt6lSaVVX7KHck8MOD1d2/Afb/ze16r36tVBsAAAAASUVORK5CYII=', 32: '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', 40: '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', 48: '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', 64: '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'}
+
+
 class WebWindow:
     """Otwiera okno i pilnuje go: wielkosc, przypiecie na wierzchu, zamkniecie."""
 
     def __init__(self):
         self.hwnd = None
+        self.icons = None                           # (skala ekranu, [mala, duza])
         self.mark = secrets.token_hex(4)            # dopisek w tytule, po ktorym poznajemy wlasne okno
         self.opened = 0.0
         self.tab = False                            # nie ma Edge/Chrome: strona otwarta w zwyklej przegladarce
@@ -6573,6 +6797,22 @@ class WebWindow:
 
     def closed(self):
         return bool(self.hwnd) and not user32.IsWindow(self.hwnd)
+
+    def icon(self):
+        """Edge daje oknu ikonke 16 px rozciagnieta na pasek zadan. Wstaw wlasna, ostra, w rozmiarze dla tego ekranu."""
+        if not self.hwnd or not IS_WIN:
+            return
+        k = self.scale()
+        if self.icons is None or self.icons[0] != k:
+            made = []
+            for px in (int(round(16 * k)), int(round(32 * k))):
+                raw = base64.b64decode(ICONS[min((n for n in ICONS if n >= px), default=max(ICONS))])
+                made.append(user32.CreateIconFromResourceEx(raw, len(raw), True, 0x30000, px, px, 0))
+            self.icons = (k, made)
+        for which, ico in enumerate(self.icons[1]):          # 0 = mala (rog okna), 1 = duza (pasek zadan)
+            now = ctypes.c_size_t()
+            if ico and user32.SendMessageTimeoutW(self.hwnd, 0x7F, which, 0, 2, 100, ctypes.byref(now)) and now.value != ico:
+                user32.SendMessageTimeoutW(self.hwnd, 0x80, which, ico, 2, 100, ctypes.byref(now))
 
     def iconic(self):
         return bool(self.hwnd) and bool(user32.IsIconic(self.hwnd))
@@ -6647,6 +6887,9 @@ if IS_WIN:
     user32.MonitorFromRect.argtypes = [ctypes.POINTER(wintypes.RECT), wintypes.DWORD]
     user32.MonitorFromRect.restype = wintypes.HANDLE
     user32.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+    user32.CreateIconFromResourceEx.argtypes = [ctypes.c_char_p, wintypes.DWORD, wintypes.BOOL, wintypes.DWORD, ctypes.c_int, ctypes.c_int, wintypes.UINT]
+    user32.CreateIconFromResourceEx.restype = ctypes.c_size_t
+    user32.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_size_t, wintypes.UINT, wintypes.UINT, ctypes.c_void_p]
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
     user32.IsWindowVisible.argtypes = user32.IsIconic.argtypes = [wintypes.HWND]
@@ -6757,6 +7000,7 @@ class App:
         self.routes = []
         self.load_routes()
         self.win = WebWindow()
+        self._icon_t = 0.0
         self._mini_seen, self._mini_t = None, 0.0   # male okno: (miejsce, od kiedy tam stoi)
         self.server = PageServer(self)
 
@@ -6782,6 +7026,9 @@ class App:
                     self.resize()
                 elif sized:
                     self.watch_mini()
+                    if time.time() - self._icon_t > 2:         # Edge wstawia swoja jeszcze raz, gdy strona sie wczyta
+                        self._icon_t = time.time()
+                        self.win.icon()
                 if not self.clients and not self.last_client and not self.win.tab and self.win.opened and time.time() - self.win.opened > 20:
                     import webbrowser
                     self.win.tab = True
@@ -7173,18 +7420,24 @@ class App:
         self._timers_dirty = True
         self.event("harvest", slot)
 
-    def on_deposit(self, slots):
-        """Makro (jego watek) odlozylo tyle miejsc do sejfu: policz mniej wiecej woreczki i ich wartosc."""
-        bag = self.bag
+    def on_deposit(self, slots, read=()):
+        """Makro (jego watek) odlozylo tyle miejsc do sejfu. read = to, co odczytalo z dymkow gry: (roslina, ile, cena);
+        reszte policz mniej wiecej z tego, co zebrano."""
+        seen = [sum(t[1] for t in read if t[0] == i) for i in range(3)]
+        rest = max(0, slots - len(read))
+        bag = [max(0, x - y) for x, y in zip(self.bag, seen)]
+        if rest and not any(bag):
+            bag = self.bag
         if not any(bag):                             # nie wiadomo, z czego: jak stoly na tej trasie
             bag = [0, 0, 0]
             for s in set(x[:2] for x in route_map(self.macro.route)) if self.macro.route else ("A1",):
                 bag = [x + y for x, y in zip(bag, plant_counts(table_cfg(self.cfg, s)))]
-        got = packages(slots, bag)
+        got = packages(rest, bag)
+        worth = sum(n * p for n, p in zip(got, PRICE)) + sum(t[2] for t in read)
+        got = [x + y for x, y in zip(got, seen)]
         if not sum(got):
             return
         self.bag = [0, 0, 0]
-        worth = sum(n * p for n, p in zip(got, PRICE))
         self.money += worth
         self.packs += sum(got)
         self.cfg["earned"] = int(self.cfg.get("earned") or 0) + worth
@@ -7722,7 +7975,7 @@ class PageServer:
 PAGE = r"""<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><title>Harvest Macro {{MARK}}</title>
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#101118">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d3b2a'/%3E%3Cpath d='M32 52V30M32 34C20 34 14 26 14 15c11 0 18 7 18 19zM32 30c0-11 7-18 18-18 0 11-7 18-18 18z' fill='%238be36b' stroke='%23c9f7a8' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <style>
 :root{--acc:255,205,110;--g1:228,60,66;--vio:255,150,70;--on:#2b0a00;--bg:12,16,26;--card:22,28,42;--text:#f5f6fb;--sub:#b3b9cc;--dim:#8a91a8;--ink:255,255,255;--ok:#5fe08c;--warn:#ffc24d;--bad:#ff6f6f;
 --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.6,.5,1);--disp:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--grad:linear-gradient(135deg,rgb(var(--g1)),rgb(var(--vio)))}

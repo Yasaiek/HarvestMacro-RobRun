@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.6
+
+- **Value straight from the game**: While putting bags into the safe, the macro reads the plant and the price of the whole stack from the game's tooltip. If it can't read one, it counts roughly as before.
+- **A sharp icon**: The program's icon on the taskbar is no longer blurry.
+
 ## 1.5.5
 
 - **The small window remembers its place**: Move the small window wherever you like. Next time it opens in the same place, on a second monitor too.
