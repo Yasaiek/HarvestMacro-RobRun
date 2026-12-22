@@ -74,7 +74,7 @@ Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawion
 
 ### Anonimowy licznik
 
-Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio procesora i pamięci zużywa program. W tym celu program co 10 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane; żeby nikt nie nabijał liczb, serwer trzyma do 3 dni skrót adresu i daty. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
+Strona pokazuje, ile osób teraz zbiera, na ilu stołach i ile średnio procesora i pamięci zużywa program. W tym celu program co 10 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane; żeby nikt nie nabijał liczb, serwer trzyma do 3 dni skrót adresu i daty. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
 
 ## Pytania
 

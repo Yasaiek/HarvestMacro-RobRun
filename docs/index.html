@@ -579,11 +579,11 @@ function drawThemes() {
   document.querySelectorAll('#themes button').forEach((b) => { landscape(b.firstChild.getContext('2d'), 280, 150, THEMES[b.dataset.th], 7); b.onclick = () => { theme = b.dataset.th; tell({ look: { theme } }); paint(); }; }); paint();
 }
 let rz = 0, rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== rw || innerHeight > $('sky').height) { rw = innerWidth; paint(); } }, 120); });
-addEventListener('message', (e) => { if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return; if (e.data.harvestDemo === 'theme') { theme = e.data.key; paint(); } if (e.data.harvestDemo === 'ready' && world && world.active) tell({ world: [world.active, world.running, world.tables] }); if (e.data.harvestDemo === 'mini') { mini = e.data.on; fit(); } });
+addEventListener('message', (e) => { if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return; if (e.data.harvestDemo === 'theme') { theme = e.data.key; paint(); } if (e.data.harvestDemo === 'mini') { mini = e.data.on; fit(); } });
 // ---- live numbers: anonymous, from the counter in the program ----
 const STATS = 'https://orbek-stats.yasaiiek.workers.dev/stats?app=harvest';
 function drawLive() { if (!world) return; const n = (v, d = 0) => v.toLocaleString(lang, { maximumFractionDigits: d }); $('lvA').textContent = n(world.active); $('lvR').textContent = n(world.running); $('lvT').textContent = n(world.tables); $('lvC').textContent = world.cpu ? n(world.cpu, 1) + '%' : '–'; $('lvM').textContent = world.ram ? n(world.ram) + ' MB' : '–'; $('live').hidden = false; }
-const count = () => fetch(STATS).then((r) => r.json()).then((o) => { world = o; drawLive(); if (o.active) tell({ world: [o.active, o.running, o.tables] }); }).catch(() => {});
+const count = () => fetch(STATS).then((r) => r.json()).then((o) => { world = o; drawLive(); }).catch(() => {});
 count(); setInterval(() => { if (!document.hidden) count(); }, 60000);
 
 setLang(pick()); fit(); new IntersectionObserver((a) => tell({ watch: a[0].isIntersecting })).observe(box); // the window rests when it is off the screen

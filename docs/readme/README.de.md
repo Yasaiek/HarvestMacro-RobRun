@@ -81,7 +81,7 @@ Warum? Beim Aufnehmen wird jede Mausbewegung als Kameradrehung gespeichert. Den 
 
 ### Anonymer Zähler
 
-Website und Programm zeigen, wie viele gerade ernten, an wie vielen Tischen, und wie viel CPU und Speicher das Programm im Schnitt braucht. Dafür sendet das Programm alle 10 Minuten (und beim Starten oder Stoppen): ob das Makro läuft, die Zahl der Tische auf der Route, die Zahl der Ernten, den durchschnittlichen CPU- und Speicherverbrauch und seine Version. Es benutzt eine Zufallszahl, die bei jedem Start neu erzeugt wird. Keine Namen, keine Konten, nichts aus dem Spiel; IP-Adressen werden nicht gespeichert. Damit niemand die Zahlen fälscht, behält der Server bis zu 3 Tage lang einen Hash aus Adresse und Datum. Abschalten: *Optionen → Programm → Anonymer Zähler*. Der Code des Servers liegt in [`worker/`](../../worker/worker.js).
+Die Website zeigt, wie viele gerade ernten, an wie vielen Tischen, und wie viel CPU und Speicher das Programm im Schnitt braucht. Dafür sendet das Programm alle 10 Minuten (und beim Starten oder Stoppen): ob das Makro läuft, die Zahl der Tische auf der Route, die Zahl der Ernten, den durchschnittlichen CPU- und Speicherverbrauch und seine Version. Es benutzt eine Zufallszahl, die bei jedem Start neu erzeugt wird. Keine Namen, keine Konten, nichts aus dem Spiel; IP-Adressen werden nicht gespeichert. Damit niemand die Zahlen fälscht, behält der Server bis zu 3 Tage lang einen Hash aus Adresse und Datum. Abschalten: *Optionen → Programm → Anonymer Zähler*. Der Code des Servers liegt in [`worker/`](../../worker/worker.js).
 
 ## Fragen
 

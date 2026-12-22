@@ -81,7 +81,7 @@ Mira primero si te sirve una ruta lista en la pestaña *Rutas*. Si tus mesas est
 
 ### Contador anónimo
 
-La web y el programa muestran cuánta gente está cosechando, en cuántas mesas, y cuánta CPU y memoria usa el programa de media. Para eso, el programa envía cada 10 minutos (y al iniciar o parar): si la macro está en marcha, el número de mesas de la ruta, el número de cosechas, su uso medio de CPU y memoria, y su versión. Usa un número al azar que se crea de nuevo en cada inicio. Sin nombres, sin cuentas y sin nada del juego; las direcciones IP no se guardan. Para que nadie falsee las cifras, el servidor conserva hasta 3 días un hash de la dirección y la fecha. Se apaga en *Ajustes → Programa → Contador anónimo*. El código del servidor está en [`worker/`](../../worker/worker.js).
+La web muestra cuánta gente está cosechando, en cuántas mesas, y cuánta CPU y memoria usa el programa de media. Para eso, el programa envía cada 10 minutos (y al iniciar o parar): si la macro está en marcha, el número de mesas de la ruta, el número de cosechas, su uso medio de CPU y memoria, y su versión. Usa un número al azar que se crea de nuevo en cada inicio. Sin nombres, sin cuentas y sin nada del juego; las direcciones IP no se guardan. Para que nadie falsee las cifras, el servidor conserva hasta 3 días un hash de la dirección y la fecha. Se apaga en *Ajustes → Programa → Contador anónimo*. El código del servidor está en [`worker/`](../../worker/worker.js).
 
 ## Preguntas
 

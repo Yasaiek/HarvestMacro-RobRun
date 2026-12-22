@@ -5,7 +5,7 @@
   let lang = qs.get('lang') || 'en', boot = null, es = null, job = 0, rev = 1, lineNo = 0, evNo = 0;
   const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0, 0, 0, 0, 0, 0], A2: [1, 1, 0, 1, 0, 0, 1, 2, 0], B1: [1, 0, 1, 2, 2, 2, 2, 2, 2], B2: [0, 1, 0, 1, 1, 0, 0, 1, 1], C1: [1, 1, 1, 1, 1, 1, 1, 1, 1], C2: [0, 0, 0, 0, -1, 0, 0, 0, -1] };
   const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
-  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], world: null };
+  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1] };
   try { const t = localStorage.getItem('demoTheme'); if (t) D.look.theme = t; } catch (e) {}
   const X = (k, ...a) => { let i = 0; return (boot.sim[k] || k).replace(/%[sd]/g, () => a[i++]); }, clock = () => new Date().toTimeString().slice(0, 8);
   const say = (t, kind = '') => { lines.push([++lineNo, `[${clock()}] ${t}`, kind]); if (lines.length > 80) lines.shift(); }, ev = (k, d) => evs.push([++evNo, k, d]);
@@ -80,7 +80,7 @@
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || !e.data || !window.__ready) return; const m = e.data;
     if (m.watch != null) { window.__watch = m.watch; window.__off = !m.watch; tick(); }
-    if (m.world) { S.world = m.world; push(); } if (m.lang && m.lang !== lang && !S.run) load(m.lang).then(bump); else if (m.lang && S.run) { stop(); load(m.lang).then(bump); }
+    if (m.lang && m.lang !== lang && !S.run) load(m.lang).then(bump); else if (m.lang && S.run) { stop(); load(m.lang).then(bump); }
     if (m.look) { Object.assign(L, m.look); applyLook(); if (tab === 'look' || tab === 'settings') go(tab); } if (m.mini != null && m.mini !== D.mini) cmd.mini({ on: m.mini });
     if (m.tab) { if (m.settings) setTab_ = m.settings; go(m.tab); } if (m.pick) openPop(m.pick); if (m.news) showNews(); if (m.start && !S.run) run(false); if (m.tier) cmd.tier({ tier: m.tier });
   });

@@ -74,7 +74,7 @@ Pick a ready-made route in the *Routes* tab first. If your tables stand differen
 
 ### Anonymous counter
 
-The website and the program show how many people are harvesting right now, on how many tables, and how much CPU and memory the program uses on average. For that, the program sends every 10 minutes (and when you start or stop): whether the macro is running, the number of tables on the route, the number of harvests, its average CPU and memory use, and its version. It uses a random number made up anew at every start. No names, accounts or anything from the game; IP addresses are not stored; to stop anyone from faking the numbers, the server keeps a hash of the address and date for up to 3 days. Turn it off in *Settings → Program → Anonymous counter*. The server's code is in [`worker/`](worker/worker.js).
+The website shows how many people are harvesting right now, on how many tables, and how much CPU and memory the program uses on average. For that, the program sends every 10 minutes (and when you start or stop): whether the macro is running, the number of tables on the route, the number of harvests, its average CPU and memory use, and its version. It uses a random number made up anew at every start. No names, accounts or anything from the game; IP addresses are not stored; to stop anyone from faking the numbers, the server keeps a hash of the address and date for up to 3 days. Turn it off in *Settings → Program → Anonymous counter*. The server's code is in [`worker/`](worker/worker.js).
 
 ## Questions
 

@@ -124,7 +124,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.1"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.2"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2506,14 +2506,6 @@ MORE = {
         "%d к/с",
         "%d к/с",
     ),
-    "%s osób zbiera teraz %s stołów": (
-        "%s Leute ernten gerade %s Tische",
-        "%s personas cosechan %s mesas ahora",
-        "%s personnes récoltent %s tables",
-        "%s pessoas colhem %s mesas agora",
-        "Сейчас собирают: %s чел., столов: %s",
-        "Зараз збирають: %s ос., столів: %s",
-    ),
     "Zużycie procesora i pamięci": (
         "CPU- und Speicherverbrauch",
         "Uso de CPU y memoria",
@@ -3457,8 +3449,6 @@ EN = {
         "while you play and the macro works",
     "%d kl./s":
         "%d fps",
-    "%s osób zbiera teraz %s stołów":
-        "%s people are harvesting %s tables now",
     "Zużycie procesora i pamięci":
         "CPU and memory use",
     "procesor teraz":
@@ -5848,6 +5838,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.2", (("new", "Licznik osób tylko na stronie", "Z okna programu zniknęła liczba osób, które teraz zbierają. Sprawdzisz ją na stronie."),)),
         ("1.5.1", (("fix", "Okienko stołu nie znika", "Po zmianie rośliny okienko zostaje otwarte, zamykasz je sam: ✕ albo Esc. Na mapce możesz klikać w całą roślinę, nie tylko w doniczkę."),)),
         ("1.5.0", (
             ("new", "Zwykły plik .exe", "HarvestMacro.exe działa od razu po kliknięciu, bez instalowania Pythona i bez START.bat. Sam się aktualizuje."),
@@ -5890,6 +5881,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.2", (("new", "People counter only on the website", "The number of people harvesting right now is gone from the program window. You can check it on the website."),)),
         ("1.5.1", (("fix", "The table window stays open", "After you change a plant the window stays open; close it yourself with ✕ or Esc. On the map you can click the whole plant, not just the pot."),)),
         ("1.5.0", (
             ("new", "A normal .exe file", "HarvestMacro.exe runs with one click, without installing Python and without START.bat. It updates itself."),
@@ -5934,6 +5926,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.2", (("new", "Zähler nur noch auf der Website", "Im Programmfenster steht nicht mehr, wie viele gerade ernten. Du findest die Zahl auf der Website."),)),
     ("1.5.1", (("fix", "Das Tischfenster bleibt offen", "Nach dem Ändern einer Pflanze bleibt das Fenster offen; du schließt es selbst mit ✕ oder Esc. Auf der Karte kannst du die ganze Pflanze anklicken, nicht nur den Topf."),)),
     ("1.5.0", (
         ("new", "Eine normale .exe-Datei", "HarvestMacro.exe startet mit einem Klick, ohne Python und ohne START.bat. Sie aktualisiert sich selbst."),
@@ -5982,6 +5975,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.2", (("new", "El contador, solo en la web", "La ventana del programa ya no muestra cuánta gente está cosechando. Puedes verlo en la web."),)),
     ("1.5.1", (("fix", "La ventana de la mesa no se cierra", "Tras cambiar una planta, la ventana sigue abierta; la cierras tú con ✕ o Esc. En el mapa puedes hacer clic en toda la planta, no solo en la maceta."),)),
     ("1.5.0", (
         ("new", "Un archivo .exe normal", "HarvestMacro.exe se abre con un clic, sin instalar Python y sin START.bat. Se actualiza solo."),
@@ -6030,6 +6024,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.2", (("new", "Le compteur, seulement sur le site", "La fenêtre du programme n'affiche plus combien de personnes récoltent en ce moment. Tu peux le voir sur le site."),)),
     ("1.5.1", (("fix", "La fenêtre de la table reste ouverte", "Après avoir changé une plante, la fenêtre reste ouverte ; tu la fermes toi-même avec ✕ ou Échap. Sur la carte, tu peux cliquer sur toute la plante, pas seulement sur le pot."),)),
     ("1.5.0", (
         ("new", "Un vrai fichier .exe", "HarvestMacro.exe se lance en un clic, sans installer Python et sans START.bat. Il se met à jour tout seul."),
@@ -6078,6 +6073,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.2", (("new", "Contador só no site", "A janela do programa não mostra mais quantas pessoas estão colhendo agora. Você pode ver isso no site."),)),
     ("1.5.1", (("fix", "A janela da mesa não some", "Depois de mudar uma planta, a janela continua aberta; você a fecha com ✕ ou Esc. No mapa dá para clicar na planta inteira, não só no vaso."),)),
     ("1.5.0", (
         ("new", "Um arquivo .exe normal", "O HarvestMacro.exe abre com um clique, sem instalar Python e sem START.bat. Ele se atualiza sozinho."),
@@ -6126,6 +6122,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.2", (("new", "Счётчик людей только на сайте", "В окне программы больше не видно, сколько людей сейчас собирает. Это число есть на сайте."),)),
     ("1.5.1", (("fix", "Окно стола не пропадает", "После смены растения окно остаётся открытым, закрываешь его сам: ✕ или Esc. На карте можно нажимать на всё растение, а не только на горшок."),)),
     ("1.5.0", (
         ("new", "Обычный файл .exe", "HarvestMacro.exe запускается одним нажатием, без установки Python и без START.bat. Обновляется сам."),
@@ -6174,6 +6171,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.2", (("new", "Лічильник людей лише на сайті", "У вікні програми більше не видно, скільки людей зараз збирає. Це число є на сайті."),)),
     ("1.5.1", (("fix", "Вікно столу не зникає", "Після зміни рослини вікно лишається відкритим, закриваєш його сам: ✕ або Esc. На карті можна натискати на всю рослину, а не лише на горщик."),)),
     ("1.5.0", (
         ("new", "Звичайний файл .exe", "HarvestMacro.exe запускається одним натисканням, без встановлення Python і без START.bat. Оновлюється сам."),
@@ -6509,7 +6507,7 @@ class App:
     def __init__(self, demo=False):
         self.demo = demo
         self.testing = False
-        self.use = self.world = None                 # zuzycie komputera; ile osob teraz zbiera
+        self.use = None                              # zuzycie komputera
         self.screen = DemoScreen() if demo else WinScreen()
         self.inp = DemoInput() if demo else WinInput(self.screen)
         self.macro = Macro(self.screen, self.inp)
@@ -6721,7 +6719,7 @@ class App:
         size = (_("kliknij w grę") if not (self.target or self.demo) else "%d × %d%s" % (
             self.screen.W, self.screen.H, "" if abs(self.screen.W / float(self.screen.H) - 16 / 9.0) < 0.02 else _("  (nie 16:9)")))
         return {"rev": self.rev, "win": bool(self.win.hwnd), "run": run, "rec": bool(m.recording), "status": m.status if run else _("Zatrzymane"), "act": m.act if run else "",
-                "at": at, "n": [x - y for x, y in zip((m.cycles, m.harvests, m.deposited), self.base)], "total": int(self.cfg.get("total") or 0), "time": self.elapsed, "use": self.use, "world": self.world,
+                "at": at, "n": [x - y for x, y in zip((m.cycles, m.harvests, m.deposited), self.base)], "total": int(self.cfg.get("total") or 0), "time": self.elapsed, "use": self.use,
                 "safe": self.cfg["safe"]["in"], "used": slots_used(self.cfg["safe"]["in"]), "money": self.money, "dep": self.packs, "earned": int(self.cfg.get("earned") or 0),
                 "timers": {k: round(v, 1) for k, v in self.timers.items()}, "tip": tip, "kind": kind, "step": step,
                 "warn": self.overlap_warning(), "log": self.lines[-1][0] if self.lines else 0,
@@ -7195,13 +7193,11 @@ class App:
                 cpu, ram, pct = use.average() if use else (0.0, 0, 0.0)
                 sent, was = time.time(), run
                 try:
-                    self.world = self.ping({"app": "harvest", "id": me, "v": APP_VERSION, "run": run, "tables": len(self.route_tables()) if run else 0,
-                                            "done": max(0, n - at_n), "cpu": cpu, "ram": ram, "ramPct": pct})
+                    self.ping({"app": "harvest", "id": me, "v": APP_VERSION, "run": run, "tables": len(self.route_tables()) if run else 0,
+                               "done": max(0, n - at_n), "cpu": cpu, "ram": ram, "ramPct": pct})
                     at_n = n
                 except Exception:
-                    self.world = None                             # brak internetu: nic sie nie dzieje
-            elif not self.cfg.get("stats", True):
-                self.world = None
+                    pass                                          # brak internetu: nic sie nie dzieje
             for _i in range(20):
                 if self.leaving:
                     return
@@ -7520,7 +7516,7 @@ aside{position:relative;z-index:5;display:flex;flex-direction:column;gap:3px;pad
 .nav.on{color:#fff;font-weight:650}.nav span,.nav svg,.nav b{position:relative;z-index:1}
 #glide{position:absolute;left:10px;right:10px;height:40px;border-radius:11px;background:var(--grad);box-shadow:0 10px 24px -12px rgba(var(--g1),1);transition:top .45s var(--spring)}
 .foot{margin-top:auto;display:grid;gap:8px}
-.world{font-size:12px;line-height:1.35;color:var(--sub);padding:2px 11px 4px}.world b{color:var(--ok);font-variant-numeric:tabular-nums}.use{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}.use div{padding:11px 8px;border-radius:13px;text-align:center;background:rgba(var(--ink),.06)}.use b{display:block;font:750 19px/1.2 var(--disp);font-variant-numeric:tabular-nums}.use span{font-size:11.5px;color:var(--sub)}
+.use{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}.use div{padding:11px 8px;border-radius:13px;text-align:center;background:rgba(var(--ink),.06)}.use b{display:block;font:750 19px/1.2 var(--disp);font-variant-numeric:tabular-nums}.use span{font-size:11.5px;color:var(--sub)}
 .pill{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:11px;background:rgba(var(--ink),.06);font-size:12.5px;min-width:0}.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .run .pill::before{background:var(--ok);animation:ping 1.6s infinite}.rec .pill::before{background:var(--bad);animation:ping 1s infinite}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}.noblur *{backdrop-filter:none!important}
@@ -7591,8 +7587,7 @@ select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),
 <button class="nav" data-tab="look"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="16" cy="9" r="1"/></svg><span data-t="Wygląd"></span></button>
 <button class="nav" data-tab="settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span data-t="Ustawienia"></span></button>
 <button class="nav" data-tab="logs"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg><span data-t="Dziennik"></span></button>
-<div class="foot"><div class="world" id="world" hidden></div>
-<div class="pill"><span id="status"></span></div><button class="btn sm" id="toMini"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h7v5h-7z"/></svg><span data-t="Małe okno"></span></button></div></aside>
+<div class="foot"><div class="pill"><span id="status"></span></div><button class="btn sm" id="toMini"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h7v5h-7z"/></svg><span data-t="Małe okno"></span></button></div></aside>
 <main>
 <section class="page" id="home"><canvas id="stage"></canvas>
 <div class="hud" id="hTop"><div><h1 id="rName"></h1><div class="sub" id="rInfo"></div></div><div id="stats"></div></div>
@@ -8120,7 +8115,7 @@ function live() {
   if (prevRun !== S.run) { prevRun = S.run; $('#go').innerHTML = (S.run ? ICON.stop : ICON.play) + `<span>${esc(T(S.run ? 'Stop' : 'Start'))}</span><kbd>${esc(B.keys.start)}</kbd>`; $('#bTest').disabled = $('#bRec').disabled = S.run; }
   const t = S.time, v = [S.n[0], S.n[1], S.dep, '~' + cash(S.money), t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0') + 'h' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')]; stats.forEach((e, i) => { const b = $('b', e), s = String(v[i]); if (b.textContent !== s) { b.textContent = s; if (i < 4 && (i === 3 ? S.money : v[i])) { e.classList.remove('pop'); e.offsetWidth; e.classList.add('pop'); } } });
   const tip = S.warn || S.tip, id = tip + S.kind + S.step; if ($('#tip').dataset.id !== id) { $('#tip').dataset.id = id; $('#tip').innerHTML = tip ? `<div class="${S.warn ? 'warn' : S.kind}">${S.step && !S.warn ? `<em>${S.step}/3</em>` : ''}${esc(tip)}</div>` : ''; }
-  { const w = $('#world'), h = S.world ? T('%s osób zbiera teraz %s stołów', `<b>${S.world[1]}</b>`, `<b>${S.world[2]}</b>`) : ''; if (w.innerHTML !== h) w.innerHTML = h; w.hidden = !h; const u = $('#use'); if (u) { const q = useHtml(); if (u.dataset.h !== q) { u.dataset.h = q; u.innerHTML = q; } } }
+  { const u = $('#use'); if (u) { const q = useHtml(); if (u.dataset.h !== q) { u.dataset.h = q; u.innerHTML = q; } } }
   if (B.mini) { // male okienko: co sie dzieje i co wcisnac
     const k = B.keys, ks = S.rec ? [[k.record, 'Zapisz punkt'], [k.finish, 'Koniec nagrywania'], [k.start, 'Przerwij']] : S.run ? [[k.start, 'Stop']] : [[k.start, 'Start'], [k.test, 'Test trasy'], [k.record, 'Nagraj trasę']], head = S.run ? S.status : cur() ? cur().name : T('brak trasy'), html = `<b>${esc(head)}</b>${tip ? `<div class="${S.warn ? 'warn' : S.kind}">${esc(tip)}</div>` : ''}<div class="ks">${ks.map(([a, b]) => `<span><kbd>${esc(a)}</kbd>${esc(T(b))}</span>`).join('')}</div>`; if ($('#cap').dataset.h !== html) { $('#cap').dataset.h = html; $('#cap').innerHTML = html; }
   }
@@ -9083,7 +9078,6 @@ ROOM_PICS = {
 PAGE_TEXTS = (
     "%d kl./s",
     "%d min na cykl",
-    "%s osób zbiera teraz %s stołów",
     "Aktualizuj automatycznie",
     "Animacje okna",
     "Anonimowy licznik",

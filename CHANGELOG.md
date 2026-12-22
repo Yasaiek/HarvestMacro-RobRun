@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- **People counter only on the website**: The number of people harvesting right now is gone from the program window. You can check it on the website.
+
 ## 1.5.1
 
 - **The table window stays open**: After you change a plant the window stays open; close it yourself with ✕ or Esc. On the map you can click the whole plant, not just the pot.

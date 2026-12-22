@@ -81,7 +81,7 @@ Pourquoi ? Pendant l'enregistrement, chaque mouvement de souris est gardé comme
 
 ### Compteur anonyme
 
-Le site et le programme montrent combien de personnes récoltent en ce moment, sur combien de tables, et ce que le programme consomme en moyenne en processeur et en mémoire. Pour cela, le programme envoie toutes les 10 minutes (et au démarrage ou à l'arrêt) : si la macro tourne, le nombre de tables du trajet, le nombre de récoltes, sa consommation moyenne et sa version. Il utilise un numéro au hasard, recréé à chaque démarrage. Ni noms, ni comptes, ni rien du jeu ; les adresses IP ne sont pas enregistrées. Pour que personne ne fausse les chiffres, le serveur garde jusqu'à 3 jours une empreinte de l'adresse et de la date. À désactiver dans *Options → Programme → Compteur anonyme*. Le code du serveur est dans [`worker/`](../../worker/worker.js).
+Le site montre combien de personnes récoltent en ce moment, sur combien de tables, et ce que le programme consomme en moyenne en processeur et en mémoire. Pour cela, le programme envoie toutes les 10 minutes (et au démarrage ou à l'arrêt) : si la macro tourne, le nombre de tables du trajet, le nombre de récoltes, sa consommation moyenne et sa version. Il utilise un numéro au hasard, recréé à chaque démarrage. Ni noms, ni comptes, ni rien du jeu ; les adresses IP ne sont pas enregistrées. Pour que personne ne fausse les chiffres, le serveur garde jusqu'à 3 jours une empreinte de l'adresse et de la date. À désactiver dans *Options → Programme → Compteur anonyme*. Le code du serveur est dans [`worker/`](../../worker/worker.js).
 
 ## Questions
 

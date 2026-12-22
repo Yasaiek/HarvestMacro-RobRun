@@ -81,7 +81,7 @@ Por quê? Durante a gravação, cada movimento do mouse é salvo como giro da c�
 
 ### Contador anônimo
 
-O site e o programa mostram quantas pessoas estão colhendo agora, em quantas mesas, e quanta CPU e memória o programa usa em média. Para isso, o programa envia a cada 10 minutos (e ao iniciar ou parar): se a macro está rodando, o número de mesas da rota, o número de colheitas, seu uso médio de CPU e memória, e sua versão. Ele usa um número aleatório, criado de novo a cada início. Sem nomes, sem contas e sem nada do jogo; os endereços IP não são guardados. Para ninguém falsificar os números, o servidor guarda por até 3 dias um hash do endereço e da data. Desligue em *Ajustes → Programa → Contador anônimo*. O código do servidor está em [`worker/`](../../worker/worker.js).
+O site mostra quantas pessoas estão colhendo agora, em quantas mesas, e quanta CPU e memória o programa usa em média. Para isso, o programa envia a cada 10 minutos (e ao iniciar ou parar): se a macro está rodando, o número de mesas da rota, o número de colheitas, seu uso médio de CPU e memória, e sua versão. Ele usa um número aleatório, criado de novo a cada início. Sem nomes, sem contas e sem nada do jogo; os endereços IP não são guardados. Para ninguém falsificar os números, o servidor guarda por até 3 dias um hash do endereço e da data. Desligue em *Ajustes → Programa → Contador anônimo*. O código do servidor está em [`worker/`](../../worker/worker.js).
 
 ## Perguntas
 
