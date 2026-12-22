@@ -126,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.8"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.9"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -6264,6 +6264,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.9", (("better", "Klik obok zamyka okienko", "Okienko stołu i sejfu zamkniesz też kliknięciem obok, nie tylko ✕ albo Esc. Zmiana roślin i kolorów dalej go nie zamyka."),)),
         ("1.5.8", (("better", "Sejf zgodny z grą", "Po odłożeniu makro sprawdza, co naprawdę leży w sejfie, i samo rozpoznaje sejf T2 (Medium Safe). Przy każdej roślinie widać teraz działanie, np. 2 × $8k = $16k, a znak „~” tylko wtedy, gdy coś jest policzone w przybliżeniu."),)),
         ("1.5.7", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z plecaka rośliny i liczbę sztuk, a w razie potrzeby porównuje jego wartość przed i po. Szary pasek z komunikatem gry już w tym nie przeszkadza."),)),
         ("1.5.6", (("fix", "Ostra ikonka", "Ikonka programu na pasku zadań nie jest już rozmazana."),)),
@@ -6313,6 +6314,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.9", (("better", "Click outside to close", "You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open."),)),
         ("1.5.8", (("better", "The safe matches the game", "After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and \"~\" appears only when something is a rough count."),)),
         ("1.5.7", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way."),)),
         ("1.5.6", (("fix", "A sharp icon", "The program's icon on the taskbar is no longer blurry."),)),
@@ -6364,6 +6366,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.9", (("better", "Klick daneben schließt das Fenster", "Das Tisch- und das Safe-Fenster schließt du jetzt auch mit einem Klick daneben, nicht nur mit ✕ oder Esc. Beim Ändern von Pflanzen und Farben bleiben sie offen."),)),
     ("1.5.8", (("better", "Der Safe stimmt mit dem Spiel überein", "Nach dem Einlagern prüft das Makro, was wirklich im Safe liegt, und erkennt den T2-Safe (Medium Safe) von selbst. Bei jeder Pflanze steht jetzt die Rechnung, z. B. 2 × $8k = $16k, und „~“ nur noch, wenn etwas geschätzt ist."),)),
     ("1.5.7", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro Pflanzen und Stückzahlen aus dem Rucksack und vergleicht bei Bedarf dessen Wert vorher und nachher. Der graue Balken mit Spielmeldungen stört dabei nicht mehr."),)),
     ("1.5.6", (("fix", "Scharfes Symbol", "Das Programmsymbol in der Taskleiste ist nicht mehr verschwommen."),)),
@@ -6419,6 +6422,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.9", (("better", "Clic fuera para cerrar", "Las ventanas de la mesa y de la caja fuerte se cierran también al hacer clic fuera, no solo con ✕ o Esc. Al cambiar plantas y colores siguen abiertas."),)),
     ("1.5.8", (("better", "La caja fuerte coincide con el juego", "Después de guardar, la macro comprueba qué hay de verdad en la caja fuerte y reconoce sola la T2 (Medium Safe). Cada planta muestra ahora la cuenta, p. ej. 2 × $8k = $16k, y «~» solo sale si algo está calculado más o menos."),)),
     ("1.5.7", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la mochila las plantas y las cantidades y, si hace falta, compara su valor antes y después. La barra gris de avisos del juego ya no molesta."),)),
     ("1.5.6", (("fix", "Icono nítido", "El icono del programa en la barra de tareas ya no se ve borroso."),)),
@@ -6474,6 +6478,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.9", (("better", "Un clic à côté ferme la fenêtre", "Les fenêtres de la table et du coffre se ferment aussi d'un clic à côté, pas seulement avec ✕ ou Échap. Changer les plantes et les couleurs les laisse ouvertes."),)),
     ("1.5.8", (("better", "Le coffre correspond au jeu", "Après le rangement, la macro vérifie ce qu'il y a vraiment dans le coffre et reconnaît seule le coffre T2 (Medium Safe). Chaque plante affiche le calcul, par ex. 2 × $8k = $16k, et « ~ » n'apparaît plus que pour un compte approximatif."),)),
     ("1.5.7", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans le sac les plantes et les quantités et, si besoin, compare sa valeur avant et après. La barre grise des annonces du jeu ne gêne plus."),)),
     ("1.5.6", (("fix", "Icône nette", "L'icône du programme dans la barre des tâches n'est plus floue."),)),
@@ -6529,6 +6534,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.9", (("better", "Clique fora para fechar", "As janelas da mesa e do cofre também fecham com um clique fora delas, não só com ✕ ou Esc. Mudar plantas e cores não fecha a janela."),)),
     ("1.5.8", (("better", "O cofre bate com o jogo", "Depois de guardar, a macro confere o que está mesmo no cofre e reconhece sozinha o cofre T2 (Medium Safe). Cada planta mostra agora a conta, p. ex. 2 × $8k = $16k, e \"~\" só aparece quando algo foi contado por alto."),)),
     ("1.5.7", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na mochila as plantas e as quantidades e, se preciso, compara o valor dela antes e depois. A barra cinza de avisos do jogo não atrapalha mais."),)),
     ("1.5.6", (("fix", "Ícone nítido", "O ícone do programa na barra de tarefas não fica mais borrado."),)),
@@ -6584,6 +6590,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.9", (("better", "Клик рядом закрывает окно", "Окна стола и сейфа теперь закрываются и кликом рядом, а не только ✕ или Esc. При смене растений и цветов они остаются открытыми."),)),
     ("1.5.8", (("better", "Сейф совпадает с игрой", "После складывания макрос проверяет, что на самом деле лежит в сейфе, и сам узнаёт сейф T2 (Medium Safe). У каждого растения теперь виден расчёт, например 2 × $8k = $16k, а «~» появляется, только если что-то посчитано примерно."),)),
     ("1.5.7", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в рюкзаке растения и количество, а при необходимости сравнивает его стоимость до и после. Серая полоса с сообщениями игры больше не мешает."),)),
     ("1.5.6", (("fix", "Чёткий значок", "Значок программы на панели задач больше не размытый."),)),
@@ -6639,6 +6646,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.9", (("better", "Клік поруч закриває вікно", "Вікна столу й сейфа тепер закриваються і кліком поруч, а не лише ✕ чи Esc. Під час зміни рослин і кольорів вони лишаються відкритими."),)),
     ("1.5.8", (("better", "Сейф збігається з грою", "Після складання макрос перевіряє, що насправді лежить у сейфі, і сам упізнає сейф T2 (Medium Safe). Біля кожної рослини тепер видно розрахунок, наприклад 2 × $8k = $16k, а «~» з'являється, лише якщо щось пораховано приблизно."),)),
     ("1.5.7", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в рюкзаку рослини й кількість, а за потреби порівнює його вартість до і після. Сіра смуга з повідомленнями гри більше не заважає."),)),
     ("1.5.6", (("fix", "Чіткий значок", "Значок програми на панелі завдань більше не розмитий."),)),
@@ -8458,6 +8466,7 @@ class Room {
     c.globalCompositeOperation = 'lighter'; this.put('pool_m', 0, 0, 0, a.lamp * .55, tint('pool_m', '#8a3cff')); c.globalCompositeOperation = 'source-over'; this.table(n, 0, 0, a, t, null);
     const keep = B.slots[n]; B.slots[n] = [0, 0]; a.by = 0; this.board(n, a, null, dt); B.slots[n] = keep; this.sparks(dt);
   }
+  near(e, n) { const r = this.cv.getBoundingClientRect(), p = n === 'safe' ? this.sc(SAFE[0], SAFE[1], 1) : this.sc(...B.slots[n], .9); return Math.hypot(p[0] - ((e.clientX - r.left) * this.d - this.lx) / this.k, p[1] - ((e.clientY - r.top) * this.d - this.ly) / this.k) < 150; } // lekkie pudlo obok rosliny nie zamyka okienka
   hit(e) { if (!this.shown || !this.lx) return null; const r = this.cv.getBoundingClientRect(), x = ((e.clientX - r.left) * this.d - this.lx) / this.k, y = ((e.clientY - r.top) * this.d - this.ly) / this.k; let best = null, bd = 80; for (const n of this.pool || this.shown) { const p = this.sc(...B.slots[n], .9), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = n; } } const q = this.sc(SAFE[0], SAFE[1], 1.1); if (Math.hypot(q[0] - x, (q[1] - y) * .8) < Math.min(74, bd)) best = 'safe'; return best; }
   screen(n) { const p = n === 'safe' ? this.sc(...SAFE, 1) : this.sc(...B.slots[n], .9), r = this.cv.getBoundingClientRect(); return [(p[0] * this.k + this.lx) / this.d, (p[1] * this.k + this.ly) / this.d, r]; }
 }
@@ -8591,7 +8600,8 @@ const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${es
 function openPop(n) { picked = popFor = n; const p = $('#pop'), [x, y, r] = room.screen(n); p.innerHTML = popHtml(n); p.hidden = false; const h = p.offsetHeight; p.style.left = clamp(x + (x > r.width / 2 ? -410 : 105), 12, r.width - p.offsetWidth - 12) + 'px'; p.style.top = clamp(y - h / 2, 78, r.height - h - 92) + 'px'; }
 function closePop() { if (popFor) { popFor = null; $('#pop').hidden = true; $('#pop').innerHTML = ''; if (tab === 'home') picked = null; } }
 $('#pop').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { snd.tick(); closePop(); return; } const n = popFor; if (n && (n === 'safe' ? safeClick(e) : tableClick(e, n))) { $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(n); } });
-$('#stage').addEventListener('click', (e) => { if (!room || document.body.classList.contains('mini')) return; const h = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; if (h >= 0) { plant(popFor, h); $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(popFor); return; } const n = room.hit(e); $('#pop').style.animation = ''; if (n && n !== popFor) { snd.tick(); openPop(n); } }); // okienko zamyka tylko ✕, Esc albo inna zakladka
+$('#stage').addEventListener('click', (e) => { if (!room || document.body.classList.contains('mini')) return; const h = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; if (h >= 0) { plant(popFor, h); $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(popFor); return; } const n = room.hit(e); $('#pop').style.animation = ''; if (n && n !== popFor) { snd.tick(); openPop(n); } else if (!n && popFor && !room.near(e, popFor)) { snd.tick(); closePop(); } });
+document.addEventListener('click', (e) => { if (popFor && e.target.closest && !e.target.closest('#pop, #stage, #modal, #toasts')) closePop(); }, true); // klik obok zamyka; 'true' = zanim okienko narysuje sie od nowa i zgubi klikniety przycisk
 $('#stage').addEventListener('mousemove', (e) => { if (room) { room.hh = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; room.hover = document.body.classList.contains('mini') ? null : room.hit(e); $('#stage').style.cursor = room.hover ? 'pointer' : ''; } });
 $('#stage').addEventListener('mouseleave', () => { if (room) { room.hover = null; room.hh = -1; } });
 $('#tprev').addEventListener('mousemove', (e) => { if (room2) { room2.hh = room2.hole(e, 0, 0); $('#tprev').style.cursor = room2.hh >= 0 ? 'pointer' : ''; } }); $('#tprev').addEventListener('mouseleave', () => { if (room2) room2.hh = -1; });

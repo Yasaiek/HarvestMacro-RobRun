@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.9
+
+- **Click outside to close**: You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open.
+
 ## 1.5.8
 
 - **The safe matches the game**: After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and "~" appears only when something is a rough count.
