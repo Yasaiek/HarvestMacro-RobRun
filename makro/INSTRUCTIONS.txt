@@ -7,13 +7,14 @@ HOW TO START
 1. Unpack the whole folder (don't run it from inside the zip).
 2. Double-click START.bat.
    The first time it may offer to install Python - press Y and wait a moment.
-3. Go into the game and stand at your first table so the "Harvest" prompt shows.
-4. Press F8. That's it.
+3. In the Routes tab pick a ready-made route for your number of tables (1 to 6).
+4. Go into the game and stand where the green circle is on the map, so the "Harvest" prompt shows.
+5. Press F8. That's it.
 
 Does the game run as administrator? Right-click START.bat
 and choose "Run as administrator".
 
-Change the language with the flags in the top-right corner of the window.
+Change the language (8 to choose from) in Settings -> Program.
 New versions install themselves at start (you can turn this off in the settings:
 "Update automatically"). The previous version is kept as makro_harvest.pyw.bak.
 
@@ -34,12 +35,14 @@ F9   quit
 Change the keys in the program: Settings -> Keys -> Change...
 (macro keys F3-F9 and the game keys E and Z).
 
-Coming soon: ready-made routes - no recording needed, pick one and press F8.
+Slow PC? Settings -> Performance -> Light or Everything off.
+
+The program sends an anonymous counter (is it running, how many tables and harvests, how much
+of the PC it uses), no names or accounts. Turn it off in Settings -> Program -> Anonymous counter.
 
 
-RECORD YOUR ROUTE (do this the first time)
-------------------------------------------
-Everyone's tables stand in different places, so the macro has to see how you walk.
+YOUR OWN ROUTE (when no ready-made one fits)
+--------------------------------------------
 1. Stand at the first table and press F4.
 2. Walk to every next table and to the safe - press F4 at each.
 3. Walk back to the first table and press F3.

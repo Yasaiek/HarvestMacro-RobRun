@@ -7,13 +7,14 @@ JAK ZACZĄĆ
 1. Rozpakuj cały folder (nie odpalaj ze środka zipa).
 2. Kliknij dwa razy START.bat.
    Za pierwszym razem może zapytać o instalację Pythona - wciśnij T i poczekaj chwilę.
-3. Wejdź do gry i stań przy pierwszym stole, tak żeby widać było ramkę „Harvest”.
-4. Wciśnij F8. Gotowe.
+3. W zakładce Trasy wybierz gotową trasę dla swojej liczby stołów (od 1 do 6).
+4. Wejdź do gry i stań tam, gdzie na mapce jest zielone kółko, tak żeby widać było ramkę „Harvest”.
+5. Wciśnij F8. Gotowe.
 
 Gra działa jako administrator? Kliknij START.bat prawym przyciskiem
 i wybierz „Uruchom jako administrator”.
 
-Język zmienisz flagami w prawym górnym rogu okienka (polski / angielski).
+Język (8 do wyboru) zmienisz w Ustawienia → Program.
 Nowe wersje instalują się same przy starcie (można to wyłączyć w ustawieniach:
 „Aktualizuj automatycznie”). Poprzednia wersja zostaje jako makro_harvest.pyw.bak.
 
@@ -34,12 +35,14 @@ F9   wyjście
 Klawisze zmienisz w programie: Ustawienia → Klawisze → Zmień…
 (klawisze makra F3–F9 oraz klawisze gry E i Z).
 
-Wkrótce: gotowe trasy - nie trzeba będzie nagrywać, wybierzesz gotową i wciśniesz F8.
+Komputer nie wyrabia? Ustawienia → Wydajność → Oszczędna albo Wszystko wyłączone.
+
+Program wysyła anonimowy licznik (czy pracuje, ile stołów i zbiorów, ile bierze komputera),
+bez nazw i kont. Wyłączysz go w Ustawienia → Program → Anonimowy licznik.
 
 
-NAGRAJ SWOJĄ TRASĘ (zrób to za pierwszym razem)
------------------------------------------------
-Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
+WŁASNA TRASA (gdy żadna gotowa nie pasuje)
+------------------------------------------
 1. Stań pod pierwszym stołem i wciśnij F4.
 2. Podejdź do każdego kolejnego stołu i do sejfu - przy każdym wciśnij F4.
 3. Wróć pod pierwszy stół i wciśnij F3.

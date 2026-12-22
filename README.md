@@ -12,17 +12,24 @@
 > [!WARNING]
 > **For educational purposes only.** This project shows how screen reading and input automation work in Python. Using macros like this in online games **is against most games' rules** and **can get your account banned**, sometimes permanently. The author does not encourage using it in a game and takes no responsibility for what happens to your account. If you run it, that is your own decision and your own risk.
 
-<p align="center"><img src="docs/img/panel.png" alt="Harvest Macro window" width="560"></p>
+<p align="center"><img src="docs/img/panel.png" alt="Harvest Macro window" width="820"></p>
+
+**Try the whole program in your browser, without installing it: [yasaiek.github.io/HarvestMacro-RobRun](https://yasaiek.github.io/HarvestMacro-RobRun/#try)**
 
 ## What it does
 
 - **Waits for the harvest**: watches the "Harvest" prompt and acts only when the plant is ready.
 - **Walks your route**: table → table → safe → back, as many tables and safes as you like.
 - **Empties the bag**: opens the safe and Ctrl+clicks the bags into it.
-- **Records your own route**: walk it once with F4, and it repeats the same steps.
+- **6 ready-made routes**, for 1 to 6 tables. Or record your own: walk it once with F4, and it repeats the same steps.
+- **Shows everything in 3D**: your room, the character, the route, a clock above every table (digital or round) and where to stand before you start.
+- **Your tables**: set the fan, water pump and UV lamp of each table and the colour of the plants. The clocks follow the upgrades, from 60 down to 40 minutes.
+- **Safe T1, T2 or T3**: works out roughly how many packages are in the safe and what they are worth.
+- **12 themes, weather and effects**, or everything off in one click (*Settings → Performance*).
+- **A small window** that stays on top of the game: the 3D room, what is happening now and which key to press.
 - **Corrects itself**: checks the compass and the on-screen prompts after every leg, so the route doesn't drift.
 - **Nothing to install**: plain Python, no extra packages. `START.bat` installs Python for you if it's missing.
-- **English and Polish**: switch with the flags in the top-right corner of the window.
+- **8 languages**: English, Polish, German, Spanish, French, Portuguese, Russian and Ukrainian.
 - **Updates itself**: at start it checks GitHub for a new release, verifies its SHA-256 and keeps the previous version as `.bak`. You can turn it off in the settings.
 
 ## How to start
@@ -34,9 +41,9 @@
 
 If the game runs as administrator, right-click `START.bat` → *Run as administrator*.
 
-### Record your route (do this first)
+### Your own route
 
-Everyone's tables stand in different places, so the macro has to see how you walk.
+Pick a ready-made route in the *Routes* tab first. If your tables stand differently, record yours:
 
 1. Stand at the first table and press **F4**.
 2. Walk to every next table and to the safe, and press **F4** at each.
@@ -63,9 +70,9 @@ Everyone's tables stand in different places, so the macro has to see how you wal
 
 **You can change the keys:** in the program, *Settings → Keys → Change…* – the macro keys F3–F9 and the game keys E and Z.
 
-### Coming soon: ready-made routes
+### Anonymous counter
 
-You won't have to record anything: you'll pick a ready-made route for your table layout and just press F8. Routes will come from GitHub, like updates.
+The website and the program show how many people are harvesting right now, on how many tables, and how much of the PC the program takes on average. For that, the program sends every 5 minutes (and when you start or stop): whether the macro is running, the number of tables on the route, the number of harvests, its average CPU and memory use, and its version. It uses a random number made up anew at every start. No names, accounts or anything from the game; IP addresses are not stored. Turn it off in *Settings → Program → Anonymous counter*. The server's code is in [`worker/`](worker/worker.js).
 
 ## Questions
 
@@ -79,7 +86,10 @@ No. It takes a screenshot of part of the game window and looks at the pixels. In
 The game must be visible (windowed or borderless). Any resolution works – 1280×720, 1920×1080, 2560×1440, 4K; 16:9 is the safest, other shapes (16:10, 21:9) are adapted. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to `makro_harvest_log.txt`.
 
 **Which languages does it speak?**  
-English and Polish. Click a flag in the top-right corner of the window; the first time it picks your Windows language.
+English, Polish, German, Spanish, French, Portuguese, Russian and Ukrainian: *Settings → Program → Language*. The first time it picks your Windows language.
+
+**What is the window made of?**  
+It is a page inside the macro's own file, shown by Microsoft Edge (or Chrome) without the address bar. It works only on your PC, and nothing else can control the macro through it.
 
 <h2 id="support">☕ Support the author</h2>
 

@@ -12,17 +12,24 @@
 > [!WARNING]
 > **Tylko w celach edukacyjnych.** Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online **jest zabronione przez regulaminy większości gier** i **może skończyć się banem**, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za to, co stanie się z Twoim kontem. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.
 
-<p align="center"><img src="../img/panel-pl.png" alt="Okno Harvest Macro" width="560"></p>
+<p align="center"><img src="../img/panel-pl.png" alt="Okno Harvest Macro" width="820"></p>
+
+**Wypróbuj cały program w przeglądarce, bez instalowania: [yasaiek.github.io/HarvestMacro-RobRun](https://yasaiek.github.io/HarvestMacro-RobRun/?lang=pl#try)**
 
 ## Co robi
 
 - **Czeka na zbiór**: patrzy na ramkę „Harvest” i rusza dopiero, gdy roślina jest gotowa.
 - **Chodzi po Twojej trasie**: stół → stół → sejf → z powrotem, dowolna liczba stołów i sejfów.
 - **Opróżnia plecak**: otwiera sejf i przekłada woreczki Ctrl+klikiem.
-- **Nagrywa własną trasę**: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
+- **6 gotowych tras**, od 1 do 6 stołów. Możesz też nagrać własną: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
+- **Wszystko widać w 3D**: pokój, postać, trasa, zegar nad każdym stołem (cyfrowy albo okrągły) i miejsce, w którym masz stanąć przed startem.
+- **Twoje stoły**: przy każdym ustawiasz wiatrak, pompę wodną, lampę UV i kolor roślin. Zegary liczą czas według ulepszeń, od 60 do 40 minut.
+- **Sejf T1, T2 albo T3**: liczy, ile mniej więcej woreczków jest w sejfie i ile są warte.
+- **12 motywów, pogoda i efekty** albo wszystko wyłączone jednym kliknięciem (*Ustawienia → Wydajność*).
+- **Małe okienko** na wierzchu gry: pokój w 3D, co się teraz dzieje i co wcisnąć.
 - **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.
 - **Nic do instalowania**: zwykły Python, bez dodatkowych paczek. `START.bat` sam zainstaluje Pythona, jeśli go nie ma.
-- **Polski i angielski**: przełączasz flagami w prawym górnym rogu okienka.
+- **8 języków**: polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński.
 - **Sam się aktualizuje**: przy starcie sprawdza nowe wydanie na GitHubie, weryfikuje sumę SHA-256, a poprzednią wersję zostawia jako `.bak`. Można to wyłączyć w ustawieniach.
 
 ## Jak zacząć
@@ -34,9 +41,9 @@
 
 Gra działa jako administrator? Kliknij `START.bat` prawym → *Uruchom jako administrator*.
 
-### Nagraj swoją trasę (zrób to na początku)
+### Własna trasa
 
-Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
+Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawione inaczej, nagraj swoją:
 
 1. Stań pod pierwszym stołem i wciśnij **F4**.
 2. Podejdź do każdego kolejnego stołu i do sejfu, przy każdym wciśnij **F4**.
@@ -63,9 +70,9 @@ Każdy ma stoły ustawione inaczej, więc makro musi zobaczyć, jak chodzisz.
 
 **Klawisze możesz zmienić:** w programie *Ustawienia → Klawisze → Zmień…* – klawisze makra F3–F9 i klawisze gry E i Z.
 
-### Wkrótce: gotowe trasy
+### Anonimowy licznik
 
-Nie trzeba będzie niczego nagrywać: wybierzesz gotową trasę dla swojego ustawienia stołów i od razu wciśniesz F8. Trasy będą pobierane z GitHuba, tak jak aktualizacje.
+Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio komputera bierze program. W tym celu program co 5 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
 
 ## Pytania
 

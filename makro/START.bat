@@ -4,7 +4,7 @@ title Harvest Macro
 cd /d "%~dp0"
 
 set "SCRIPT=%~dp0makro_harvest.pyw"
-set "CHECK=import sys,tkinter; sys.exit(0 if sys.version_info>=(3,8) else 1)"
+set "CHECK=import sys; sys.exit(0 if sys.version_info>=(3,8) else 1)"
 
 call :find_python
 if defined PYW goto run
@@ -63,7 +63,7 @@ exit /b 1
 
 
 :find_python
-rem Szuka dzialajacego Pythona 3.8+ z tkinterem. Wynik: PYW = polecenie do uruchomienia makra bez czarnego okna.
+rem Szuka dzialajacego Pythona 3.8+. Wynik: PYW = polecenie do uruchomienia makra bez czarnego okna.
 set "PYW="
 py -3 -c "%CHECK%" >nul 2>nul && (set "PYW=pyw -3" & exit /b)
 if exist "%LOCALAPPDATA%\Programs\Python\Launcher\py.exe" "%LOCALAPPDATA%\Programs\Python\Launcher\py.exe" -3 -c "%CHECK%" >nul 2>nul && (set PYW="%LOCALAPPDATA%\Programs\Python\Launcher\pyw.exe" -3& exit /b)
