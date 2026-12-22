@@ -124,7 +124,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.0"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.1"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2746,6 +2746,14 @@ MORE = {
         "ВНИМАНИЕ: сначала выбери маршрут на вкладке Маршруты или запиши свой (%s).",
         "УВАГА: спершу вибери маршрут на вкладці Маршрути або запиши свій (%s).",
     ),
+    "Zamknij": (
+        "Schließen",
+        "Cerrar",
+        "Fermer",
+        "Fechar",
+        "Закрыть",
+        "Закрити",
+    ),
 }
 
 EN = {
@@ -3509,6 +3517,8 @@ EN = {
         "You don't have your own route yet. Stand at table 1 and press %s.",
     "UWAGA: najpierw wybierz trasę w zakładce Trasy albo nagraj własną (%s).":
         "WARNING: first pick a route in the Routes tab or record your own (%s).",
+    "Zamknij":
+        "Close",
 }
 
 
@@ -5838,6 +5848,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.1", (("fix", "Okienko stołu nie znika", "Po zmianie rośliny okienko zostaje otwarte, zamykasz je sam: ✕ albo Esc. Na mapce możesz klikać w całą roślinę, nie tylko w doniczkę."),)),
         ("1.5.0", (
             ("new", "Zwykły plik .exe", "HarvestMacro.exe działa od razu po kliknięciu, bez instalowania Pythona i bez START.bat. Sam się aktualizuje."),
             ("new", "Każda roślina osobno", "Na jednym stole mogą rosnąć różne kolory, a miejsca mogą być puste. Wartość zbioru i sejfu liczy się z tego, co naprawdę rośnie."),
@@ -5879,6 +5890,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.1", (("fix", "The table window stays open", "After you change a plant the window stays open; close it yourself with ✕ or Esc. On the map you can click the whole plant, not just the pot."),)),
         ("1.5.0", (
             ("new", "A normal .exe file", "HarvestMacro.exe runs with one click, without installing Python and without START.bat. It updates itself."),
             ("new", "Every plant on its own", "One table can hold different colours, and spots can be empty. The value of the harvest and the safe is worked out from what really grows."),
@@ -5922,6 +5934,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.1", (("fix", "Das Tischfenster bleibt offen", "Nach dem Ändern einer Pflanze bleibt das Fenster offen; du schließt es selbst mit ✕ oder Esc. Auf der Karte kannst du die ganze Pflanze anklicken, nicht nur den Topf."),)),
     ("1.5.0", (
         ("new", "Eine normale .exe-Datei", "HarvestMacro.exe startet mit einem Klick, ohne Python und ohne START.bat. Sie aktualisiert sich selbst."),
         ("new", "Jede Pflanze einzeln", "Auf einem Tisch können verschiedene Farben stehen, und Plätze dürfen leer sein. Der Wert der Ernte und des Tresors richtet sich nach dem, was wirklich wächst."),
@@ -5969,6 +5982,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.1", (("fix", "La ventana de la mesa no se cierra", "Tras cambiar una planta, la ventana sigue abierta; la cierras tú con ✕ o Esc. En el mapa puedes hacer clic en toda la planta, no solo en la maceta."),)),
     ("1.5.0", (
         ("new", "Un archivo .exe normal", "HarvestMacro.exe se abre con un clic, sin instalar Python y sin START.bat. Se actualiza solo."),
         ("new", "Cada planta por separado", "En una mesa puede haber colores distintos y huecos vacíos. El valor de la cosecha y de la caja se calcula con lo que crece de verdad."),
@@ -6016,6 +6030,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.1", (("fix", "La fenêtre de la table reste ouverte", "Après avoir changé une plante, la fenêtre reste ouverte ; tu la fermes toi-même avec ✕ ou Échap. Sur la carte, tu peux cliquer sur toute la plante, pas seulement sur le pot."),)),
     ("1.5.0", (
         ("new", "Un vrai fichier .exe", "HarvestMacro.exe se lance en un clic, sans installer Python et sans START.bat. Il se met à jour tout seul."),
         ("new", "Chaque plante séparément", "Une table peut avoir plusieurs couleurs, et des emplacements vides. La valeur de la récolte et du coffre se calcule sur ce qui pousse vraiment."),
@@ -6063,6 +6078,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.1", (("fix", "A janela da mesa não some", "Depois de mudar uma planta, a janela continua aberta; você a fecha com ✕ ou Esc. No mapa dá para clicar na planta inteira, não só no vaso."),)),
     ("1.5.0", (
         ("new", "Um arquivo .exe normal", "O HarvestMacro.exe abre com um clique, sem instalar Python e sem START.bat. Ele se atualiza sozinho."),
         ("new", "Cada planta separada", "Uma mesa pode ter cores diferentes e lugares vazios. O valor da colheita e do cofre é calculado pelo que cresce de verdade."),
@@ -6110,6 +6126,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.1", (("fix", "Окно стола не пропадает", "После смены растения окно остаётся открытым, закрываешь его сам: ✕ или Esc. На карте можно нажимать на всё растение, а не только на горшок."),)),
     ("1.5.0", (
         ("new", "Обычный файл .exe", "HarvestMacro.exe запускается одним нажатием, без установки Python и без START.bat. Обновляется сам."),
         ("new", "Каждое растение отдельно", "На одном столе могут быть разные цвета и пустые места. Стоимость урожая и сейфа считается по тому, что растёт на самом деле."),
@@ -6157,6 +6174,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.1", (("fix", "Вікно столу не зникає", "Після зміни рослини вікно лишається відкритим, закриваєш його сам: ✕ або Esc. На карті можна натискати на всю рослину, а не лише на горщик."),)),
     ("1.5.0", (
         ("new", "Звичайний файл .exe", "HarvestMacro.exe запускається одним натисканням, без встановлення Python і без START.bat. Оновлюється сам."),
         ("new", "Кожна рослина окремо", "На одному столі можуть бути різні кольори й порожні місця. Вартість урожаю та сейфа рахується за тим, що росте насправді."),
@@ -7526,6 +7544,7 @@ input[type=range]{appearance:none;width:150px;height:6px;border-radius:9px;backg
 .step{display:flex;align-items:center;gap:5px}.step output{min-width:58px;text-align:center;font:650 13.5px var(--disp)}.step .btn{width:30px;height:30px;padding:0}
 select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),.16);background:rgba(var(--card),.9);padding:8px 12px}select option{background:rgb(var(--card));color:var(--text)}
 .lgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 0 14px}.lgs button{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.12);background:rgba(var(--ink),.05);transition:.18s var(--ease)}.lgs button:hover{background:rgba(var(--ink),.11)}.lgs .on{border-color:rgb(var(--acc));background:rgba(var(--acc),.16);font-weight:600}.lgs svg{flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.22)}.lgs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px{position:absolute;right:10px;top:10px;width:30px;height:30px;padding:0;border:0;border-radius:9px;background:rgba(var(--ink),.08);color:var(--sub);font-size:14px;line-height:30px;transition:.18s var(--ease)}.px:hover{background:rgba(var(--ink),.18);color:var(--text)}#pop h2{padding-right:38px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:13px;background:rgba(var(--ink),.07);margin-bottom:14px}.seg button{border:0;background:none;border-radius:10px;padding:7px 14px;color:var(--sub);transition:.18s var(--ease)}.seg button:hover{color:var(--text)}.seg .on{color:#fff;background:var(--grad);font-weight:600}
 /* podglad */
 #home{padding:0;overflow:hidden}#stage{position:absolute;inset:0;width:100%;height:100%}
@@ -7780,7 +7799,9 @@ class Room {
     const c = this.c, r = .27; HOLES.forEach(([hx, hy], j) => { const on = this.hh === j; c.beginPath(); for (let i = 0; i <= 24; i++) { const p = this.sc(x + hx + Math.cos(i * .2618) * r, y + hy + Math.sin(i * .2618) * r, 1.02); i ? c.lineTo(...p) : c.moveTo(...p); } c.lineWidth = on ? 4 : 2; c.strokeStyle = on ? (brush < 0 ? '#ff7b7b' : PCOL[brush]) : 'rgba(255,255,255,.55)'; if (on) { c.fillStyle = 'rgba(255,255,255,.22)'; c.fill(); } c.stroke(); });
   }
   hole(e, x, y) { // ktore z szesciu miejsc jest pod myszka
-    if (!this.lx) return -1; const r = this.cv.getBoundingClientRect(), X = ((e.clientX - r.left) * this.d - this.lx) / this.k, Y = ((e.clientY - r.top) * this.d - this.ly) / this.k; let b = -1, bd = .36 * PIC.ppm; HOLES.forEach(([hx, hy], j) => { const p = this.sc(x + hx, y + hy, 1.2), d = Math.hypot(p[0] - X, p[1] - Y); if (d < bd) { bd = d; b = j; } }); return b;
+    if (!this.lx) return -1; const r = this.cv.getBoundingClientRect(), X = ((e.clientX - r.left) * this.d - this.lx) / this.k, Y = ((e.clientY - r.top) * this.d - this.ly) / this.k; let b = -1, bd = .36 * PIC.ppm; HOLES.forEach(([hx, hy], j) => { const p = this.sc(x + hx, y + hy, 1.2), d = Math.hypot(p[0] - X, p[1] - Y); if (d < bd) { bd = d; b = j; } }); if (b >= 0) return b;
+    const pl = popFor && popFor !== 'safe' ? tcfg(popFor).plants : []; bd = .3 * PIC.ppm; // cala roslina, nie tylko doniczka
+    HOLES.forEach(([hx, hy], j) => { if (!(pl[j] >= 0)) return; const p = this.sc(x + hx, y + hy, 1.2), q = this.sc(x + hx, y + hy, 2.05), d = Math.hypot(p[0] - X, Math.max(q[1] - Y, 0, Y - p[1])); if (d < bd) { bd = d; b = j; } }); return b;
   }
   drawRoute(t, run, idx, going) {
     if (!this.route || !this.lines.length) return; const c = this.c, acc = `rgb(${TH.light ? TH.g1 : TH.acc})`; c.lineCap = c.lineJoin = 'round';
@@ -7999,11 +8020,11 @@ function tableClick(e, n) { // wspolne dla dymka na mapce i zakladki Stoly
   else if (m) { if (+m.dataset.tm) S.timers[n] = now(); else delete S.timers[n]; send('timer', { slot: n, start: !!+m.dataset.tm }); }
   else if (e.target.closest('[data-all]')) { for (const k in B.tables) B.tables[k] = Object.assign({}, t, { plants: t.plants.slice() }); send('table', Object.assign({ slot: n, all: true }, t)); snd.safe(); toast(T('gotowe')); } else return false; return true;
 }
-const popHtml = (n) => n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', room.num[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`;
+const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${esc(T('Zamknij'))}" title="${esc(T('Zamknij'))}">✕</button>` + (n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', room.num[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`);
 function openPop(n) { picked = popFor = n; const p = $('#pop'), [x, y, r] = room.screen(n); p.innerHTML = popHtml(n); p.hidden = false; const h = p.offsetHeight; p.style.left = clamp(x + (x > r.width / 2 ? -410 : 105), 12, r.width - p.offsetWidth - 12) + 'px'; p.style.top = clamp(y - h / 2, 78, r.height - h - 92) + 'px'; }
 function closePop() { if (popFor) { popFor = null; $('#pop').hidden = true; $('#pop').innerHTML = ''; if (tab === 'home') picked = null; } }
-$('#pop').addEventListener('click', (e) => { const n = popFor; if (n && (n === 'safe' ? safeClick(e) : tableClick(e, n))) { $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(n); } });
-$('#stage').addEventListener('click', (e) => { if (!room || document.body.classList.contains('mini')) return; const h = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; if (h >= 0) { plant(popFor, h); $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(popFor); return; } const n = room.hit(e); $('#pop').style.animation = ''; if (n && n !== popFor) { snd.tick(); openPop(n); } else closePop(); });
+$('#pop').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { snd.tick(); closePop(); return; } const n = popFor; if (n && (n === 'safe' ? safeClick(e) : tableClick(e, n))) { $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(n); } });
+$('#stage').addEventListener('click', (e) => { if (!room || document.body.classList.contains('mini')) return; const h = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; if (h >= 0) { plant(popFor, h); $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(popFor); return; } const n = room.hit(e); $('#pop').style.animation = ''; if (n && n !== popFor) { snd.tick(); openPop(n); } }); // okienko zamyka tylko ✕, Esc albo inna zakladka
 $('#stage').addEventListener('mousemove', (e) => { if (room) { room.hh = popFor && popFor !== 'safe' ? room.hole(e, ...B.slots[popFor]) : -1; room.hover = document.body.classList.contains('mini') ? null : room.hit(e); $('#stage').style.cursor = room.hover ? 'pointer' : ''; } });
 $('#stage').addEventListener('mouseleave', () => { if (room) { room.hover = null; room.hh = -1; } });
 $('#tprev').addEventListener('mousemove', (e) => { if (room2) { room2.hh = room2.hole(e, 0, 0); $('#tprev').style.cursor = room2.hh >= 0 ? 'pointer' : ''; } }); $('#tprev').addEventListener('mouseleave', () => { if (room2) room2.hh = -1; });
@@ -8096,7 +8117,7 @@ const see = () => { const d = $('#see'); if (d) d.innerHTML = ['Ramka opcji', 'E
 const useHtml = () => S.use ? [['procesor teraz', S.use[0] + '%'], ['procesor średnio', S.use[2] + '%'], ['pamięć teraz', S.use[1] + ' MB'], ['pamięć średnio', S.use[3] + ' MB']].map(([n, v]) => `<div><b>${v}</b><span>${esc(T(n))}</span></div>`).join('') : `<span class="dim" style="grid-column:1/-1">${esc(T('mierzę…'))}</span>`;
 function live() {
   if (!S || !B || !stats) return; document.body.classList.toggle('run', S.run); document.body.classList.toggle('rec', S.rec); $('#status').textContent = S.status;
-  if (prevRun !== S.run) { prevRun = S.run; $('#go').innerHTML = (S.run ? ICON.stop : ICON.play) + `<span>${esc(T(S.run ? 'Stop' : 'Start'))}</span><kbd>${esc(B.keys.start)}</kbd>`; $('#bTest').disabled = $('#bRec').disabled = S.run; if (S.run) closePop(); }
+  if (prevRun !== S.run) { prevRun = S.run; $('#go').innerHTML = (S.run ? ICON.stop : ICON.play) + `<span>${esc(T(S.run ? 'Stop' : 'Start'))}</span><kbd>${esc(B.keys.start)}</kbd>`; $('#bTest').disabled = $('#bRec').disabled = S.run; }
   const t = S.time, v = [S.n[0], S.n[1], S.dep, '~' + cash(S.money), t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0') + 'h' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')]; stats.forEach((e, i) => { const b = $('b', e), s = String(v[i]); if (b.textContent !== s) { b.textContent = s; if (i < 4 && (i === 3 ? S.money : v[i])) { e.classList.remove('pop'); e.offsetWidth; e.classList.add('pop'); } } });
   const tip = S.warn || S.tip, id = tip + S.kind + S.step; if ($('#tip').dataset.id !== id) { $('#tip').dataset.id = id; $('#tip').innerHTML = tip ? `<div class="${S.warn ? 'warn' : S.kind}">${S.step && !S.warn ? `<em>${S.step}/3</em>` : ''}${esc(tip)}</div>` : ''; }
   { const w = $('#world'), h = S.world ? T('%s osób zbiera teraz %s stołów', `<b>${S.world[1]}</b>`, `<b>${S.world[2]}</b>`) : ''; if (w.innerHTML !== h) w.innerHTML = h; w.hidden = !h; const u = $('#use'); if (u) { const q = useHtml(); if (u.dataset.h !== q) { u.dataset.h = q; u.innerHTML = q; } } }
@@ -8117,7 +8138,7 @@ async function reboot() { if (booting) return; booting = true; try { const old =
 function show(old) {
   document.documentElement.lang = B.lang; $('#ver').textContent = B.version; for (const e of $$('[data-t]')) e.textContent = T(e.dataset.t);
   const mini = B.mini; if (document.body.classList.contains('mini') !== mini) { document.body.classList.toggle('mini', mini); if (mini) go('home'); }
-  if (room) { const r = cur(), sig = JSON.stringify(r) + B.lang; if (sig !== room.sig) { room.sig = sig; room.setRoute(r); } }
+  if (room) { const r = cur(), sig = JSON.stringify(r) + B.lang; if (sig !== room.sig) { room.sig = sig; room.setRoute(r); if (popFor && popFor !== 'safe' && !(r && r.keys.includes(popFor))) closePop(); } }
   if (!old || old.lang !== B.lang) homeUi(); if (!editMap && !keyNew) { const f = document.activeElement; if (!(tab === 'settings' && old && old.lang === B.lang && f && f.closest && f.closest('#settings select'))) { if (tab !== 'look' || !old || old.lang !== B.lang) build(tab); } } if (tab !== 'home') homeUi(); applyMini();
 }
 const applyMini = () => { window.SANTA_ON = L.fx && L.santa && (XMAS() || themeKey() === 'xmas') && !B.mini; };
@@ -9195,6 +9216,7 @@ PAGE_TEXTS = (
     "Wyzeruj",
     "Zaawansowane",
     "Zamienione: „%s” ma teraz %s.",
+    "Zamknij",
     "Zapisz",
     "Zapisz punkt",
     "Zarobione łącznie",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- **The table window stays open**: After you change a plant the window stays open; close it yourself with ✕ or Esc. On the map you can click the whole plant, not just the pot.
+
 ## 1.5.0
 
 - **A normal .exe file**: HarvestMacro.exe runs with one click, without installing Python and without START.bat. It updates itself.
