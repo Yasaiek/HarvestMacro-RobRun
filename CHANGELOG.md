@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.8
+
+- **The safe matches the game**: After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and "~" appears only when something is a rough count.
+
 ## 1.5.7
 
 - **Value straight from the game**: While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way.

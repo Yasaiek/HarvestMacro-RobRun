@@ -126,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.7"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.8"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -3902,7 +3902,10 @@ TAG_PRICE = (4000, 6000, 8000)           # cena jednego woreczka: zielony, fiole
 BAR_Y = (212, 272)                       # szary pasek z komunikatem gry zaslania pierwszy rzad slotow
 TOTAL_X, TOTAL_Y = 1537, 158             # ostatnia cyfra wartosci plecaka (pole 8x13)
 TAG_DATA = "eNqdk/tTE1cUx/8YJXeXvBMSyNlNQtisBadpbUUqVRyovLQKIiIYUAGF8KxFM1F5WR6RFBFCJIBAiIlLYEetjLTTDhWLgNj7X/TuOtT+4E89Mzuf3XvueXzPvWuAPWsdHO7iAbzCVFjsB5gPHcufWcyHQC/AaPSUtCNnOpQl8aZ4U8KV+NhnBEXhmSKCLx8kGqXVfrG7vLz8BCyKQiwW64R22aogda9O/YhsrfVjxGbEa9Kaazx8RGKN0CPv6RdqJHw7O26T6PlQEAKxcxLOxkflT5/YIeHz8MJJicXt7RKM8NE6/YPS2l1xKrzSDcfnQ9n50/NQ2u4BeBghjkNVbdEhwsa4OJYjKWzsin7ITWqBe4Ro9wtwYn6mrj46RdItLifmrhPnaU/Td2D6t0z2sKSoHr6LPA4Gg/VwPu7NcDoBLsc7Co/J/QfmHnsBbkze6Qgv1ckxbaJPppsMu3fkLFwjDXaJPedGV+oh6/6SEO+VvJfbyCD0/1F04GqfNJgbITFA2LTgl1lz+kw0IPv/L/Ok4e0nL1+E5LMu7on1FwLkhoSx5eAhaCHddost0LnSCZ6AD9yJ0Bk57nZssTdPeqkeSgRzoYQEd5NjGZ07DddXfHBHvH1uRGyF3LFlYem+nfTfEHYDpJAAhvmgqG1EUgRfh0TpJOCGKA4Sz7GwNzFItnhnLy4RFsz6qpcGSbn5IolMJDzkF+d6mPGJiZAYG2BYlq1ODDEkKUMogSlpb2aYNJArkUTue35vDsFi5KEYYJge0eMYTVRC//IlGBBroEkYuDwdPAik4+XoWfI3CP1NM5NHIBAtBe9yM/Mwks90iZ3MPfHW+YmlOqZgMiEIfSRvToOniuTXfVR0fWioVfqf4uFHQgeQyNKCuWD6yQi5WCPRU2UxP8CAUFERl3l+j9/HRgCGY2W5s0Hyw80fh2HB0yiQtYqp5cRsFTCQ5/GQE9FRiNLpaERRapvTadcgxPAsw1uRmstQqRycWs/bEbLxBgNvQ8jKG/eo36PTThG/XpXBqaWHxFtZnkGUiuU4q4qiKaTRIIo2IkTrtBRCCkO602nTImU6DyxvUxg5q0IO1qoVGs6hRMjA2J1mBULmDJ4jYUhBG5wOZbJehxR2Xm9yWhVKh1OrdvCslcQjg53LYNVkH6VRkyiLpEhLvpCGKGKVFOmSsfEWpHM6VFIBI1GH7E6dgSijHVLnvMnE8zqUyvMcz2koZEw1culS57SFxFE0Y+ftRAltdzAaAkqrIou02WBQJpU1JukNyeXRjVdHdaq8F1gMuXRJ43jalaw2Jr146xsfOKiu2MCvMV5AV7ZxX8fG7tWr79YVaAH3X9paNdAzeND1aquWEfEP+0bxagS/yKa4R+tvVtwqrY4qvqBWmwyHMg/UXXHR+oMNz3Z2fmlIPrqKwxH8PKULC/tL1v+60BwYpHJ+2yxTK1VKL07sS0nRFK6++5HS69l5PEHmTz3ATxmdTnF759fKZDq5ch3PTk1N/dTxZmuTmD+zWjanCQqaJdOnDf+9u7v7e2lqEE+Hw+FC0yxuSTGbwfh0q3ey18Syz/BbjMMpZv9cw63NTbeDNbOmp/ju4ZZrZvMT3F29/keJ6zluMT3BwiJ+/pW96Mmfb4SL1qx0c3llqi0rhePS9c3NLjvHWXzvXteynN0qYjIFLrXn/fZWLdi+ebm0tlWblubf8a1t1VlOronHCdmfcV/j2lar6yXe3sZ4o3wiFAqtvw8Vg8VymPhTMzP57LX1uoysrMy0GjfL6yliiCbnRa5DWnoauRXA8bxEG2uRqUYyyYZPkaZpidQn6ZRJKbVa6h9l09R/"
+SAFE_DATA = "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"
+SAFE_SLOT0 = (646, 229)                  # srodek pierwszego slotu sejfu; na ekranie widac 9 rzedow po 6
 _TAG = []
+_SAFE = []
 
 
 def _unit(p):
@@ -3985,6 +3988,28 @@ def read_total(green, w, h, x, y):
             if t[2] == "$" and t[0] >= 0.8 and t[0] > read_glyph(green, w, h, x, y)[0]:
                 return int(out)
     return None
+
+
+def _safe_glyphs():
+    if not _SAFE:
+        raw = zlib.decompress(base64.b64decode(SAFE_DATA))
+        _SAFE.extend((_unit(raw[:34 * 34]), _unit(raw[34 * 34:])))
+    return _SAFE
+
+
+def match_box(green, w, x, y, cw, ch, tpl):
+    """Zgodnosc wycinka z wzorcem (z luzem 1 px)."""
+    best = 0.0
+    for dy in (0, -1, 1):
+        for dx in (0, -1, 1):
+            p = b"".join(green[(y + dy + j) * w + x + dx:(y + dy + j) * w + x + dx + cw] for j in range(ch))
+            m = sum(p) / float(len(p))
+            var = sum(map(operator.mul, p, p)) - m * m * len(p)
+            if var > 2500:
+                best = max(best, sum(map(operator.mul, p, tpl)) / math.sqrt(var))
+        if best > 0.95 or best < 0.2:                # od razu pewne: tak albo nie
+            break
+    return best
 
 
 def solve_stacks(kinds, money):
@@ -4089,6 +4114,32 @@ class Reader:
         """Wartosc calego plecaka, ktora pokazuje gra (albo None)."""
         x0, y0, w, h = TOTAL_X - 100, TOTAL_Y - 4, 114, 22
         return read_total(bytes(self.s.grab(x0, y0, w, h)[1::4]), w, h, TOTAL_X - x0, TOTAL_Y - y0)
+
+    def safe_medium(self):
+        """Czy otwarty jest sejf T2 (gra podpisuje go MEDIUM SAFE)?"""
+        return match_box(bytes(self.s.grab(602, 150, 114, 32)[1::4]), 114, 4, 4, 106, 24, _safe_glyphs()[1]) >= 0.88
+
+    def safe_bags(self):
+        """Ile woreczkow kazdego rodzaju lezy w sejfie. None = nie widac wszystkiego (pasek, nieczytelna liczba, pelna strona)."""
+        if self.bar():
+            return None
+        x0, y0 = SAFE_SLOT0[0] - 40, SAFE_SLOT0[1] - 40
+        w, h = BAG_PITCH * 6 + 10, BAG_PITCH * 9 + 10
+        buf = self.s.grab(x0, y0, w, h)
+        green = bytes(buf[1::4])
+        out, free = [0, 0, 0], False
+        for r in range(9):
+            for c in range(6):
+                cx, cy = 40 + BAG_PITCH * c, 40 + BAG_PITCH * r
+                kind = tag_kind(*_patch_mean(buf, w, cx - 32, cy + 22, cx - 22, cy + 31))
+                if kind is None:
+                    free = True
+                elif match_box(green, w, cx - 18, cy - 22, 34, 34, _safe_glyphs()[0]) >= 0.85:
+                    n = read_count(green, w, h, cx, cy)
+                    if n is None:
+                        return None
+                    out[kind] += n or 1
+        return out if free else None
 
 
 # =====================================================================================
@@ -5647,7 +5698,11 @@ class Macro:
             log(_("Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu."))
             self.write_shot()
         if self.on_deposit:
-            self.on_deposit(max(0, had - len(left)), read or ())      # do podsumowania w oknie (makro z tego nie korzysta)
+            try:
+                medium, inside = self.rd.safe_medium(), self.rd.safe_bags()
+            except Exception:
+                medium, inside = False, None
+            self.on_deposit(max(0, had - len(left)), read or (), inside, medium)      # do podsumowania w oknie
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
             self.tap(KEY_CLOSE)
@@ -6209,6 +6264,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.8", (("better", "Sejf zgodny z grą", "Po odłożeniu makro sprawdza, co naprawdę leży w sejfie, i samo rozpoznaje sejf T2 (Medium Safe). Przy każdej roślinie widać teraz działanie, np. 2 × $8k = $16k, a znak „~” tylko wtedy, gdy coś jest policzone w przybliżeniu."),)),
         ("1.5.7", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z plecaka rośliny i liczbę sztuk, a w razie potrzeby porównuje jego wartość przed i po. Szary pasek z komunikatem gry już w tym nie przeszkadza."),)),
         ("1.5.6", (("fix", "Ostra ikonka", "Ikonka programu na pasku zadań nie jest już rozmazana."),)),
         ("1.5.5", (("new", "Małe okno pamięta swoje miejsce", "Przesuń małe okno, gdzie chcesz. Następnym razem otworzy się w tym samym miejscu, także na drugim monitorze."),)),
@@ -6257,6 +6313,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.8", (("better", "The safe matches the game", "After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and \"~\" appears only when something is a rough count."),)),
         ("1.5.7", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way."),)),
         ("1.5.6", (("fix", "A sharp icon", "The program's icon on the taskbar is no longer blurry."),)),
         ("1.5.5", (("new", "The small window remembers its place", "Move the small window wherever you like. Next time it opens in the same place, on a second monitor too."),)),
@@ -6307,6 +6364,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.8", (("better", "Der Safe stimmt mit dem Spiel überein", "Nach dem Einlagern prüft das Makro, was wirklich im Safe liegt, und erkennt den T2-Safe (Medium Safe) von selbst. Bei jeder Pflanze steht jetzt die Rechnung, z. B. 2 × $8k = $16k, und „~“ nur noch, wenn etwas geschätzt ist."),)),
     ("1.5.7", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro Pflanzen und Stückzahlen aus dem Rucksack und vergleicht bei Bedarf dessen Wert vorher und nachher. Der graue Balken mit Spielmeldungen stört dabei nicht mehr."),)),
     ("1.5.6", (("fix", "Scharfes Symbol", "Das Programmsymbol in der Taskleiste ist nicht mehr verschwommen."),)),
     ("1.5.5", (("new", "Das kleine Fenster merkt sich seinen Platz", "Schieb das kleine Fenster, wohin du willst. Beim nächsten Mal öffnet es sich an derselben Stelle, auch auf dem zweiten Monitor."),)),
@@ -6361,6 +6419,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.8", (("better", "La caja fuerte coincide con el juego", "Después de guardar, la macro comprueba qué hay de verdad en la caja fuerte y reconoce sola la T2 (Medium Safe). Cada planta muestra ahora la cuenta, p. ej. 2 × $8k = $16k, y «~» solo sale si algo está calculado más o menos."),)),
     ("1.5.7", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la mochila las plantas y las cantidades y, si hace falta, compara su valor antes y después. La barra gris de avisos del juego ya no molesta."),)),
     ("1.5.6", (("fix", "Icono nítido", "El icono del programa en la barra de tareas ya no se ve borroso."),)),
     ("1.5.5", (("new", "La ventana pequeña recuerda su sitio", "Mueve la ventana pequeña donde quieras. La próxima vez se abrirá en el mismo sitio, también en un segundo monitor."),)),
@@ -6415,6 +6474,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.8", (("better", "Le coffre correspond au jeu", "Après le rangement, la macro vérifie ce qu'il y a vraiment dans le coffre et reconnaît seule le coffre T2 (Medium Safe). Chaque plante affiche le calcul, par ex. 2 × $8k = $16k, et « ~ » n'apparaît plus que pour un compte approximatif."),)),
     ("1.5.7", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans le sac les plantes et les quantités et, si besoin, compare sa valeur avant et après. La barre grise des annonces du jeu ne gêne plus."),)),
     ("1.5.6", (("fix", "Icône nette", "L'icône du programme dans la barre des tâches n'est plus floue."),)),
     ("1.5.5", (("new", "La petite fenêtre retient sa place", "Mets la petite fenêtre où tu veux. La prochaine fois, elle s'ouvrira au même endroit, même sur un deuxième écran."),)),
@@ -6469,6 +6529,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.8", (("better", "O cofre bate com o jogo", "Depois de guardar, a macro confere o que está mesmo no cofre e reconhece sozinha o cofre T2 (Medium Safe). Cada planta mostra agora a conta, p. ex. 2 × $8k = $16k, e \"~\" só aparece quando algo foi contado por alto."),)),
     ("1.5.7", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na mochila as plantas e as quantidades e, se preciso, compara o valor dela antes e depois. A barra cinza de avisos do jogo não atrapalha mais."),)),
     ("1.5.6", (("fix", "Ícone nítido", "O ícone do programa na barra de tarefas não fica mais borrado."),)),
     ("1.5.5", (("new", "A janela pequena lembra o lugar", "Coloque a janela pequena onde quiser. Da próxima vez ela abre no mesmo lugar, também no segundo monitor."),)),
@@ -6523,6 +6584,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.8", (("better", "Сейф совпадает с игрой", "После складывания макрос проверяет, что на самом деле лежит в сейфе, и сам узнаёт сейф T2 (Medium Safe). У каждого растения теперь виден расчёт, например 2 × $8k = $16k, а «~» появляется, только если что-то посчитано примерно."),)),
     ("1.5.7", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в рюкзаке растения и количество, а при необходимости сравнивает его стоимость до и после. Серая полоса с сообщениями игры больше не мешает."),)),
     ("1.5.6", (("fix", "Чёткий значок", "Значок программы на панели задач больше не размытый."),)),
     ("1.5.5", (("new", "Маленькое окно помнит своё место", "Поставь маленькое окно куда хочешь. В следующий раз оно откроется там же, в том числе на втором мониторе."),)),
@@ -6577,6 +6639,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.8", (("better", "Сейф збігається з грою", "Після складання макрос перевіряє, що насправді лежить у сейфі, і сам упізнає сейф T2 (Medium Safe). Біля кожної рослини тепер видно розрахунок, наприклад 2 × $8k = $16k, а «~» з'являється, лише якщо щось пораховано приблизно."),)),
     ("1.5.7", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в рюкзаку рослини й кількість, а за потреби порівнює його вартість до і після. Сіра смуга з повідомленнями гри більше не заважає."),)),
     ("1.5.6", (("fix", "Чіткий значок", "Значок програми на панелі завдань більше не розмитий."),)),
     ("1.5.5", (("new", "Маленьке вікно пам'ятає своє місце", "Постав маленьке вікно куди хочеш. Наступного разу воно відкриється там само, зокрема й на другому моніторі."),)),
@@ -7019,11 +7082,12 @@ class App:
         self.bag = [0, 0, 0]                         # stoly zebrane od ostatniego odlozenia, wg koloru
         self.packs = 0                               # woreczki odlozone od uruchomienia programu
         self.base = (0, 0, 0)                        # stan licznikow makra przy ostatnim wyzerowaniu
+        self.money_sure = True                       # czy wartosc jest policzona co do sztuki
         self.money = 0                               # wartosc odlozona od uruchomienia programu
         s = self.cfg.get("safe") if isinstance(self.cfg.get("safe"), dict) else {}
         inn = s.get("in") if isinstance(s.get("in"), list) and len(s["in"]) == 3 else [0, 0, 0]
         self.cfg["safe"] = {"tier": s.get("tier") if s.get("tier") in SAFE_SLOTS else 1,
-                            "in": [int(v) if _num(v, 0, 1e6) else 0 for v in inn]}
+                            "sure": s.get("sure") is True, "in": [int(v) if _num(v, 0, 1e6) else 0 for v in inn]}
         globals()["LOG_SINK"] = self.logq.put
         self.routes = []
         self.load_routes()
@@ -7198,6 +7262,7 @@ class App:
         return {"rev": self.rev, "win": bool(self.win.hwnd), "run": run, "rec": bool(m.recording), "status": m.status if run else _("Zatrzymane"), "act": m.act if run else "",
                 "at": at, "n": [x - y for x, y in zip((m.cycles, m.harvests, m.deposited), self.base)], "total": int(self.cfg.get("total") or 0), "time": self.elapsed, "use": self.use,
                 "safe": self.cfg["safe"]["in"], "used": slots_used(self.cfg["safe"]["in"]), "money": self.money, "dep": self.packs, "earned": int(self.cfg.get("earned") or 0),
+                "sure": [bool(self.cfg["safe"].get("sure")) or not any(self.cfg["safe"]["in"]), self.money_sure or not self.money, bool(self.cfg.get("earned_sure")) or not self.cfg.get("earned")],
                 "timers": {k: round(v, 1) for k, v in self.timers.items()}, "tip": tip, "kind": kind, "step": step,
                 "warn": self.overlap_warning(), "log": self.lines[-1][0] if self.lines else 0,
                 "ev": self.events[-1][0] if self.events else 0,
@@ -7448,9 +7513,9 @@ class App:
         self._timers_dirty = True
         self.event("harvest", slot)
 
-    def on_deposit(self, slots, read=()):
-        """Makro (jego watek) odlozylo tyle miejsc do sejfu. read = to, co odczytalo z dymkow gry: (roslina, ile, cena);
-        reszte policz mniej wiecej z tego, co zebrano."""
+    def on_deposit(self, slots, read=(), inside=None, medium=False):
+        """Makro (jego watek) odlozylo tyle miejsc do sejfu. read = to, co odczytalo z plecaka: (roslina, ile, cena);
+        reszte policz mniej wiecej z tego, co zebrano. inside = co naprawde lezy w sejfie (albo None)."""
         seen = [sum(t[1] for t in read if t[0] == i) for i in range(3)]
         rest = max(0, slots - len(read))
         bag = [max(0, x - y) for x, y in zip(self.bag, seen)]
@@ -7463,14 +7528,27 @@ class App:
         got = packages(rest, bag)
         worth = sum(n * p for n, p in zip(got, PRICE)) + sum(t[2] for t in read)
         got = [x + y for x, y in zip(got, seen)]
+        safe = dict(self.cfg["safe"])
+        exact = not (rest and sum(got))              # czy to policzone co do sztuki
+        if medium and safe["tier"] != 2:
+            safe["tier"] = 2                         # gra sama pisze, ze to MEDIUM SAFE
+            self.rev += 1
+        one = not self.macro.route or sum(1 for x in self.macro.route["stops"] if x["type"] == "safe") <= 1
+        if one and inside is not None and all(x >= y for x, y in zip(inside, seen)):
+            safe["in"], safe["sure"] = list(inside), True
+        elif sum(got):
+            safe["sure"] = exact and (bool(safe.get("sure")) or not any(safe["in"]))
+            safe["in"] = [x + y for x, y in zip(safe["in"], got)]
+        self.cfg["safe"] = safe
+        self._timers_dirty = True
         if not sum(got):
             return
         self.bag = [0, 0, 0]
+        self.cfg["earned_sure"] = exact and (bool(self.cfg.get("earned_sure")) or not self.cfg.get("earned"))
+        self.money_sure = exact and (self.money_sure or not self.money)
         self.money += worth
         self.packs += sum(got)
         self.cfg["earned"] = int(self.cfg.get("earned") or 0) + worth
-        self.cfg["safe"] = dict(self.cfg["safe"], **{"in": [x + y for x, y in zip(self.cfg["safe"]["in"], got)]})
-        self._timers_dirty = True
         self.event("deposit", [sum(got), worth])
 
     # ---- trasy ------------------------------------------------------------------------------
@@ -8115,6 +8193,7 @@ const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let B = null, S = null, PIC = null, tab = 'home', picked = null, atBase = 0, clock0 = 0;
 const T = (k, ...a) => { let i = 0; return ((B && B.text[k]) || k).replace(/%[sd]|%%/g, (m) => m === '%%' ? '%' : i < a.length ? a[i++] : m); };
+const about = (i) => S.sure && S.sure[i] ? '' : '~'; // 0 sejf, 1 od startu, 2 lacznie: '~' tylko gdy cos policzone na oko
 const cash = (n) => '$' + (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'k' : Math.round(n)), worth = (a) => a.reduce((s, n, i) => s + n * B.price[i], 0), capOf = () => B.caps[B.tier] * Math.max(1, (cur() || { safes: 1 }).safes);
 const send = (what, a = {}) => fetch('do', { method: 'POST', body: JSON.stringify(Object.assign({ do: what }, a)) }).then((r) => r.json()).catch(() => ({}));
 const ICON = {
@@ -8334,7 +8413,7 @@ class Room {
   }
   safeTag(t) { // nad sejfem: zapelnienie i wartosc
     const c = this.c, p = this.sc(SAFE[0], SAFE[1], [1.95, 2.45, 2.95][B.tier - 1]), cap = capOf(), q = clamp(S.used / cap, 0, 1), W = 128, x = p[0] - W / 2 + (B.tier - 1) * 6, y = p[1] - 24, on = this.hover === 'safe'; c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 10; c.fillStyle = 'rgba(16,18,28,.9)'; c.beginPath(); c.roundRect(x, y, W, 50, 11); c.fill(); c.shadowBlur = 0; c.lineWidth = 2; c.strokeStyle = on || picked === 'safe' ? '#fff' : q >= 1 ? '#ff6f6f' : 'rgba(255,211,77,.65)'; c.stroke();
-    c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = '#ffd34d'; c.font = '800 19px "Segoe UI Variable Display","Segoe UI"'; c.fillText('~' + cash(worth(S.safe)), x + 11, y + 17); c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '650 13px "Segoe UI Variable Display","Segoe UI"'; c.fillText('T' + B.tier, x + W - 11, y + 17);
+    c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = '#ffd34d'; c.font = '800 19px "Segoe UI Variable Display","Segoe UI"'; c.fillText(about(0) + cash(worth(S.safe)), x + 11, y + 17); c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '650 13px "Segoe UI Variable Display","Segoe UI"'; c.fillText('T' + B.tier, x + W - 11, y + 17);
     c.fillStyle = 'rgba(255,255,255,.16)'; c.beginPath(); c.roundRect(x + 11, y + 32, W - 22, 8, 4); c.fill(); let xx = x + 11; c.save(); c.clip(); S.safe.forEach((n, i) => { const w = Math.ceil(n / 10) / cap * (W - 22); c.fillStyle = PCOL[i]; c.fillRect(xx, y + 32, w, 8); xx += w; }); c.restore(); c.restore();
   }
   board(n, a, h, dt) { // tabliczka z licznikiem; unosi sie, gdy zaslanialaby postac
@@ -8496,10 +8575,10 @@ function setPlants(n, p, j) {
 }
 const safeHtml = () => { const cap = capOf(), v = worth(S.safe), n = S.safe.reduce((a, b) => a + b, 0), tb = cur() ? new Set(cur().keys.filter((k) => k !== 'safe')) : new Set(), per = [0, 0, 0]; for (const k of tb) cntOf(tcfg(k)).forEach((x, i) => { per[i] += x * 3; }); const cyc = per.reduce((a, b) => a + Math.ceil(b / 10), 0), left = cyc ? Math.max(0, Math.floor((cap - S.used) / cyc)) : 0;
   return `<div class="ups">${[1, 2, 3].map((t) => `<button class="up ${B.tier === t ? 'on' : ''}" data-tier="${t}"><span class="vault" style="height:${6 + t * 10}px"></span><b>T${t}</b>${esc(T('miejsca: %d', B.caps[t]))}</button>`).join('')}</div>
-  <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px"><div class="big" style="flex:1;color:rgb(var(--acc))">~${cash(v)}</div><div class="sub">${S.used} / ${cap}</div></div><div class="bar" style="display:flex">${S.safe.map((x, i) => `<span class="c${i}" style="height:100%;width:${Math.ceil(x / 10) / cap * 100}%;transition:width .6s var(--ease)"></span>`).join('')}</div>
-  <div style="margin:10px 0 4px">${['Zielony', 'Fioletowy', 'Złoty'].map((k, i) => `<div class="kv"><span><i class="dot c${i}"></i>${esc(T(k))} · ${cash(B.price[i])}</span><b>~${S.safe[i]}</b></div>`).join('')}<div class="kv"><span>${esc(T('Zarobione łącznie'))}</span><b>~${cash(S.earned)}<button class="lnk" data-zero ${S.earned ? '' : 'disabled'}>${esc(T('Wyzeruj'))}</button></b></div></div>
+  <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px"><div class="big" style="flex:1;color:rgb(var(--acc))">${about(0)}${cash(v)}</div><div class="sub">${S.used} / ${cap}</div></div><div class="bar" style="display:flex">${S.safe.map((x, i) => `<span class="c${i}" style="height:100%;width:${Math.ceil(x / 10) / cap * 100}%;transition:width .6s var(--ease)"></span>`).join('')}</div>
+  <div style="margin:10px 0 4px">${['Zielony', 'Fioletowy', 'Złoty'].map((k, i) => `<div class="kv"><span><i class="dot c${i}"></i>${esc(T(k))}</span><b><span class="dim">${about(0)}${S.safe[i]} × ${cash(B.price[i])} =</span> ${about(0)}${cash(S.safe[i] * B.price[i])}</b></div>`).join('')}<div class="kv"><span>${esc(T('Zarobione łącznie'))}</span><b>${about(2)}${cash(S.earned)}<button class="lnk" data-zero ${S.earned ? '' : 'disabled'}>${esc(T('Wyzeruj'))}</button></b></div></div>
   <p class="dim">${esc(left ? T('Miejsca starczy na ok. %d cykli.', left) : T('Sejf jest prawie pełny.'))}</p><button class="btn" data-empty style="width:100%" ${n ? '' : 'disabled'}>${esc(T('Sprzedane, sejf jest pusty'))}</button>`; };
-function safeClick(e) { const t = e.target.closest('[data-tier]'); if (t) { B.tier = +t.dataset.tier; snd.on(); send('tier', { tier: B.tier }); return true; } if (e.target.closest('[data-empty]')) { S.safe = [0, 0, 0]; S.used = 0; snd.safe(); party(80); send('empty'); return true; } if (e.target.closest('[data-zero]')) { modal(`<h2>${esc(T('Wyzerować zarobione łącznie?'))}</h2><p>~${cash(S.earned)}</p>`, T('Wyzeruj'), () => { S.earned = 0; send('reset', { what: 'earned' }); if (popFor === 'safe') $('#pop').innerHTML = popHtml('safe'); if (tab === 'tables') tablesUi(); }); return true; } return false; }
+function safeClick(e) { const t = e.target.closest('[data-tier]'); if (t) { B.tier = +t.dataset.tier; snd.on(); send('tier', { tier: B.tier }); return true; } if (e.target.closest('[data-empty]')) { S.safe = [0, 0, 0]; S.used = 0; snd.safe(); party(80); send('empty'); return true; } if (e.target.closest('[data-zero]')) { modal(`<h2>${esc(T('Wyzerować zarobione łącznie?'))}</h2><p>${about(2)}${cash(S.earned)}</p>`, T('Wyzeruj'), () => { S.earned = 0; send('reset', { what: 'earned' }); if (popFor === 'safe') $('#pop').innerHTML = popHtml('safe'); if (tab === 'tables') tablesUi(); }); return true; } return false; }
 const timerHtml = (n) => `<div class="tmr"><div style="flex:1 0 110px"><div class="big" data-left="${n}">${clockText(leftOf(n))}</div><div class="dim">${esc(T('%d min na cykl', growOf(tcfg(n)) / 60))} · ~${cash(yieldOf(tcfg(n)))}</div></div><button class="btn sm" data-tm="1">${esc(T('Zebrane teraz'))}</button><button class="btn sm" data-tm="0">${esc(T('Wyczyść'))}</button></div>`;
 function tableClick(e, n) { // wspolne dla dymka na mapce i zakladki Stoly
   const u = e.target.closest('[data-u]'), c = e.target.closest('[data-c]'), h = e.target.closest('[data-h]'), m = e.target.closest('[data-tm]'), t = tcfg(n);
@@ -8606,7 +8685,7 @@ const useHtml = () => S.use ? [['procesor teraz', S.use[0] + '%'], ['procesor ś
 function live() {
   if (!S || !B || !stats) return; document.body.classList.toggle('run', S.run); document.body.classList.toggle('rec', S.rec); $('#status').textContent = S.status;
   if (prevRun !== S.run) { prevRun = S.run; $('#go').innerHTML = (S.run ? ICON.stop : ICON.play) + `<span>${esc(T(S.run ? 'Stop' : 'Start'))}</span><kbd>${esc(B.keys.start)}</kbd>`; $('#bTest').disabled = $('#bRec').disabled = S.run; }
-  const t = S.time, v = [S.n[0], S.n[1], S.dep, '~' + cash(S.money), t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0') + 'h' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')]; stats.forEach((e, i) => { const b = $('b', e), s = String(v[i]); if (b.textContent !== s) { b.textContent = s; if (i < 4 && (i === 3 ? S.money : v[i])) { e.classList.remove('pop'); e.offsetWidth; e.classList.add('pop'); } } });
+  const t = S.time, v = [S.n[0], S.n[1], S.dep, about(1) + cash(S.money), t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0') + 'h' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')]; stats.forEach((e, i) => { const b = $('b', e), s = String(v[i]); if (b.textContent !== s) { b.textContent = s; if (i < 4 && (i === 3 ? S.money : v[i])) { e.classList.remove('pop'); e.offsetWidth; e.classList.add('pop'); } } });
   const tip = S.warn || S.tip, id = tip + S.kind + S.step; if ($('#tip').dataset.id !== id) { $('#tip').dataset.id = id; $('#tip').innerHTML = tip ? `<div class="${S.warn ? 'warn' : S.kind}">${S.step && !S.warn ? `<em>${S.step}/3</em>` : ''}${esc(tip)}</div>` : ''; }
   { const u = $('#use'); if (u) { const q = useHtml(); if (u.dataset.h !== q) { u.dataset.h = q; u.innerHTML = q; } } }
   if (B.mini) { // male okienko: co sie dzieje i co wcisnac
