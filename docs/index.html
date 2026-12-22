@@ -12,6 +12,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="demo/pics.json" as="fetch" crossorigin>
 <meta name="theme-color" content="#0f1422">
 <style>
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -91,7 +92,11 @@ h1.done .w { animation: word .8s var(--ease) forwards, sheen 7s linear 1s infini
 .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #2a2d38; }
 .chrome img { width: 16px; height: 16px; border-radius: 4px; margin-left: 6px; }
 .shot .frame > img { display: block; width: 100%; height: auto; }
-.shot .frame { position: relative; } #demoBox { position: relative; overflow: hidden; } #demo { display: block; border: 0; transform-origin: 0 0; background: #0f1422; }
+.shot .frame { position: relative; } #demoBox { position: relative; overflow: hidden; aspect-ratio: 1180 / 800; }
+#demoLoad { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; background: rgb(var(--bg)); transition: opacity .35s; } #demoLoad[hidden], #demoLoad [hidden] { display: none; } #demoLoad.off { opacity: 0; pointer-events: none; }
+#demoLoad img { width: 68px; height: 68px; border-radius: 18px; animation: ldPulse 1.3s ease-in-out infinite alternate; } #demoLoad b { font-size: 15px; font-weight: 600; color: var(--sub); } #demoLoad .ldBar { width: 190px; height: 6px; border-radius: 6px; overflow: hidden; background: var(--line); } #demoLoad .ldBar i { display: block; height: 100%; width: 100%; border-radius: 6px; background: rgb(var(--acc)); transform: scaleX(.06); transform-origin: 0 0; transition: transform .3s; }
+@keyframes ldPulse { from { transform: scale(.94); opacity: .75; } to { transform: scale(1.05); opacity: 1; } } @media (max-width: 719px) { #demoBox { aspect-ratio: 400 / 470; } } @media (prefers-reduced-motion: reduce) { #demoLoad img { animation: none; } }
+ #demo { display: block; border: 0; transform-origin: 0 0; background: #0f1422; }
 .alt { margin: 10px 0 0; font-size: 13px; } .alt a { color: var(--sub); }
 .live { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px auto 0; animation: rise .9s var(--ease) .6s both; } .live[hidden] { display: none; } @media (max-width: 620px) { header { gap: 8px; } header strong { font-size: 16px; white-space: nowrap; } header a.supl { white-space: nowrap; padding: 6px 9px; font-size: 13px; } }
 .live div { min-width: 148px; padding: 13px 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); } .live b { display: block; font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; } .live div:first-child b { color: var(--mint); } .live span { font-size: 13px; color: var(--sub); }
@@ -256,7 +261,15 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <div class="try"><button class="chip go" data-do='{"tab":"home","start":1}' data-i="tr1">▶ Start the macro</button><button class="chip" data-do='{"tab":"routes"}' data-i="tr2">Routes</button><button class="chip" data-do='{"tab":"tables"}' data-i="tr3">Tables and safe</button><button class="chip" data-do='{"tab":"look"}' data-i="tr4">Look</button><button class="chip" data-do='{"tab":"settings","settings":"perf"}' data-i="tr5">Performance</button><button class="chip" data-do='{"mini":true}' data-i="tr6">Small window</button><button class="chip" data-do='{"news":1}' data-i="tr7">What's new</button></div>
     <div class="shot"><div class="frame">
       <div class="chrome"><i></i><i></i><i></i><img src="img/icon.svg" alt=""><span>Harvest Macro</span></div>
-      <div id="demoBox"><iframe id="demo" title="Harvest Macro" scrolling="no" allow="autoplay"></iframe></div>
+      <div id="demoBox"><iframe id="demo" title="Harvest Macro" scrolling="no" allow="autoplay"></iframe><div id="demoLoad" role="status"><img src="img/icon.svg" alt=""><b data-i="ldT">Loading the 3D preview…</b><div class="ldBar"><i id="ldBar"></i></div><button type="button" class="chip" id="ldTry" data-i="ldR" hidden>Try again</button></div></div>
+      <script>
+      // start the live window at once, before the rest of the page is ready
+      (() => {
+        const L = ['en', 'pl', 'de', 'es', 'fr', 'pt', 'ru', 'uk'], ok = (l) => L.includes(l) && l; let s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+        const l = ok(new URLSearchParams(location.search).get('lang')) || ok(s) || (navigator.languages || [navigator.language || 'en']).map((x) => x.toLowerCase().split('-')[0]).find(ok) || 'en';
+        window.demoUrl = (l, mini) => `demo/index.html?lang=${l}${mini ? '&mini=1' : ''}&auto=1`; document.getElementById('demo').src = demoUrl(l, innerWidth < 720);
+      })();
+      </script>
     </div></div>
     <p class="livenote" data-i="shotNote">This is the real program window with a pretend game behind it, about 150× faster. Click anything – nothing here can break.</p>
   </div>
@@ -389,6 +402,7 @@ const T = {
     alt: 'albo .zip z kodem w Pythonie i START.bat', chT: 'Lista zmian', chSub: 'Co się zmieniło w każdej wersji.', chNew: 'Najnowsza', chOld: 'Pokaż starsze wersje', docT: 'Harvest Macro – makro do zbiorów, które czyta ekran (edukacyjne)', dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
     wT: 'Tylko w celach edukacyjnych',
     w: 'Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online <b>jest zabronione przez regulaminy większości gier</b> i <b>może skończyć się banem</b>, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za Twoje konto. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.',
+    ldT: 'Ładuję podgląd 3D…', ldR: 'Spróbuj jeszcze raz',
     shotNote: 'To prawdziwe okno programu, tylko z udawaną grą i ok. 150 razy szybciej. Klikaj, co chcesz – niczego tu nie zepsujesz.',
     featT: 'Co robi',
     f1t: 'Czeka na zbiór', f1: 'Patrzy na ramkę „Harvest” i rusza dopiero, gdy roślina jest gotowa.',
@@ -564,6 +578,12 @@ const frame = $('demo'), box = $('demoBox'); let mini = innerWidth < 720, world 
 const tell = (m) => { if (frame.contentWindow) frame.contentWindow.postMessage(m, location.origin); };
 function fit() { const W = mini ? 400 : 1180, H = mini ? 470 : 800, k = Math.min(box.parentNode.clientWidth / W, mini ? 1.25 : 1); frame.style.width = W + 'px'; frame.style.height = H + 'px'; frame.style.transform = `scale(${k})`; box.style.height = H * k + 'px'; box.style.width = W * k + 'px'; box.style.margin = '0 auto'; }
 addEventListener('resize', fit);
+// loading screen over the live window: logo and bar until the window says it is ready
+let slow = 0; const ldP = (p) => { $('ldBar').style.transform = `scaleX(${p})`; };
+const waitDemo = () => { $('ldTry').hidden = true; clearTimeout(slow); slow = setTimeout(() => { $('ldTry').hidden = false; }, 25000); };
+const demoReady = () => { ldP(1); clearTimeout(slow); $('demoLoad').classList.add('off'); setTimeout(() => { $('demoLoad').hidden = true; }, 400); };
+const openDemo = () => { ldP(.06); waitDemo(); frame.src = demoUrl(lang, mini); };
+$('ldTry').addEventListener('click', openDemo);
 document.querySelectorAll('[data-do]').forEach((b) => b.addEventListener('click', () => { const m = JSON.parse(b.dataset.do); if (mini && !('mini' in m) && ((m.tab && m.tab !== 'home') || m.pick || m.news)) m.mini = false; tell(m); const r = $('try').getBoundingClientRect(); if (r.top < -80 || r.top > innerHeight * .6) $('try').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }));
 // the page takes its colours and background from the theme chosen in the program
 let theme = 'auto'; try { theme = localStorage.getItem('demoTheme') || 'auto'; } catch (e) {}
@@ -574,12 +594,13 @@ function paint() {
   document.querySelector('meta[name=theme-color]').content = `rgb(${t.bg.join()})`; document.querySelectorAll('#themes button').forEach((b) => b.classList.toggle('on', b.dataset.th === keyOf()));
 }
 const TN = { en: ['Christmas', 'Winter', 'Loorek', 'Orbek', 'Sakura', 'Sunny meadow', 'Autumn', 'Ocean', 'Phoenix', 'Neon', 'Gold', 'Graphite'] };
+const seeTheme = new IntersectionObserver((a) => { for (const e of a) if (e.isIntersecting) { seeTheme.unobserve(e.target); landscape(e.target.firstChild.getContext('2d'), 280, 150, THEMES[e.target.dataset.th], 7); } }, { rootMargin: '300px' }); // drawn when they are about to be seen
 function drawThemes() {
   $('themes').innerHTML = Object.keys(THEMES).map((k, i) => `<button type="button" data-th="${k}"><canvas width="280" height="150"></canvas><span>${lang === 'pl' ? THEMES[k].n : (MORE[lang] ? MORE[lang].tn : TN.en)[i]}</span></button>`).join('');
-  document.querySelectorAll('#themes button').forEach((b) => { landscape(b.firstChild.getContext('2d'), 280, 150, THEMES[b.dataset.th], 7); b.onclick = () => { theme = b.dataset.th; tell({ look: { theme } }); paint(); }; }); paint();
+  document.querySelectorAll('#themes button').forEach((b) => { seeTheme.observe(b); b.onclick = () => { theme = b.dataset.th; tell({ look: { theme } }); paint(); }; }); paint();
 }
 let rz = 0, rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== rw || innerHeight > $('sky').height) { rw = innerWidth; paint(); } }, 120); });
-addEventListener('message', (e) => { if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return; if (e.data.harvestDemo === 'theme') { theme = e.data.key; paint(); } if (e.data.harvestDemo === 'mini') { mini = e.data.on; fit(); } });
+addEventListener('message', (e) => { if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return; if (e.data.harvestDemo === 'theme') { theme = e.data.key; paint(); } if (e.data.harvestDemo === 'load') ldP(.15 + .75 * e.data.p); if (e.data.harvestDemo === 'ready') { demoReady(); tell({ lang }); } if (e.data.harvestDemo === 'mini') { mini = e.data.on; fit(); } });
 // ---- live numbers: anonymous, from the counter in the program ----
 const STATS = 'https://orbek-stats.yasaiiek.workers.dev/stats?app=harvest';
 function drawLive() { if (!world) return; const n = (v, d = 0) => v.toLocaleString(lang, { maximumFractionDigits: d }); $('lvA').textContent = n(world.active); $('lvR').textContent = n(world.running); $('lvT').textContent = n(world.tables); $('lvC').textContent = world.cpu ? n(world.cpu, 1) + '%' : '–'; $('lvM').textContent = world.ram ? n(world.ram) + ' MB' : '–'; $('live').hidden = false; }
@@ -587,7 +608,7 @@ const count = () => fetch(STATS).then((r) => r.json()).then((o) => { world = o; 
 count(); setInterval(() => { if (!document.hidden) count(); }, 60000);
 
 setLang(pick()); fit(); new IntersectionObserver((a) => tell({ watch: a[0].isIntersecting })).observe(box); // the window rests when it is off the screen
- frame.src = `demo/index.html?lang=${lang}${mini ? '&mini=1' : ''}&auto=1`;
+waitDemo(); try { if (frame.contentWindow.__ready) demoReady(); } catch (e) {} // it may have been faster than this script
 </script>
 <script>
 // Christmas, 1 December - 6 January (or ?xmas=1): snow, fairy lights and Santa behind the pointer

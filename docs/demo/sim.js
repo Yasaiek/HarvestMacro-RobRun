@@ -61,10 +61,15 @@
     calibrate: () => { say(X('Tryb demo - bez gry nic nie uruchamiam.')); push(); }, diagnose: () => cmd.calibrate(),
   };
   const theme = () => { try { localStorage.setItem('demoTheme', D.look.theme); } catch (e) {} if (parent !== window) parent.postMessage({ harvestDemo: 'theme', key: D.look.theme }, location.origin); };
-  async function load(l) { const b = await (await real(`boot-${l}.json`)).json(); lang = l; boot = b; D.cfg = D.cfg || Object.assign({}, b.cfg); D.keys = D.keys || Object.assign({}, b.keys); }
-  const json = (v) => new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }), real = window.fetch.bind(window);
+  async function load(l) { const b = await (await (l === firstL ? first.then((r) => r.clone()) : real(`boot-${l}.json`))).json(); lang = l; boot = b; D.cfg = D.cfg || Object.assign({}, b.cfg); D.keys = D.keys || Object.assign({}, b.keys); }
+  const json = (v) => new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }), real = window.fetch.bind(window), firstL = lang, first = real(`boot-${lang}.json`); first.catch(() => {});
   window.fetch = async (u, init) => {
-    if (u === 'pics') return real('pics.json');
+    if (u === 'pics') { // postep dla paska ladowania na stronie
+      const r = await real('pics.json'); if (parent === window || !r.body || !r.ok) return r;
+      const rd = r.body.getReader(), all = 349041, got = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; got.push(value); n += value.length; parent.postMessage({ harvestDemo: 'load', p: Math.min(1, n / all) }, location.origin); }
+      const d = new Date(), m = d.getMonth(), xm = D.look.theme === 'xmas' || m === 11 || (m === 0 && d.getDate() <= 6); new Image().src = `hero_${xm ? 's' : 'c'}${qs.get('mini') === '1' ? '_m' : ''}.webp`;
+      return new Response(new Blob(got), { headers: { 'Content-Type': 'application/json' } });
+    }
     if (u === 'boot') { if (!boot) { await load(lang).catch(() => load('en')); seed(); setInterval(tick, 250); } return json(Object.assign({}, boot, { rev, lang, routes: routes(), route: D.route, tables: D.tables, tier: D.tier, mini: D.mini, look: D.look, cfg: D.cfg, keys: D.keys, from: null, sim: undefined })); }
     if (u === 'do') { const a = JSON.parse(init.body), f = cmd[a.do]; if (f) f(a); return json({ out: true, err: null }); }
     return real(u, init);
