@@ -126,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.9"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.10"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2788,6 +2788,22 @@ MORE = {
         "Не вижу количества в рюкзаке - считаю пакеты примерно.",
         "Не бачу кількості в рюкзаку - рахую пакети приблизно.",
     ),
+    "Sejf się nie otworzył - naciskam %s jeszcze raz.": (
+        "Der Safe ging nicht auf - ich drücke %s noch einmal.",
+        "La caja fuerte no se abrió: pulso %s otra vez.",
+        "Le coffre ne s'est pas ouvert : j'appuie encore sur %s.",
+        "O cofre não abriu - aperto %s de novo.",
+        "Сейф не открылся - нажимаю %s ещё раз.",
+        "Сейф не відкрився - натискаю %s ще раз.",
+    ),
+    "Zrzut z tej chwili jest obok programu: %s.": (
+        "Ein Bild von diesem Moment liegt neben dem Programm: %s.",
+        "Hay una captura de este momento junto al programa: %s.",
+        "Une capture de ce moment se trouve à côté du programme : %s.",
+        "Uma captura deste momento está ao lado do programa: %s.",
+        "Снимок этого момента лежит рядом с программой: %s.",
+        "Знімок цього моменту лежить поруч із програмою: %s.",
+    ),
 }
 
 EN = {
@@ -3561,6 +3577,10 @@ EN = {
         "Prices from the game: read %d of %d, $%s in total.",
     "Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu.":
         "I can't see the amounts in the bag - counting the bags roughly.",
+    "Sejf się nie otworzył - naciskam %s jeszcze raz.":
+        "The safe did not open - pressing %s again.",
+    "Zrzut z tej chwili jest obok programu: %s.":
+        "A screenshot of this moment is next to the program: %s.",
 }
 
 
@@ -5155,10 +5175,10 @@ class Macro:
         self.sleep(t * SPEED)
 
     # ---- klawisze -------------------------------------------------------------------
-    def tap(self, name):
+    def tap(self, name, a=0.05, b=0.12):
         self.inp.key_down(name)
         try:
-            self.sleep(random.uniform(0.05, 0.12))
+            self.sleep(random.uniform(a, b))
         finally:
             self.inp.key_up(name)
 
@@ -5621,7 +5641,7 @@ class Macro:
         except Exception:
             self.bag_shot = None
 
-    def write_shot(self):
+    def write_shot(self, name="makro_harvest_plecak.png"):
         if not self.bag_shot:
             return
         try:
@@ -5630,10 +5650,10 @@ class Macro:
             raw[0::3], raw[1::3], raw[2::3] = buf[2::4], buf[1::4], buf[0::4]
             rows = b"".join(b"\0" + bytes(raw[y * w * 3:(y + 1) * w * 3]) for y in range(h))
             out = b"\x89PNG\r\n\x1a\n"
-            for name, data in ((b"IHDR", w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x02\0\0\0"),
+            for tag, data in ((b"IHDR", w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x02\0\0\0"),
                                (b"IDAT", zlib.compress(rows, 6)), (b"IEND", b"")):
-                out += len(data).to_bytes(4, "big") + name + data + zlib.crc32(name + data).to_bytes(4, "big")
-            with open(os.path.join(HERE, "makro_harvest_plecak.png"), "wb") as f:
+                out += len(data).to_bytes(4, "big") + tag + data + zlib.crc32(tag + data).to_bytes(4, "big")
+            with open(os.path.join(HERE, name), "wb") as f:
                 f.write(out)
         except Exception:
             pass
@@ -5646,16 +5666,37 @@ class Macro:
             self.act = ""
         return got
 
+    def open_safe(self):
+        '''E przy sejfie az do skutku. Ponawia tylko wtedy, gdy dalej widac ramke 'Open': przy otwartym oknie
+        ramki nie ma, wiec kolejne E nie zamknie sejfu, ktory dopiero sie rysuje.'''
+        for attempt in range(5):
+            if attempt:
+                if self.state() != "single":
+                    if self.wait_inventory(True, 1.5):
+                        return
+                    if self.state() != "single" and not self.seek(("single",)):
+                        continue
+                log(_("Sejf się nie otworzył - naciskam %s jeszcze raz.") % KEY_INTERACT)
+                self.pause(0.2, 0.4)
+                self.tap(KEY_INTERACT, 0.18, 0.32)             # dluzej: przy przycieciu gra gubi krotkie nacisniecie
+            else:
+                self.tap(KEY_INTERACT)
+            if self.wait_inventory(True, 2.5):
+                return
+        try:
+            self.bag_shot = (1920, 1080, self.s.grab(0, 0, 1920, 1080))
+        except Exception:
+            self.bag_shot = None
+        self.write_shot("makro_harvest_sejf.png")
+        log(_("Zrzut z tej chwili jest obok programu: %s.") % "makro_harvest_sejf.png")
+        raise Stop(_("sejf się nie otworzył"))
+
     def _deposit(self, must_fit):
         """Otworz sejf i przeloz woreczki. Zwraca, ile zostalo w plecaku.
         must_fit=False: to nie ostatni sejf na trasie - reszta pojdzie do nastepnego."""
         self.status = _("Sejf: odkłada")
-        for attempt in range(2):
-            self.tap(KEY_INTERACT)
-            if self.wait_inventory(True, 2.5):
-                break
-        else:
-            raise Stop(_("sejf się nie otworzył"))
+        back = self.yaw
+        self.open_safe()
         self.cur = self.s.to_screen(960, 540)         # po otwarciu kursor jest na srodku okna gry
         self.pause(0.25, 0.5)
         moved = had = 0
@@ -5708,6 +5749,8 @@ class Macro:
             self.tap(KEY_CLOSE)
             self.wait_inventory(False, 2.0)
         self.pause(0.15, 0.35)
+        if self.yaw != back:
+            self.turn_counts(back - self.yaw)                  # rozgladal sie za sejfem: wroc na kierunek trasy
         self.carrying = bool(left)
         if left and must_fit:
             raise Stop(_("woreczki nie chcą wejść do sejfu (pełny sejf?)"))
@@ -6264,6 +6307,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.10", (("fix", "Uparte otwieranie sejfu", "Gdy gra zgubi naciśnięcie E, makro próbuje dalej (do 5 razy) i dopiero potem się zatrzymuje. Wtedy zapisuje też zrzut, żeby było widać, co poszło nie tak."),)),
         ("1.5.9", (("better", "Klik obok zamyka okienko", "Okienko stołu i sejfu zamkniesz też kliknięciem obok, nie tylko ✕ albo Esc. Zmiana roślin i kolorów dalej go nie zamyka."),)),
         ("1.5.8", (("better", "Sejf zgodny z grą", "Po odłożeniu makro sprawdza, co naprawdę leży w sejfie, i samo rozpoznaje sejf T2 (Medium Safe). Przy każdej roślinie widać teraz działanie, np. 2 × $8k = $16k, a znak „~” tylko wtedy, gdy coś jest policzone w przybliżeniu."),)),
         ("1.5.7", (("new", "Wartość prosto z gry", "Przy odkładaniu do sejfu makro czyta z plecaka rośliny i liczbę sztuk, a w razie potrzeby porównuje jego wartość przed i po. Szary pasek z komunikatem gry już w tym nie przeszkadza."),)),
@@ -6314,6 +6358,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.10", (("fix", "The safe gets more tries", "If the game misses the E press, the macro keeps trying (up to 5 times) before it stops. It then also saves a screenshot, so you can see what went wrong."),)),
         ("1.5.9", (("better", "Click outside to close", "You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open."),)),
         ("1.5.8", (("better", "The safe matches the game", "After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and \"~\" appears only when something is a rough count."),)),
         ("1.5.7", (("new", "Value straight from the game", "While putting bags into the safe, the macro reads the plants and amounts from your bag and, if needed, compares the bag's value before and after. The grey announcement bar no longer gets in the way."),)),
@@ -6366,6 +6411,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.10", (("fix", "Mehr Versuche beim Safe", "Wenn das Spiel den Druck auf E verschluckt, versucht es das Makro weiter (bis zu 5-mal), bevor es anhält. Dann speichert es auch ein Bild, damit man sieht, was schiefging."),)),
     ("1.5.9", (("better", "Klick daneben schließt das Fenster", "Das Tisch- und das Safe-Fenster schließt du jetzt auch mit einem Klick daneben, nicht nur mit ✕ oder Esc. Beim Ändern von Pflanzen und Farben bleiben sie offen."),)),
     ("1.5.8", (("better", "Der Safe stimmt mit dem Spiel überein", "Nach dem Einlagern prüft das Makro, was wirklich im Safe liegt, und erkennt den T2-Safe (Medium Safe) von selbst. Bei jeder Pflanze steht jetzt die Rechnung, z. B. 2 × $8k = $16k, und „~“ nur noch, wenn etwas geschätzt ist."),)),
     ("1.5.7", (("new", "Wert direkt aus dem Spiel", "Beim Einlagern liest das Makro Pflanzen und Stückzahlen aus dem Rucksack und vergleicht bei Bedarf dessen Wert vorher und nachher. Der graue Balken mit Spielmeldungen stört dabei nicht mehr."),)),
@@ -6422,6 +6468,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.10", (("fix", "Más intentos con la caja fuerte", "Si el juego no registra la tecla E, la macro sigue probando (hasta 5 veces) antes de pararse. Entonces guarda también una captura para ver qué ha fallado."),)),
     ("1.5.9", (("better", "Clic fuera para cerrar", "Las ventanas de la mesa y de la caja fuerte se cierran también al hacer clic fuera, no solo con ✕ o Esc. Al cambiar plantas y colores siguen abiertas."),)),
     ("1.5.8", (("better", "La caja fuerte coincide con el juego", "Después de guardar, la macro comprueba qué hay de verdad en la caja fuerte y reconoce sola la T2 (Medium Safe). Cada planta muestra ahora la cuenta, p. ej. 2 × $8k = $16k, y «~» solo sale si algo está calculado más o menos."),)),
     ("1.5.7", (("new", "El valor, directo del juego", "Al guardar en la caja fuerte, la macro lee en la mochila las plantas y las cantidades y, si hace falta, compara su valor antes y después. La barra gris de avisos del juego ya no molesta."),)),
@@ -6478,6 +6525,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.10", (("fix", "Plus d'essais pour le coffre", "Si le jeu rate l'appui sur E, la macro réessaie (jusqu'à 5 fois) avant de s'arrêter. Elle enregistre alors aussi une capture pour voir ce qui a cloché."),)),
     ("1.5.9", (("better", "Un clic à côté ferme la fenêtre", "Les fenêtres de la table et du coffre se ferment aussi d'un clic à côté, pas seulement avec ✕ ou Échap. Changer les plantes et les couleurs les laisse ouvertes."),)),
     ("1.5.8", (("better", "Le coffre correspond au jeu", "Après le rangement, la macro vérifie ce qu'il y a vraiment dans le coffre et reconnaît seule le coffre T2 (Medium Safe). Chaque plante affiche le calcul, par ex. 2 × $8k = $16k, et « ~ » n'apparaît plus que pour un compte approximatif."),)),
     ("1.5.7", (("new", "La valeur lue dans le jeu", "En rangeant dans le coffre, la macro lit dans le sac les plantes et les quantités et, si besoin, compare sa valeur avant et après. La barre grise des annonces du jeu ne gêne plus."),)),
@@ -6534,6 +6582,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.10", (("fix", "Mais tentativas no cofre", "Se o jogo não registrar a tecla E, a macro continua tentando (até 5 vezes) antes de parar. Aí ela também salva uma captura, para dar para ver o que deu errado."),)),
     ("1.5.9", (("better", "Clique fora para fechar", "As janelas da mesa e do cofre também fecham com um clique fora delas, não só com ✕ ou Esc. Mudar plantas e cores não fecha a janela."),)),
     ("1.5.8", (("better", "O cofre bate com o jogo", "Depois de guardar, a macro confere o que está mesmo no cofre e reconhece sozinha o cofre T2 (Medium Safe). Cada planta mostra agora a conta, p. ex. 2 × $8k = $16k, e \"~\" só aparece quando algo foi contado por alto."),)),
     ("1.5.7", (("new", "Valor direto do jogo", "Ao guardar no cofre, a macro lê na mochila as plantas e as quantidades e, se preciso, compara o valor dela antes e depois. A barra cinza de avisos do jogo não atrapalha mais."),)),
@@ -6590,6 +6639,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.10", (("fix", "Больше попыток открыть сейф", "Если игра пропустит нажатие E, макрос пробует дальше (до 5 раз) и только потом останавливается. Тогда он сохраняет и снимок, чтобы было видно, что пошло не так."),)),
     ("1.5.9", (("better", "Клик рядом закрывает окно", "Окна стола и сейфа теперь закрываются и кликом рядом, а не только ✕ или Esc. При смене растений и цветов они остаются открытыми."),)),
     ("1.5.8", (("better", "Сейф совпадает с игрой", "После складывания макрос проверяет, что на самом деле лежит в сейфе, и сам узнаёт сейф T2 (Medium Safe). У каждого растения теперь виден расчёт, например 2 × $8k = $16k, а «~» появляется, только если что-то посчитано примерно."),)),
     ("1.5.7", (("new", "Стоимость прямо из игры", "Складывая в сейф, макрос читает в рюкзаке растения и количество, а при необходимости сравнивает его стоимость до и после. Серая полоса с сообщениями игры больше не мешает."),)),
@@ -6646,6 +6696,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.10", (("fix", "Більше спроб відкрити сейф", "Якщо гра пропустить натискання E, макрос пробує далі (до 5 разів) і лише потім зупиняється. Тоді він зберігає і знімок, щоб було видно, що пішло не так."),)),
     ("1.5.9", (("better", "Клік поруч закриває вікно", "Вікна столу й сейфа тепер закриваються і кліком поруч, а не лише ✕ чи Esc. Під час зміни рослин і кольорів вони лишаються відкритими."),)),
     ("1.5.8", (("better", "Сейф збігається з грою", "Після складання макрос перевіряє, що насправді лежить у сейфі, і сам упізнає сейф T2 (Medium Safe). Біля кожної рослини тепер видно розрахунок, наприклад 2 × $8k = $16k, а «~» з'являється, лише якщо щось пораховано приблизно."),)),
     ("1.5.7", (("new", "Вартість просто з гри", "Складаючи в сейф, макрос читає в рюкзаку рослини й кількість, а за потреби порівнює його вартість до і після. Сіра смуга з повідомленнями гри більше не заважає."),)),

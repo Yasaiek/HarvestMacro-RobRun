@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.10
+
+- **The safe gets more tries**: If the game misses the E press, the macro keeps trying (up to 5 times) before it stops. It then also saves a screenshot, so you can see what went wrong.
+
 ## 1.5.9
 
 - **Click outside to close**: You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open.
