@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.5
+
+- **The small window remembers its place**: Move the small window wherever you like. Next time it opens in the same place, on a second monitor too.
+
 ## 1.5.4
 
 - **New ready-made routes**: All 6 ready-made routes are recorded again, with an exactly measured mouse sensitivity. The macro now lines up the camera at the start and after every lap, so it reaches the next tables.

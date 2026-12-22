@@ -124,7 +124,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.4"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.5"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -5977,6 +5977,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.5", (("new", "Małe okno pamięta swoje miejsce", "Przesuń małe okno, gdzie chcesz. Następnym razem otworzy się w tym samym miejscu, także na drugim monitorze."),)),
         ("1.5.4", (("fix", "Nowe gotowe trasy", "Wszystkie 6 gotowych tras jest nagranych od nowa, z dokładnie zmierzoną czułością myszy. Makro wyrównuje teraz kamerę na starcie i po każdym okrążeniu, więc trafia do kolejnych stołów."),)),
         ("1.5.3", (("fix", "Najpierw kalibracja, potem trasa", "Przy pierwszym F8 albo F5 po włączeniu programu makro robi kamerą pełny obrót, mierzy czułość myszy i przelicza na nią trasę. Dzięki temu nie skręca w złą stronę po zmianie ustawień w grze."), ("new", "Śnieg już się nie zbiera", "Śnieg i liście nie osiadają na kafelkach. W Ustawieniach i w zakładce Wygląd jest wyłącznik, który całkiem usuwa padający śnieg, deszcz i resztę pogody."))),
         ("1.5.2", (("new", "Licznik osób tylko na stronie", "Z okna programu zniknęła liczba osób, które teraz zbierają. Sprawdzisz ją na stronie."),)),
@@ -6022,6 +6023,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.5", (("new", "The small window remembers its place", "Move the small window wherever you like. Next time it opens in the same place, on a second monitor too."),)),
         ("1.5.4", (("fix", "New ready-made routes", "All 6 ready-made routes are recorded again, with an exactly measured mouse sensitivity. The macro now lines up the camera at the start and after every lap, so it reaches the next tables."),)),
         ("1.5.3", (("fix", "Calibration first, then the route", "On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings."), ("new", "Snow no longer piles up", "Snow and leaves no longer settle on the tiles. Settings and the Look tab have a switch that turns off falling snow, rain and all other weather."))),
         ("1.5.2", (("new", "People counter only on the website", "The number of people harvesting right now is gone from the program window. You can check it on the website."),)),
@@ -6069,6 +6071,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.5", (("new", "Das kleine Fenster merkt sich seinen Platz", "Schieb das kleine Fenster, wohin du willst. Beim nächsten Mal öffnet es sich an derselben Stelle, auch auf dem zweiten Monitor."),)),
     ("1.5.4", (("fix", "Neue fertige Routen", "Alle 6 fertigen Routen sind neu aufgenommen, mit genau gemessener Mausempfindlichkeit. Das Makro richtet die Kamera jetzt am Start und nach jeder Runde aus und trifft so die nächsten Tische."),)),
     ("1.5.3", (("fix", "Erst kalibrieren, dann die Route", "Beim ersten F8 oder F5 nach dem Programmstart dreht das Makro die Kamera einmal ganz herum, misst die Mausempfindlichkeit und passt die Route daran an. So dreht es sich nach geänderten Spieleinstellungen nicht mehr falsch."), ("new", "Schnee bleibt nicht mehr liegen", "Schnee und Blätter sammeln sich nicht mehr auf den Kacheln. In den Optionen und im Tab für das Aussehen gibt es einen Schalter, der Schnee, Regen und das übrige Wetter ganz ausschaltet."))),
     ("1.5.2", (("new", "Zähler nur noch auf der Website", "Im Programmfenster steht nicht mehr, wie viele gerade ernten. Du findest die Zahl auf der Website."),)),
@@ -6120,6 +6123,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.5", (("new", "La ventana pequeña recuerda su sitio", "Mueve la ventana pequeña donde quieras. La próxima vez se abrirá en el mismo sitio, también en un segundo monitor."),)),
     ("1.5.4", (("fix", "Nuevas rutas listas", "Las 6 rutas listas están grabadas de nuevo, con la sensibilidad del ratón medida con exactitud. La macro alinea ahora la cámara al empezar y tras cada vuelta, así que llega bien a las siguientes mesas."),)),
     ("1.5.3", (("fix", "Primero calibrar, luego la ruta", "Con el primer F8 o F5 tras abrir el programa, la macro da un giro completo de cámara, mide la sensibilidad del ratón y adapta la ruta. Así ya no gira mal cuando cambias los ajustes del juego."), ("new", "La nieve ya no se acumula", "La nieve y las hojas ya no se quedan sobre las tarjetas. En Ajustes y en la pestaña de aspecto hay un interruptor que apaga del todo la nieve, la lluvia y el resto del clima."))),
     ("1.5.2", (("new", "El contador, solo en la web", "La ventana del programa ya no muestra cuánta gente está cosechando. Puedes verlo en la web."),)),
@@ -6171,6 +6175,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.5", (("new", "La petite fenêtre retient sa place", "Mets la petite fenêtre où tu veux. La prochaine fois, elle s'ouvrira au même endroit, même sur un deuxième écran."),)),
     ("1.5.4", (("fix", "Nouveaux trajets prêts", "Les 6 trajets prêts sont réenregistrés, avec une sensibilité de souris mesurée précisément. La macro aligne maintenant la caméra au départ et après chaque tour, et arrive donc bien aux tables suivantes."),)),
     ("1.5.3", (("fix", "D'abord le calibrage, puis le trajet", "Au premier F8 ou F5 après l'ouverture du programme, la macro fait un tour complet de caméra, mesure la sensibilité de la souris et adapte le trajet. Elle ne tourne plus du mauvais côté quand tu changes les réglages du jeu."), ("new", "La neige ne s'accumule plus", "La neige et les feuilles ne se posent plus sur les cartes. Dans les Options et dans l'onglet d'apparence, un interrupteur coupe entièrement la neige, la pluie et le reste de la météo."))),
     ("1.5.2", (("new", "Le compteur, seulement sur le site", "La fenêtre du programme n'affiche plus combien de personnes récoltent en ce moment. Tu peux le voir sur le site."),)),
@@ -6222,6 +6227,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.5", (("new", "A janela pequena lembra o lugar", "Coloque a janela pequena onde quiser. Da próxima vez ela abre no mesmo lugar, também no segundo monitor."),)),
     ("1.5.4", (("fix", "Novas rotas prontas", "As 6 rotas prontas foram gravadas de novo, com a sensibilidade do mouse medida com precisão. A macro agora alinha a câmera no início e depois de cada volta, então chega certo às próximas mesas."),)),
     ("1.5.3", (("fix", "Primeiro a calibração, depois a rota", "No primeiro F8 ou F5 depois de abrir o programa, a macro dá um giro completo com a câmera, mede a sensibilidade do mouse e adapta a rota. Assim ela não vira mais para o lado errado quando você muda os ajustes do jogo."), ("new", "A neve não acumula mais", "A neve e as folhas não ficam mais sobre os blocos. Nos Ajustes e na aba de aparência há uma chave que desliga de vez a neve, a chuva e o resto do clima."))),
     ("1.5.2", (("new", "Contador só no site", "A janela do programa não mostra mais quantas pessoas estão colhendo agora. Você pode ver isso no site."),)),
@@ -6273,6 +6279,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.5", (("new", "Маленькое окно помнит своё место", "Поставь маленькое окно куда хочешь. В следующий раз оно откроется там же, в том числе на втором мониторе."),)),
     ("1.5.4", (("fix", "Новые готовые маршруты", "Все 6 готовых маршрутов записаны заново, с точно измеренной чувствительностью мыши. Макрос теперь выравнивает камеру на старте и после каждого круга, поэтому попадает к следующим столам."),)),
     ("1.5.3", (("fix", "Сначала калибровка, потом маршрут", "При первом F8 или F5 после запуска программы макрос делает полный оборот камерой, измеряет чувствительность мыши и подстраивает под неё маршрут. Теперь он не поворачивает не туда после смены настроек в игре."), ("new", "Снег больше не скапливается", "Снег и листья больше не оседают на плитках. В настройках и на вкладке оформления есть переключатель, который полностью убирает снег, дождь и остальную погоду."))),
     ("1.5.2", (("new", "Счётчик людей только на сайте", "В окне программы больше не видно, сколько людей сейчас собирает. Это число есть на сайте."),)),
@@ -6324,6 +6331,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.5", (("new", "Маленьке вікно пам'ятає своє місце", "Постав маленьке вікно куди хочеш. Наступного разу воно відкриється там само, зокрема й на другому моніторі."),)),
     ("1.5.4", (("fix", "Нові готові маршрути", "Усі 6 готових маршрутів записані заново, з точно виміряною чутливістю миші. Макрос тепер вирівнює камеру на старті й після кожного кола, тому потрапляє до наступних столів."),)),
     ("1.5.3", (("fix", "Спершу калібрування, потім маршрут", "Під час першого F8 або F5 після запуску програми макрос робить повний оберт камерою, вимірює чутливість миші й підлаштовує під неї маршрут. Тепер він не повертає не туди після зміни налаштувань у грі."), ("new", "Сніг більше не накопичується", "Сніг і листя більше не осідають на плитках. В опціях і на вкладці вигляду є перемикач, який повністю прибирає сніг, дощ та решту погоди."))),
     ("1.5.2", (("new", "Лічильник людей лише на сайті", "У вікні програми більше не видно, скільки людей зараз збирає. Це число є на сайті."),)),
@@ -6522,7 +6530,7 @@ class WebWindow:
                     return p
         return None
 
-    def open(self, url, size):
+    def open(self, url, size, pos=None):
         import subprocess
         self.opened = time.time()
         exe = self.browser()
@@ -6538,7 +6546,8 @@ class WebWindow:
             prof = os.path.join(HERE, "okno")
         if FROZEN:                                   # okno ma szukac swoich bibliotek u siebie, nie w tym pliku .exe
             kernel32.SetDllDirectoryW(None)
-        subprocess.Popen([exe, "--app=" + url, "--user-data-dir=" + prof, "--window-size=%d,%d" % size, "--no-first-run",
+        subprocess.Popen([exe, "--app=" + url, "--user-data-dir=" + prof, "--window-size=%d,%d" % size]
+                         + (["--window-position=%d,%d" % tuple(pos)] if pos else []) + ["--no-first-run",
                           "--no-default-browser-check", "--disable-sync", "--disable-background-networking",
                           "--disable-extensions", "--disable-background-mode", "--autoplay-policy=no-user-gesture-required",
                           "--install-autogenerated-theme=16,17,24"])
@@ -6578,6 +6587,35 @@ class WebWindow:
             return None
         return rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top
 
+    @staticmethod
+    def work_area(x, y, w, h):
+        """Obszar roboczy monitora, na ktorym lezy ten prostokat; None = taki monitor nie jest teraz podlaczony."""
+        class Info(ctypes.Structure):
+            _fields_ = [("size", wintypes.DWORD), ("mon", wintypes.RECT), ("work", wintypes.RECT), ("flags", wintypes.DWORD)]
+        rc, mi = wintypes.RECT(x, y, x + w, y + h), Info()
+        mi.size = ctypes.sizeof(Info)
+        m = user32.MonitorFromRect(ctypes.byref(rc), 0)
+        if not m or not user32.GetMonitorInfoW(m, ctypes.byref(mi)):
+            return None
+        return mi.work.left, mi.work.top, mi.work.right, mi.work.bottom
+
+    def place_at(self, w, h, pos):
+        """Male okno w zapamietanym miejscu, cale na ekranie. False = tego miejsca juz nie ma (np. odlaczony monitor)."""
+        if not self.rect() or self.iconic():
+            return False
+        for _try in range(2):                                    # drugi raz, gdy monitor ma inna skale
+            k = self.scale()
+            ww, hh = int(w * k), int(h * k)
+            area = self.work_area(pos[0], pos[1], ww, hh)
+            if not area:
+                return False
+            x = max(area[0], min(pos[0], area[2] - ww))
+            y = max(area[1], min(pos[1], area[3] - hh))
+            user32.SetWindowPos(self.hwnd, -1, x, y, ww, hh, 0x0010)
+            if self.scale() == k:
+                break
+        return True
+
     def place(self, w, h, top, corner=False):
         """Zmien wielkosc (punkty strony, przeliczane przez skale ekranu) i przypnij / odepnij od wierzchu."""
         rc = self.rect()
@@ -6587,6 +6625,8 @@ class WebWindow:
         w, h = int(w * k), int(h * k)
         x, y = rc[0], rc[1]
         sw, sh = user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)
+        if not self.work_area(x, y, rc[2], rc[3]):               # okno poza ekranem: na srodek glownego monitora
+            x, y = (sw - w) // 2, (sh - h) // 2
         if 0 <= x + 40 < sw and 0 <= y + 40 < sh:                # glowny monitor: cale okno ma sie zmiescic
             w, h = min(w, sw), min(h, sh - int(44 * k))
             if corner:
@@ -6604,6 +6644,9 @@ class WebWindow:
 if IS_WIN:
     _ENUM = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND] + [ctypes.c_int] * 4 + [wintypes.UINT]
+    user32.MonitorFromRect.argtypes = [ctypes.POINTER(wintypes.RECT), wintypes.DWORD]
+    user32.MonitorFromRect.restype = wintypes.HANDLE
+    user32.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
     user32.IsWindowVisible.argtypes = user32.IsIconic.argtypes = [wintypes.HWND]
@@ -6714,6 +6757,7 @@ class App:
         self.routes = []
         self.load_routes()
         self.win = WebWindow()
+        self._mini_seen, self._mini_t = None, 0.0   # male okno: (miejsce, od kiedy tam stoi)
         self.server = PageServer(self)
 
     # ---- petla programu -----------------------------------------------------------------
@@ -6721,7 +6765,7 @@ class App:
         log(_("Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy)."))
         self.server.start()
         if not os.environ.get("HARVEST_NO_WINDOW"):
-            self.win.open(self.server.url, self.MINI if self.cfg.get("mini") else self.FULL)
+            self.win.open(self.server.url, self.MINI if self.cfg.get("mini") else self.FULL, self.mini_pos() if self.cfg.get("mini") else None)
         if not self.demo:
             threading.Thread(target=self.update_worker, daemon=True).start()
             threading.Thread(target=self.look_worker, daemon=True).start()
@@ -6736,6 +6780,8 @@ class App:
                 if self.top and not sized:
                     sized = True
                     self.resize()
+                elif sized:
+                    self.watch_mini()
                 if not self.clients and not self.last_client and not self.win.tab and self.win.opened and time.time() - self.win.opened > 20:
                     import webbrowser
                     self.win.tab = True
@@ -6824,6 +6870,7 @@ class App:
             self.inp.release_all()
         except Exception:
             pass
+        self.watch_mini(True)
         self.win.close()
         self.server.stop()
 
@@ -7038,7 +7085,33 @@ class App:
 
     def resize(self):
         mini = bool(self.cfg.get("mini"))
-        self.win.place(*(self.MINI if mini else self.FULL), mini, mini)
+        pos, self._mini_seen = self.mini_pos() if mini else None, None
+        if not (pos and self.win.place_at(*self.MINI, pos)):
+            self.win.place(*(self.MINI if mini else self.FULL), mini, mini)
+
+    def mini_pos(self):
+        """Gdzie gracz ostatnio postawil male okno."""
+        p = self.cfg.get("mini_pos")
+        if not (isinstance(p, list) and len(p) == 2 and all(_num(v, -30000, 30000) for v in p)):
+            return None
+        p = [int(v) for v in p]
+        return p if self.win.work_area(p[0], p[1], *self.MINI) else None         # monitor moze byc juz odlaczony
+
+    def watch_mini(self, last=False):
+        """Zapamietaj miejsce malego okna, gdy gracz je przesunie i pusci (pol sekundy bez ruchu)."""
+        t = time.time()
+        if not last and t - self._mini_t < 0.25:
+            return
+        self._mini_t = t
+        if not self.cfg.get("mini"):
+            return
+        rc = None if self.win.iconic() else self.win.rect()
+        seen, now = self._mini_seen, list(rc[:2]) if rc else None
+        if now and (not seen or seen[0] != now):
+            self._mini_seen = seen = (now, t)
+        if seen and (last or t - seen[1] >= 0.5) and seen[0] != self.mini_pos():
+            self.cfg["mini_pos"] = seen[0]
+            self.save_cfg()
 
     # ---- ustawienia -------------------------------------------------------------------------
     def apply_cfg(self):
