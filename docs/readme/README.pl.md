@@ -1,7 +1,7 @@
 <p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
 <h1 align="center">Harvest Macro</h1>
 <p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
-<p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a></p>
+<p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a> <a href="README.de.md" title="Deutsch"><img src="../flags/de.svg" width="24" alt="Deutsch"></a> <a href="README.es.md" title="Español"><img src="../flags/es.svg" width="24" alt="Español"></a> <a href="README.fr.md" title="Français"><img src="../flags/fr.svg" width="24" alt="Français"></a> <a href="README.pt.md" title="Português"><img src="../flags/pt.svg" width="24" alt="Português"></a> <a href="README.ru.md" title="Русский"><img src="../flags/ru.svg" width="24" alt="Русский"></a> <a href="README.uk.md" title="Українська"><img src="../flags/uk.svg" width="24" alt="Українська"></a></p>
 <p align="center">
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/HarvestMacro-RobRun/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
