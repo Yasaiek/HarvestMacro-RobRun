@@ -124,7 +124,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.2"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.3"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -2050,22 +2050,6 @@ MORE = {
         "Сколько",
         "Скільки",
     ),
-    "Śnieg i liście na kafelkach": (
-        "Bleibt auf Kacheln liegen",
-        "Se acumula en las tarjetas",
-        "S'accumule sur les tuiles",
-        "Acumula nos blocos",
-        "Копится на плитках",
-        "Накопичується на плитках",
-    ),
-    "możesz je zgarniać myszką": (
-        "Schnee und Blätter mit der Maus wegfegen",
-        "barre la nieve y las hojas con el ratón",
-        "balayez la neige et les feuilles à la souris",
-        "varra a neve e as folhas com o mouse",
-        "снег и листья можно сметать мышкой",
-        "сніг і листя можна змітати мишкою",
-    ),
     "Wstrząs przy zbiorze": (
         "Wackeln beim Ernten",
         "Sacudida al cosechar",
@@ -2153,14 +2137,6 @@ MORE = {
         "Do tema",
         "Как в теме",
         "Як у темі",
-    ),
-    "Brak": (
-        "Keins",
-        "Ninguno",
-        "Aucune",
-        "Nenhum",
-        "Нет",
-        "Немає",
     ),
     "Śnieg": (
         "Schnee",
@@ -2745,6 +2721,54 @@ MORE = {
         "Fechar",
         "Закрыть",
         "Закрити",
+    ),
+    "Sprawdzam czułość pełnym obrotem kamery...": (
+        "Prüfe die Empfindlichkeit mit einer vollen Kameradrehung...",
+        "Compruebo la sensibilidad con un giro completo de cámara...",
+        "Je vérifie la sensibilité avec un tour complet de caméra...",
+        "Verificando a sensibilidade com um giro completo da câmera...",
+        "Проверяю чувствительность полным оборотом камеры...",
+        "Перевіряю чутливість повним обертом камери...",
+    ),
+    "Kompas w grze ma teraz inną skalę niż w nagraniach (x%.2f) - uwzględniam to.": (
+        "Der Kompass im Spiel hat jetzt eine andere Skala als in den Aufnahmen (x%.2f) - das wird berücksichtigt.",
+        "La brújula del juego tiene ahora otra escala que en las grabaciones (x%.2f): lo tengo en cuenta.",
+        "La boussole du jeu a maintenant une autre échelle que dans les enregistrements (x%.2f) : j'en tiens compte.",
+        "A bússola do jogo está agora em outra escala que nas gravações (x%.2f) - levo isso em conta.",
+        "Компас в игре теперь в другом масштабе, чем в записях (x%.2f) - учитываю это.",
+        "Компас у грі тепер в іншому масштабі, ніж у записах (x%.2f) - враховую це.",
+    ),
+    "UWAGA: pełny obrót nie potwierdził czułości. Jeśli makro źle skręca, stań w miejscu i wciśnij F7.": (
+        "ACHTUNG: Die volle Drehung hat die Empfindlichkeit nicht bestätigt. Dreht das Makro falsch, bleib stehen und drück F7.",
+        "ATENCIÓN: el giro completo no confirmó la sensibilidad. Si la macro gira mal, quédate quieto y pulsa F7.",
+        "ATTENTION : le tour complet n'a pas confirmé la sensibilité. Si la macro tourne mal, reste immobile et appuie sur F7.",
+        "ATENÇÃO: o giro completo não confirmou a sensibilidade. Se a macro virar errado, fique parado e aperte F7.",
+        "ВНИМАНИЕ: полный оборот не подтвердил чувствительность. Если макрос поворачивает неверно, стой на месте и нажми F7.",
+        "УВАГА: повний оберт не підтвердив чутливість. Якщо макрос повертає неправильно, стій на місці й натисни F7.",
+    ),
+    "Kalibracja się nie udała - używam poprzedniej: %.0f.": (
+        "Kalibrierung fehlgeschlagen - ich nehme die vorherige: %.0f.",
+        "La calibración ha fallado: uso la anterior: %.0f.",
+        "Calibration ratée : j'utilise la précédente : %.0f.",
+        "A calibração falhou - uso a anterior: %.0f.",
+        "Калибровка не удалась - беру предыдущую: %.0f.",
+        "Калібрування не вдалося - беру попереднє: %.0f.",
+    ),
+    "Padający śnieg i pogoda": (
+        "Schneefall und Wetter",
+        "Nieve y clima",
+        "Neige et météo",
+        "Neve e clima",
+        "Падающий снег и погода",
+        "Снігопад і погода",
+    ),
+    "śnieg, deszcz, liście i wszystko, co pada w oknie": (
+        "Schnee, Regen, Blätter und alles, was im Fenster fällt",
+        "nieve, lluvia, hojas y todo lo que cae en la ventana",
+        "neige, pluie, feuilles et tout ce qui tombe dans la fenêtre",
+        "neve, chuva, folhas e tudo o que cai na janela",
+        "снег, дождь, листья и всё, что падает в окне",
+        "сніг, дощ, листя і все, що падає у вікні",
     ),
 }
 
@@ -3335,10 +3359,6 @@ EN = {
         "Weather",
     "Intensywność pogody":
         "How much",
-    "Śnieg i liście na kafelkach":
-        "Piles up on the tiles",
-    "możesz je zgarniać myszką":
-        "sweep the snow and leaves with the mouse",
     "Wstrząs przy zbiorze":
         "Shake on harvest",
     "Dźwięki":
@@ -3361,8 +3381,6 @@ EN = {
         "from 1 December to 6 January and in the Christmas theme",
     "Jak w motywie":
         "From the theme",
-    "Brak":
-        "None",
     "Śnieg":
         "Snow",
     "Deszcz":
@@ -3509,6 +3527,18 @@ EN = {
         "WARNING: first pick a route in the Routes tab or record your own (%s).",
     "Zamknij":
         "Close",
+    "Sprawdzam czułość pełnym obrotem kamery...":
+        "Checking the sensitivity with a full camera turn...",
+    "Kompas w grze ma teraz inną skalę niż w nagraniach (x%.2f) - uwzględniam to.":
+        "The in-game compass now has a different scale than in the recordings (x%.2f) - taking that into account.",
+    "UWAGA: pełny obrót nie potwierdził czułości. Jeśli makro źle skręca, stań w miejscu i wciśnij F7.":
+        "WARNING: the full turn did not confirm the sensitivity. If the macro turns wrong, stand still and press F7.",
+    "Kalibracja się nie udała - używam poprzedniej: %.0f.":
+        "Calibration failed - using the previous one: %.0f.",
+    "Padający śnieg i pogoda":
+        "Falling snow and weather",
+    "śnieg, deszcz, liście i wszystko, co pada w oknie":
+        "snow, rain, leaves and everything else that falls in the window",
 }
 
 
@@ -3705,6 +3735,21 @@ def compass_profile(buf, w, h):
     return prof
 
 
+def rescale_profile(p, n):
+    """Pasek kompasu rozciagniety albo scisniety do n kolumn."""
+    k, last, out = len(p) / float(n), len(p) - 1, []
+    for i in range(n):
+        x = (i + 0.5) * k - 0.5
+        if k > 1.0:
+            a, b = max(0, int(math.ceil(x - k / 2.0))), min(last, int(math.floor(x + k / 2.0)))
+            out.append(int(round(sum(p[a:b + 1]) / float(max(1, b - a + 1)))))
+        else:
+            j = min(last, max(0, int(math.floor(x))))
+            f = min(1.0, max(0.0, x - j))
+            out.append(int(round(p[j] * (1.0 - f) + p[min(last, j + 1)] * f)))
+    return out
+
+
 def profile_shift(p, q, maxs=30):
     """O ile px przesunal sie kompas miedzy dwoma odczytami (q wzgledem p). Zwraca (przesuniecie, pewnosc 0..1)."""
     n = len(p)
@@ -3833,14 +3878,23 @@ class Reader:
 
     def __init__(self, screen):
         self.s = screen
+        self.comp = 1.0                  # skala kompasu w grze wzgledem nagran (mierzy ja kalibracja)
 
     def prompt(self):
         x, y, w, h = PROMPT_REGION
         return read_prompt(self.s.grab(x, y, w, h), w, h)
 
+    def wide(self):
+        """Szerszy pasek w miejscu kompasu: do sprawdzenia, czy kamera zrobila dokladnie pelny obrot."""
+        return compass_profile(self.s.grab(510, COMPASS_REGION[1], 900, COMPASS_REGION[3]), 900, COMPASS_REGION[3])
+
     def compass(self):
         x, y, w, h = COMPASS_REGION
-        return compass_profile(self.s.grab(x, y, w, h), w, h)
+        k = self.comp
+        if abs(k - 1.0) <= 0.04:
+            return compass_profile(self.s.grab(x, y, w, h), w, h)
+        wide = int(round(w * k))                     # gra rysuje kompas gesciej albo rzadziej: sprowadz do skali nagran
+        return rescale_profile(compass_profile(self.s.grab(x + (w - wide) // 2, y, wide, h), wide, h), w)
 
     def _pt(self, x, y):
         r, g, b = _patch_mean(self.s.grab(x - 1, y - 1, 3, 3), 3, 0, 0, 3, 3)
@@ -4293,6 +4347,10 @@ class DemoInput:
 # =====================================================================================
 class Stop(Exception):
     pass
+
+
+class CalError(Stop):
+    """Kalibracja sie nie udala."""
 
 
 LOG_SINK = None
@@ -4852,6 +4910,7 @@ class Macro:
         self.rec_stops = []          # typy punktow zapisanych w trwajacym nagraniu ("table" / "safe")
         self.carrying = False        # czy w plecaku moze byc cos do odlozenia
         self.c360 = COUNTS_PER_360   # kroki myszy na 360 stopni
+        self.cal_done = False        # czy po wlaczeniu programu byla juz kalibracja
         self.cur = None              # pozycja kursora w trybie UI_MOUSE = "rel"
         self.cycles = self.harvests = self.deposited = 0
         self.status = _("Zatrzymane")
@@ -4928,12 +4987,85 @@ class Macro:
         self.turn_counts(self.deg2c(deg) - self.yaw)
 
     # ---- kalibracja czulosci z kompasu ----------------------------------------------
+    def full_turn(self):
+        """Sprawdza czulosc pelnym obrotem: kreci kamera, az kompas pokaze to samo co na poczatku. To jest dokladnie
+        360 stopni, niezaleznie od tego, jak gesto gra rysuje kompas. Zwraca liczbe krokow myszy albo None."""
+        est, yaw, p0, w0 = self.c360, self.yaw, self.rd.compass(), self.rd.wide()
+        per = 360.0 * PX_PER_DEG / est                   # px kompasu na krok myszy
+        moved = 0
+        for part in (0.3, 0.3):
+            self.turn_counts(int(est * part))
+            moved += int(est * part)
+        step, seen = int(est * 0.05), []
+
+        def look(at):
+            """Stan w miejscu 'at' (kroki od poczatku), dosun sie do najlepszego dopasowania, zwroc (zgodnosc, miejsce)."""
+            nonlocal moved
+            c = 0.0
+            for _try in range(2):
+                self.turn_counts(at - moved)
+                moved = at
+                self.sleep(0.15)
+                s, c = profile_shift(w0, self.rd.wide())
+                if abs(s) < 1.0:
+                    break
+                at = moved + int(round(s / per))
+            return c, moved
+
+        for _i in range(24):                             # najwyzej 1.8 obrotu, nigdy bez konca
+            self.sleep(0.15)
+            s, c, _unused = profile_match(p0, self.rd.compass(), 100)
+            at = moved + int(round(s / per))
+            seen.append((c, at))
+            if c >= 0.93:                                # moze to juz: porownaj szerszy pasek
+                back = moved
+                c, at = look(at)
+                if c >= 0.97:
+                    self.yaw = yaw
+                    return at
+                self.turn_counts(back - moved)
+                moved = back
+            self.turn_counts(step)
+            moved += step
+        best = []                                        # nic od razu pewnego: porownaj najlepsze miejsca z calego obrotu
+        for c, at in sorted(seen, reverse=True):
+            if all(abs(at - b) > est * 0.025 for b in best):
+                best.append(at)
+            if len(best) == 4:
+                break
+        got = sorted((look(at) for at in best), reverse=True)
+        found = None
+        if got[0][0] >= 0.8 and got[0][0] - got[1][0] >= 0.04:
+            found = got[0][1]
+        self.turn_counts((found or 0) - moved)           # nic pewnego: wroc tam, gdzie kamera byla
+        self.yaw = yaw
+        return found
+
+    def prepare(self):
+        """Pierwszy start po wlaczeniu programu: zmierz czulosc od nowa (gracz mogl ja zmienic w grze).
+        Gdy pomiar sie nie uda, a jest zapisany wczesniejszy, pracuj na nim."""
+        if self.cal_done or COUNTS_PER_360 is not None:
+            return
+        old, comp = self.c360, getattr(self.rd, "comp", 1.0)
+        try:
+            self.calibrate()
+        except Stop as e:
+            if old is None or not self.cal_failed(e):
+                raise
+            self.c360, self.rd.comp = old, comp
+            log(_("Kalibracja się nie udała - używam poprzedniej: %.0f.") % old)
+
+    @staticmethod
+    def cal_failed(e):
+        return isinstance(e, CalError)
+
     def calibrate(self):
         self.status = _("Kalibracja")
+        self.rd.comp = 1.0
         log(_("Kalibracja: mierze czulosc myszy na kompasie (kilka malych ruchow kamera)..."))
         p0 = self.rd.compass()
         if sum(p0) < 150:
-            raise Stop(_("nie widze kompasu u gory okna gry (zasloniety? zla rozdzielczosc okna?)"))
+            raise CalError(_("nie widze kompasu u gory okna gry (zasloniety? zla rozdzielczosc okna?)"))
         moved = 0
         n = 4
         ok = False
@@ -4951,7 +5083,7 @@ class Macro:
                 break
         if not ok:
             self.inp.move_rel(-moved, 0)
-            raise Stop(_("kalibracja sie nie udala (kompas nie reaguje na ruch myszy) - ustaw COUNTS_PER_360 recznie"))
+            raise CalError(_("kalibracja sie nie udala (kompas nie reaguje na ruch myszy) - ustaw COUNTS_PER_360 recznie"))
         samples = []
         for direction in (-1, -1, -1, 1, 1, 1, 1, -1, -1, 1):
             p0 = self.rd.compass()
@@ -4964,11 +5096,22 @@ class Macro:
         self.inp.move_rel(-moved, 0)          # wracamy dokladnie tam, gdzie kamera byla
         self.sleep(0.15)
         if len(samples) < 4:
-            raise Stop(_("kalibracja niepewna (za malo dobrych pomiarow) - sprobuj F7 jeszcze raz, stojac w miejscu"))
+            raise CalError(_("kalibracja niepewna (za malo dobrych pomiarow) - sprobuj F7 jeszcze raz, stojac w miejscu"))
         med = sorted(samples)[len(samples) // 2]
         good = [v for v in samples if abs(v - med) <= 0.25 * med]      # odrzuc odstajace pomiary
         px_per_count = sum(good) / (n * len(good))
-        self.c360 = 360.0 * PX_PER_DEG / px_per_count
+        self.c360 = est = 360.0 * PX_PER_DEG / px_per_count
+        log(_("Sprawdzam czułość pełnym obrotem kamery..."))
+        turn = self.full_turn()
+        if turn:
+            self.c360 = turn
+            k = turn / est
+            if abs(k - 1.0) > 0.04:
+                self.rd.comp = k
+                log(_("Kompas w grze ma teraz inną skalę niż w nagraniach (x%.2f) - uwzględniam to.") % k)
+        else:
+            log(_("UWAGA: pełny obrót nie potwierdził czułości. Jeśli makro źle skręca, stań w miejscu i wciśnij F7."))
+        self.cal_done = True
         if self.on_calibrated:
             self.on_calibrated()
         log(_("Kalibracja OK: %.0f kroków myszy na pełny obrót (zapisane).") % self.c360)
@@ -5453,8 +5596,7 @@ class Macro:
         self.status = _("Nagrywanie")
         if self.state() not in self.TABLE:
             raise Stop(_("nagrywanie zaczyna się przy stole 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4"))
-        if self.c360 is None:
-            self.calibrate()
+        self.prepare()
         err = self.inp.raw_start()
         if err:
             raise Stop(_("nie mogę odbierać ruchów myszy do nagrania: %s") % err)
@@ -5587,8 +5729,7 @@ class Macro:
         Test pisze tez w dzienniku, co widzi przy kazdym stole i po drodze, a na koniec podsumowanie."""
         self.yaw = 0
         self.legs = []
-        if self.c360 is None:
-            self.calibrate()
+        self.prepare()
         st = self.state()
         if st not in self.TABLE:
             raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
@@ -5838,6 +5979,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.3", (("fix", "Najpierw kalibracja, potem trasa", "Przy pierwszym F8 albo F5 po włączeniu programu makro robi kamerą pełny obrót, mierzy czułość myszy i przelicza na nią trasę. Dzięki temu nie skręca w złą stronę po zmianie ustawień w grze."), ("new", "Śnieg już się nie zbiera", "Śnieg i liście nie osiadają na kafelkach. W Ustawieniach i w zakładce Wygląd jest wyłącznik, który całkiem usuwa padający śnieg, deszcz i resztę pogody."))),
         ("1.5.2", (("new", "Licznik osób tylko na stronie", "Z okna programu zniknęła liczba osób, które teraz zbierają. Sprawdzisz ją na stronie."),)),
         ("1.5.1", (("fix", "Okienko stołu nie znika", "Po zmianie rośliny okienko zostaje otwarte, zamykasz je sam: ✕ albo Esc. Na mapce możesz klikać w całą roślinę, nie tylko w doniczkę."),)),
         ("1.5.0", (
@@ -5881,6 +6023,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.3", (("fix", "Calibration first, then the route", "On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings."), ("new", "Snow no longer piles up", "Snow and leaves no longer settle on the tiles. Settings and the Look tab have a switch that turns off falling snow, rain and all other weather."))),
         ("1.5.2", (("new", "People counter only on the website", "The number of people harvesting right now is gone from the program window. You can check it on the website."),)),
         ("1.5.1", (("fix", "The table window stays open", "After you change a plant the window stays open; close it yourself with ✕ or Esc. On the map you can click the whole plant, not just the pot."),)),
         ("1.5.0", (
@@ -5926,6 +6069,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.3", (("fix", "Erst kalibrieren, dann die Route", "Beim ersten F8 oder F5 nach dem Programmstart dreht das Makro die Kamera einmal ganz herum, misst die Mausempfindlichkeit und passt die Route daran an. So dreht es sich nach geänderten Spieleinstellungen nicht mehr falsch."), ("new", "Schnee bleibt nicht mehr liegen", "Schnee und Blätter sammeln sich nicht mehr auf den Kacheln. In den Optionen und im Tab für das Aussehen gibt es einen Schalter, der Schnee, Regen und das übrige Wetter ganz ausschaltet."))),
     ("1.5.2", (("new", "Zähler nur noch auf der Website", "Im Programmfenster steht nicht mehr, wie viele gerade ernten. Du findest die Zahl auf der Website."),)),
     ("1.5.1", (("fix", "Das Tischfenster bleibt offen", "Nach dem Ändern einer Pflanze bleibt das Fenster offen; du schließt es selbst mit ✕ oder Esc. Auf der Karte kannst du die ganze Pflanze anklicken, nicht nur den Topf."),)),
     ("1.5.0", (
@@ -5975,6 +6119,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.3", (("fix", "Primero calibrar, luego la ruta", "Con el primer F8 o F5 tras abrir el programa, la macro da un giro completo de cámara, mide la sensibilidad del ratón y adapta la ruta. Así ya no gira mal cuando cambias los ajustes del juego."), ("new", "La nieve ya no se acumula", "La nieve y las hojas ya no se quedan sobre las tarjetas. En Ajustes y en la pestaña de aspecto hay un interruptor que apaga del todo la nieve, la lluvia y el resto del clima."))),
     ("1.5.2", (("new", "El contador, solo en la web", "La ventana del programa ya no muestra cuánta gente está cosechando. Puedes verlo en la web."),)),
     ("1.5.1", (("fix", "La ventana de la mesa no se cierra", "Tras cambiar una planta, la ventana sigue abierta; la cierras tú con ✕ o Esc. En el mapa puedes hacer clic en toda la planta, no solo en la maceta."),)),
     ("1.5.0", (
@@ -6024,6 +6169,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.3", (("fix", "D'abord le calibrage, puis le trajet", "Au premier F8 ou F5 après l'ouverture du programme, la macro fait un tour complet de caméra, mesure la sensibilité de la souris et adapte le trajet. Elle ne tourne plus du mauvais côté quand tu changes les réglages du jeu."), ("new", "La neige ne s'accumule plus", "La neige et les feuilles ne se posent plus sur les cartes. Dans les Options et dans l'onglet d'apparence, un interrupteur coupe entièrement la neige, la pluie et le reste de la météo."))),
     ("1.5.2", (("new", "Le compteur, seulement sur le site", "La fenêtre du programme n'affiche plus combien de personnes récoltent en ce moment. Tu peux le voir sur le site."),)),
     ("1.5.1", (("fix", "La fenêtre de la table reste ouverte", "Après avoir changé une plante, la fenêtre reste ouverte ; tu la fermes toi-même avec ✕ ou Échap. Sur la carte, tu peux cliquer sur toute la plante, pas seulement sur le pot."),)),
     ("1.5.0", (
@@ -6073,6 +6219,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.3", (("fix", "Primeiro a calibração, depois a rota", "No primeiro F8 ou F5 depois de abrir o programa, a macro dá um giro completo com a câmera, mede a sensibilidade do mouse e adapta a rota. Assim ela não vira mais para o lado errado quando você muda os ajustes do jogo."), ("new", "A neve não acumula mais", "A neve e as folhas não ficam mais sobre os blocos. Nos Ajustes e na aba de aparência há uma chave que desliga de vez a neve, a chuva e o resto do clima."))),
     ("1.5.2", (("new", "Contador só no site", "A janela do programa não mostra mais quantas pessoas estão colhendo agora. Você pode ver isso no site."),)),
     ("1.5.1", (("fix", "A janela da mesa não some", "Depois de mudar uma planta, a janela continua aberta; você a fecha com ✕ ou Esc. No mapa dá para clicar na planta inteira, não só no vaso."),)),
     ("1.5.0", (
@@ -6122,6 +6269,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.3", (("fix", "Сначала калибровка, потом маршрут", "При первом F8 или F5 после запуска программы макрос делает полный оборот камерой, измеряет чувствительность мыши и подстраивает под неё маршрут. Теперь он не поворачивает не туда после смены настроек в игре."), ("new", "Снег больше не скапливается", "Снег и листья больше не оседают на плитках. В настройках и на вкладке оформления есть переключатель, который полностью убирает снег, дождь и остальную погоду."))),
     ("1.5.2", (("new", "Счётчик людей только на сайте", "В окне программы больше не видно, сколько людей сейчас собирает. Это число есть на сайте."),)),
     ("1.5.1", (("fix", "Окно стола не пропадает", "После смены растения окно остаётся открытым, закрываешь его сам: ✕ или Esc. На карте можно нажимать на всё растение, а не только на горшок."),)),
     ("1.5.0", (
@@ -6171,6 +6319,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.3", (("fix", "Спершу калібрування, потім маршрут", "Під час першого F8 або F5 після запуску програми макрос робить повний оберт камерою, вимірює чутливість миші й підлаштовує під неї маршрут. Тепер він не повертає не туди після зміни налаштувань у грі."), ("new", "Сніг більше не накопичується", "Сніг і листя більше не осідають на плитках. В опціях і на вкладці вигляду є перемикач, який повністю прибирає сніг, дощ та решту погоди."))),
     ("1.5.2", (("new", "Лічильник людей лише на сайті", "У вікні програми більше не видно, скільки людей зараз збирає. Це число є на сайті."),)),
     ("1.5.1", (("fix", "Вікно столу не зникає", "Після зміни рослини вікно лишається відкритим, закриваєш його сам: ✕ або Esc. На карті можна натискати на всю рослину, а не лише на горщик."),)),
     ("1.5.0", (
@@ -6900,6 +7049,7 @@ class App:
         g["Z_EVERY_MIN"] = max(0.0, float(self.cfg.get("z_every", 3)))
         if COUNTS_PER_360 is None and self.cfg.get("c360"):
             self.macro.c360 = float(self.cfg["c360"])
+            self.macro.rd.comp = min(4.0, max(0.25, float(self.cfg.get("comp") or 1.0)))
 
     def save_cfg(self):
         try:
@@ -6921,7 +7071,7 @@ class App:
         self._new_route = self.macro.route_file
 
     def on_calibrated(self):
-        self.cfg["c360"] = self.macro.c360
+        self.cfg["c360"], self.cfg["comp"] = self.macro.c360, self.macro.rd.comp
         self.save_cfg()
 
     def on_harvest(self):
@@ -7617,7 +7767,7 @@ const ICON = {
 for (const k in ICON) ICON[k] = ICON[k].replace(/\.500/g, '.5');
 
 // ---------- wyglad: zapisany w ustawieniach programu ----------
-const LOOK0 = { theme: 'auto', fx: true, weather: 'auto', amount: 70, pile: true, hero: 'auto', clock: 'digital', santa: true, sound: 35, shake: true, party: true, ui: true, blur: true, move: true, fpsA: 60, fpsB: 30, fv: 1 };
+const LOOK0 = { theme: 'auto', fx: true, weather: 'auto', amount: 70, fall: true, hero: 'auto', clock: 'digital', santa: true, sound: 35, shake: true, party: true, ui: true, blur: true, move: true, fpsA: 60, fpsB: 30, fv: 1 };
 let L = Object.assign({}, LOOK0), lookT = 0;
 const saveLook = () => { clearTimeout(lookT); lookT = setTimeout(() => send('look', { look: L }), 250); };
 const XMAS = () => { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); };
@@ -7872,32 +8022,20 @@ class Room {
   hit(e) { if (!this.shown || !this.lx) return null; const r = this.cv.getBoundingClientRect(), x = ((e.clientX - r.left) * this.d - this.lx) / this.k, y = ((e.clientY - r.top) * this.d - this.ly) / this.k; let best = null, bd = 80; for (const n of this.pool || this.shown) { const p = this.sc(...B.slots[n], .9), d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = n; } } const q = this.sc(SAFE[0], SAFE[1], 1.1); if (Math.hypot(q[0] - x, (q[1] - y) * .8) < Math.min(74, bd)) best = 'safe'; return best; }
   screen(n) { const p = n === 'safe' ? this.sc(...SAFE, 1) : this.sc(...B.slots[n], .9), r = this.cv.getBoundingClientRect(); return [(p[0] * this.k + this.lx) / this.d, (p[1] * this.k + this.ly) / this.d, r]; }
 }
-// ---------- pogoda nad programem: pada, zbiera sie na kafelkach i mozna ja zgarniac myszka ----------
+// ---------- pogoda nad programem ----------
 const fx = $('#fx'), fc = fx.getContext('2d'), mouse = { x: -999, y: -999, vx: 0, vy: 0, nx: 0, ny: 0 };
-let drops = [], powder = [], litter = [], ledges = [], ground = new Float32Array(1), WK = 'none', WN = 0, FW = 0, FH = 0;
-const COL = 6, LEAF = ['#e8833a', '#d9542b', '#f2b33d', '#b5452a', '#c9772f'], PETAL = ['#ffc1dc', '#ffd6e8', '#ff9fc6', '#fff0f6'];
+let drops = [], WK = 'none', WN = 0, FW = 0, FH = 0;
+const LEAF = ['#e8833a', '#d9542b', '#f2b33d', '#b5452a', '#c9772f'], PETAL = ['#ffc1dc', '#ffd6e8', '#ff9fc6', '#fff0f6'];
 function wantWeather() {
-  WK = !L.fx ? 'none' : L.weather === 'auto' ? TH.w : L.weather; const base = (tab === 'home' ? 1 : .45) * ({ snow: 150, rain: 170, petals: 46, leaves: 38, bubbles: 46, embers: 70, firefly: 40, pollen: 46, gold: 70, none: 0 }[WK] || 0);
-  WN = Math.round(base * L.amount / 70 * clamp(FW / 1100, .4, 1.5)); drops = drops.filter((p) => p.k === WK); if (WK !== 'snow') ground.fill(0); if (WK !== 'leaves' && WK !== 'petals') litter = []; scan();
+  WK = !L.fx || !L.fall ? 'none' : L.weather === 'auto' ? TH.w : L.weather; const base = (tab === 'home' ? 1 : .45) * ({ snow: 150, rain: 170, petals: 46, leaves: 38, bubbles: 46, embers: 70, firefly: 40, pollen: 46, gold: 70, none: 0 }[WK] || 0);
+  WN = Math.round(base * L.amount / 70 * clamp(FW / 1100, .4, 1.5)); drops = drops.filter((p) => p.k === WK);
 }
-function fitFx() { FW = innerWidth; FH = innerHeight; const d = Math.min(1.5, devicePixelRatio || 1); fx.width = FW * d; fx.height = FH * d; fc.setTransform(d, 0, 0, d, 0, 0); const g = new Float32Array(Math.ceil(FW / COL) + 1); g.set(ground.subarray(0, g.length)); ground = g; }
+function fitFx() { FW = innerWidth; FH = innerHeight; const d = Math.min(1.5, devicePixelRatio || 1); fx.width = FW * d; fx.height = FH * d; fc.setTransform(d, 0, 0, d, 0, 0); }
 function spawn(any) {
   const z = Math.random(), up_ = WK === 'bubbles' || WK === 'embers', p = { k: WK, x: rnd(-20, FW + 20), y: any ? rnd(0, FH) : up_ ? FH + 12 : -14, z, p: rnd(0, 6.3), s: rnd(.6, 1.6), a: rnd(0, 6.3), va: rnd(-2, 2) };
   if (WK === 'snow') Object.assign(p, { r: z < .2 ? rnd(2.4, 3.8) : rnd(1, 2.2), vy: rnd(28, 60) }); else if (WK === 'rain') Object.assign(p, { vy: 520 + z * 420, r: 8 + z * 13 }); else if (WK === 'petals' || WK === 'leaves') Object.assign(p, { vy: rnd(26, 52), r: WK === 'leaves' ? rnd(6, 10) : rnd(4, 7), c: (WK === 'leaves' ? LEAF : PETAL)[Math.floor(z * 4.9) % (WK === 'leaves' ? 5 : 4)] });
   else if (WK === 'bubbles') Object.assign(p, { vy: -rnd(22, 60), r: rnd(2, 9) }); else if (WK === 'embers') Object.assign(p, { vy: -rnd(40, 110), r: rnd(1, 2.8) }); else if (WK === 'gold') Object.assign(p, { vy: rnd(12, 34), r: rnd(1.4, 3.6) }); else Object.assign(p, { vy: rnd(-7, 7), r: rnd(1.2, 2.6) });
   return p;
-}
-function scan() { // na czym moze lezec snieg
-  if (WK !== 'snow' || !L.pile || !$('#modal').hidden) { ledges = []; return; } const old = new Map(ledges.map((l) => [l.e, l]));
-  ledges = $$('.card, .tile, .st, #go, .lvl').filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(), n = Math.max(3, Math.floor((r.width - 18) / COL)); let l = old.get(e); if (!l || l.h.length !== n) l = { e, h: new Float32Array(n) }; l.x = r.left + 9; l.y = r.top; l.w = n * COL; return l; }).filter((l) => l.y > 4 && l.y < FH);
-}
-setInterval(scan, 400); addEventListener('scroll', scan, true);
-const land = (h, i, a, max) => { for (let k = -2; k <= 2; k++) { const j = i + k; if (j >= 0 && j < h.length) h[j] = Math.min(max * Math.min(1, (j + 1) / 4, (h.length - j) / 4), h[j] + a * [.1, .2, .4, .2, .1][k + 2]); } };
-const puff = (x, y, vx, vy, n, c = '#fff') => { for (let i = 0; i < n && powder.length < 260; i++) powder.push({ x, y, vx: vx * .3 + rnd(-50, 50), vy: vy * .2 + rnd(-90, 0), r: rnd(.9, 2.2), k: 1, c }); };
-function rake() { // myszka zgarnia snieg i rozdmuchuje liscie
-  const v = Math.hypot(mouse.vx, mouse.vy); if (v < 40) return; const at = (h, x, y0) => { const i = Math.round(x / COL); for (let k = -3; k <= 3; k++) { const j = i + k; if (j >= 0 && j < h.length && h[j] > .6) { puff(mouse.x + k * COL, y0 - h[j], mouse.vx, mouse.vy, 1); const m = h[j] * .7; h[j] -= m; const to = clamp(j + Math.sign(mouse.vx) * 5, 0, h.length - 1); h[to] = Math.min(18, h[to] + m * .5); } } };
-  for (const l of ledges) if (mouse.x > l.x - 8 && mouse.x < l.x + l.w + 8 && Math.abs(mouse.y - l.y) < 15) at(l.h, mouse.x - l.x, l.y); if (mouse.y > FH - 34) at(ground, mouse.x, FH);
-  for (const p of litter) { const d = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (d < 60) { p.fly = 1; p.vx = mouse.vx * .4 + rnd(-40, 40); p.vy = -rnd(60, 190); } }
 }
 const shapes = {
   leaf(p) { fc.save(); fc.translate(p.x, p.y); fc.rotate(p.a); fc.scale(1, .55 + .45 * Math.abs(Math.sin(p.p))); fc.fillStyle = p.c; fc.beginPath(); fc.moveTo(-p.r, 0); fc.quadraticCurveTo(0, -p.r * .9, p.r, 0); fc.quadraticCurveTo(0, p.r * .9, -p.r, 0); fc.fill(); fc.restore(); },
@@ -7908,17 +8046,14 @@ function party(n = 130) { if (!L.fx || !L.party) return; const c = [`rgb(${TH.ac
 let sparksUi = []; const uiSpark = (x, y, n = 14) => { if (L.fx && L.party) for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), s = rnd(40, 190); sparksUi.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, k: 1, r: rnd(1.5, 3.4) }); } };
 let fxClean = false;
 function drawFx(t, dt) {
-  const busy = WN || drops.length || powder.length || confetti.length || sparksUi.length || litter.length; if (!busy) { if (!fxClean) { fc.clearRect(0, 0, FW, FH); fxClean = true; } return; } fxClean = false;
-  fc.clearRect(0, 0, FW, FH); rake(); mouse.vx *= .8; mouse.vy *= .8; const wind = Math.sin(t / 9) * 18 + Math.sin(t / 3.1) * 7;
+  const busy = WN || drops.length || confetti.length || sparksUi.length; if (!busy) { if (!fxClean) { fc.clearRect(0, 0, FW, FH); fxClean = true; } return; } fxClean = false;
+  fc.clearRect(0, 0, FW, FH); mouse.vx *= .8; mouse.vy *= .8; const wind = Math.sin(t / 9) * 18 + Math.sin(t / 3.1) * 7;
   if (drops.length < WN) for (let i = 0; i < 3; i++) drops.push(spawn(drops.length < WN * .8 && !drops.seeded)); if (drops.length >= WN) drops.seeded = true; if (drops.length > WN + 4) drops.length = WN;
   const lite = TH.light, cover = !$('#modal').hidden;
-  if (cover) ledges = [];
   if (!cover) for (let i = drops.length - 1; i >= 0; i--) {
-    const p = drops[i]; p.p += dt * p.s * 1.6; p.a += p.va * dt; const sway = p.k === 'rain' ? wind * 2 : wind + Math.sin(p.p) * 22; let gone = false; const oy = p.y; p.x += sway * dt; p.y += p.vy * dt;
+    const p = drops[i]; p.p += dt * p.s * 1.6; p.a += p.va * dt; const sway = p.k === 'rain' ? wind * 2 : wind + Math.sin(p.p) * 22; p.x += sway * dt; p.y += p.vy * dt;
     if (p.k !== 'rain') { const dx = p.x - mouse.x, dy = p.y - mouse.y, d = dx * dx + dy * dy; if (d < 5000) { const f = (1 - d / 5000) * 90 * dt; p.x += Math.sign(dx) * f; p.y += Math.sign(dy) * f * .5; } }
-    if (p.k === 'snow' && L.pile) { for (const l of ledges) if (p.x > l.x && p.x < l.x + l.w && oy <= l.y && p.y >= l.y - 2) { land(l.h, Math.floor((p.x - l.x) / COL), p.r * .34, 9); gone = true; break; } if (!gone && p.y > FH - ground[clamp(Math.round(p.x / COL), 0, ground.length - 1)]) { land(ground, Math.round(p.x / COL), p.r * .5, 26); gone = true; } }
-    if ((p.k === 'petals' || p.k === 'leaves') && p.y > FH - 8 && L.pile) { if (litter.length < 90) litter.push({ x: p.x, y: FH - rnd(3, 12), r: p.r, c: p.c, a: p.a, p: p.p, vx: 0, vy: 0 }); gone = true; }
-    if (gone || p.y > FH + 20 || p.y < -30 || p.x < -60 || p.x > FW + 60) { drops[i] = spawn(false); continue; }
+    if (p.y > FH + 20 || p.y < -30 || p.x < -60 || p.x > FW + 60) { drops[i] = spawn(false); continue; }
     if (p.k === 'snow') { fc.fillStyle = lite ? '#fff' : '#fff'; fc.globalAlpha = .55 + p.z * .4; fc.beginPath(); fc.arc(p.x, p.y, p.r, 0, 7); fc.fill(); }
     else if (p.k === 'rain') { fc.globalAlpha = .18 + p.z * .28; fc.strokeStyle = lite ? '#3f74a8' : '#bfe0ff'; fc.lineWidth = 1 + p.z; fc.beginPath(); fc.moveTo(p.x, p.y); fc.lineTo(p.x - wind * .03, p.y - p.r); fc.stroke(); }
     else if (p.c) { fc.globalAlpha = .92; shapes.leaf(p); }
@@ -7927,10 +8062,8 @@ function drawFx(t, dt) {
     else if (p.k === 'gold') { fc.globalAlpha = .25 + .75 * Math.pow(Math.abs(Math.sin(p.p * 1.6)), 3); fc.fillStyle = p.z < .3 ? '#fff6cf' : '#ffd45c'; shapes.star(p.x, p.y, p.r, p.a * .2); }
     else { const a = .3 + .7 * Math.pow(.5 + .5 * Math.sin(p.p * 1.7), 2); fc.globalAlpha = a * .25; fc.fillStyle = p.k === 'pollen' ? '#fff' : `rgb(${TH.acc})`; fc.beginPath(); fc.arc(p.x, p.y, p.r * 3.4, 0, 7); fc.fill(); fc.globalAlpha = a; fc.fillStyle = '#fff'; fc.beginPath(); fc.arc(p.x, p.y, p.r * .8, 0, 7); fc.fill(); }
   }
-  if (WK === 'snow' && L.pile) { fc.fillStyle = '#f7fbff'; fc.globalAlpha = .97; const heap = (h, x, y) => { fc.beginPath(); fc.moveTo(x, y + 1.5); for (let i = 0; i < h.length; i++) fc.lineTo(x + i * COL + COL / 2, y - h[i]); fc.lineTo(x + h.length * COL, y + 1.5); fc.fill(); }; for (const l of ledges) heap(l.h, l.x, l.y); heap(ground, 0, FH); }
-  fc.globalAlpha = 1; for (const p of litter) { if (p.fly) { p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.vx * .03 * dt; if (p.y > FH - 4) { p.fly = 0; p.y = FH - rnd(3, 12); } } shapes.leaf(p); }
+  fc.globalAlpha = 1;
   const parts = (arr, f) => { for (let i = arr.length - 1; i >= 0; i--) if (!f(arr[i])) arr.splice(i, 1); };
-  parts(powder, (p) => { p.k -= dt * 1.5; p.vy += 240 * dt; p.x += p.vx * dt; p.y += p.vy * dt; fc.globalAlpha = Math.max(0, p.k); fc.fillStyle = p.c; fc.beginPath(); fc.arc(p.x, p.y, p.r, 0, 7); fc.fill(); return p.k > 0; });
   parts(confetti, (p) => { p.k -= dt * .32; p.vy += 760 * dt; p.vx *= 1 - dt * .9; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; fc.save(); fc.globalAlpha = Math.min(1, p.k * 3); fc.translate(p.x, p.y); fc.rotate(p.a); fc.fillStyle = p.c; fc.fillRect(-p.r, -p.r * .45, p.r * 2, p.r * .9 * Math.abs(Math.cos(p.a * 1.4)) + 1); fc.restore(); return p.k > 0 && p.y < FH + 30; });
   parts(sparksUi, (p) => { p.k -= dt * 2; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 3; p.vy *= 1 - dt * 3; fc.globalAlpha = Math.max(0, p.k); fc.fillStyle = `rgb(${TH.acc})`; shapes.star(p.x, p.y, p.r, p.k * 3); return p.k > 0; }); fc.globalAlpha = 1;
 }
@@ -7948,7 +8081,7 @@ const toast = (s) => { const d = document.createElement('div'); d.textContent = 
 function go(t) {
   tab = t; for (const p of $$('.page')) { const on = p.id === t; if (on && p.hidden) { p.hidden = false; p.style.animation = 'none'; p.offsetWidth; p.style.animation = ''; } else if (!on) p.hidden = true; }
   for (const n of $$('.nav')) { const on = n.dataset.tab === t; n.classList.toggle('on', on); if (on) { $('#glide').style.top = n.offsetTop + 'px'; $('#glide').style.height = n.offsetHeight + 'px'; } }
-  if (t === 'tables' && (!picked || picked === 'safe')) picked = (cur() ? cur().keys[0] : 'A1'); if (t !== 'tables' && t !== 'home') picked = null; closePop(); build(t); wantWeather(); setTimeout(scan, 420); tick();
+  if (t === 'tables' && (!picked || picked === 'safe')) picked = (cur() ? cur().keys[0] : 'A1'); if (t !== 'tables' && t !== 'home') picked = null; closePop(); build(t); wantWeather(); tick();
 }
 const sw = (key, on) => `<input type="checkbox" class="sw" data-sw="${key}" ${on ? 'checked' : ''}>`;
 const FLAGS = { pl: '<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/>', en: '<rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#C8102E" stroke-width="1.5"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6.6"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="4"/>', de: '<rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/>', es: '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>', fr: '<rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/>', pt: '<rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.6 27,10 15,17.4 3,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/>', ru: '<rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/>', uk: '<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>' };
@@ -8033,13 +8166,13 @@ $('#tedit').addEventListener('click', (e) => { const s = e.target.closest('[data
 
 $('#tsafe').addEventListener('click', (e) => { if (safeClick(e)) tablesUi(); });
 
-const WEATHERS = [['auto', 'Jak w motywie'], ['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['leaves', 'Liście'], ['bubbles', 'Bąbelki'], ['embers', 'Iskry'], ['firefly', 'Świetliki'], ['gold', 'Złoty pył']];
+const WEATHERS = [['auto', 'Jak w motywie'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['leaves', 'Liście'], ['bubbles', 'Bąbelki'], ['embers', 'Iskry'], ['firefly', 'Świetliki'], ['gold', 'Złoty pył']];
 const opts = (a, v) => a.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(T(n))}</option>`).join('');
 const range = (k, v, a, b) => `<input type="range" data-l="${k}" min="${a}" max="${b}" value="${v}" style="--p:${(v - a) / (b - a) * 100}%">`;
 function lookUi() {
   const keys = ['auto', ...Object.keys(THEMES)];
   $('#look').innerHTML = `<header><h1>${esc(T('Wygląd'))}</h1><p>${esc(T('Motyw zmienia kolory, krajobraz i pogodę.'))}</p></header><div class="grid" id="themes">${keys.map((k) => `<div class="tile ${L.theme === k ? 'on' : ''}" data-th="${k}"><div class="gl"></div><canvas width="300" height="168"></canvas><h3>${esc(k === 'auto' ? T('Według pory roku') : T(THEMES[k].n))}</h3></div>`).join('')}</div>
-  <div class="card" style="margin-top:18px"><h2>${esc(T('Efekty'))}</h2>${row(T('Efekty i animacje'), T('wyłącz, jeśli masz bardzo słaby komputer'), sw('fx', L.fx))}${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}${row(T('Intensywność pogody'), '', range('amount', L.amount, 10, 140))}${row(T('Śnieg i liście na kafelkach'), T('możesz je zgarniać myszką'), sw('pile', L.pile))}${row(T('Wstrząs przy zbiorze'), '', sw('shake', L.shake))}${row(T('Dźwięki'), T('ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza'), range('sound', L.sound, 0, 100))}</div>
+  <div class="card" style="margin-top:18px"><h2>${esc(T('Efekty'))}</h2>${row(T('Efekty i animacje'), T('wyłącz, jeśli masz bardzo słaby komputer'), sw('fx', L.fx))}${row(T('Padający śnieg i pogoda'), T('śnieg, deszcz, liście i wszystko, co pada w oknie'), sw('fall', L.fall))}${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}${row(T('Intensywność pogody'), '', range('amount', L.amount, 10, 140))}${row(T('Wstrząs przy zbiorze'), '', sw('shake', L.shake))}${row(T('Dźwięki'), T('ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza'), range('sound', L.sound, 0, 100))}</div>
   <div class="card"><h2>${esc(T('Mapka'))}</h2>${row(T('Zegar nad stołem'), T('okrągły wypełnia się, aż przyjdzie czas na zbiór'), `<select data-l="clock">${opts([['digital', 'Cyfrowy'], ['round', 'Okrągły']], L.clock)}</select>`)}</div>
   <div class="card"><h2>${esc(T('Święta'))}</h2>${row(T('Kto zbiera'), T('Mikołaj ma też choinkę i lampki w pokoju'), `<select data-l="hero">${opts([['auto', 'Mikołaj w święta'], ['santa', 'Zawsze Mikołaj'], ['farmer', 'Zawsze ogrodnik']], L.hero)}</select>`)}${row(T('Sanie za kursorem'), T('od 1 grudnia do 6 stycznia i w motywie Święta'), sw('santa', L.santa))}</div>`;
   $$('#themes canvas').forEach((cv, i) => landscape(cv.getContext('2d'), 300, 168, THEMES[keys[i] === 'auto' ? SEASON() : keys[i]], 7));
@@ -8052,12 +8185,12 @@ const flags = () => { const c = document.documentElement.classList; c.toggle('no
 function applyLook() { applyTheme(); saveLook(); flags(); window.SANTA_ON = L.fx && L.santa && (XMAS() || themeKey() === 'xmas') && !document.body.classList.contains('mini'); if (room) room.dirty = true; drops.seeded = false; }
 
 // ---------- wydajnosc: gotowe zestawy i osobne przelaczniki ----------
-const PERF = { full: { fx: true, ui: true, move: true, blur: true, party: true, pile: true, shake: true, santa: true, amount: 70, fpsA: 60, fpsB: 30 }, eco: { fx: true, ui: true, move: true, blur: false, party: true, pile: false, shake: true, santa: true, amount: 30, fpsA: 30, fpsB: 10 }, min: { fx: false, ui: false, move: false, blur: false, party: false, pile: false, shake: false, santa: false, amount: 30, fpsA: 15, fpsB: 1 } };
+const PERF = { full: { fx: true, ui: true, move: true, blur: true, party: true, fall: true, shake: true, santa: true, amount: 70, fpsA: 60, fpsB: 30 }, eco: { fx: true, ui: true, move: true, blur: false, party: true, fall: true, shake: true, santa: true, amount: 30, fpsA: 30, fpsB: 10 }, min: { fx: false, ui: false, move: false, blur: false, party: false, fall: false, shake: false, santa: false, amount: 30, fpsA: 15, fpsB: 1 } };
 const perfOn = () => Object.keys(PERF).find((p) => Object.entries(PERF[p]).every(([k, v]) => L[k] === v));
 function perfUi() {
   const on = perfOn(), all = (k) => k === 'fx' || L.fx ? '' : ' style="opacity:.45"', s = (k, n, h) => `<div${all(k)}>${row(T(n), h ? T(h) : '', sw(k, L[k]))}</div>`, f = (k, n, h, a) => row(T(n), T(h), `<select data-l="${k}">${a.map((v) => `<option value="${v}" ${v === L[k] ? 'selected' : ''}>${esc(T('%d kl./s', v))}</option>`).join('')}</select>`);
   return `<h2>${esc(T('Zużycie procesora i pamięci'))}</h2><div class="use" id="use">${useHtml()}</div><div data-look><div class="ups">${[['full', 'Pełna'], ['eco', 'Oszczędna'], ['min', 'Wszystko wyłączone']].map(([k, n]) => `<button class="up ${on === k ? 'on' : ''}" data-perf="${k}"><b>${esc(T(n))}</b></button>`).join('')}</div><p class="dim">${esc(T('Makro działa tak samo przy każdym ustawieniu.'))}</p>
-  ${s('fx', 'Efekty i animacje', 'główny wyłącznik wszystkiego poniżej')}${s('ui', 'Animacje okna', 'przyciski, zakładki i przejścia')}${s('move', 'Ruch na mapce', 'wiatraki, woda, lampki i kołysanie; postać dalej chodzi')}${s('party', 'Konfetti i iskry')}${s('pile', 'Śnieg i liście na kafelkach', 'możesz je zgarniać myszką')}${s('shake', 'Wstrząs przy zbiorze')}${s('santa', 'Sanie za kursorem', 'od 1 grudnia do 6 stycznia i w motywie Święta')}<div${all('w')}>${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}</div>${row(T('Rozmycie tła'), T('efekt matowego szkła pod kafelkami'), sw('blur', L.blur))}
+  ${s('fx', 'Efekty i animacje', 'główny wyłącznik wszystkiego poniżej')}${s('fall', 'Padający śnieg i pogoda', 'śnieg, deszcz, liście i wszystko, co pada w oknie')}${s('ui', 'Animacje okna', 'przyciski, zakładki i przejścia')}${s('move', 'Ruch na mapce', 'wiatraki, woda, lampki i kołysanie; postać dalej chodzi')}${s('party', 'Konfetti i iskry')}${s('shake', 'Wstrząs przy zbiorze')}${s('santa', 'Sanie za kursorem', 'od 1 grudnia do 6 stycznia i w motywie Święta')}<div${all('w')}>${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}</div>${row(T('Rozmycie tła'), T('efekt matowego szkła pod kafelkami'), sw('blur', L.blur))}
   ${f('fpsA', 'Płynność, gdy patrzysz', 'gdy okno jest aktywne albo masz na nim myszkę', [60, 30, 15])}${f('fpsB', 'Płynność w tle', 'gdy grasz, a makro pracuje', [60, 30, 20, 10, 5, 1])}</div>`;
 }
 
@@ -8129,7 +8262,7 @@ function onState(s) {
   if (B && s.rev !== B.rev) reboot(); else live(); tick();
 }
 let booting = false;
-async function reboot() { if (booting) return; booting = true; try { const old = B; B = await (await fetch('boot')).json(); if (!old) { L = Object.assign({}, LOOK0, B.look); if (!L.fv) { L.fv = 1; if (L.fpsB === 20) L.fpsB = 30; } flags(); } show(old); } finally { booting = false; } }
+async function reboot() { if (booting) return; booting = true; try { const old = B; B = await (await fetch('boot')).json(); if (!old) { L = Object.assign({}, LOOK0, B.look); delete L.pile; if (L.weather === 'none') { L.weather = 'auto'; L.fall = false; } if (!L.fv) { L.fv = 1; if (L.fpsB === 20) L.fpsB = 30; } flags(); } show(old); } finally { booting = false; } }
 function show(old) {
   document.documentElement.lang = B.lang; $('#ver').textContent = B.version; for (const e of $$('[data-t]')) e.textContent = T(e.dataset.t);
   const mini = B.mini; if (document.body.classList.contains('mini') !== mini) { document.body.classList.toggle('mini', mini); if (mini) go('home'); }
@@ -9082,7 +9215,6 @@ PAGE_TEXTS = (
     "Animacje okna",
     "Anonimowy licznik",
     "Anuluj",
-    "Brak",
     "Bąbelki",
     "Cały stół",
     "Chodź po nagranej trasie",
@@ -9151,6 +9283,7 @@ PAGE_TEXTS = (
     "Okrągły",
     "Okrążenia w teście",
     "Oszczędna",
+    "Padający śnieg i pogoda",
     "Pełna",
     "Podgląd",
     "Pogoda",
@@ -9218,7 +9351,6 @@ PAGE_TEXTS = (
     "Zatrzymaj makro (F8), zanim zmienisz klawisze.",
     "Zawsze Mikołaj",
     "Zawsze ogrodnik",
-    "Śnieg i liście na kafelkach",
     "Zbieranie / interakcja w grze",
     "Zebrane teraz",
     "Zegar nad stołem",
@@ -9288,7 +9420,7 @@ PAGE_TEXTS = (
     "Śnieg",
     "Świetliki",
     "Święta",
-    "możesz je zgarniać myszką",
+    "śnieg, deszcz, liście i wszystko, co pada w oknie",
 )
 
 

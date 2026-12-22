@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.3
+
+- **Calibration first, then the route**: On the first F8 or F5 after you open the program, the macro makes a full camera turn, measures the mouse sensitivity and adapts the route to it. It no longer turns the wrong way after you change the game settings.
+- **Snow no longer piles up**: Snow and leaves no longer settle on the tiles. Settings and the Look tab have a switch that turns off falling snow, rain and all other weather.
+
 ## 1.5.2
 
 - **People counter only on the website**: The number of people harvesting right now is gone from the program window. You can check it on the website.

@@ -1,10 +1,11 @@
 /* fx.js – Christmas on the page (the winter part of the Loorek and Orbek pages' atmosphere):
-   snow that settles on the tiles and at the bottom (sweep it away with the mouse), fairy lights,
+   falling snow (it does not settle on the tiles), fairy lights,
    the night sky for the visitor's time zone, fireworks on New Year's Eve, confetti from the download button.
    Loaded from 1 December to 6 January (see the end of index.html); preview at any time: ?xmas=1
    A button in the corner switches it all off (remembered). Off by default for "reduce motion". */
 (function () {
   'use strict';
+  var PILE = false; // snow and leaves only fall here, they do not pile up
   var KEY = 'fxOff', SEL = window.FX_SEL || '.card, .step, .shot, .feat, .tile';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var off = localStorage.getItem(KEY) != null ? localStorage.getItem(KEY) === '1' : reduce;
@@ -108,6 +109,7 @@
   addEventListener('resize', function () { size(); scan(); });
   // the tiles the snow settles on, keyed by their place on the page (scrolling moves them with it)
   function scan() {
+    if (!PILE) return;
     var seen = {}, list = document.querySelectorAll(SEL);
     for (var i = 0; i < list.length; i++) {
       var n = list[i]; if (n.parentElement && n.parentElement.closest(SEL)) continue;
@@ -145,7 +147,7 @@
   var LEAF = ['#e8833a', '#d9542b', '#f2b33d', '#b5452a', '#c9772f', '#e0a03a'], PETAL = ['#ffc1dc', '#ffd6e8', '#ffb0cf', '#ffe3ef'];
   var wind = function (t) { return Math.sin(t / 9000) * 18 + Math.sin(t / 3100) * 7; };
   var KER = [.08, .17, .5, .17, .08];
-  function deposit(h, c, area, cap) { for (var k = -2; k <= 2; k++) { var i = c + k; if (i < 0 || i >= h.length) continue; var m = cap(i); if (h[i] < m) h[i] = Math.min(m, h[i] + area * KER[k + 2]); } }
+  function deposit(h, c, area, cap) { if (!PILE) return; for (var k = -2; k <= 2; k++) { var i = c + k; if (i < 0 || i >= h.length) continue; var m = cap(i); if (h[i] < m) h[i] = Math.min(m, h[i] + area * KER[k + 2]); } }
   var capG = function () { return 22; }, ledgeMax = function (L, i) { return 6.5 * Math.min(1, (i + 1) / 4, (L.h.length - i) / 4); };
   function newFlake(fill) { return { x: rnd(-20, W + 20), y: fill ? rnd(-20, H) : -8, r: Math.random() < .2 ? rnd(2.2, 3.4) : rnd(.9, 2.1), p: rnd(0, 6.3), s: rnd(.6, 1.6) }; }
   function newDrop(fill) { var z = Math.random(); return { x: rnd(-40, W + 40), y: fill ? rnd(-H, H) : rnd(-60, -10), z: z, l: 7 + z * 15, v: 420 + z * 520 }; }
@@ -199,7 +201,7 @@
       l = leaves[i]; l.p += dt * 2; l.a += l.va * dt;
       if (l.vy < 0 || Math.abs(l.vx) > 60) { l.vy += 520 * dt; l.vx *= Math.pow(.6, dt); } else { l.vy += (40 - l.vy) * dt * 1.5; l.vx += ((wd * .9 + Math.sin(l.p) * 34) - l.vx) * dt * 1.2; }
       l.x += l.vx * dt; l.y += l.vy * dt; var gy = H - Math.max(ground[gi(l.x)], water) - leafH[gi(l.x)];
-      if (l.y >= gy && l.vy > 0 && l.x > 0 && l.x < W) { l.air = false; l.y = gy - rnd(0, 1.5); l.va = 0; leafH[gi(l.x)] = Math.min(18, leafH[gi(l.x)] + (l.petal ? .35 : .8)); settled.push(l); leaves.splice(i, 1); }
+      if (l.y >= gy && l.vy > 0 && l.x > 0 && l.x < W) { l.air = false; l.y = gy - rnd(0, 1.5); l.va = 0; if (!PILE) { leaves.splice(i, 1); continue; } leafH[gi(l.x)] = Math.min(18, leafH[gi(l.x)] + (l.petal ? .35 : .8)); settled.push(l); leaves.splice(i, 1); }
       else if (l.x < -60 || l.x > W + 60 || l.y > H + 30) leaves.splice(i, 1);
     }
     for (i = settled.length - 1; i >= 0; i--) if (settled[i].air) leaves.push(settled.splice(i, 1)[0]);
