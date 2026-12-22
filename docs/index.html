@@ -474,6 +474,7 @@ $('chMore').onclick = () => { chAll = true; drawChanges(); };
 function showCount() { $('count').textContent = downloads ? T[lang].dlN(downloads) : ''; }
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then((r) => r.ok ? r.json() : []).then((rs) => {
   for (const r of rs) relDates[String(r.tag_name || '').replace(/^v/, '')] = r.published_at; drawChanges();
+  if (rs[0] && !(rs[0].assets || []).some((a) => a.name === 'HarvestMacro.exe')) $('dl').href = $('dl').href.replace('HarvestMacro.exe', 'Harvest_Macro.zip'); // a release without the .exe
   downloads = rs.reduce((s, r) => s + (r.assets || []).reduce((a, x) => a + x.download_count, 0), 0); showCount();
 }).catch(() => {});
 
