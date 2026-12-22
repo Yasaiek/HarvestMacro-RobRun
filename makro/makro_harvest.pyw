@@ -16,7 +16,7 @@
 ──────────────────────────────────────────────────────────────
   • Czeka, aż roślina na stole urośnie.
   • Zbiera ją, idzie do kolejnego stołu, potem do sejfu i przekłada tam zebrane rzeczy.
-  • Wraca pod pierwszy stół i zaczyna od nowa.
+  • Wraca do pierwszego stołu i zaczyna od nowa.
   • Co 3 minuty klika Z (zawsze w spokojnej chwili, nigdy w trakcie zbierania).
 
   Makro nie grzebie w grze. Tylko patrzy na ekran i naciska klawisze / rusza myszką,
@@ -36,9 +36,9 @@
 ──────────────────────────────────────────────────────────────
  WŁASNA TRASA  (gdy stoły stoją u Ciebie inaczej)
 ──────────────────────────────────────────────────────────────
-  1. Stań pod pierwszym stołem i wciśnij F4.
+  1. Stań przy pierwszym stole i wciśnij F4.
   2. Podchodź po kolei do każdego stołu i sejfu — przy każdym wciśnij F4.
-  3. Wróć pod pierwszy stół i wciśnij F3.
+  3. Wróć do pierwszego stołu i wciśnij F3.
   Makro zapamięta, jak chodziłeś, i będzie powtarzać to samo. Sprawdź trasę klawiszem F5.
 
   Tras możesz mieć ile chcesz: każde nagranie to nowa trasa na liście. Wybierasz ją kliknięciem, a mapka
@@ -274,7 +274,7 @@ MORE = {
         "Исправить столы",
         "Виправити столи",
     ),
-    "Nie masz jeszcze żadnej trasy. Stań pod stołem 1 i wciśnij %s.": (
+    "Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.": (
         "Du hast noch keine Route. Stell dich an Tisch 1 und drücke %s.",
         "Aún no tienes ninguna ruta. Ponte en la mesa 1 y pulsa %s.",
         "Tu n'as pas encore de trajet. Place-toi à la table 1 et appuie sur %s.",
@@ -546,14 +546,6 @@ MORE = {
         "Ещё",
         "Додатково",
     ),
-    "Język": (
-        "Sprache",
-        "Idioma",
-        "Langue",
-        "Idioma",
-        "Язык",
-        "Мова",
-    ),
     "wyłącz, jeśli masz bardzo słaby komputer": (
         "ausschalten, wenn der PC sehr langsam ist",
         "apágalo si tu PC es muy lento",
@@ -778,7 +770,7 @@ MORE = {
         "после маршрута не нашёл: %s. Запиши маршрут заново (F4) или пришли журнал",
         "після маршруту не знайшов: %s. Запиши маршрут знову (F4) або надішли журнал",
     ),
-    "nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4": (
+    "nagrywanie zaczyna się przy stole 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4": (
         "die Aufnahme beginnt an Tisch 1: ziele auf den Tisch, bis der Rahmen 'Harvest' zu sehen ist, dann F4",
         "la grabación empieza en la mesa 1: apunta a la mesa hasta ver el recuadro 'Harvest' y pulsa F4",
         "l'enregistrement commence à la table 1 : vise la table jusqu'à voir le cadre 'Harvest', puis F4",
@@ -786,7 +778,7 @@ MORE = {
         "запись начинается у стола 1: наведи прицел на стол, чтобы была видна рамка 'Harvest', и F4",
         "запис починається біля стола 1: наведи приціл на стіл, щоб було видно рамку 'Harvest', і F4",
     ),
-    "NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.": (
+    "NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć do stołu 1 i wciśnij %s.": (
         "AUFNAHME: jetzt du (merk dir, wo du stehst - hier startet das Makro). Drücke an jedem weiteren Tisch und am Safe %s (beliebig viele Tische; für den Nachbartisch reicht Drehen). Geh am Ende zurück zu Tisch 1 und drücke %s.",
         "GRABANDO: ahora tú (recuerda dónde estás - la macro empezará aquí). En cada mesa siguiente y en la caja pulsa %s (tantas mesas como quieras; para la de al lado basta con girarse). Al final vuelve a la mesa 1 y pulsa %s.",
         "ENREGISTREMENT : à toi (retiens ta place - la macro partira d'ici). À chaque table suivante et au coffre, appuie sur %s (autant de tables que tu veux ; pour la voisine, il suffit de tourner). À la fin, reviens à la table 1 et appuie sur %s.",
@@ -802,7 +794,7 @@ MORE = {
         "Запись: точка %d",
         "Запис: точка %d",
     ),
-    "Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. Następny: %s, koniec pod stołem 1: %s.": (
+    "Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. Następny: %s, koniec przy stole 1: %s.": (
         "Punkt %d gespeichert: %s (Weg %.1f s, Kontrollpunkte %d). Tische: %d, Safes: %d. Nächster: %s, Ende an Tisch 1: %s.",
         "Punto %d guardado: %s (camino %.1f s, controles %d). Mesas: %d, cajas: %d. Siguiente: %s, fin en la mesa 1: %s.",
         "Point %d enregistré : %s (marche %.1f s, repères %d). Tables : %d, coffres : %d. Suivant : %s, fin à la table 1 : %s.",
@@ -818,7 +810,7 @@ MORE = {
         "СТОЛ № %d",
         "СТІЛ № %d",
     ),
-    "TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie.": (
+    "TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz przy stole 1 - wciśnij %s, żeby zobaczyć odtwarzanie.": (
         "ROUTE AUFGENOMMEN OK: Tische %d, Safes %d. Du stehst an Tisch 1 - drücke %s, um sie abzuspielen.",
         "RUTA GRABADA OK: mesas %d, cajas %d. Estás en la mesa 1 - pulsa %s para verla.",
         "TRAJET ENREGISTRÉ OK : tables %d, coffres %d. Tu es à la table 1 - appuie sur %s pour le voir.",
@@ -850,7 +842,7 @@ MORE = {
         "Не вижу рамку стола или сейфа. Подойди ближе, наведи прицел и нажми %s ещё раз.",
         "Не бачу рамки стола чи сейфа. Підійди ближче, наведи приціл і натисни %s ще раз.",
     ),
-    "%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s.": (
+    "%s kończy nagranie dopiero po powrocie do stołu 1. Najpierw zapisz stoły i sejf klawiszem %s.": (
         "%s beendet die Aufnahme erst zurück an Tisch 1. Speichere zuerst Tische und Safe mit %s.",
         "%s termina la grabación solo al volver a la mesa 1. Antes guarda las mesas y la caja con %s.",
         "%s termine l'enregistrement seulement de retour à la table 1. Enregistre d'abord tables et coffre avec %s.",
@@ -858,7 +850,7 @@ MORE = {
         "%s завершает запись только у стола 1. Сначала сохрани столы и сейф клавишей %s.",
         "%s завершує запис лише біля стола 1. Спершу збережи столи та сейф клавішею %s.",
     ),
-    "Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.": (
+    "Koniec nagrywa się przy stole 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.": (
         "Das Ende wird an Tisch 1 gespeichert: ziele auf den Tisch (Rahmen 'Harvest') und drücke %s.",
         "El final se graba en la mesa 1: apunta a la mesa (recuadro 'Harvest') y pulsa %s.",
         "La fin s'enregistre à la table 1 : vise la table (cadre 'Harvest') et appuie sur %s.",
@@ -1210,7 +1202,7 @@ MORE = {
         "Не усыплять компьютер",
         "Не присипляти комп'ютер",
     ),
-    "co minutę daje Windowsowi znak życia; postać stoi w miejscu": (
+    "co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu": (
         "gibt Windows jede Minute ein Lebenszeichen; die Figur bleibt stehen",
         "da señal de vida a Windows cada minuto; el personaje no se mueve",
         "donne un signe de vie à Windows chaque minute ; le personnage ne bouge pas",
@@ -1370,7 +1362,7 @@ MORE = {
         "Вижу СЕЙФ. Отпусти клавиши и нажми %s, чтобы сохранить",
         "Бачу СЕЙФ. Відпусти клавіші й натисни %s, щоб зберегти",
     ),
-    "Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s": (
+    "Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś do stołu 1? Wciśnij %s": (
         "Ich sehe einen TISCH. Nächster Tisch (Nr. %d)? Drücke %s. Zurück an Tisch 1? Drücke %s",
         "Veo una MESA. ¿La siguiente (n.º %d)? Pulsa %s. ¿De vuelta en la mesa 1? Pulsa %s",
         "Je vois une TABLE. La suivante (n° %d) ? Appuie sur %s. De retour à la table 1 ? Appuie sur %s",
@@ -1674,7 +1666,7 @@ MORE = {
         "начинает запись; потом сохраняет каждый стол и сейф",
         "починає запис; потім зберігає кожен стіл і сейф",
     ),
-    "kończy nagrywanie po powrocie pod pierwszy stół": (
+    "kończy nagrywanie po powrocie do pierwszego stołu": (
         "beendet die Aufnahme zurück am ersten Tisch",
         "termina la grabación al volver a la primera mesa",
         "termine l'enregistrement de retour à la première table",
@@ -2050,7 +2042,7 @@ MORE = {
         "Погода",
         "Погода",
     ),
-    "Ile pada": (
+    "Intensywność pogody": (
         "Wie viel",
         "Cantidad",
         "Quantité",
@@ -2058,7 +2050,7 @@ MORE = {
         "Сколько",
         "Скільки",
     ),
-    "Zbiera się na kafelkach": (
+    "Śnieg i liście na kafelkach": (
         "Bleibt auf Kacheln liegen",
         "Se acumula en las tarjetas",
         "S'accumule sur les tuiles",
@@ -2066,7 +2058,7 @@ MORE = {
         "Копится на плитках",
         "Накопичується на плитках",
     ),
-    "śnieg i liście można zgarniać myszką": (
+    "możesz je zgarniać myszką": (
         "Schnee und Blätter mit der Maus wegfegen",
         "barre la nieve y las hojas con el ratón",
         "balayez la neige et les feuilles à la souris",
@@ -2090,7 +2082,7 @@ MORE = {
         "Звуки",
         "Звуки",
     ),
-    "ciche tony przy zbiorze i sejfie; do końca w lewo = wyłączone": (
+    "ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza": (
         "leise Töne bei Ernte und Tresor; ganz links = aus",
         "tonos suaves al cosechar y en la caja; todo a la izquierda = apagado",
         "sons doux à la récolte et au coffre ; tout à gauche = coupé",
@@ -2250,7 +2242,7 @@ MORE = {
         "Новое",
         "Нове",
     ),
-    "Lepsze": (
+    "Ulepszone": (
         "Besser",
         "Mejor",
         "Mieux",
@@ -2346,7 +2338,7 @@ MORE = {
         "Часы над столом",
         "Годинник над столом",
     ),
-    "kółko zamalowuje się, aż przyjdzie czas na zbiór": (
+    "okrągły wypełnia się, aż przyjdzie czas na zbiór": (
         "der Kreis füllt sich, bis es Zeit zum Ernten ist",
         "el círculo se llena hasta que toca cosechar",
         "le cercle se remplit jusqu'à la récolte",
@@ -2466,7 +2458,7 @@ MORE = {
         "Размытие фона",
         "Розмиття тла",
     ),
-    "szkło pod kafelkami": (
+    "efekt matowego szkła pod kafelkami": (
         "Glas unter den Kacheln",
         "cristal bajo las tarjetas",
         "verre sous les tuiles",
@@ -2482,7 +2474,7 @@ MORE = {
         "Плавность, когда смотришь",
         "Плавність, коли дивишся",
     ),
-    "okno aktywne albo pod myszką": (
+    "gdy okno jest aktywne albo masz na nim myszkę": (
         "Fenster aktiv oder unter der Maus",
         "ventana activa o bajo el ratón",
         "fenêtre active ou sous la souris",
@@ -2522,13 +2514,13 @@ MORE = {
         "Сейчас собирают: %s чел., столов: %s",
         "Зараз збирають: %s ос., столів: %s",
     ),
-    "Ile bierze program": (
-        "Was das Programm braucht",
-        "Lo que usa el programa",
-        "Ce que prend le programme",
-        "Quanto o programa usa",
-        "Сколько берёт программа",
-        "Скільки бере програма",
+    "Zużycie procesora i pamięci": (
+        "CPU- und Speicherverbrauch",
+        "Uso de CPU y memoria",
+        "Processeur et mémoire",
+        "Uso de CPU e memória",
+        "Процессор и память",
+        "Процесор і пам'ять",
     ),
     "procesor teraz": (
         "CPU jetzt",
@@ -2578,13 +2570,13 @@ MORE = {
         "Анонимный счётчик",
         "Анонімний лічильник",
     ),
-    "wysyła tylko: czy makro pracuje, na ilu stołach, ile zbiorów i ile komputera bierze program; bez nazw i kont": (
-        "sendet nur: ob das Makro läuft, an wie vielen Tischen, wie viele Ernten und wie viel PC das Programm braucht; keine Namen oder Konten",
-        "envía solo: si la macro funciona, en cuántas mesas, cuántas cosechas y cuánto PC usa el programa; sin nombres ni cuentas",
-        "envoie seulement : si la macro tourne, sur combien de tables, combien de récoltes et ce que prend le programme ; ni noms ni comptes",
-        "envia só: se a macro está rodando, em quantas mesas, quantas colheitas e quanto do PC o programa usa; sem nomes ou contas",
-        "отправляет только: работает ли макрос, на скольких столах, сколько сборов и сколько ресурсов берёт программа; без имён и аккаунтов",
-        "надсилає лише: чи працює макрос, на скількох столах, скільки зборів і скільки ресурсів бере програма; без імен і акаунтів",
+    "wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont": (
+        "sendet nur: ob das Makro läuft, die Zahl der Tische und Ernten sowie CPU- und Speicherverbrauch; keine Namen oder Konten",
+        "envía solo: si la macro está en marcha, el número de mesas y cosechas, y el uso de CPU y memoria; sin nombres ni cuentas",
+        "envoie seulement : si la macro tourne, le nombre de tables et de récoltes, et l'usage du processeur et de la mémoire ; ni noms ni comptes",
+        "envia só: se a macro está rodando, o número de mesas e colheitas, e o uso de CPU e memória; sem nomes ou contas",
+        "отправляет только: работает ли макрос, число столов и сборов, а также нагрузку на процессор и память; без имён и аккаунтов",
+        "надсилає лише: чи працює макрос, кількість столів і зборів, а також навантаження на процесор і пам'ять; без імен та акаунтів",
     ),
     "Puste": (
         "Leer",
@@ -2738,7 +2730,7 @@ MORE = {
         "Все готовые маршруты скрыты.",
         "Усі готові маршрути сховані.",
     ),
-    "Nie masz jeszcze własnej trasy. Stań pod stołem 1 i wciśnij %s.": (
+    "Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.": (
         "Du hast noch keine eigene Route. Stell dich an Tisch 1 und drücke %s.",
         "Aún no tienes una ruta propia. Ponte junto a la mesa 1 y pulsa %s.",
         "Tu n'as pas encore de trajet à toi. Place-toi à la table 1 et appuie sur %s.",
@@ -2841,19 +2833,19 @@ EN = {
         "After playback I can't see the prompt (%s) - fixing the position...",
     "po nagranej trasie nie znalazłem: %s. Nagraj trasę jeszcze raz (F4) albo wklej dziennik":
         "after the recorded route I couldn't find: %s. Record the route again (F4) or share the log",
-    "nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4":
+    "nagrywanie zaczyna się przy stole 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4":
         "recording starts at table 1: aim at the table so the 'Harvest' prompt shows, then F4",
     "nie mogę odbierać ruchów myszy do nagrania: %s":
         "can't receive mouse movement for recording: %s",
-    "NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.":
+    "NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć do stołu 1 i wciśnij %s.":
         "RECORDING: your turn (remember where you stand now - the macro will start from here). At every next table and at the safe press %s (any number of tables; for a neighbouring one just turning is enough). At the end go back to table 1 and press %s.",
     "Nagrywa: punkt %d":
         "Recording: point %d",
-    "Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. Następny: %s, koniec pod stołem 1: %s.":
+    "Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. Następny: %s, koniec przy stole 1: %s.":
         "Saved point %d: %s (walk %.1f s, checkpoints %d). Total tables: %d, safes: %d. Next: %s, finish at table 1: %s.",
     "STÓŁ nr %d":
         "TABLE no. %d",
-    "TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie.":
+    "TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz przy stole 1 - wciśnij %s, żeby zobaczyć odtwarzanie.":
         "ROUTE RECORDED OK: tables %d, safes %d. You're at table 1 - press %s to watch it played back.",
     "Uwaga: w tej trasie nie ma sejfu - makro będzie tylko zbierać.":
         "Note: this route has no safe - the macro will only harvest.",
@@ -2863,9 +2855,9 @@ EN = {
         "This is still the same point. Walk or turn to the next table / safe and only then press %s.",
     "Nie widzę tu ramki stołu ani sejfu. Podejdź bliżej, wyceluj i wciśnij %s jeszcze raz.":
         "I can't see a table or safe prompt here. Move closer, aim and press %s again.",
-    "%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s.":
+    "%s kończy nagranie dopiero po powrocie do stołu 1. Najpierw zapisz stoły i sejf klawiszem %s.":
         "%s finishes the recording only once you're back at table 1. First save the tables and the safe with %s.",
-    "Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.":
+    "Koniec nagrywa się przy stole 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.":
         "The recording ends at table 1: aim at the table ('Harvest' prompt) and press %s.",
     "nagrywanie odcinka trwało ponad 5 minut - przerwane":
         "recording a leg took over 5 minutes - stopped",
@@ -2891,7 +2883,7 @@ EN = {
         "%s: nothing to store - moving on.",
     "Test: sejf - OK":
         "Test: safe - OK",
-    "Test: okrążenie %d/%d OK - wróciłem pod stół 1.":
+    "Test: okrążenie %d/%d OK - wróciłem do stołu 1.":
         "Test: lap %d/%d OK - back at table 1.",
     "TEST TRASY OK: cała trasa przeszła %d razy.":
         "ROUTE TEST OK: the whole route went through %d times.",
@@ -3009,7 +3001,7 @@ EN = {
         "stays at a table until it's ready, then moves on",
     "Nie usypiaj komputera":
         "Keep the PC awake",
-    "co minutę daje Windowsowi znak życia; postać stoi w miejscu":
+    "co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu":
         "pings Windows every minute; the character stands still",
     "Aktualizuj automatycznie":
         "Update automatically",
@@ -3061,7 +3053,7 @@ EN = {
         "This window covers %s in the game - move it (e.g. to the bottom-left corner).",
     "Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać":
         "I see a SAFE. Release the keys and press %s to save it",
-    "Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s":
+    "Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś do stołu 1? Wciśnij %s":
         "I see a TABLE. Next table (no. %d)? Press %s. Back at table 1? Press %s",
     "Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać":
         "I see TABLE no. %d. Release the keys and press %s to save it",
@@ -3151,7 +3143,7 @@ EN = {
         "walks the route a few times without waiting and says what it sees",
     "zaczyna nagrywanie; potem zapisuje każdy stół i sejf":
         "starts recording; then saves every table and safe",
-    "kończy nagrywanie po powrocie pod pierwszy stół":
+    "kończy nagrywanie po powrocie do pierwszego stołu":
         "finishes recording once you're back at the first table",
     "mierzy czułość myszy na kompasie - stój w miejscu":
         "measures mouse sensitivity on the compass - stand still",
@@ -3199,7 +3191,7 @@ EN = {
         "Show files",
     "Popraw stoły":
         "Fix tables",
-    "Nie masz jeszcze żadnej trasy. Stań pod stołem 1 i wciśnij %s.":
+    "Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.":
         "You don't have any route yet. Stand at table 1 and press %s.",
     "brak trasy":
         "no route",
@@ -3275,8 +3267,6 @@ EN = {
         "App",
     "Zaawansowane":
         "Advanced",
-    "Język":
-        "Language",
     "wyłącz, jeśli masz bardzo słaby komputer":
         "turn off if your PC is very slow",
     "wyłączone = trasa wyliczana z obrotów poniżej":
@@ -3343,17 +3333,17 @@ EN = {
         "Effects and animations",
     "Pogoda":
         "Weather",
-    "Ile pada":
+    "Intensywność pogody":
         "How much",
-    "Zbiera się na kafelkach":
+    "Śnieg i liście na kafelkach":
         "Piles up on the tiles",
-    "śnieg i liście można zgarniać myszką":
+    "możesz je zgarniać myszką":
         "sweep the snow and leaves with the mouse",
     "Wstrząs przy zbiorze":
         "Shake on harvest",
     "Dźwięki":
         "Sounds",
-    "ciche tony przy zbiorze i sejfie; do końca w lewo = wyłączone":
+    "ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza":
         "soft tones on harvest and safe; all the way left = off",
     "Kto zbiera":
         "Who harvests",
@@ -3393,7 +3383,7 @@ EN = {
         "What's new",
     "Nowe":
         "New",
-    "Lepsze":
+    "Ulepszone":
         "Better",
     "Naprawione":
         "Fixed",
@@ -3417,7 +3407,7 @@ EN = {
         "Map",
     "Zegar nad stołem":
         "Clock above the table",
-    "kółko zamalowuje się, aż przyjdzie czas na zbiór":
+    "okrągły wypełnia się, aż przyjdzie czas na zbiór":
         "the circle fills up until it is time to harvest",
     "Cyfrowy":
         "Digital",
@@ -3447,11 +3437,11 @@ EN = {
         "Confetti and sparks",
     "Rozmycie tła":
         "Background blur",
-    "szkło pod kafelkami":
+    "efekt matowego szkła pod kafelkami":
         "glass under the tiles",
     "Płynność, gdy patrzysz":
         "Smoothness while you look",
-    "okno aktywne albo pod myszką":
+    "gdy okno jest aktywne albo masz na nim myszkę":
         "window active or under the mouse",
     "Płynność w tle":
         "Smoothness in the background",
@@ -3461,8 +3451,8 @@ EN = {
         "%d fps",
     "%s osób zbiera teraz %s stołów":
         "%s people are harvesting %s tables now",
-    "Ile bierze program":
-        "What the program uses",
+    "Zużycie procesora i pamięci":
+        "CPU and memory use",
     "procesor teraz":
         "CPU now",
     "procesor średnio":
@@ -3475,8 +3465,8 @@ EN = {
         "measuring…",
     "Anonimowy licznik":
         "Anonymous counter",
-    "wysyła tylko: czy makro pracuje, na ilu stołach, ile zbiorów i ile komputera bierze program; bez nazw i kont":
-        "sends only: whether the macro is running, on how many tables, how many harvests and how much of the PC the program uses; no names or accounts",
+    "wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont":
+        "sends only: whether the macro is running, the number of tables and harvests, and CPU and memory use; no names or accounts",
     "Puste":
         "Empty",
     "Cały stół":
@@ -3515,7 +3505,7 @@ EN = {
         "Bring all back",
     "Wszystkie gotowe trasy są schowane.":
         "All ready-made routes are hidden.",
-    "Nie masz jeszcze własnej trasy. Stań pod stołem 1 i wciśnij %s.":
+    "Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.":
         "You don't have your own route yet. Stand at table 1 and press %s.",
     "UWAGA: najpierw wybierz trasę w zakładce Trasy albo nagraj własną (%s).":
         "WARNING: first pick a route in the Routes tab or record your own (%s).",
@@ -5462,7 +5452,7 @@ class Macro:
         self.rec_phase = "walk"
         self.status = _("Nagrywanie")
         if self.state() not in self.TABLE:
-            raise Stop(_("nagrywanie zaczyna się pod stołem 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4"))
+            raise Stop(_("nagrywanie zaczyna się przy stole 1: wyceluj w stół, żeby było widać ramkę 'Harvest', i F4"))
         if self.c360 is None:
             self.calibrate()
         err = self.inp.raw_start()
@@ -5474,7 +5464,7 @@ class Macro:
             route = {"version": 2, "start_compass": self.rd.compass(), "stops": []}
             beep(1200, 90)
             log(_("NAGRYWANIE: teraz Ty (zapamiętaj, gdzie teraz stoisz - stąd makro będzie startować). Przy każdym kolejnym stole i przy sejfie wciśnij %s (stołów może być "
-                "dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć pod stół 1 i wciśnij %s.")
+                "dowolnie dużo; do sąsiedniego wystarczy się obrócić). Na koniec wróć do stołu 1 i wciśnij %s.")
                 % (KEY_RECORD, KEY_FINISH))
             log(_("UWAGA: przy nagrywaniu NIE zbieraj (%s), NIE otwieraj sejfu ani ekwipunku i nie przekładaj "
                   "woreczków - zbieranie i sejf makro robi samo. Ruch kursora w ekwipunku zapisałby się jako "
@@ -5492,7 +5482,7 @@ class Macro:
                 beep(1200, 90)
                 nt = 1 + self.rec_stops.count("table")
                 log(_("Zapisany punkt %d: %s (dojście %.1f s, punktów kontrolnych %d). Razem stołów: %d, sejfów: %d. "
-                    "Następny: %s, koniec pod stołem 1: %s.")
+                    "Następny: %s, koniec przy stole 1: %s.")
                     % (len(route["stops"]), _("STÓŁ nr %d") % nt if kind == "table" else _("SEJF"), seg["dur"],
                        len(seg.get("gates") or ()), nt, self.rec_stops.count("safe"), KEY_RECORD, KEY_FINISH))
         finally:
@@ -5511,7 +5501,7 @@ class Macro:
         beep(1800, 140)
         nt = 1 + sum(1 for x in route["stops"] if x["type"] == "table")
         ns = sum(1 for x in route["stops"] if x["type"] == "safe")
-        log(_("TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz pod stołem 1 - wciśnij %s, żeby zobaczyć odtwarzanie.")
+        log(_("TRASA NAGRANA OK: stołów %d, sejfów %d. Stoisz przy stole 1 - wciśnij %s, żeby zobaczyć odtwarzanie.")
             % (nt, ns, KEY_TEST))
         if not ns:
             log(_("Uwaga: w tej trasie nie ma sejfu - makro będzie tylko zbierać."))
@@ -5572,13 +5562,13 @@ class Macro:
             elif fin and not fin_was:
                 if not self.rec_stops or not walked:
                     beep(400, 150)
-                    log(_("%s kończy nagranie dopiero po powrocie pod stół 1. Najpierw zapisz stoły i sejf klawiszem %s.")
+                    log(_("%s kończy nagranie dopiero po powrocie do stołu 1. Najpierw zapisz stoły i sejf klawiszem %s.")
                         % (KEY_FINISH, KEY_RECORD))
                 elif self.state() in self.TABLE:
                     kind = "home"
                 else:
                     beep(400, 150)
-                    log(_("Koniec nagrywa się pod stołem 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.")
+                    log(_("Koniec nagrywa się przy stole 1: wyceluj w stół (ramka 'Harvest') i wciśnij %s.")
                         % KEY_FINISH)
             mark_was, fin_was = mark, fin
             if t > 300:
@@ -5690,7 +5680,7 @@ class Macro:
                 self.go_home()
             if test:
                 lap += 1
-                log(_("Test: okrążenie %d/%d OK - wróciłem pod stół 1.") % (lap, TEST_LAPS))
+                log(_("Test: okrążenie %d/%d OK - wróciłem do stołu 1.") % (lap, TEST_LAPS))
                 if lap >= TEST_LAPS:
                     log(_("TEST TRASY OK: cała trasa przeszła %d razy.") % lap)
                     self.test_summary(plan, rec)
@@ -5865,11 +5855,11 @@ NEWS = {
             ("new", "12 motywów i efekty", "Każdy motyw ma własne kolory, krajobraz i pogodę. Śnieg zbiera się na kafelkach i można go zgarniać myszką."),
             ("new", "Święta", "W święta zbiera Mikołaj, w pokoju stoi choinka, a za kursorem lecą sanie. Wyłączysz to w zakładce Wygląd."),
             ("new", "Sześć gotowych tras", "Od 1 do 6 stołów, bez nagrywania. Nie da się ich usunąć, tylko schować. Własnych tras możesz mieć, ile chcesz."),
-            ("new", "Liczniki nad stołami", "Pokazują, ile zostało do zbioru. Są orientacyjne: makro i tak czeka na napis w grze. Do wyboru cyfrowe albo okrągły zegar, który się zamalowuje."),
+            ("new", "Liczniki nad stołami", "Pokazują, ile zostało do zbioru. Są orientacyjne: makro i tak czeka na napis w grze. Do wyboru cyfrowe albo okrągły zegar, który się wypełnia."),
             ("new", "Ulepszenia i kolory", "Wiatrak, pompa i lampa UV przy każdym stole zmieniają mapkę i czas na liczniku. Rośliny mogą być zielone, fioletowe albo złote."),
             ("new", "Sejf T1, T2 i T3", "Wybierasz wielkość sejfu, a okno liczy, ile mniej więcej woreczków w nim leży, ile są warte i na ile cykli starczy miejsca."),
             ("new", "Ile osób teraz zbiera", "Program i strona pokazują, ile osób używa makra i ile stołów właśnie zbierają. Licznik jest anonimowy: losowy numer przy każdym uruchomieniu, bez nazw i kont. Wyłączysz go w Ustawienia → Program."),
-            ("new", "Ile bierze program", "W ustawieniach wydajności widać, ile procesora i pamięci zużywa makro teraz i średnio."),
+            ("new", "Zużycie procesora i pamięci", "W ustawieniach wydajności widać, ile procesora i pamięci zużywa makro teraz i średnio."),
             ("new", "Ustawienia wydajności", "Pełna, oszczędna albo wszystko wyłączone jednym kliknięciem. Każdy efekt możesz też wyłączyć osobno i ustawić płynność w tle."),
             ("new", "Małe okienko", "Samo 3D z podpisem: co makro robi i który klawisz wcisnąć."),
             ("new", "8 języków", "Polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński."),
@@ -5930,6 +5920,289 @@ NEWS = {
         ("1.0.0", (("new", "First version", "Recording a route, harvesting and putting things into the safe."),)),
     ),
 }
+# pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
+NEWS["de"] = (
+    ("1.5.0", (
+        ("new", "Eine normale .exe-Datei", "HarvestMacro.exe startet mit einem Klick, ohne Python und ohne START.bat. Sie aktualisiert sich selbst."),
+        ("new", "Jede Pflanze einzeln", "Auf einem Tisch können verschiedene Farben stehen, und Plätze dürfen leer sein. Der Wert der Ernte und des Tresors richtet sich nach dem, was wirklich wächst."),
+        ("new", "Schnell ändern auf der Karte", "Klick in der Vorschau auf einen Tisch, um Pflanzen hinzuzufügen oder zu entfernen und Farben und Upgrades zu ändern. Du kannst die Plätze direkt auf dem 3D-Tisch anklicken."),
+        ("new", "Zähler zurücksetzen", "Ein Knopf zum Zurücksetzen neben den Zahlen oben und ein eigener neben dem Gesamtverdienst."),
+        ("new", "Eigene und fertige Routen getrennt", "Zwei Tabs statt einer Liste. Alle fertigen Routen lassen sich auf einmal ausblenden."),
+        ("better", "Eine flüssigere Figur", "Fast dreimal so viele Bewegungsbilder, weiches Drehen und Anhalten, gleichmäßige Bilder auch im Hintergrund."),
+        ("better", "Klarere Namen", "Statt „in den Tresor“ steht jetzt „Beutel im Safe“ und „Wert der Beutel“. Fahr mit der Maus darüber, um zu sehen, was jede Zahl bedeutet."),
+        ("better", "Eine klarere runde Uhr", "Kein roter Zeiger mehr."),
+        ("better", "Keine Level mehr", "Die Levelanzeige hatte keine Funktion, also ist sie weg."),
+    )),
+    ("1.4.0", (
+        ("new", "Ein komplett neues Fenster", "Tabs links, große 3D-Vorschau rechts. Die Animationen sind flüssig, und das Minimieren ruckelt nicht mehr."),
+        ("new", "Eine Figur auf der Karte", "Sie läuft mit dem Makro mit, erntet und legt die Beutel in den Tresor. Ein leuchtender Punkt zeigt, wo du vor dem Start stehen sollst."),
+        ("new", "12 Designs und Effekte", "Jedes Design hat eigene Farben, eine eigene Landschaft und eigenes Wetter. Schnee sammelt sich auf den Kacheln, und du kannst ihn mit der Maus wegwischen."),
+        ("new", "Weihnachten", "An Weihnachten erntet der Weihnachtsmann, im Raum steht ein Baum, und hinter dem Zeiger fliegt ein Schlitten. Abschalten kannst du das unter „Aussehen“."),
+        ("new", "Sechs fertige Routen", "Für 1 bis 6 Tische, ganz ohne Aufnahme. Sie lassen sich nicht löschen, nur ausblenden. Eigene Routen kannst du haben, so viele du willst."),
+        ("new", "Uhren über den Tischen", "Sie zeigen, wie lange es bis zur Ernte dauert. Nur ein Richtwert: Das Makro wartet immer auf den Hinweis im Spiel. Digital oder als runde Uhr, die sich füllt."),
+        ("new", "Upgrades und Farben", "Ventilator, Pumpe und UV-Lampe jedes Tisches ändern die Karte und die Zeit auf der Uhr. Pflanzen können grün, lila oder gold sein."),
+        ("new", "Tresor T1, T2 und T3", "Wähl die Größe deines Tresors, und das Fenster rechnet aus, wie viele Beutel ungefähr drin sind, was sie wert sind und wie viele Runden noch passen."),
+        ("new", "Wie viele gerade ernten", "Programm und Website zeigen, wie viele das Makro benutzen und wie viele Tische sie ernten. Der Zähler ist anonym: bei jedem Start eine Zufallszahl, keine Namen oder Konten. Abschalten: Optionen → Programm."),
+        ("new", "Was das Programm verbraucht", "Die Leistungsoptionen zeigen, wie viel CPU und Speicher das Makro jetzt und im Schnitt braucht."),
+        ("new", "Leistungsoptionen", "Voll, sparsam oder alles aus mit einem Klick. Du kannst auch jeden Effekt einzeln abschalten und einstellen, wie flüssig das Fenster im Hintergrund läuft."),
+        ("new", "Kleines Fenster", "Nur die 3D-Ansicht mit einer Zeile Text: was das Makro macht und welche Taste du drückst."),
+        ("new", "8 Sprachen", "Polnisch, Englisch, Deutsch, Spanisch, Französisch, Portugiesisch, Russisch und Ukrainisch."),
+        ("better", "Einfachere Optionen", "Aufgeteilt in Arbeit, Tasten, Programm und Erweitert."),
+        ("better", "Routen und Mausempfindlichkeit", "Eine Route von jemand anderem wird von selbst auf deine Empfindlichkeit umgerechnet."),
+    )),
+    ("1.2.2", (
+        ("better", "Ein Hinweis vor der Aufnahme", "Du siehst sofort, dass du beim Aufnehmen nur läufst und dich drehst."),
+    )),
+    ("1.2.1", (
+        ("better", "Klarere Aufnahme", "Das Programm sagt, was du aufnehmen sollst und was nicht."),
+    )),
+    ("1.2.0", (
+        ("new", "Eigene Tasten", "Ändere die Makro-Tasten und die im Spiel benutzten."),
+        ("better", "Jede Auflösung", "Das Spielbild wird an die Fenstergröße angepasst."),
+    )),
+    ("1.1.0", (
+        ("new", "Automatische Updates", "Das Programm lädt neue Versionen selbst herunter und prüft ihre Prüfsumme."),
+        ("new", "Englisch und Polnisch", "Beim ersten Start wird die Windows-Sprache genommen."),
+    )),
+    ("1.0.0", (
+        ("new", "Erste Version", "Route aufnehmen, ernten und alles in den Tresor legen."),
+    )),
+)
+NEWS["es"] = (
+    ("1.5.0", (
+        ("new", "Un archivo .exe normal", "HarvestMacro.exe se abre con un clic, sin instalar Python y sin START.bat. Se actualiza solo."),
+        ("new", "Cada planta por separado", "En una mesa puede haber colores distintos y huecos vacíos. El valor de la cosecha y de la caja se calcula con lo que crece de verdad."),
+        ("new", "Cambios rápidos en el mapa", "Haz clic en una mesa en la Vista para añadir o quitar plantas y cambiar colores y mejoras. Puedes hacer clic en los huecos de la propia mesa 3D."),
+        ("new", "Reiniciar los contadores", "Un botón para reiniciar junto a los números de arriba y otro junto al total ganado."),
+        ("new", "Rutas propias e incluidas aparte", "Dos pestañas en vez de una lista. Puedes ocultar todas las rutas incluidas a la vez."),
+        ("better", "Un personaje más fluido", "Casi el triple de imágenes de movimiento, giros y paradas suaves, y ritmo estable también en segundo plano."),
+        ("better", "Nombres más claros", "En vez de «a la caja» ahora pone «bolsas guardadas» y «valor de las bolsas». Pasa el ratón para ver qué significa cada número."),
+        ("better", "Un reloj redondo más claro", "Sin aguja roja."),
+        ("better", "Sin niveles", "La barra de nivel no servía para nada, así que ya no está."),
+    )),
+    ("1.4.0", (
+        ("new", "Una ventana totalmente nueva", "Pestañas a la izquierda y una gran vista 3D a la derecha. Las animaciones son fluidas y minimizar ya no da tirones."),
+        ("new", "Un personaje en el mapa", "Camina junto con la macro, cosecha y guarda las bolsas en la caja fuerte. Un punto brillante muestra dónde colocarte antes de empezar."),
+        ("new", "12 temas y efectos", "Cada tema tiene sus colores, su paisaje y su clima. La nieve se acumula en los paneles y puedes barrerla con el ratón."),
+        ("new", "Navidad", "En Navidad cosecha Papá Noel, hay un árbol en la habitación y un trineo tras el cursor. Se apaga en la pestaña Aspecto."),
+        ("new", "Seis rutas listas", "De 1 a 6 mesas, sin grabar nada. No se pueden borrar, solo ocultar. Puedes tener tantas rutas propias como quieras."),
+        ("new", "Relojes sobre las mesas", "Muestran cuánto falta para la cosecha. Solo orientativo: la macro siempre espera el aviso del juego. Digitales o un reloj redondo que se llena."),
+        ("new", "Mejoras y colores", "El ventilador, la bomba y la lámpara UV de cada mesa cambian el mapa y el tiempo de su reloj. Las plantas pueden ser verdes, moradas o doradas."),
+        ("new", "Caja fuerte T1, T2 y T3", "Elige el tamaño de tu caja y la ventana calcula más o menos cuántas bolsas hay, cuánto valen y cuántas vueltas caben aún."),
+        ("new", "Cuánta gente está cosechando", "El programa y la web muestran cuánta gente usa la macro y cuántas mesas cosecha. El contador es anónimo: un número al azar en cada inicio, sin nombres ni cuentas. Se apaga en Ajustes → Programa."),
+        ("new", "Lo que consume el programa", "Los ajustes de rendimiento muestran cuánta CPU y memoria usa la macro ahora y de media."),
+        ("new", "Ajustes de rendimiento", "Completo, ligero o todo apagado con un clic. También puedes apagar cada efecto por separado y elegir la fluidez en segundo plano."),
+        ("new", "Ventana pequeña", "Solo la vista 3D con un texto: qué hace la macro y qué tecla pulsar."),
+        ("new", "8 idiomas", "Polaco, inglés, alemán, español, francés, portugués, ruso y ucraniano."),
+        ("better", "Ajustes más sencillos", "Divididos en trabajo, teclas, programa y avanzado."),
+        ("better", "Rutas y sensibilidad del ratón", "Una ruta de otra persona se convierte sola a tu sensibilidad."),
+    )),
+    ("1.2.2", (
+        ("better", "Un aviso antes de grabar", "Ves enseguida que al grabar solo caminas y giras."),
+    )),
+    ("1.2.1", (
+        ("better", "Grabación más clara", "El programa dice qué grabar y qué no hacer."),
+    )),
+    ("1.2.0", (
+        ("new", "Tus propias teclas", "Cambia las teclas de la macro y las que usa en el juego."),
+        ("better", "Cualquier resolución", "La imagen del juego se ajusta al tamaño de la ventana."),
+    )),
+    ("1.1.0", (
+        ("new", "Actualizaciones automáticas", "El programa descarga solo la versión nueva y comprueba su suma de verificación."),
+        ("new", "Inglés y polaco", "El primer inicio usa el idioma de Windows."),
+    )),
+    ("1.0.0", (
+        ("new", "Primera versión", "Grabar una ruta, cosechar y guardarlo en la caja fuerte."),
+    )),
+)
+NEWS["fr"] = (
+    ("1.5.0", (
+        ("new", "Un vrai fichier .exe", "HarvestMacro.exe se lance en un clic, sans installer Python et sans START.bat. Il se met à jour tout seul."),
+        ("new", "Chaque plante séparément", "Une table peut avoir plusieurs couleurs, et des emplacements vides. La valeur de la récolte et du coffre se calcule sur ce qui pousse vraiment."),
+        ("new", "Changements rapides sur la carte", "Clique sur une table dans l'Aperçu pour ajouter ou retirer des plantes et changer couleurs et améliorations. Tu peux cliquer sur les emplacements directement sur la table 3D."),
+        ("new", "Remise à zéro des compteurs", "Un bouton de remise à zéro à côté des chiffres en haut, et un autre à côté du total gagné."),
+        ("new", "Tes trajets et ceux inclus, séparés", "Deux onglets au lieu d'une liste. Tu peux masquer tous les trajets inclus d'un coup."),
+        ("better", "Un personnage plus fluide", "Presque trois fois plus d'images de mouvement, des virages et arrêts en douceur, et un rythme régulier même en arrière-plan."),
+        ("better", "Des noms plus clairs", "Au lieu de « au coffre », on lit « sachets rangés » et « valeur des sachets ». Survole un chiffre pour voir ce qu'il veut dire."),
+        ("better", "Une horloge ronde plus claire", "Plus d'aiguille rouge."),
+        ("better", "Plus de niveaux", "La barre de niveau ne servait à rien, elle a disparu."),
+    )),
+    ("1.4.0", (
+        ("new", "Une toute nouvelle fenêtre", "Les onglets à gauche, un grand aperçu 3D à droite. Les animations sont fluides et réduire la fenêtre ne saccade plus."),
+        ("new", "Un personnage sur la carte", "Il marche avec la macro, récolte et range les sachets dans le coffre. Un point lumineux montre où te placer avant de commencer."),
+        ("new", "12 thèmes et des effets", "Chaque thème a ses couleurs, son paysage et sa météo. La neige s'accumule sur les cartes et tu peux la balayer avec la souris."),
+        ("new", "Noël", "À Noël, c'est le père Noël qui récolte, il y a un sapin dans la pièce et un traîneau derrière le curseur. Ça se désactive dans l'onglet Apparence."),
+        ("new", "Six trajets prêts", "De 1 à 6 tables, sans rien enregistrer. On ne peut pas les supprimer, seulement les masquer. Tu peux avoir autant de trajets à toi que tu veux."),
+        ("new", "Des minuteurs au-dessus des tables", "Ils montrent le temps avant la récolte. À titre indicatif : la macro attend toujours le message du jeu. Au choix, numériques ou une horloge ronde qui se remplit."),
+        ("new", "Améliorations et couleurs", "Le ventilateur, la pompe et la lampe UV de chaque table changent la carte et le temps affiché. Les plantes peuvent être vertes, violettes ou dorées."),
+        ("new", "Coffre T1, T2 et T3", "Choisis la taille de ton coffre et la fenêtre estime combien de sachets il contient, ce qu'ils valent et combien de tours tiennent encore."),
+        ("new", "Combien de gens récoltent", "Le programme et le site montrent combien de personnes utilisent la macro et combien de tables elles récoltent. Le compteur est anonyme : un numéro au hasard à chaque démarrage, ni noms ni comptes. À désactiver dans Options → Programme."),
+        ("new", "Ce que consomme le programme", "Les réglages de performances montrent le processeur et la mémoire utilisés maintenant et en moyenne."),
+        ("new", "Réglages de performances", "Complet, léger ou tout désactivé en un clic. Tu peux aussi couper chaque effet séparément et choisir la fluidité en arrière-plan."),
+        ("new", "Petite fenêtre", "Juste la vue 3D avec une légende : ce que fait la macro et la touche à presser."),
+        ("new", "8 langues", "Polonais, anglais, allemand, espagnol, français, portugais, russe et ukrainien."),
+        ("better", "Des options plus simples", "Réparties en travail, touches, programme et avancé."),
+        ("better", "Trajets et sensibilité de la souris", "Le trajet de quelqu'un d'autre est converti tout seul à ta sensibilité."),
+    )),
+    ("1.2.2", (
+        ("better", "Un rappel avant l'enregistrement", "Tu vois tout de suite que pendant l'enregistrement, tu ne fais que marcher et tourner."),
+    )),
+    ("1.2.1", (
+        ("better", "Un enregistrement plus clair", "Le programme dit quoi enregistrer et quoi ne pas faire."),
+    )),
+    ("1.2.0", (
+        ("new", "Tes propres touches", "Change les touches de la macro et celles utilisées dans le jeu."),
+        ("better", "Toutes les résolutions", "L'image du jeu s'adapte à la taille de la fenêtre."),
+    )),
+    ("1.1.0", (
+        ("new", "Mises à jour automatiques", "Le programme télécharge tout seul la nouvelle version et vérifie sa somme de contrôle."),
+        ("new", "Anglais et polonais", "Le premier démarrage prend la langue de Windows."),
+    )),
+    ("1.0.0", (
+        ("new", "Première version", "Enregistrer un trajet, récolter et tout ranger dans le coffre."),
+    )),
+)
+NEWS["pt"] = (
+    ("1.5.0", (
+        ("new", "Um arquivo .exe normal", "O HarvestMacro.exe abre com um clique, sem instalar Python e sem START.bat. Ele se atualiza sozinho."),
+        ("new", "Cada planta separada", "Uma mesa pode ter cores diferentes e lugares vazios. O valor da colheita e do cofre é calculado pelo que cresce de verdade."),
+        ("new", "Mudanças rápidas no mapa", "Clique em uma mesa na Prévia para colocar ou tirar plantas e mudar cores e melhorias. Dá para clicar nos lugares direto na mesa 3D."),
+        ("new", "Zerar os contadores", "Um botão para zerar ao lado dos números no topo e outro ao lado do total ganho."),
+        ("new", "Rotas suas e prontas separadas", "Duas abas em vez de uma lista. Você pode esconder todas as rotas prontas de uma vez."),
+        ("better", "Um personagem mais fluido", "Quase três vezes mais quadros de movimento, giros e paradas suaves, e ritmo estável também em segundo plano."),
+        ("better", "Nomes mais claros", "Em vez de “para o cofre”, agora está “sacos guardados” e “valor dos sacos”. Passe o mouse para ver o que cada número significa."),
+        ("better", "Um relógio redondo mais claro", "Sem ponteiro vermelho."),
+        ("better", "Sem níveis", "A barra de nível não fazia nada, então saiu."),
+    )),
+    ("1.4.0", (
+        ("new", "Uma janela totalmente nova", "Abas à esquerda, uma grande prévia 3D à direita. As animações são fluidas e minimizar não trava mais."),
+        ("new", "Um personagem no mapa", "Ele anda junto com a macro, colhe e guarda os sacos no cofre. Um ponto brilhante mostra onde ficar antes de começar."),
+        ("new", "12 temas e efeitos", "Cada tema tem suas cores, sua paisagem e seu clima. A neve se acumula nos painéis e você pode varrê-la com o mouse."),
+        ("new", "Natal", "No Natal quem colhe é o Papai Noel, há uma árvore no quarto e um trenó atrás do cursor. Desligue na aba Visual."),
+        ("new", "Seis rotas prontas", "De 1 a 6 mesas, sem gravar nada. Não dá para apagar, só esconder. Você pode ter quantas rotas próprias quiser."),
+        ("new", "Relógios sobre as mesas", "Mostram quanto falta para a colheita. É só uma estimativa: a macro sempre espera o aviso do jogo. Digitais ou um relógio redondo que enche."),
+        ("new", "Melhorias e cores", "O ventilador, a bomba e a lâmpada UV de cada mesa mudam o mapa e o tempo do relógio. As plantas podem ser verdes, roxas ou douradas."),
+        ("new", "Cofre T1, T2 e T3", "Escolha o tamanho do seu cofre e a janela calcula mais ou menos quantos sacos há, quanto valem e quantas voltas ainda cabem."),
+        ("new", "Quantas pessoas estão colhendo", "O programa e o site mostram quantas pessoas usam a macro e quantas mesas colhem. O contador é anônimo: um número aleatório a cada início, sem nomes ou contas. Desligue em Ajustes → Programa."),
+        ("new", "O que o programa consome", "Os ajustes de desempenho mostram quanta CPU e memória a macro usa agora e em média."),
+        ("new", "Ajustes de desempenho", "Completo, leve ou tudo desligado com um clique. Você também pode desligar cada efeito e escolher a fluidez em segundo plano."),
+        ("new", "Janela pequena", "Só a vista 3D com uma legenda: o que a macro está fazendo e qual tecla apertar."),
+        ("new", "8 idiomas", "Polonês, inglês, alemão, espanhol, francês, português, russo e ucraniano."),
+        ("better", "Ajustes mais simples", "Divididos em trabalho, teclas, programa e avançado."),
+        ("better", "Rotas e sensibilidade do mouse", "A rota de outra pessoa é convertida sozinha para a sua sensibilidade."),
+    )),
+    ("1.2.2", (
+        ("better", "Um aviso antes de gravar", "Você vê logo que, ao gravar, só anda e vira."),
+    )),
+    ("1.2.1", (
+        ("better", "Gravação mais clara", "O programa diz o que gravar e o que não fazer."),
+    )),
+    ("1.2.0", (
+        ("new", "Suas próprias teclas", "Mude as teclas da macro e as usadas no jogo."),
+        ("better", "Qualquer resolução", "A imagem do jogo se ajusta ao tamanho da janela."),
+    )),
+    ("1.1.0", (
+        ("new", "Atualizações automáticas", "O programa baixa a versão nova sozinho e confere a soma de verificação."),
+        ("new", "Inglês e polonês", "O primeiro início usa o idioma do Windows."),
+    )),
+    ("1.0.0", (
+        ("new", "Primeira versão", "Gravar uma rota, colher e guardar tudo no cofre."),
+    )),
+)
+NEWS["ru"] = (
+    ("1.5.0", (
+        ("new", "Обычный файл .exe", "HarvestMacro.exe запускается одним нажатием, без установки Python и без START.bat. Обновляется сам."),
+        ("new", "Каждое растение отдельно", "На одном столе могут быть разные цвета и пустые места. Стоимость урожая и сейфа считается по тому, что растёт на самом деле."),
+        ("new", "Быстрые изменения на карте", "Нажми на стол в «Обзоре», чтобы добавить или убрать растения, поменять цвета и улучшения. Можно нажимать прямо на места на 3D-столе."),
+        ("new", "Сброс счётчиков", "Кнопка сброса рядом с числами сверху и отдельная рядом с общим заработком."),
+        ("new", "Свои и готовые маршруты отдельно", "Две вкладки вместо одного списка. Все готовые маршруты можно скрыть сразу."),
+        ("better", "Более плавный персонаж", "Почти втрое больше кадров движения, мягкие повороты и остановки, ровные кадры и в фоне."),
+        ("better", "Понятные названия", "Вместо «в сейф» теперь «пакетов в сейф» и «стоимость пакетов». Наведи мышь, чтобы увидеть, что значит каждое число."),
+        ("better", "Круглые часы понятнее", "Больше нет красной стрелки."),
+        ("better", "Уровней больше нет", "Полоска уровня ничего не делала, поэтому её убрали."),
+    )),
+    ("1.4.0", (
+        ("new", "Совершенно новое окно", "Вкладки слева, большой 3D-обзор справа. Анимации плавные, а сворачивание больше не тормозит."),
+        ("new", "Персонаж на карте", "Ходит вместе с макросом, собирает и складывает пакеты в сейф. Светящаяся точка показывает, где встать перед стартом."),
+        ("new", "12 тем и эффекты", "У каждой темы свои цвета, пейзаж и погода. Снег копится на плитках, и его можно смахнуть мышью."),
+        ("new", "Рождество", "На Рождество собирает Санта, в комнате стоит ёлка, а за курсором летят сани. Отключается на вкладке «Вид»."),
+        ("new", "Шесть готовых маршрутов", "От 1 до 6 столов, записывать ничего не нужно. Удалить их нельзя, только скрыть. Своих маршрутов может быть сколько угодно."),
+        ("new", "Таймеры над столами", "Показывают, сколько осталось до сбора. Это лишь ориентир: макрос всегда ждёт подсказку в игре. Цифровые или круглые часы, которые заполняются."),
+        ("new", "Улучшения и цвета", "Вентилятор, насос и УФ-лампа каждого стола меняют карту и время на таймере. Растения бывают зелёные, фиолетовые и золотые."),
+        ("new", "Сейф T1, T2 и T3", "Выбери размер сейфа, и окно примерно посчитает, сколько в нём пакетов, сколько они стоят и сколько кругов ещё поместится."),
+        ("new", "Сколько людей собирает", "Программа и сайт показывают, сколько людей пользуется макросом и сколько столов они собирают. Счётчик анонимный: случайное число при каждом запуске, без имён и аккаунтов. Отключается в «Настройки → Программа»."),
+        ("new", "Сколько берёт программа", "В настройках производительности видно, сколько процессора и памяти макрос берёт сейчас и в среднем."),
+        ("new", "Настройки производительности", "Полная, экономная или всё выключено одним нажатием. Можно отключить каждый эффект отдельно и задать плавность окна в фоне."),
+        ("new", "Мини-окно", "Только 3D-вид с подписью: что делает макрос и какую клавишу нажать."),
+        ("new", "8 языков", "Польский, английский, немецкий, испанский, французский, португальский, русский и украинский."),
+        ("better", "Настройки проще", "Разделены на работу, клавиши, программу и дополнительные."),
+        ("better", "Маршруты и чувствительность мыши", "Чужой маршрут сам пересчитывается под твою чувствительность."),
+    )),
+    ("1.2.2", (
+        ("better", "Подсказка перед записью", "Сразу видно, что при записи ты только ходишь и поворачиваешься."),
+    )),
+    ("1.2.1", (
+        ("better", "Запись понятнее", "Программа говорит, что записывать и чего не делать."),
+    )),
+    ("1.2.0", (
+        ("new", "Свои клавиши", "Можно менять клавиши макроса и те, что он нажимает в игре."),
+        ("better", "Любое разрешение", "Изображение игры подгоняется под размер окна."),
+    )),
+    ("1.1.0", (
+        ("new", "Автоматические обновления", "Программа сама скачивает новую версию и проверяет её контрольную сумму."),
+        ("new", "Английский и польский", "При первом запуске берётся язык Windows."),
+    )),
+    ("1.0.0", (
+        ("new", "Первая версия", "Запись маршрута, сбор урожая и складывание в сейф."),
+    )),
+)
+NEWS["uk"] = (
+    ("1.5.0", (
+        ("new", "Звичайний файл .exe", "HarvestMacro.exe запускається одним натисканням, без встановлення Python і без START.bat. Оновлюється сам."),
+        ("new", "Кожна рослина окремо", "На одному столі можуть бути різні кольори й порожні місця. Вартість урожаю та сейфа рахується за тим, що росте насправді."),
+        ("new", "Швидкі зміни на карті", "Натисни на стіл у «Перегляді», щоб додати чи прибрати рослини, змінити кольори й покращення. Можна натискати просто на місця на 3D-столі."),
+        ("new", "Скидання лічильників", "Кнопка скидання поруч із числами вгорі й окрема поруч із загальним заробітком."),
+        ("new", "Свої та готові маршрути окремо", "Дві вкладки замість одного списку. Усі готові маршрути можна сховати одразу."),
+        ("better", "Плавніший персонаж", "Майже втричі більше кадрів руху, м'які повороти й зупинки, рівні кадри й у фоні."),
+        ("better", "Зрозуміліші назви", "Замість «у сейф» тепер «пакетів у сейф» і «вартість пакетів». Наведи мишу, щоб побачити, що означає кожне число."),
+        ("better", "Зрозуміліший круглий годинник", "Більше немає червоної стрілки."),
+        ("better", "Рівнів більше немає", "Смужка рівня нічого не робила, тому її прибрано."),
+    )),
+    ("1.4.0", (
+        ("new", "Зовсім нове вікно", "Вкладки ліворуч, великий 3D-перегляд праворуч. Анімації плавні, а згортання більше не гальмує."),
+        ("new", "Персонаж на карті", "Ходить разом із макросом, збирає і складає пакети в сейф. Точка, що світиться, показує, де стати перед стартом."),
+        ("new", "12 тем і ефекти", "Кожна тема має свої кольори, краєвид і погоду. Сніг накопичується на плитках, і його можна змахнути мишею."),
+        ("new", "Різдво", "На Різдво збирає Санта, у кімнаті стоїть ялинка, а за курсором летять сани. Вимикається на вкладці «Вигляд»."),
+        ("new", "Шість готових маршрутів", "Від 1 до 6 столів, записувати нічого не треба. Видалити їх не можна, лише сховати. Своїх маршрутів може бути скільки завгодно."),
+        ("new", "Таймери над столами", "Показують, скільки лишилося до збору. Це лише орієнтир: макрос завжди чекає на підказку в грі. Цифрові або круглий годинник, що заповнюється."),
+        ("new", "Покращення й кольори", "Вентилятор, насос і УФ-лампа кожного столу змінюють карту й час на таймері. Рослини бувають зелені, фіолетові та золоті."),
+        ("new", "Сейф T1, T2 і T3", "Вибери розмір сейфа, і вікно приблизно порахує, скільки в ньому пакетів, скільки вони коштують і скільки кіл ще вміститься."),
+        ("new", "Скільки людей збирає", "Програма й сайт показують, скільки людей користується макросом і скільки столів вони збирають. Лічильник анонімний: випадкове число під час кожного запуску, без імен та акаунтів. Вимикається в «Опції → Програма»."),
+        ("new", "Скільки бере програма", "У налаштуваннях продуктивності видно, скільки процесора й пам'яті макрос бере зараз і в середньому."),
+        ("new", "Налаштування продуктивності", "Повна, ощадна або все вимкнено одним натисканням. Можна вимкнути кожен ефект окремо й задати плавність вікна у фоні."),
+        ("new", "Міні-вікно", "Лише 3D-вигляд із підписом: що робить макрос і яку клавішу натиснути."),
+        ("new", "8 мов", "Польська, англійська, німецька, іспанська, французька, португальська, російська та українська."),
+        ("better", "Простіші налаштування", "Поділені на роботу, клавіші, програму й додаткові."),
+        ("better", "Маршрути й чутливість миші", "Чужий маршрут сам перераховується під твою чутливість."),
+    )),
+    ("1.2.2", (
+        ("better", "Підказка перед записом", "Одразу видно, що під час запису ти лише ходиш і повертаєшся."),
+    )),
+    ("1.2.1", (
+        ("better", "Зрозуміліший запис", "Програма каже, що записувати й чого не робити."),
+    )),
+    ("1.2.0", (
+        ("new", "Свої клавіші", "Можна змінювати клавіші макроса й ті, які він натискає в грі."),
+        ("better", "Будь-яка роздільність", "Зображення гри підлаштовується під розмір вікна."),
+    )),
+    ("1.1.0", (
+        ("new", "Автоматичні оновлення", "Програма сама завантажує нову версію й перевіряє її контрольну суму."),
+        ("new", "Англійська й польська", "Під час першого запуску береться мова Windows."),
+    )),
+    ("1.0.0", (
+        ("new", "Перша версія", "Запис маршруту, збір урожаю та складання в сейф."),
+    )),
+)
 
 
 # minuty wzrostu przy ulepszeniach stolu: (wiatrak, pompa, lampa UV)
@@ -6454,7 +6727,7 @@ class App:
             if kind == "s" and self._rec_moved:
                 now = _("Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać") % KEY_RECORD
             elif kind == "t" and m.rec_stops:
-                now = (_("Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s")
+                now = (_("Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś do stołu 1? Wciśnij %s")
                        % (nt + 1, KEY_RECORD, KEY_FINISH))
             elif kind == "t" and self._rec_moved:
                 now = _("Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać") % (nt + 1, KEY_RECORD)
@@ -7252,6 +7525,7 @@ main{position:relative;min-width:0;height:100vh;overflow:hidden}
 input[type=range]{appearance:none;width:150px;height:6px;border-radius:9px;background:linear-gradient(90deg,rgb(var(--g1)),rgb(var(--vio))) 0/var(--p,50%) 100% no-repeat,rgba(var(--ink),.18)}input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:grab;transition:transform .2s var(--spring)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 .step{display:flex;align-items:center;gap:5px}.step output{min-width:58px;text-align:center;font:650 13.5px var(--disp)}.step .btn{width:30px;height:30px;padding:0}
 select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),.16);background:rgba(var(--card),.9);padding:8px 12px}select option{background:rgb(var(--card));color:var(--text)}
+.lgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 0 14px}.lgs button{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--ink),.12);background:rgba(var(--ink),.05);transition:.18s var(--ease)}.lgs button:hover{background:rgba(var(--ink),.11)}.lgs .on{border-color:rgb(var(--acc));background:rgba(var(--acc),.16);font-weight:600}.lgs svg{flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.22)}.lgs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:13px;background:rgba(var(--ink),.07);margin-bottom:14px}.seg button{border:0;background:none;border-radius:10px;padding:7px 14px;color:var(--sub);transition:.18s var(--ease)}.seg button:hover{color:var(--text)}.seg .on{color:#fff;background:var(--grad);font-weight:600}
 /* podglad */
 #home{padding:0;overflow:hidden}#stage{position:absolute;inset:0;width:100%;height:100%}
@@ -7661,6 +7935,8 @@ function go(t) {
   if (t === 'tables' && (!picked || picked === 'safe')) picked = (cur() ? cur().keys[0] : 'A1'); if (t !== 'tables' && t !== 'home') picked = null; closePop(); build(t); wantWeather(); setTimeout(scan, 420); tick();
 }
 const sw = (key, on) => `<input type="checkbox" class="sw" data-sw="${key}" ${on ? 'checked' : ''}>`;
+const FLAGS = { pl: '<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/>', en: '<rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#C8102E" stroke-width="1.5"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6.6"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="4"/>', de: '<rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/>', es: '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>', fr: '<rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/>', pt: '<rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.6 27,10 15,17.4 3,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/>', ru: '<rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/>', uk: '<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>' };
+const flagOf = (l) => `<svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[l] || ''}</svg>`;
 const row = (name, hint, ctl) => `<div class="row"><div><b>${esc(name)}</b>${hint ? `<small>${esc(hint)}</small>` : ''}</div>${ctl}</div>`;
 
 function routeSvg(r) { // miniatura trasy w tej samej perspektywie co mapka
@@ -7673,7 +7949,7 @@ function routeSvg(r) { // miniatura trasy w tej samej perspektywie co mapka
 }
 const build = (t) => ({ home: homeUi, routes: routesUi, tables: tablesUi, look: lookUi, settings: settingsUi, logs: logsUi }[t] || (() => {}))();
 function homeUi() {
-  const r = cur(); $('#rName').textContent = r ? r.name : T('brak trasy'); $('#rInfo').textContent = r ? info(r) : T('Nie masz jeszcze żadnej trasy. Stań pod stołem 1 i wciśnij %s.', B.keys.record);
+  const r = cur(); $('#rName').textContent = r ? r.name : T('brak trasy'); $('#rInfo').textContent = r ? info(r) : T('Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.', B.keys.record);
   if (!stats) $('#stats').innerHTML = ['cycles', 'plants', 'safe', 'money', 'time'].map((k) => `<div class="st" data-k="${k}"><b>0</b><span></span></div>`).join('') + '<button class="st" id="zero"></button>'; stats = $$('#stats div.st'); [['okrążenia', 'ile razy makro przeszło całą trasę'], ['zebrane stoły', 'ile razy makro zebrało rośliny ze stołu'], ['odłożone woreczki', 'ile mniej więcej woreczków makro włożyło do sejfu'], ['wartość woreczków', 'za ile mniej więcej sprzedasz te woreczki'], ['czas pracy', 'ile makro pracuje od startu']].forEach(([k, h], i) => { label($('span', stats[i]), k); stats[i].title = T(h); });
   $('#zero').innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v5h5"/></svg><span>${esc(T('Wyzeruj'))}</span>`; $('#zero').title = T('zeruje liczby obok; sejf i zarobione łącznie zostają'); $('#zero').onclick = () => { snd.off(); send('reset'); };
   $('#bTest').innerHTML = ICON.test + `<span>${esc(T('Test trasy'))}</span><kbd>${esc(B.keys.test)}</kbd>`; $('#bRec').innerHTML = ICON.rec + `<span>${esc(T('Nagraj trasę'))}</span><kbd>${esc(B.keys.record)}</kbd>`; prevRun = null; live();
@@ -7683,7 +7959,7 @@ function routesUi() {
   const own = B.routes.filter((r) => !r.builtin), ready = B.routes.filter((r) => r.builtin); if (!routeTab) routeTab = own.length ? 'own' : 'ready'; const mine = routeTab === 'own', all = mine ? own : ready, vis = all.filter((r) => !r.hidden), hid = all.filter((r) => r.hidden), grid = (a) => `<div class="grid" style="margin-bottom:22px">${a.map(card).join('')}</div>`;
   $('#routes').innerHTML = `<header><h1>${esc(T('Trasy'))}</h1><p>${esc(T('Kliknij trasę, żeby ją wybrać.'))}</p></header><div class="rbar"><div class="seg">${[['own', 'Moje trasy', own], ['ready', 'Gotowe trasy', ready]].map(([k, n, a]) => `<button data-rt="${k}" class="${k === routeTab ? 'on' : ''}">${esc(T(n))} <small>${a.filter((r) => !r.hidden).length}</small></button>`).join('')}</div>`
     + (mine ? `<button class="btn pri" data-a="rec">${ICON.rec}${esc(T('Nagraj trasę'))} <kbd>${esc(B.keys.record)}</kbd></button><button class="btn" data-a="add">${esc(T('Dodaj z pliku'))}</button><button class="btn" data-a="folder">${esc(T('Pokaż pliki'))}</button>` : `${vis.length ? `<button class="btn" data-a="hideall">${esc(T('Schowaj wszystkie'))}</button>` : ''}${hid.length ? `<button class="btn" data-a="showall">${esc(T('Przywróć wszystkie'))}</button>` : ''}`) + '</div>'
-    + (vis.length ? grid(vis) : `<div class="card none"><p>${esc(mine ? T('Nie masz jeszcze własnej trasy. Stań pod stołem 1 i wciśnij %s.', B.keys.record) : T('Wszystkie gotowe trasy są schowane.'))}</p></div>`) + (hid.length ? `<h2>${esc(T('Schowane'))}</h2>${grid(hid)}` : '') + '<input type="file" accept=".json" id="file" hidden>';
+    + (vis.length ? grid(vis) : `<div class="card none"><p>${esc(mine ? T('Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.', B.keys.record) : T('Wszystkie gotowe trasy są schowane.'))}</p></div>`) + (hid.length ? `<h2>${esc(T('Schowane'))}</h2>${grid(hid)}` : '') + '<input type="file" accept=".json" id="file" hidden>';
 }
 let routeTab = '';
 $('#routes').addEventListener('click', async (e) => {
@@ -7747,8 +8023,8 @@ const range = (k, v, a, b) => `<input type="range" data-l="${k}" min="${a}" max=
 function lookUi() {
   const keys = ['auto', ...Object.keys(THEMES)];
   $('#look').innerHTML = `<header><h1>${esc(T('Wygląd'))}</h1><p>${esc(T('Motyw zmienia kolory, krajobraz i pogodę.'))}</p></header><div class="grid" id="themes">${keys.map((k) => `<div class="tile ${L.theme === k ? 'on' : ''}" data-th="${k}"><div class="gl"></div><canvas width="300" height="168"></canvas><h3>${esc(k === 'auto' ? T('Według pory roku') : T(THEMES[k].n))}</h3></div>`).join('')}</div>
-  <div class="card" style="margin-top:18px"><h2>${esc(T('Efekty'))}</h2>${row(T('Efekty i animacje'), T('wyłącz, jeśli masz bardzo słaby komputer'), sw('fx', L.fx))}${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}${row(T('Ile pada'), '', range('amount', L.amount, 10, 140))}${row(T('Zbiera się na kafelkach'), T('śnieg i liście można zgarniać myszką'), sw('pile', L.pile))}${row(T('Wstrząs przy zbiorze'), '', sw('shake', L.shake))}${row(T('Dźwięki'), T('ciche tony przy zbiorze i sejfie; do końca w lewo = wyłączone'), range('sound', L.sound, 0, 100))}</div>
-  <div class="card"><h2>${esc(T('Mapka'))}</h2>${row(T('Zegar nad stołem'), T('kółko zamalowuje się, aż przyjdzie czas na zbiór'), `<select data-l="clock">${opts([['digital', 'Cyfrowy'], ['round', 'Okrągły']], L.clock)}</select>`)}</div>
+  <div class="card" style="margin-top:18px"><h2>${esc(T('Efekty'))}</h2>${row(T('Efekty i animacje'), T('wyłącz, jeśli masz bardzo słaby komputer'), sw('fx', L.fx))}${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}${row(T('Intensywność pogody'), '', range('amount', L.amount, 10, 140))}${row(T('Śnieg i liście na kafelkach'), T('możesz je zgarniać myszką'), sw('pile', L.pile))}${row(T('Wstrząs przy zbiorze'), '', sw('shake', L.shake))}${row(T('Dźwięki'), T('ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza'), range('sound', L.sound, 0, 100))}</div>
+  <div class="card"><h2>${esc(T('Mapka'))}</h2>${row(T('Zegar nad stołem'), T('okrągły wypełnia się, aż przyjdzie czas na zbiór'), `<select data-l="clock">${opts([['digital', 'Cyfrowy'], ['round', 'Okrągły']], L.clock)}</select>`)}</div>
   <div class="card"><h2>${esc(T('Święta'))}</h2>${row(T('Kto zbiera'), T('Mikołaj ma też choinkę i lampki w pokoju'), `<select data-l="hero">${opts([['auto', 'Mikołaj w święta'], ['santa', 'Zawsze Mikołaj'], ['farmer', 'Zawsze ogrodnik']], L.hero)}</select>`)}${row(T('Sanie za kursorem'), T('od 1 grudnia do 6 stycznia i w motywie Święta'), sw('santa', L.santa))}</div>`;
   $$('#themes canvas').forEach((cv, i) => landscape(cv.getContext('2d'), 300, 168, THEMES[keys[i] === 'auto' ? SEASON() : keys[i]], 7));
 }
@@ -7764,19 +8040,19 @@ const PERF = { full: { fx: true, ui: true, move: true, blur: true, party: true, 
 const perfOn = () => Object.keys(PERF).find((p) => Object.entries(PERF[p]).every(([k, v]) => L[k] === v));
 function perfUi() {
   const on = perfOn(), all = (k) => k === 'fx' || L.fx ? '' : ' style="opacity:.45"', s = (k, n, h) => `<div${all(k)}>${row(T(n), h ? T(h) : '', sw(k, L[k]))}</div>`, f = (k, n, h, a) => row(T(n), T(h), `<select data-l="${k}">${a.map((v) => `<option value="${v}" ${v === L[k] ? 'selected' : ''}>${esc(T('%d kl./s', v))}</option>`).join('')}</select>`);
-  return `<h2>${esc(T('Ile bierze program'))}</h2><div class="use" id="use">${useHtml()}</div><div data-look><div class="ups">${[['full', 'Pełna'], ['eco', 'Oszczędna'], ['min', 'Wszystko wyłączone']].map(([k, n]) => `<button class="up ${on === k ? 'on' : ''}" data-perf="${k}"><b>${esc(T(n))}</b></button>`).join('')}</div><p class="dim">${esc(T('Makro działa tak samo przy każdym ustawieniu.'))}</p>
-  ${s('fx', 'Efekty i animacje', 'główny wyłącznik wszystkiego poniżej')}${s('ui', 'Animacje okna', 'przyciski, zakładki i przejścia')}${s('move', 'Ruch na mapce', 'wiatraki, woda, lampki i kołysanie; postać dalej chodzi')}${s('party', 'Konfetti i iskry')}${s('pile', 'Zbiera się na kafelkach', 'śnieg i liście można zgarniać myszką')}${s('shake', 'Wstrząs przy zbiorze')}${s('santa', 'Sanie za kursorem', 'od 1 grudnia do 6 stycznia i w motywie Święta')}<div${all('w')}>${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}</div>${row(T('Rozmycie tła'), T('szkło pod kafelkami'), sw('blur', L.blur))}
-  ${f('fpsA', 'Płynność, gdy patrzysz', 'okno aktywne albo pod myszką', [60, 30, 15])}${f('fpsB', 'Płynność w tle', 'gdy grasz, a makro pracuje', [60, 30, 20, 10, 5, 1])}</div>`;
+  return `<h2>${esc(T('Zużycie procesora i pamięci'))}</h2><div class="use" id="use">${useHtml()}</div><div data-look><div class="ups">${[['full', 'Pełna'], ['eco', 'Oszczędna'], ['min', 'Wszystko wyłączone']].map(([k, n]) => `<button class="up ${on === k ? 'on' : ''}" data-perf="${k}"><b>${esc(T(n))}</b></button>`).join('')}</div><p class="dim">${esc(T('Makro działa tak samo przy każdym ustawieniu.'))}</p>
+  ${s('fx', 'Efekty i animacje', 'główny wyłącznik wszystkiego poniżej')}${s('ui', 'Animacje okna', 'przyciski, zakładki i przejścia')}${s('move', 'Ruch na mapce', 'wiatraki, woda, lampki i kołysanie; postać dalej chodzi')}${s('party', 'Konfetti i iskry')}${s('pile', 'Śnieg i liście na kafelkach', 'możesz je zgarniać myszką')}${s('shake', 'Wstrząs przy zbiorze')}${s('santa', 'Sanie za kursorem', 'od 1 grudnia do 6 stycznia i w motywie Święta')}<div${all('w')}>${row(T('Pogoda'), '', `<select data-l="weather">${opts(WEATHERS, L.weather)}</select>`)}</div>${row(T('Rozmycie tła'), T('efekt matowego szkła pod kafelkami'), sw('blur', L.blur))}
+  ${f('fpsA', 'Płynność, gdy patrzysz', 'gdy okno jest aktywne albo masz na nim myszkę', [60, 30, 15])}${f('fpsB', 'Płynność w tle', 'gdy grasz, a makro pracuje', [60, 30, 20, 10, 5, 1])}</div>`;
 }
 
 const NUM = { z_every: ['Klikaj %s co', 'w spokojnej chwili; 0 = wyłączone', 1, ' min', 0, 60], speed: ['Tempo pauz', 'więcej = wolniej i spokojniej', .1, '×', .6, 2.5], test_laps: ['Okrążenia w teście', 'ile razy F5 przechodzi całą trasę', 1, '', 1, 10], turn_table2: ['Obrót do stołu 2', 'stopnie, minus = w lewo', 5, '°', -360, 360], turn_safe: ['Obrót do sejfu', 'liczony od stołu 2', 5, '°', -360, 360] };
 const num = (k) => { const [n, h, , u] = NUM[k]; return row(T(n, B.keys.periodic), T(h), `<div class="step" data-n="${k}"><button class="btn" data-d="-1">−</button><output>${+B.cfg[k].toFixed(1)}${u}</output><button class="btn" data-d="1">+</button></div>`); };
 const tog = (k, n, h) => row(T(n, B.keys.interact), T(h, B.keys.interact), sw(k, B.cfg[k]));
-const KEYN = { start: ['Start / stop', 'zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)'], test: ['Test trasy', 'przechodzi trasę kilka razy bez czekania i pisze, co widzi'], record: ['Nagraj trasę / zapisz punkt', 'zaczyna nagrywanie; potem zapisuje każdy stół i sejf'], finish: ['Koniec nagrywania', 'kończy nagrywanie po powrocie pod pierwszy stół'], calib: ['Kalibracja myszy', 'mierzy czułość myszy na kompasie - stój w miejscu'], diag: ['Diagnoza', 'pisze w dzienniku i zapisuje obrazki: co makro widzi'], quit: ['Wyjście z programu', 'zamyka program'], interact: ['Zbieranie / interakcja w grze', 'trzymany / klikany przy stole i sejfie'], periodic: ['Klikany co kilka minut', 'naciskany co kilka minut w spokojnej chwili'] };
+const KEYN = { start: ['Start / stop', 'zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)'], test: ['Test trasy', 'przechodzi trasę kilka razy bez czekania i pisze, co widzi'], record: ['Nagraj trasę / zapisz punkt', 'zaczyna nagrywanie; potem zapisuje każdy stół i sejf'], finish: ['Koniec nagrywania', 'kończy nagrywanie po powrocie do pierwszego stołu'], calib: ['Kalibracja myszy', 'mierzy czułość myszy na kompasie - stój w miejscu'], diag: ['Diagnoza', 'pisze w dzienniku i zapisuje obrazki: co makro widzi'], quit: ['Wyjście z programu', 'zamyka program'], interact: ['Zbieranie / interakcja w grze', 'trzymany / klikany przy stole i sejfie'], periodic: ['Klikany co kilka minut', 'naciskany co kilka minut w spokojnej chwili'] };
 function settingsUi() {
   const tabs = [['work', 'Praca'], ['keys', 'Klawisze'], ['app', 'Program'], ['perf', 'Wydajność'], ['adv', 'Zaawansowane']], y = $('#settings').scrollTop;
   const body = { work: () => row(T('Tylko jeden stół'), T('zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów'), `<input type="checkbox" class="sw" data-sw="use_table2" data-inv ${B.cfg.use_table2 ? '' : 'checked'}>`) + tog('hold', 'Trzymaj %s przy zbiorze', 'wyłącz, jeśli wystarcza jedno kliknięcie %s') + tog('wait_tables', 'Czekaj przy każdym stole', 'stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej') + num('z_every'),
-    app: () => row(T('Język'), '', `<select id="lang">${B.langs.map(([k, n]) => `<option value="${k}" ${k === B.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>`) + tog('keep_awake', 'Nie usypiaj komputera', 'co minutę daje Windowsowi znak życia; postać stoi w miejscu') + tog('auto_update', 'Aktualizuj automatycznie', 'przy starcie pobiera nową wersję z GitHuba') + tog('stats', 'Anonimowy licznik', 'wysyła tylko: czy makro pracuje, na ilu stołach, ile zbiorów i ile komputera bierze program; bez nazw i kont') + row(T('Co nowego'), 'Harvest Macro ' + B.version, `<button class="btn sm" id="news">${esc(T('Zobacz listę zmian'))}</button>`),
+    app: () => `<div class="lgs">${B.langs.map(([k, n]) => `<button type="button" data-lang="${k}" class="${k === B.lang ? 'on' : ''}" aria-pressed="${k === B.lang}">${flagOf(k)}<span>${n}</span></button>`).join('')}</div>` + tog('keep_awake', 'Nie usypiaj komputera', 'co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu') + tog('auto_update', 'Aktualizuj automatycznie', 'przy starcie pobiera nową wersję z GitHuba') + tog('stats', 'Anonimowy licznik', 'wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont') + row(T('Co nowego'), 'Harvest Macro ' + B.version, `<button class="btn sm" id="news">${esc(T('Zobacz listę zmian'))}</button>`),
     perf: perfUi,
     adv: () => tog('use_route', 'Chodź po nagranej trasie', 'wyłączone = trasa wyliczana z obrotów poniżej') + num('speed') + num('test_laps') + num('turn_table2') + num('turn_safe'),
     keys: () => { const line = (k) => row(T(KEYN[k][0]), T(KEYN[k][1]), `<b class="btn sm">${esc(B.keys[k])}</b>`); return ['start', 'test', 'record', 'finish', 'calib', 'diag', 'quit', 'interact', 'periodic'].map(line).join('') + `<button class="btn pri" id="chKeys" style="margin-top:14px">${esc(T('Zmień klawisze…'))}</button>`; } }[setTab_]();
@@ -7786,7 +8062,7 @@ $('#settings').addEventListener('click', (e) => { const s = e.target.closest('[d
 // ---------- co nowego: samo po aktualizacji, a potem po kliknieciu numeru wersji ----------
 const vnum = (v) => String(v).split('.').reduce((a, x) => a * 1000 + (+x || 0), 0);
 function showNews(from) {
-  const K = { new: ['✨', 'Nowe'], better: ['⚡', 'Lepsze'], fix: ['🔧', 'Naprawione'] }, list = B.news.filter(([v]) => !from || vnum(v) > vnum(from)); if (!list.length) return;
+  const K = { new: ['✨', 'Nowe'], better: ['⚡', 'Ulepszone'], fix: ['🔧', 'Naprawione'] }, list = B.news.filter(([v]) => !from || vnum(v) > vnum(from)); if (!list.length) return;
   modal(`<h2 style="font-size:19px;margin-bottom:3px">${esc(T('Co nowego'))}</h2><div class="sub" style="margin-bottom:12px">${from ? esc(from) + ' → ' : 'Harvest Macro '}${esc(B.version)}</div><div class="wn">${list.map(([v, its], i) => `<details ${i < 1 ? 'open' : ''}><summary>${esc(v)} ${Object.keys(K).map((k) => { const n = its.filter((x) => x[0] === k).length; return n ? `<span class="wk k-${k}">${K[k][0]} ${n}</span>` : ''; }).join('')}</summary>${its.map(([k, t, d]) => `<div class="wi k-${k}"><i>${K[k][0]}</i><div><small>${esc(T(K[k][1]))}</small><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</details>`).join('')}</div>`, T('Jasne'), () => {});
   $('#modal>.card').classList.add('wide'); $('#modal [data-no]').remove(); $('#modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 }
@@ -7794,7 +8070,8 @@ $('#ver').onclick = () => showNews();
 
 $('#settings').addEventListener('input', (e) => { if (e.target.closest('[data-look]')) { lookInput(e); settingsUi(); } });
 $('#settings').addEventListener('click', (e) => { const p = e.target.closest('[data-perf]'); if (p) { Object.assign(L, PERF[p.dataset.perf]); snd.on(); applyLook(); settingsUi(); } });
-$('#settings').addEventListener('change', (e) => { const s = e.target; if (s.closest('[data-look]')) return; if (s.id === 'lang') send('lang', { lang: s.value }).then(() => { if (S.run) toast(T('Zatrzymaj makro (F8), zanim zmienisz język.')); }); else if (s.dataset.sw) { const v = 'inv' in s.dataset ? !s.checked : s.checked; B.cfg[s.dataset.sw] = v; snd[s.checked ? 'on' : 'off'](); send('set', { key: s.dataset.sw, value: v }); } });
+$('#settings').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== B.lang) send('lang', { lang: b.dataset.lang }).then(() => { if (S.run) toast(T('Zatrzymaj makro (F8), zanim zmienisz język.')); }); });
+$('#settings').addEventListener('change', (e) => { const s = e.target; if (s.closest('[data-look]')) return; if (s.dataset.sw) { const v = 'inv' in s.dataset ? !s.checked : s.checked; B.cfg[s.dataset.sw] = v; snd[s.checked ? 'on' : 'off'](); send('set', { key: s.dataset.sw, value: v }); } });
 function keysUi(msg) {
   if (!keyNew) { keyNew = Object.assign({}, B.keys); send('keysopen', { on: true }); } const line = (k) => `<div class="row"><div><b>${esc(T(KEYN[k][0]))}</b></div><button class="btn key ${keyWait === k ? 'wait' : ''}" data-key="${k}">${keyWait === k ? esc(T('naciśnij…')) : esc(keyNew[k])}</button></div>`;
   modal(`<h2>${esc(T('Klawisze'))}</h2><p class="sub">${esc(T('Kliknij klawisz po prawej i naciśnij nowy. Esc = anuluj.'))}</p>${Object.keys(KEYN).map(line).join('')}<p class="sub" style="color:var(--warn)">${esc(msg || '')}</p><button class="btn sm" id="kDef">${esc(T('Domyślne'))}</button>`, T('Zapisz'), () => { send('keys', { keys: keyNew }).then((o) => { if (!o.out) toast(T('Zatrzymaj makro (F8), zanim zmienisz klawisze.')); }); });
@@ -8812,13 +9089,12 @@ PAGE_TEXTS = (
     "Fioletowy",
     "Gotowe trasy",
     "Grafit",
-    "Ile bierze program",
-    "Ile pada",
+    "Zużycie procesora i pamięci",
+    "Intensywność pogody",
     "Iskry",
     "Jak w motywie",
     "Jasne",
     "Jesień",
-    "Język",
     "Kalibracja myszy",
     "Klawisz makra: F1–F12, Insert, Home, End, PgUp, PgDn, Pause, Scroll Lock albo Num 0–9 (nie litery - te są potrzebne w grze).",
     "Klawisz w grze musi być literą albo cyfrą.",
@@ -8834,7 +9110,7 @@ PAGE_TEXTS = (
     "Koniec nagrywania",
     "Kto zbiera",
     "Lampa UV",
-    "Lepsze",
+    "Ulepszone",
     "Liczniki są tylko orientacyjne. Makro i tak czeka na napis „Harvest” w grze.",
     "Liście",
     "Makro działa tak samo przy każdym ustawieniu.",
@@ -8849,8 +9125,8 @@ PAGE_TEXTS = (
     "Nagraj trasę / zapisz punkt",
     "Naprawione",
     "Neon",
-    "Nie masz jeszcze własnej trasy. Stań pod stołem 1 i wciśnij %s.",
-    "Nie masz jeszcze żadnej trasy. Stań pod stołem 1 i wciśnij %s.",
+    "Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.",
+    "Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.",
     "Nie usypiaj komputera",
     "Nowe",
     "Obrót do sejfu",
@@ -8926,7 +9202,7 @@ PAGE_TEXTS = (
     "Zatrzymaj makro (F8), zanim zmienisz klawisze.",
     "Zawsze Mikołaj",
     "Zawsze ogrodnik",
-    "Zbiera się na kafelkach",
+    "Śnieg i liście na kafelkach",
     "Zbieranie / interakcja w grze",
     "Zebrane teraz",
     "Zegar nad stołem",
@@ -8941,8 +9217,8 @@ PAGE_TEXTS = (
     "bez sejfu",
     "brak trasy",
     "chodzenie %d s",
-    "ciche tony przy zbiorze i sejfie; do końca w lewo = wyłączone",
-    "co minutę daje Windowsowi znak życia; postać stoi w miejscu",
+    "ciche dźwięki przy zbiorze i sejfie; suwak do końca w lewo wyłącza",
+    "co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu",
     "czas pracy",
     "gdy grasz, a makro pracuje",
     "gotowe",
@@ -8952,8 +9228,8 @@ PAGE_TEXTS = (
     "ile razy F5 przechodzi całą trasę",
     "ile razy makro przeszło całą trasę",
     "ile razy makro zebrało rośliny ze stołu",
-    "kończy nagrywanie po powrocie pod pierwszy stół",
-    "kółko zamalowuje się, aż przyjdzie czas na zbiór",
+    "kończy nagrywanie po powrocie do pierwszego stołu",
+    "okrągły wypełnia się, aż przyjdzie czas na zbiór",
     "liczony od stołu 2",
     "miejsca: %d",
     "mierzy czułość myszy na kompasie - stój w miejscu",
@@ -8962,7 +9238,7 @@ PAGE_TEXTS = (
     "naciśnij…",
     "od 1 grudnia do 6 stycznia i w motywie Święta",
     "odłożone woreczki",
-    "okno aktywne albo pod myszką",
+    "gdy okno jest aktywne albo masz na nim myszkę",
     "okrążenia",
     "pamięć teraz",
     "pamięć średnio",
@@ -8975,13 +9251,13 @@ PAGE_TEXTS = (
     "stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej",
     "stopnie, minus = w lewo",
     "stół %d",
-    "szkło pod kafelkami",
+    "efekt matowego szkła pod kafelkami",
     "trzymany / klikany przy stole i sejfie",
     "w spokojnej chwili; 0 = wyłączone",
     "wartość woreczków",
     "wiatraki, woda, lampki i kołysanie; postać dalej chodzi",
     "więcej = wolniej i spokojniej",
-    "wysyła tylko: czy makro pracuje, na ilu stołach, ile zbiorów i ile komputera bierze program; bez nazw i kont",
+    "wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont",
     "wyłącz, jeśli masz bardzo słaby komputer",
     "wyłącz, jeśli wystarcza jedno kliknięcie %s",
     "wyłączone = trasa wyliczana z obrotów poniżej",
@@ -8996,7 +9272,7 @@ PAGE_TEXTS = (
     "Śnieg",
     "Świetliki",
     "Święta",
-    "śnieg i liście można zgarniać myszką",
+    "możesz je zgarniać myszką",
 )
 
 

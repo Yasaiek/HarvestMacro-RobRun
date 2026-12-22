@@ -44,17 +44,17 @@ F9   wyjście
 Klawisze zmienisz w programie: Ustawienia → Klawisze → Zmień…
 (klawisze makra F3–F9 oraz klawisze gry E i Z).
 
-Komputer nie wyrabia? Ustawienia → Wydajność → Oszczędna albo Wszystko wyłączone.
+Komputer zwalnia? Ustawienia → Wydajność → Oszczędna albo Wszystko wyłączone.
 
-Program wysyła anonimowy licznik (czy pracuje, ile stołów i zbiorów, ile bierze komputera),
+Program wysyła anonimowy licznik (czy pracuje, ile stołów i zbiorów, ile zużywa procesora i pamięci),
 bez nazw i kont. Wyłączysz go w Ustawienia → Program → Anonimowy licznik.
 
 
 WŁASNA TRASA (gdy żadna gotowa nie pasuje)
 ------------------------------------------
-1. Stań pod pierwszym stołem i wciśnij F4.
+1. Stań przy pierwszym stole i wciśnij F4.
 2. Podejdź do każdego kolejnego stołu i do sejfu - przy każdym wciśnij F4.
-3. Wróć pod pierwszy stół i wciśnij F3.
+3. Wróć do pierwszego stołu i wciśnij F3.
 4. Wciśnij F5, żeby sprawdzić, czy trasa działa. Potem F8 i makro chodzi samo.
 
 Przy nagrywaniu TYLKO chodzisz i się obracasz. NIE zbierasz (E), NIE otwierasz sejfu

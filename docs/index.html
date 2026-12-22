@@ -158,7 +158,7 @@ h2 span { background: linear-gradient(100deg, var(--text), var(--mint)); -webkit
 .kb-row.fn { justify-content: space-between; margin-bottom: calc(var(--u) * .22); }
 .kb-row.fn > div { display: flex; gap: var(--g); }
 .kc { position: relative; width: calc(var(--u) * var(--w, 1) + var(--g) * (var(--w, 1) - 1)); height: var(--u); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: calc(var(--u) * .1) calc(var(--u) * .13); border-radius: calc(var(--u) * .16); border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, #19201c, #111613); box-shadow: 0 3px 0 #0a0d16, inset 0 1px 0 rgba(255,255,255,.05); color: #4a554f; font: 600 calc(var(--u) * .27)/1 "Segoe UI", system-ui, sans-serif; text-align: left; cursor: default; transition: transform .15s, box-shadow .2s, border-color .2s, background .2s; }
-.kc small { font-size: calc(var(--u) * .175); font-weight: 600; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: .95; }
+.kc small { font-size: calc(var(--u) * .175); font-weight: 600; line-height: 1.05; text-align: left; overflow: hidden; max-width: 100%; opacity: .95; }
 .kc.on { cursor: pointer; color: #fff; }
 .kc.m { --c: var(--acc); } .kc.g { --c: 255,198,92; } .kc.v { --c: 111,182,255; }
 .kc.on { border-color: rgba(var(--c), .55); background: linear-gradient(180deg, rgba(var(--c), .24), rgba(var(--c), .07)); box-shadow: 0 3px 0 #0a0d16, inset 0 1px 0 rgba(255,255,255,.12), 0 0 22px -10px rgba(var(--c), .9); }
@@ -366,32 +366,34 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
 </div>
 
 <script src="changes.js"></script>
+<script src="langs.js"></script>
 <script src="demo/themes.js"></script>
 <script>
 const REPO = 'Yasaiek/HarvestMacro-RobRun';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
 
-const LANGS = { en: 'English', pl: 'Polski' };
+const LANGS = { en: 'English', pl: 'Polski', de: 'Deutsch', es: 'Español', fr: 'Français', pt: 'Português', ru: 'Русский', uk: 'Українська' }; // the same ones the program has
 const T = {
   en: {
     ticker: [['Reads', 'the screen, not the game'], ['One', '.exe file, no installing'], ['6 routes', 'built in, or record yours'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['8', 'languages'], ['Auto-update', 'from GitHub'], ['Educational', 'use only']],
+    docT: document.title, chNew: 'Latest', chOld: 'Show older versions',
     dlN: (n) => n.toLocaleString('en') + (n === 1 ? ' download' : ' downloads'),
   },
   pl: {
-    lvR: 'osób teraz zbiera', lvT: 'stołów właśnie zbierają', lvC: 'średnio procesora', lvM: 'średnio pamięci', lvN: 'Anonimowe liczby z programów, które mają włączony licznik. Bez nazw i kont.', tr1: '▶ Uruchom makro', tr2: 'Trasy', tr3: 'Stoły i sejf', tr4: 'Wygląd', tr5: 'Wydajność', tr6: 'Małe okno', tr7: 'Co nowego', optT: 'Co możesz zmienić', o1t: '12 motywów', o1: 'Każdy ma swój krajobraz, pogodę i kolory. Kliknij któryś: zmieni się program powyżej i cała ta strona.', o2t: 'Stoły takie jak Twoje', o2: 'Wiatrak, pompa wodna i lampa UV przy każdym stole oraz kolor roślin. Czas na zegarze zależy od ulepszeń: od 60 do 40 minut.', o2a: 'Kliknij stół', o2b: 'Wszystkie stoły', o3t: 'Dwa rodzaje zegarów', o3: 'Cyfrowa tablica nad stołem albo okrągły zegar, który zamalowuje się, aż przyjdzie czas na zbiór.', o3a: 'Okrągły', o3b: 'Cyfrowy', o4t: 'Sejf T1, T2 albo T3', o4: '54, 108 albo 162 miejsca. Okno liczy, ile mniej więcej woreczków jest w środku i ile są warte.', o4a: 'T1', o4b: 'T2', o4c: 'T3', o4d: 'Otwórz', o5t: 'Kto zbiera', o5: 'Mikołaj z choinką i lampkami albo ogrodnik. Chodzi dokładnie tam, gdzie Twoja postać.', o5a: 'Mikołaj', o5b: 'Ogrodnik', o6t: 'Wydajność', o6: 'Pełna, oszczędna albo wszystko wyłączone jednym kliknięciem, i każdy efekt osobno. Widać, ile procesora i pamięci bierze program.', o6a: 'Pokaż', o7t: 'Małe okienko', o7: 'Tylko pokój w 3D, co się teraz dzieje i co wcisnąć. Zostaje na wierzchu gry.', o7a: 'Zmniejsz', o7b: 'Wróć do dużego', o8t: 'Twoje klawisze', o8: 'Zmień każdy klawisz makra i dwa klawisze, które naciska w grze.', o8a: 'Pokaż', o9t: '8 języków', o9: 'Polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński.',
+    lvR: 'osób teraz zbiera', lvT: 'stołów właśnie zbierają', lvC: 'średnio procesora', lvM: 'średnio pamięci', lvN: 'Anonimowe liczby z programów, które mają włączony licznik. Bez nazw i kont.', tr1: '▶ Uruchom makro', tr2: 'Trasy', tr3: 'Stoły i sejf', tr4: 'Wygląd', tr5: 'Wydajność', tr6: 'Małe okno', tr7: 'Co nowego', optT: 'Co możesz zmienić', o1t: '12 motywów', o1: 'Każdy ma swój krajobraz, pogodę i kolory. Kliknij któryś: zmieni się program powyżej i cała ta strona.', o2t: 'Stoły takie jak Twoje', o2: 'Kliknij stół i od razu go zmień: wiatrak, pompa, lampa UV i każde z 6 miejsc osobno – zielone, fioletowe, złote albo puste.', o2a: 'Kliknij stół', o2b: 'Wszystkie stoły', o3t: 'Dwa rodzaje zegarów', o3: 'Cyfrowa tablica nad stołem albo okrągły zegar, który wypełnia się, aż przyjdzie czas na zbiór.', o3a: 'Okrągły', o3b: 'Cyfrowy', o4t: 'Sejf T1, T2 albo T3', o4: '54, 108 albo 162 miejsca, każdy kolejny wyższy. Okno liczy, ile mniej więcej woreczków jest w środku i ile są warte.', o4a: 'T1', o4b: 'T2', o4c: 'T3', o4d: 'Otwórz', o5t: 'Kto zbiera', o5: 'Mikołaj z choinką i lampkami albo ogrodnik. Chodzi dokładnie tam, gdzie Twoja postać.', o5a: 'Mikołaj', o5b: 'Ogrodnik', o6t: 'Wydajność', o6: 'Pełna, oszczędna albo wszystko wyłączone jednym kliknięciem, i każdy efekt osobno. Widać, ile procesora i pamięci zużywa program.', o6a: 'Pokaż', o7t: 'Małe okienko', o7: 'Tylko pokój w 3D, co się teraz dzieje i co wcisnąć. Zostaje na wierzchu gry.', o7a: 'Zmniejsz', o7b: 'Wróć do dużego', o8t: 'Twoje klawisze', o8: 'Zmień każdy klawisz makra i dwa klawisze, które naciska w grze.', o8a: 'Pokaż', o9t: '8 języków', o9: 'Polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński.',
     supN: 'Wsparcie', gh: 'Kod na GitHubie',
     eyebrow: 'Windows · za darmo · open source · edukacyjnie',
     title: 'Stoły, które zbierają się same',
     lead: 'Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze – nie dotyka samej gry.',
-    alt: 'albo .zip z kodem w Pythonie i START.bat', chT: 'Lista zmian', chSub: 'Co się zmieniło w każdej wersji.', dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
+    alt: 'albo .zip z kodem w Pythonie i START.bat', chT: 'Lista zmian', chSub: 'Co się zmieniło w każdej wersji.', chNew: 'Najnowsza', chOld: 'Pokaż starsze wersje', docT: 'Harvest Macro – makro do zbiorów, które czyta ekran (edukacyjne)', dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
     wT: 'Tylko w celach edukacyjnych',
     w: 'Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online <b>jest zabronione przez regulaminy większości gier</b> i <b>może skończyć się banem</b>, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za Twoje konto. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.',
     shotNote: 'To prawdziwe okno programu, tylko z udawaną grą i ok. 150 razy szybciej. Klikaj, co chcesz – niczego tu nie zepsujesz.',
     featT: 'Co robi',
     f1t: 'Czeka na zbiór', f1: 'Patrzy na ramkę „Harvest” i rusza dopiero, gdy roślina jest gotowa.',
     f2t: 'Chodzi po Twojej trasie', f2: 'Stół → stół → sejf → z powrotem. Dowolna liczba stołów i sejfów.',
-    f3t: 'Opróżnia plecak', f3: 'Otwiera sejf, przekłada woreczki Ctrl+klikiem i wraca pod pierwszy stół.',
+    f3t: 'Opróżnia plecak', f3: 'Otwiera sejf, przekłada woreczki Ctrl+klikiem i wraca do pierwszego stołu.',
     f4t: 'Gotowa albo własna trasa', f4: 'Wybierz jedną z 6 gotowych tras albo przejdź swoją raz z F4, a makro będzie ją powtarzać.',
     f5t: 'Samo się poprawia', f5: 'Po każdym odcinku sprawdza kompas i ramki, żeby trasa się nie rozjeżdżała.',
     f6t: 'Nic do instalowania', f6: 'Jeden plik .exe. Bez instalatora i bez Pythona.',
@@ -403,7 +405,7 @@ const T = {
     s3t: 'Wybierz trasę', s3: 'Weź gotową trasę dla swojej liczby stołów. Masz inaczej ustawione? Wciśnij F4 i nagraj własną.',
     s4t: 'Wciśnij F8', s4: 'Stań przy pierwszym stole tak, żeby było widać ramkę „Harvest”, i wciśnij F8. Drugi raz F8 – stop.',
     s5t: 'Pamiętaj o ryzyku', s5: 'Gry zabraniają takich makr i mogą zbanować konto. Tylko w celach edukacyjnych.',
-    recYT: 'Co nagrywasz', recY: '<li><b>Chodzenie i obracanie się</b> między stołami i sejfem – W A S D, mysz, Shift, Spacja, kucanie.</li><li><b>F4</b> przy każdym stole i przy sejfie, gdy widać ramkę.</li><li><b>F3</b> po powrocie pod pierwszy stół.</li>',
+    recYT: 'Co nagrywasz', recY: '<li><b>Chodzenie i obracanie się</b> między stołami i sejfem – W A S D, mysz, Shift, Spacja, kucanie.</li><li><b>F4</b> przy każdym stole i przy sejfie, gdy widać ramkę.</li><li><b>F3</b> po powrocie do pierwszego stołu.</li>',
     recNT: 'Czego nie robisz', recN: '<li><b>Nie zbierasz</b> (E) – makro zbiera samo.</li><li><b>Nie otwierasz sejfu ani ekwipunku</b> i nie przekładasz woreczków – makro robi to samo przy każdym sejfie.</li><li><b>Nie czekasz</b> na rośliny – po prostu raz przechodzisz trasę.</li>',
     recNP: 'Dlaczego? Przy nagrywaniu każdy ruch myszy zapisuje się jako obrót kamery. Ruszanie kursorem w ekwipunku rozjechałoby trasę.',
     keysT: 'Klawisze',
@@ -422,6 +424,10 @@ const T = {
     dlN: (n) => n.toLocaleString('pl') + (n === 1 ? ' pobranie' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? ' pobrania' : ' pobrań')),
   },
 };
+for (const [l, m] of Object.entries(MORE)) { // langs.js
+  const pr = new Intl.PluralRules(l), form = (n) => m.dl[m.dl.length === 2 ? +(pr.select(n) !== 'one') : { one: 0, few: 1 }[pr.select(n)] ?? 2];
+  T[l] = { ...m.t, ticker: m.ticker, dlN: (n) => n.toLocaleString(l) + ' ' + form(n) };
+}
 // English texts are the ones in the HTML
 const EN = {};
 document.querySelectorAll('[data-i]').forEach((n) => { EN[n.dataset.i] = n.innerHTML; });
@@ -448,7 +454,7 @@ function setLang(l) {
     const k = n.dataset.i, v = (l !== 'en' && d[k]) || EN[k];
     if (n.hasAttribute('data-html')) n.innerHTML = v; else n.textContent = v.replace(/<[^>]+>/g, '');
   });
-  words($('title'));
+  document.title = d.docT; words($('title'));
   tell({ lang: l }); drawThemes(); drawLive(); drawChanges();
   $('langBtn').innerHTML = `${flag(l)}<span class="lang-name">${LANGS[l]}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
   $('langMenu').innerHTML = Object.entries(LANGS).map(([k, v]) => `<button type="button" class="lang-item${k === l ? ' on' : ''}" data-l="${k}">${flag(k)}${v}</button>`).join('');
@@ -464,9 +470,9 @@ document.addEventListener('click', () => $('lang').classList.remove('open'));
 // ---- changelog: the same list the program shows after an update (changes.js) ----
 const relDates = {}; let chAll = false;
 function drawChanges() {
-  const list = CHANGES[lang] || CHANGES.en, pl = lang === 'pl', K = { new: '✨', better: '⚡', fix: '🔧' }, e = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  $('chlog').innerHTML = (chAll ? list : list.slice(0, 2)).map(([v, its], i) => `<div class="chv ${i ? '' : 'new'}"><h3>${v}${i ? '' : `<span class="tag">${pl ? 'Najnowsza' : 'Latest'}</span>`}<span class="d">${relDates[v] ? new Date(relDates[v]).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</span></h3><div class="chl">${its.map(([k, t, d]) => `<div><i>${K[k]}</i><b>${e(t)}</b><p>${e(d)}</p></div>`).join('')}</div></div>`).join('');
-  const m = $('chMore'); m.hidden = chAll || list.length < 3; m.textContent = (pl ? 'Pokaż starsze wersje' : 'Show older versions') + ` (${list.length - 2})`;
+  const list = CHANGES[lang] || CHANGES.en, K = { new: '✨', better: '⚡', fix: '🔧' }, e = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  $('chlog').innerHTML = (chAll ? list : list.slice(0, 2)).map(([v, its], i) => `<div class="chv ${i ? '' : 'new'}"><h3>${v}${i ? '' : `<span class="tag">${T[lang].chNew}</span>`}<span class="d">${relDates[v] ? new Date(relDates[v]).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</span></h3><div class="chl">${its.map(([k, t, d]) => `<div><i>${K[k]}</i><b>${e(t)}</b><p>${e(d)}</p></div>`).join('')}</div></div>`).join('');
+  const m = $('chMore'); m.hidden = chAll || list.length < 3; m.textContent = T[lang].chOld + ` (${list.length - 2})`;
 }
 $('chMore').onclick = () => { chAll = true; drawChanges(); };
 
@@ -503,9 +509,9 @@ const KI = {
   F4: { c: 'm', en: ['record', 'Record a route / save a point', 'The first press, at table 1 with the “Harvest” prompt visible, starts recording – you walk, the macro saves the movement. Then press it at every next table and at the safe; the macro tells by the prompt whether it is a table or a safe.'],
                pl: ['nagraj', 'Nagraj trasę / zapisz punkt', 'Pierwsze naciśnięcie, przy stole 1 z widoczną ramką „Harvest”, zaczyna nagrywanie – Ty chodzisz, makro zapisuje ruch. Potem naciskasz go przy każdym kolejnym stole i przy sejfie; makro samo rozpozna po ramce, czy to stół, czy sejf.'] },
   F3: { c: 'm', en: ['finish', 'Finish recording', 'When you are back at table 1, press it to finish and save the recorded route. Then F5 tests it and F8 starts the work.'],
-               pl: ['koniec', 'Koniec nagrywania', 'Gdy wrócisz pod stół 1, naciśnij go, żeby zakończyć i zapisać trasę. Potem F5 ją przetestuje, a F8 zacznie pracę.'] },
+               pl: ['koniec', 'Koniec nagrywania', 'Gdy wrócisz do stołu 1, naciśnij go, żeby zakończyć i zapisać trasę. Potem F5 ją przetestuje, a F8 zacznie pracę.'] },
   F7: { c: 'm', en: ['calibrate', 'Mouse calibration', 'Measures your mouse sensitivity on the compass with a few small camera moves, so the turns are exact. Stand still while it works. It also runs by itself on the first start.'],
-               pl: ['kalibracja', 'Kalibracja myszy', 'Mierzy czułość myszy na kompasie kilkoma małymi ruchami kamery, żeby obroty były dokładne. Stój wtedy w miejscu. Przy pierwszym starcie robi się sama.'] },
+               pl: ['mysz', 'Kalibracja myszy', 'Mierzy czułość myszy na kompasie kilkoma małymi ruchami kamery, żeby obroty były dokładne. Stój wtedy w miejscu. Przy pierwszym starcie robi się sama.'] },
   F6: { c: 'm', en: ['diagnose', 'Diagnosis', 'Writes in the log what the macro sees right now – the prompt, the inventory, the compass, the bags – and saves debug_ramka.bmp and debug_kompas.bmp next to the program. Handy when something does not work.'],
                pl: ['diagnoza', 'Diagnoza', 'Pisze w dzienniku, co makro właśnie widzi – ramkę, ekwipunek, kompas, woreczki – i zapisuje obok programu debug_ramka.bmp i debug_kompas.bmp. Przydaje się, gdy coś nie działa.'] },
   F9: { c: 'm', en: ['quit', 'Quit', 'Closes the program and lets go of every key it was holding.'],
@@ -527,6 +533,7 @@ const ROWS = [
   [['Shift', 2.25], ['Z'], ['X'], ['C'], ['V'], ['B'], ['N'], ['M'], [','], ['.'], ['/'], ['Shift ', 2.75]],
   [['Ctrl', 1.25], ['Win', 1.25], ['Alt', 1.25], ['Space', 6.25], ['Alt ', 1.25], ['Win ', 1.25], ['Menu', 1.25], ['Ctrl ', 1.25]],
 ];
+for (const [l, m] of Object.entries(MORE)) for (const id in KI) KI[id][l] = m.k[KI[id] === MOVE ? 'MOVE' : id];
 let kbSel = 'F8';
 function kc(id, w) {
   const k = KI[id], lab = id === 'Space' ? '' : id.trim();
@@ -568,7 +575,7 @@ function paint() {
 }
 const TN = { en: ['Christmas', 'Winter', 'Loorek', 'Orbek', 'Sakura', 'Sunny meadow', 'Autumn', 'Ocean', 'Phoenix', 'Neon', 'Gold', 'Graphite'] };
 function drawThemes() {
-  $('themes').innerHTML = Object.keys(THEMES).map((k, i) => `<button type="button" data-th="${k}"><canvas width="280" height="150"></canvas><span>${lang === 'pl' ? THEMES[k].n : TN.en[i]}</span></button>`).join('');
+  $('themes').innerHTML = Object.keys(THEMES).map((k, i) => `<button type="button" data-th="${k}"><canvas width="280" height="150"></canvas><span>${lang === 'pl' ? THEMES[k].n : (MORE[lang] ? MORE[lang].tn : TN.en)[i]}</span></button>`).join('');
   document.querySelectorAll('#themes button').forEach((b) => { landscape(b.firstChild.getContext('2d'), 280, 150, THEMES[b.dataset.th], 7); b.onclick = () => { theme = b.dataset.th; tell({ look: { theme } }); paint(); }; }); paint();
 }
 let rz = 0, rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== rw || innerHeight > $('sky').height) { rw = innerWidth; paint(); } }, 120); });

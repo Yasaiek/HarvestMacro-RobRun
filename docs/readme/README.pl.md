@@ -47,9 +47,9 @@ Wolisz kod? W `Harvest_Macro.zip` jest ten sam program jako czytelny plik Python
 
 Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawione inaczej, nagraj swoją:
 
-1. Stań pod pierwszym stołem i wciśnij **F4**.
+1. Stań przy pierwszym stole i wciśnij **F4**.
 2. Podejdź do każdego kolejnego stołu i do sejfu, przy każdym wciśnij **F4**.
-3. Wróć pod pierwszy stół i wciśnij **F3**.
+3. Wróć do pierwszego stołu i wciśnij **F3**.
 4. Wciśnij **F5**, żeby sprawdzić trasę, a potem **F8**.
 
 **Przy nagrywaniu tylko chodzisz i się obracasz.** Nie zbierasz (E), nie otwierasz sejfu ani ekwipunku i nie przekładasz woreczków – makro robi to wszystko samo. Każdy ruch myszy zapisuje się jako obrót kamery, więc ruszanie kursorem w ekwipunku rozjechałoby trasę.
@@ -61,7 +61,7 @@ Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawion
 | **F8** | **Start / stop.** Czeka przy stole 1, aż roślina urośnie, zbiera, idzie Twoją trasą, przekłada woreczki do sejfu i zaczyna od nowa. Drugie naciśnięcie zatrzymuje to, co działa – pracę, test albo nagrywanie (tak przerwane nagranie się nie zapisuje). |
 | **F5** | **Test trasy.** Przechodzi całą trasę kilka razy bez czekania na rośliny, zbiera tylko to, co gotowe, i pisze w dzienniku, co widzi przy każdym przystanku. |
 | **F4** | **Nagraj trasę / zapisz punkt.** Przy stole 1 zaczyna nagrywanie (Ty chodzisz, makro zapisuje ruch); potem naciskasz go przy każdym kolejnym stole i przy sejfie. |
-| **F3** | **Koniec nagrywania** po powrocie pod stół 1. |
+| **F3** | **Koniec nagrywania** po powrocie do stołu 1. |
 | **F7** | **Kalibracja myszy** na kompasie, żeby obroty były dokładne. Stój w miejscu. |
 | **F6** | **Diagnoza:** pisze w dzienniku, co makro widzi, i zapisuje obok programu obrazki do sprawdzenia. |
 | **F9** | **Wyjście.** |
@@ -74,7 +74,7 @@ Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawion
 
 ### Anonimowy licznik
 
-Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio komputera bierze program. W tym celu program co 10 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane; żeby nikt nie nabijał liczb, serwer trzyma do 3 dni skrót adresu i daty. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
+Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio procesora i pamięci zużywa program. W tym celu program co 10 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane; żeby nikt nie nabijał liczb, serwer trzyma do 3 dni skrót adresu i daty. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
 
 ## Pytania
 

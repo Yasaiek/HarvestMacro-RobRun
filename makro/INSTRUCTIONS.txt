@@ -46,8 +46,8 @@ Change the keys in the program: Settings -> Keys -> Change...
 
 Slow PC? Settings -> Performance -> Light or Everything off.
 
-The program sends an anonymous counter (is it running, how many tables and harvests, how much
-of the PC it uses), no names or accounts. Turn it off in Settings -> Program -> Anonymous counter.
+The program sends an anonymous counter (is it running, how many tables and harvests, its CPU
+and memory use), no names or accounts. Turn it off in Settings -> Program -> Anonymous counter.
 
 
 YOUR OWN ROUTE (when no ready-made one fits)
