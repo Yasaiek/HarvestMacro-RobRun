@@ -4,6 +4,9 @@ Samo zbiera ze stołów i odkłada do sejfu.
 
 JAK ZACZĄĆ
 ----------
+Najprościej: pobierz z GitHuba HarvestMacro.exe i kliknij dwa razy (bez Pythona i bez tego zipa).
+Tu jest ten sam program jako czytelny plik Pythona:
+
 1. Rozpakuj cały folder (nie odpalaj ze środka zipa).
 2. Kliknij dwa razy START.bat.
    Za pierwszym razem może zapytać o instalację Pythona - wciśnij T i poczekaj chwilę.
@@ -16,10 +19,16 @@ i wybierz „Uruchom jako administrator”.
 
 Język (8 do wyboru) zmienisz w Ustawienia → Program.
 Nowe wersje instalują się same przy starcie (można to wyłączyć w ustawieniach:
-„Aktualizuj automatycznie”). Poprzednia wersja zostaje jako makro_harvest.pyw.bak.
+„Aktualizuj automatycznie”). Poprzednia wersja zostaje obok z końcówką .bak.
 
 UWAGA: tylko w celach edukacyjnych. Używanie makr w grach online łamie ich
 regulaminy i może skończyć się banem konta.
+
+
+STOŁY
+-----
+W Podglądzie kliknij stół na mapce: ustawisz ulepszenia i każdą z 6 roślin osobno
+(zielona, fioletowa, złota albo puste miejsce). Kliknij sejf, żeby wybrać T1, T2 lub T3.
 
 
 KLAWISZE

@@ -3,7 +3,7 @@
 <p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/HarvestMacro.exe"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/HarvestMacro-RobRun/?lang=pl"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wsparcie</a>
@@ -23,23 +23,25 @@
 - **Opróżnia plecak**: otwiera sejf i przekłada woreczki Ctrl+klikiem.
 - **6 gotowych tras**, od 1 do 6 stołów. Możesz też nagrać własną: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
 - **Wszystko widać w 3D**: pokój, postać, trasa, zegar nad każdym stołem (cyfrowy albo okrągły) i miejsce, w którym masz stanąć przed startem.
-- **Twoje stoły**: przy każdym ustawiasz wiatrak, pompę wodną, lampę UV i kolor roślin. Zegary liczą czas według ulepszeń, od 60 do 40 minut.
+- **Twoje stoły**: klikasz stół na mapce i zmieniasz wiatrak, pompę wodną, lampę UV i każdą z 6 roślin osobno (zielona, fioletowa, złota albo puste miejsce). Zegary liczą czas według ulepszeń, od 60 do 40 minut.
 - **Sejf T1, T2 albo T3**: liczy, ile mniej więcej woreczków jest w sejfie i ile są warte.
 - **12 motywów, pogoda i efekty** albo wszystko wyłączone jednym kliknięciem (*Ustawienia → Wydajność*).
 - **Małe okienko** na wierzchu gry: pokój w 3D, co się teraz dzieje i co wcisnąć.
 - **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.
-- **Nic do instalowania**: zwykły Python, bez dodatkowych paczek. `START.bat` sam zainstaluje Pythona, jeśli go nie ma.
+- **Nic do instalowania**: jeden plik `.exe`, bez Pythona.
 - **8 języków**: polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński.
 - **Sam się aktualizuje**: przy starcie sprawdza nowe wydanie na GitHubie, weryfikuje sumę SHA-256, a poprzednią wersję zostawia jako `.bak`. Można to wyłączyć w ustawieniach.
 
 ## Jak zacząć
 
-1. **Pobierz** `Harvest_Macro.zip` i rozpakuj cały folder.
-2. **Odpal `START.bat`**. Za pierwszym razem może zaproponować instalację Pythona: wciśnij **T** i poczekaj chwilę.
+1. **Pobierz** `HarvestMacro.exe` i wrzuć do osobnego folderu: obok zapisują się ustawienia i trasy.
+2. **Kliknij go dwa razy**. Plik nie ma podpisu, więc Windows może pokazać niebieskie okno: *Więcej informacji → Uruchom mimo to*.
 3. **W grze** stań przy pierwszym stole, tak żeby było widać ramkę „Harvest”.
 4. **Wciśnij F8.** Gotowe.
 
-Gra działa jako administrator? Kliknij `START.bat` prawym → *Uruchom jako administrator*.
+Gra działa jako administrator? Kliknij program prawym → *Uruchom jako administrator*.
+
+Wolisz kod? W `Harvest_Macro.zip` jest ten sam program jako czytelny plik Pythona; `START.bat` go uruchamia i w razie potrzeby instaluje Pythona. Plik `.exe` to ten sam kod spakowany PyInstallerem.
 
 ### Własna trasa
 
@@ -72,7 +74,7 @@ Najpierw wybierz gotową trasę w zakładce *Trasy*. Jeśli masz stoły ustawion
 
 ### Anonimowy licznik
 
-Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio komputera bierze program. W tym celu program co 5 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
+Strona i program pokazują, ile osób teraz zbiera, na ilu stołach i ile średnio komputera bierze program. W tym celu program co 10 minut (oraz przy starcie i zatrzymaniu) wysyła: czy makro pracuje, liczbę stołów na trasie, liczbę zbiorów, średnie zużycie procesora i pamięci oraz swoją wersję. Używa losowego numeru, tworzonego od nowa przy każdym uruchomieniu. Żadnych nazw, kont ani niczego z gry; adresy IP nie są zapisywane; żeby nikt nie nabijał liczb, serwer trzyma do 3 dni skrót adresu i daty. Wyłączysz go w *Ustawienia → Program → Anonimowy licznik*. Kod serwera jest w [`worker/`](../../worker/worker.js).
 
 ## Pytania
 

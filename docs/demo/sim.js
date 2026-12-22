@@ -3,8 +3,8 @@
 (() => {
   const qs = new URLSearchParams(location.search), wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sec = () => Date.now() / 1000;
   let lang = qs.get('lang') || 'en', boot = null, es = null, job = 0, rev = 1, lineNo = 0, evNo = 0;
-  const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0], A2: [1, 1, 0, 0], B1: [1, 0, 1, 2], B2: [0, 1, 0, 1], C1: [1, 1, 1, 1], C2: [0, 0, 0, 0] };
-  const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, color]]) => [k, { fan, pump, lamp, color }])) };
+  const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0, 0, 0, 0, 0, 0], A2: [1, 1, 0, 1, 0, 0, 1, 2, 0], B1: [1, 0, 1, 2, 2, 2, 2, 2, 2], B2: [0, 1, 0, 1, 1, 0, 0, 1, 1], C1: [1, 1, 1, 1, 1, 1, 1, 1, 1], C2: [0, 0, 0, 0, -1, 0, 0, 0, -1] };
+  const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
   const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], world: null };
   try { const t = localStorage.getItem('demoTheme'); if (t) D.look.theme = t; } catch (e) {}
   const X = (k, ...a) => { let i = 0; return (boot.sim[k] || k).replace(/%[sd]/g, () => a[i++]); }, clock = () => new Date().toTimeString().slice(0, 8);
@@ -29,13 +29,13 @@
         if (i) { S.at = [i, true, sec(), leg(i)]; S.act = ''; S.status = X('Idzie: ') + (key === 'safe' ? X('sejf') : tableName(nr[key])); push(); await wait(leg(i)); if (!on()) return; }
         S.at = [i, false, sec(), 0]; if (back) break;
         if (key === 'safe') {
-          S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; const got = bag.map((n) => n * 18), n = got.reduce((a, b) => a + b, 0), v = got.reduce((s, x, j) => s + x * boot.price[j], 0);
+          S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; const got = bag.map((n) => n * 3), n = got.reduce((a, b) => a + b, 0), v = got.reduce((s, x, j) => s + x * boot.price[j], 0);
           if (used() + Math.ceil(n / 10) > boot.caps[D.tier]) { D.safe = [0, 0, 0]; say(X('Sprzedane, sejf jest pusty')); }
           D.safe = D.safe.map((x, j) => x + got[j]); bag = [0, 0, 0]; S.dep += n; S.n[2] += Math.ceil(n / 10); S.money += v; S.earned += v; if (n) ev('deposit', [n, v]); say(X('Sejf: przełożone %d, zostało w plecaku %d.', Math.ceil(n / 10), 0)); push(); await wait(1);
         } else {
           while (on() && !test && sec() - (timers[key] || 0) < grow(key)) { S.status = X('Czeka na ') + tableName(nr[key]); push(); await wait(.25); } if (!on()) return;
           S.status = X('Zbiera: ') + tableName(nr[key]); S.act = 'harvest'; say(X('Zbieram: %s', tableName(nr[key]))); push(); await wait(1.7); if (!on()) return;
-          timers[key] = sec(); bag[D.tables[key].color]++; S.n[1]++; S.total++; S.act = ''; ev('harvest', key); push(); await wait(.35);
+          timers[key] = sec(); D.tables[key].plants.forEach((c) => { if (c >= 0) bag[c]++; }); S.n[1]++; S.total++; S.act = ''; ev('harvest', key); push(); await wait(.35);
         }
         S.act = '';
       }
@@ -53,9 +53,10 @@
   const cmd = {
     start: () => (S.run || S.rec ? stop() : run(false)), test: () => (S.run || S.rec ? stop() : run(true)), record: () => (S.run ? 0 : S.rec ? 0 : record()),
     mini: (a) => { D.mini = !!a.on; parent !== window && parent.postMessage({ harvestDemo: 'mini', on: D.mini }, location.origin); bump(); }, look: (a) => { D.look = a.look; theme(); }, set: (a) => { D.cfg[a.key] = a.value; bump(); },
-    lang: (a) => { if (!S.run) load(a.lang).then(bump); }, table: (a) => { const t = Object.assign({}, D.tables[a.slot]); for (const k of ['fan', 'pump', 'lamp', 'color']) if (k in a) t[k] = a[k]; for (const s of a.all ? Object.keys(D.tables) : [a.slot]) D.tables[s] = Object.assign({}, t); bump(); },
+    lang: (a) => { if (!S.run) load(a.lang).then(bump); }, table: (a) => { const t = Object.assign({}, D.tables[a.slot]); for (const k of ['fan', 'pump', 'lamp', 'plants']) if (k in a) t[k] = a[k]; for (const s of a.all ? Object.keys(D.tables) : [a.slot]) D.tables[s] = Object.assign({}, t, { plants: t.plants.slice() }); bump(); },
+    reset: (a) => { if (a.what === 'earned') S.earned = 0; else { S.n = [0, 0, 0]; S.money = S.dep = S.time = 0; S.t0 = Date.now(); } push(); },
     tier: (a) => { D.tier = a.tier; bump(); }, empty: () => { D.safe = [0, 0, 0]; bump(); }, timer: (a) => { if (a.start) timers[a.slot] = sec(); else delete timers[a.slot]; push(); }, keys: (a) => { D.keys = a.keys; bump(); },
-    route: (a) => { if (!S.run) { D.route = a.id; bump(); } }, hide: (a) => { const v = routes().filter((r) => !r.hidden); if (v.length > 1) { D.hidden.add(a.id); if (D.route === a.id) D.route = v.find((r) => r.id !== a.id).id; bump(); } }, unhide: (a) => { if (a.id) D.hidden.delete(a.id); else D.hidden.clear(); bump(); },
+    route: (a) => { if (!S.run) { D.route = a.id; bump(); } }, hide: (a) => { if (S.run) stop(); for (const r of routes()) if (a.id ? r.id === a.id : r.builtin) D.hidden.add(r.id); if (D.hidden.has(D.route)) D.route = (routes().find((r) => !r.hidden) || { id: null }).id; bump(); }, unhide: (a) => { if (a.id) D.hidden.delete(a.id); else D.hidden.clear(); if (!D.route) D.route = a.id || (routes().find((r) => !r.hidden) || { id: null }).id; bump(); },
     rename: (a) => { if (a.id.startsWith('demo:')) { D.names[a.id] = String(a.name).slice(0, 40); bump(); } }, delete: (a) => { D.extra = D.extra.filter((r) => r.id !== a.id); if (D.route === a.id) D.route = 'builtin:6'; bump(); },
     calibrate: () => { say(X('Tryb demo - bez gry nic nie uruchamiam.')); push(); }, diagnose: () => cmd.calibrate(),
   };
@@ -74,10 +75,11 @@
     if (Math.random() < .06) { const c = +(.7 + (S.run ? .5 : 0) + Math.random() * .5).toFixed(2); S.use = [c, 178 + Math.round(Math.random() * 9), 1.1, 181, 1.1]; } push();
   }
   window.EventSource = class { constructor() { es = this; setTimeout(() => { this.onopen && this.onopen(); push(); if (parent !== window) setTimeout(() => parent.postMessage({ harvestDemo: 'ready' }, location.origin), 200); if (qs.get('auto') === '1') run(false); }, 60); } close() {} };
-  window.close = () => {};
+  window.close = () => {}; window.__watch = true; // na stronie zawsze plynnie, dopoki okno widac
   // strona wokol okna: "pokaz w programie", jezyk, liczby na zywo
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || !e.data || !window.__ready) return; const m = e.data;
+    if (m.watch != null) { window.__watch = m.watch; window.__off = !m.watch; tick(); }
     if (m.world) { S.world = m.world; push(); } if (m.lang && m.lang !== lang && !S.run) load(m.lang).then(bump); else if (m.lang && S.run) { stop(); load(m.lang).then(bump); }
     if (m.look) { Object.assign(L, m.look); applyLook(); if (tab === 'look' || tab === 'settings') go(tab); } if (m.mini != null && m.mini !== D.mini) cmd.mini({ on: m.mini });
     if (m.tab) { if (m.settings) setTab_ = m.settings; go(m.tab); } if (m.pick) openPop(m.pick); if (m.news) showNews(); if (m.start && !S.run) run(false); if (m.tier) cmd.tier({ tier: m.tier });

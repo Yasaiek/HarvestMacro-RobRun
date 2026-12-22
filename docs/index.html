@@ -92,6 +92,7 @@ h1.done .w { animation: word .8s var(--ease) forwards, sheen 7s linear 1s infini
 .chrome img { width: 16px; height: 16px; border-radius: 4px; margin-left: 6px; }
 .shot .frame > img { display: block; width: 100%; height: auto; }
 .shot .frame { position: relative; } #demoBox { position: relative; overflow: hidden; } #demo { display: block; border: 0; transform-origin: 0 0; background: #0f1422; }
+.alt { margin: 10px 0 0; font-size: 13px; } .alt a { color: var(--sub); }
 .live { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px auto 0; animation: rise .9s var(--ease) .6s both; } .live[hidden] { display: none; } @media (max-width: 620px) { header { gap: 8px; } header strong { font-size: 16px; white-space: nowrap; } header a.supl { white-space: nowrap; padding: 6px 9px; font-size: 13px; } }
 .live div { min-width: 148px; padding: 13px 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); } .live b { display: block; font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; } .live div:first-child b { color: var(--mint); } .live span { font-size: 13px; color: var(--sub); }
 .lnote { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; color: var(--sub); }
@@ -204,6 +205,10 @@ details p { margin: 0; padding: 0 20px 18px; color: var(--sub); font-size: 15px;
 .support .supbtns a { display: inline-block; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .2s var(--ease), box-shadow .2s, filter .2s; }
 .support .supbtns a:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.07); }
 .support .supbtns img { height: 46px; width: auto; display: block; border-radius: 12px; }
+.chsub { color: var(--sub); margin: -6px 0 18px; text-align: center; } .chlog { display: grid; gap: 14px; } .chmore { text-align: center; margin-top: 16px; }
+.chv { padding: 20px 22px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); } .chv.new { border-color: rgb(var(--acc)); }
+.chv h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: 20px; } .chv h3 .d { font-size: 13px; font-weight: 500; color: var(--sub); } .chv h3 .tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, rgb(var(--g1)), rgb(var(--vio))); }
+.chl { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px 26px; } .chl div { display: grid; align-content: start; grid-template-rows: auto 1fr; grid-template-columns: 26px 1fr; gap: 2px 8px; font-size: 14px; line-height: 1.5; } .chl i { font-style: normal; grid-row: span 2; } .chl b { color: var(--text); } .chl p { margin: 0; color: var(--sub); }
 footer { margin: 90px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13.5px; text-align: center; }
 footer p { max-width: 760px; margin: 0 auto 6px; }
 .rv { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .8s var(--ease), transform .8s var(--ease), border-color .25s; }
@@ -231,9 +236,10 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   <h1 id="title" data-i="title">Grow Tables that harvest themselves</h1>
   <p class="lead" data-i="lead">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys – it never touches the game itself.</p>
   <div class="cta">
-    <a class="btn primary" id="dl" href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="dl">Download for Windows</span></a>
+    <a class="btn primary" id="dl" href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/HarvestMacro.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="dl">Download for Windows</span></a>
     <a class="btn" href="https://github.com/Yasaiek/HarvestMacro-RobRun"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span data-i="src">Source code</span></a>
   </div>
+  <p class="alt"><a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip" data-i="alt">or the .zip with the Python source and START.bat</a></p>
   <div class="count" id="count"></div>
 
   <div class="warnbox" id="warn">
@@ -262,9 +268,9 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   <h2><span data-i="optT">What you can change</span></h2>
   <div class="opt">
     <div class="card wide rv"><h3 data-i="o1t">12 themes</h3><p data-i="o1">Each one has its own landscape, weather and colours. Click one: the program above and this page change with it.</p><div class="themes" id="themes"></div></div>
-    <div class="card rv"><h3 data-i="o2t">Tables like yours</h3><p data-i="o2">Fan, water pump and UV lamp for every table, and the colour of the plants. The time on the clock follows the upgrades: from 60 down to 40 minutes.</p><div class="row2"><button class="chip" data-do='{"tab":"home","pick":"B1"}' data-i="o2a">Click a table</button><button class="chip" data-do='{"tab":"tables"}' data-i="o2b">All tables</button></div></div>
+    <div class="card rv"><h3 data-i="o2t">Tables like yours</h3><p data-i="o2">Click a table and change it right away: fan, pump, UV lamp and each of the 6 spots on its own – green, purple, gold or empty.</p><div class="row2"><button class="chip" data-do='{"tab":"home","pick":"B1"}' data-i="o2a">Click a table</button><button class="chip" data-do='{"tab":"tables"}' data-i="o2b">All tables</button></div></div>
     <div class="card rv"><h3 data-i="o3t">Two kinds of clocks</h3><p data-i="o3">A digital board above the table, or a round clock that fills up until it is time to harvest.</p><div class="row2"><button class="chip" data-do='{"tab":"home","look":{"clock":"round"}}' data-i="o3a">Round</button><button class="chip" data-do='{"tab":"home","look":{"clock":"digital"}}' data-i="o3b">Digital</button></div></div>
-    <div class="card rv"><h3 data-i="o4t">Safe T1, T2 or T3</h3><p data-i="o4">54, 108 or 162 slots. The window works out roughly how many packages are inside and what they are worth.</p><div class="row2"><button class="chip" data-do='{"tab":"home","tier":1}' data-i="o4a">T1</button><button class="chip" data-do='{"tab":"home","tier":2}' data-i="o4b">T2</button><button class="chip" data-do='{"tab":"home","tier":3}' data-i="o4c">T3</button><button class="chip" data-do='{"tab":"home","pick":"safe"}' data-i="o4d">Open</button></div></div>
+    <div class="card rv"><h3 data-i="o4t">Safe T1, T2 or T3</h3><p data-i="o4">54, 108 or 162 slots, each one taller. The window works out roughly how many packages are inside and what they are worth.</p><div class="row2"><button class="chip" data-do='{"tab":"home","tier":1}' data-i="o4a">T1</button><button class="chip" data-do='{"tab":"home","tier":2}' data-i="o4b">T2</button><button class="chip" data-do='{"tab":"home","tier":3}' data-i="o4c">T3</button><button class="chip" data-do='{"tab":"home","pick":"safe"}' data-i="o4d">Open</button></div></div>
     <div class="card rv"><h3 data-i="o5t">Who does the harvesting</h3><p data-i="o5">Santa with a Christmas tree and lights, or a gardener. It walks exactly where your character walks.</p><div class="row2"><button class="chip" data-do='{"tab":"home","look":{"hero":"santa"}}' data-i="o5a">Santa</button><button class="chip" data-do='{"tab":"home","look":{"hero":"farmer"}}' data-i="o5b">Gardener</button></div></div>
     <div class="card rv"><h3 data-i="o6t">Performance</h3><p data-i="o6">Full, light or everything off in one click, and each effect separately. You see how much CPU and memory the program takes.</p><div class="row2"><button class="chip" data-do='{"tab":"settings","settings":"perf"}' data-i="o6a">Show</button></div></div>
     <div class="card rv"><h3 data-i="o7t">A small window</h3><p data-i="o7">Only the 3D room, what is happening now and which key to press. It stays on top of the game.</p><div class="row2"><button class="chip" data-do='{"mini":true}' data-i="o7a">Shrink</button><button class="chip" data-do='{"mini":false}' data-i="o7b">Back to full</button></div></div>
@@ -281,7 +287,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M10 14h4"/></svg></div><h3 data-i="f3t">Empties the bag</h3><p data-i="f3">Opens the safe and Ctrl+clicks the bags into it, then goes back to the first table.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3 data-i="f4t">Ready-made or your own route</h3><p data-i="f4">Pick one of 6 built-in routes, or walk yours once with F4 and it repeats the same steps.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><h3 data-i="f5t">Corrects itself</h3><p data-i="f5">Checks the compass and the prompts after every leg, so the route doesn't drift.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3 data-i="f6t">Nothing to install</h3><p data-i="f6">Plain Python, no extra packages. START.bat installs Python for you if it's missing.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3 data-i="f6t">Nothing to install</h3><p data-i="f6">One .exe file. No installer and no Python needed.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg></div><h3 data-i="f7t">Shows everything in 3D</h3><p data-i="f7">Your room, the character, the route, a clock above every table and the value of the safe.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg></div><h3 data-i="f8t">Updates itself</h3><p data-i="f8">At start it fetches a new release from GitHub, checks its SHA-256 and keeps the old version as a backup.</p></div>
   </div>
@@ -290,8 +296,8 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
 <section id="start">
   <h2><span data-i="tutT">How to start</span></h2>
   <div class="tut">
-    <div class="tstep g1 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><span class="tnum">01</span><h3 data-i="s1t">Download and unpack</h3><p data-i="s1">Get Harvest_Macro.zip and unpack the whole folder – don't run it from inside the zip.</p></div>
-    <div class="tstep g2 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></div><span class="tnum">02</span><h3 data-i="s2t">Run START.bat</h3><p data-i="s2">The first time it may offer to install Python. Press Y and wait a minute – then the window opens.</p></div>
+    <div class="tstep g1 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><span class="tnum">01</span><h3 data-i="s1t">Download the .exe</h3><p data-i="s1">Get HarvestMacro.exe and put it in its own folder: your settings and routes are kept next to it.</p></div>
+    <div class="tstep g2 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></div><span class="tnum">02</span><h3 data-i="s2t">Double-click it</h3><p data-i="s2">No installing. If Windows shows a blue window, click “More info” → “Run anyway”. The first start takes a few seconds.</p></div>
     <div class="tstep g3 rv"><div class="tn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><span class="tnum">03</span><h3 data-i="s3t">Pick a route</h3><p data-i="s3">Choose a ready-made route for your number of tables. Got a different room? Press F4 and record your own.</p></div>
     <div class="tstep g4 rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div><span class="tnum">04</span><h3 data-i="s4t">Press F8</h3><p data-i="s4">Stand at the first table so the “Harvest” prompt shows and press F8. Press F8 again to stop.</p></div>
     <div class="tstep warn rv"><div class="tn"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div><span class="tnum">!</span><h3 data-i="s5t">Remember the risk</h3><p data-i="s5">Games forbid macros like this and can ban the account. Educational use only.</p></div>
@@ -318,9 +324,16 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <div class="sic"><svg viewBox="0 0 24 24"><path d="M4 6.5h11M4 12h8M4 17.5h6"/><path d="m15 15 2.5 2.5L22 13"/></svg></div>
     <div>
       <h3><span data-i="soonT">Ready-made routes</span><b data-i="soonB">New</b></h3>
-      <p data-i="soonD">You don't have to record anything: the program comes with 6 routes, from 1 to 6 tables. Pick the one that matches your room, stand where the green circle is and press F8. You can still record your own.</p>
+      <p data-i="soonD">You don't have to record anything: the program comes with 6 routes, from 1 to 6 tables. Pick the one that matches your room, stand where the green circle is and press F8. You can still record your own: they have a separate tab, and the ready-made ones can be hidden all at once.</p>
     </div>
   </div>
+</section>
+
+<section id="changes">
+  <h2><span data-i="chT">Changelog</span></h2>
+  <p class="chsub" data-i="chSub">What changed in each version.</p>
+  <div class="chlog" id="chlog"></div>
+  <div class="chmore"><button class="btn" id="chMore" hidden></button></div>
 </section>
 
 <section id="faq">
@@ -329,7 +342,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <details name="faq"><summary data-i="q1">Is it allowed?</summary><p data-i="a1">In most online games, no. Automating gameplay breaks their rules and can get the account banned. This project is here to show how such tools work.</p></details>
     <details name="faq"><summary data-i="q2">Does it inject into the game or read its memory?</summary><p data-i="a2">No. It takes a screenshot of part of the game window and looks at the pixels. Keys and mouse go the normal way through Windows.</p></details>
     <details name="faq"><summary data-i="q3">It can't see the prompt or the compass.</summary><p data-i="a3">The game must be visible (windowed or borderless). Any resolution works, from 1280×720 to 4K; 16:9 is the safest, other shapes are adapted. Overlays (Discord, FPS counters) must not cover the middle of the screen or the compass. Press F6 to see what the macro sees; details go to makro_harvest_log.txt.</p></details>
-    <details name="faq"><summary data-i="q4">Windows warns about the .bat file.</summary><p data-i="a4">It is a plain text file – open it in Notepad to see exactly what it does: it looks for Python, offers to install it with winget and starts the macro.</p></details>
+    <details name="faq"><summary data-i="q4">Windows warns about the .exe file.</summary><p data-i="a4">The file is not signed, because a certificate costs a few hundred dollars a year, so Windows shows a blue window the first time: click “More info” → “Run anyway”. The program is open source, and every release comes with SHA-256 checksums. Prefer to see exactly what runs? Download the .zip: it has the same program as a readable Python file and START.bat.</p></details>
   </div>
 </section>
 
@@ -352,6 +365,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
 </footer>
 </div>
 
+<script src="changes.js"></script>
 <script src="demo/themes.js"></script>
 <script>
 const REPO = 'Yasaiek/HarvestMacro-RobRun';
@@ -361,7 +375,7 @@ const $ = (id) => document.getElementById(id);
 const LANGS = { en: 'English', pl: 'Polski' };
 const T = {
   en: {
-    ticker: [['Reads', 'the screen, not the game'], ['Plain', 'Python, no packages'], ['6 routes', 'built in, or record yours'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['8', 'languages'], ['Auto-update', 'from GitHub'], ['Educational', 'use only']],
+    ticker: [['Reads', 'the screen, not the game'], ['One', '.exe file, no installing'], ['6 routes', 'built in, or record yours'], ['Any', 'number of tables'], ['Compass', 'keeps it on track'], ['F8', 'to start, F8 to stop'], ['8', 'languages'], ['Auto-update', 'from GitHub'], ['Educational', 'use only']],
     dlN: (n) => n.toLocaleString('en') + (n === 1 ? ' download' : ' downloads'),
   },
   pl: {
@@ -370,7 +384,7 @@ const T = {
     eyebrow: 'Windows · za darmo · open source · edukacyjnie',
     title: 'Stoły, które zbierają się same',
     lead: 'Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze – nie dotyka samej gry.',
-    dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
+    alt: 'albo .zip z kodem w Pythonie i START.bat', chT: 'Lista zmian', chSub: 'Co się zmieniło w każdej wersji.', dl: 'Pobierz na Windowsa', src: 'Kod źródłowy',
     wT: 'Tylko w celach edukacyjnych',
     w: 'Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online <b>jest zabronione przez regulaminy większości gier</b> i <b>może skończyć się banem</b>, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za Twoje konto. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.',
     shotNote: 'To prawdziwe okno programu, tylko z udawaną grą i ok. 150 razy szybciej. Klikaj, co chcesz – niczego tu nie zepsujesz.',
@@ -380,12 +394,12 @@ const T = {
     f3t: 'Opróżnia plecak', f3: 'Otwiera sejf, przekłada woreczki Ctrl+klikiem i wraca pod pierwszy stół.',
     f4t: 'Gotowa albo własna trasa', f4: 'Wybierz jedną z 6 gotowych tras albo przejdź swoją raz z F4, a makro będzie ją powtarzać.',
     f5t: 'Samo się poprawia', f5: 'Po każdym odcinku sprawdza kompas i ramki, żeby trasa się nie rozjeżdżała.',
-    f6t: 'Nic do instalowania', f6: 'Zwykły Python, bez dodatkowych paczek. START.bat sam zainstaluje Pythona, jeśli go nie ma.',
+    f6t: 'Nic do instalowania', f6: 'Jeden plik .exe. Bez instalatora i bez Pythona.',
     f7t: 'Wszystko widać w 3D', f7: 'Twój pokój, postać, trasa, zegar nad każdym stołem i wartość sejfu.',
     f8t: 'Sam się aktualizuje', f8: 'Przy starcie pobiera nowe wydanie z GitHuba, sprawdza sumę SHA-256, a starą wersję zostawia jako kopię.',
     tutT: 'Jak zacząć',
-    s1t: 'Pobierz i rozpakuj', s1: 'Ściągnij Harvest_Macro.zip i rozpakuj cały folder – nie odpalaj ze środka zipa.',
-    s2t: 'Odpal START.bat', s2: 'Za pierwszym razem może zaproponować instalację Pythona. Wciśnij T i poczekaj chwilę – potem otworzy się okienko.',
+    s1t: 'Pobierz .exe', s1: 'Ściągnij HarvestMacro.exe i wrzuć do osobnego folderu: obok zapisują się Twoje ustawienia i trasy.',
+    s2t: 'Kliknij dwa razy', s2: 'Nic nie instalujesz. Gdy Windows pokaże niebieskie okno, kliknij „Więcej informacji” → „Uruchom mimo to”. Pierwszy start trwa kilka sekund.',
     s3t: 'Wybierz trasę', s3: 'Weź gotową trasę dla swojej liczby stołów. Masz inaczej ustawione? Wciśnij F4 i nagraj własną.',
     s4t: 'Wciśnij F8', s4: 'Stań przy pierwszym stole tak, żeby było widać ramkę „Harvest”, i wciśnij F8. Drugi raz F8 – stop.',
     s5t: 'Pamiętaj o ryzyku', s5: 'Gry zabraniają takich makr i mogą zbanować konto. Tylko w celach edukacyjnych.',
@@ -395,16 +409,16 @@ const T = {
     keysT: 'Klawisze',
     kbLm: 'Klawisze makra – naciskasz Ty', kbLg: 'Klawisze, które makro naciska w grze', kbLv: 'Zapisywane z Twoją trasą',
     kbNote: 'Kliknij albo najedź na kolorowy klawisz, żeby zobaczyć, co robi. Klawisze makra F3–F9 i klawisze gry E i Z zmienisz w programie: Ustawienia → Klawisze → Zmień…',
-    soonT: 'Gotowe trasy', soonB: 'Nowość', soonD: 'Nie musisz niczego nagrywać: w programie jest 6 gotowych tras, od 1 do 6 stołów. Wybierz pasującą do Twojego pokoju, stań tam, gdzie zielone kółko, i wciśnij F8. Własną trasę dalej możesz nagrać.',
+    soonT: 'Gotowe trasy', soonB: 'Nowość', soonD: 'Nie musisz niczego nagrywać: w programie jest 6 gotowych tras, od 1 do 6 stołów. Wybierz pasującą do Twojego pokoju, stań tam, gdzie zielone kółko, i wciśnij F8. Własne trasy dalej możesz nagrywać: mają osobną zakładkę, a gotowe da się schować wszystkie naraz.',
     faqT: 'Pytania',
     q1: 'Czy to dozwolone?', a1: 'W większości gier online nie. Automatyzowanie gry łamie regulamin i może skończyć się banem konta. Ten projekt pokazuje, jak takie narzędzia działają.',
     q2: 'Czy wpina się w grę albo czyta jej pamięć?', a2: 'Nie. Robi zrzut fragmentu okna gry i patrzy na piksele. Klawisze i mysz idą zwykłą drogą przez Windowsa.',
     q3: 'Nie widzi ramki albo kompasu.', a3: 'Gra musi być widoczna (w oknie albo pełny ekran bez ramki). Działa w każdej rozdzielczości, od 1280×720 do 4K; najpewniej w 16:9, inne proporcje makro dopasowuje. Nakładki (Discord, licznik FPS) nie mogą zasłaniać środka ekranu ani kompasu. Wciśnij F6, żeby zobaczyć, co widzi makro; szczegóły trafiają do makro_harvest_log.txt.',
-    q4: 'Windows ostrzega przed plikiem .bat.', a4: 'To zwykły plik tekstowy – otwórz go w Notatniku i zobacz, co robi: szuka Pythona, proponuje instalację przez winget i uruchamia makro.',
+    q4: 'Windows ostrzega przed plikiem .exe.', a4: 'Plik nie ma podpisu, bo certyfikat kosztuje kilkaset dolarów rocznie, więc za pierwszym razem Windows pokaże niebieskie okno: kliknij „Więcej informacji” → „Uruchom mimo to”. Kod programu jest otwarty, a każde wydanie ma sumy kontrolne SHA-256. Wolisz widzieć, co dokładnie odpalasz? Pobierz .zip: jest w nim ten sam program jako czytelny plik Pythona i START.bat.',
     supT: 'Wesprzyj autora', supD: 'Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Cię zaciekawił, kawa bardzo pomaga. Dzięki! ♥',
     foot1: 'Tylko w celach edukacyjnych. Używanie tego w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do używania i nie odpowiada za bany, utracone postępy ani inne skutki.',
     foot2: 'Niepowiązane z żadną grą ani jej twórcami. Licencja MIT.',
-    ticker: [['Czyta', 'ekran, nie grę'], ['Zwykły', 'Python, bez paczek'], ['6 tras', 'gotowych, albo nagraj swoją'], ['Dowolna', 'liczba stołów'], ['Kompas', 'pilnuje kierunku'], ['F8', 'start, F8 stop'], ['8', 'języków'], ['Aktualizacje', 'z GitHuba'], ['Tylko', 'w celach edukacyjnych']],
+    ticker: [['Czyta', 'ekran, nie grę'], ['Jeden', 'plik .exe, bez instalacji'], ['6 tras', 'gotowych, albo nagraj swoją'], ['Dowolna', 'liczba stołów'], ['Kompas', 'pilnuje kierunku'], ['F8', 'start, F8 stop'], ['8', 'języków'], ['Aktualizacje', 'z GitHuba'], ['Tylko', 'w celach edukacyjnych']],
     dlN: (n) => n.toLocaleString('pl') + (n === 1 ? ' pobranie' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? ' pobrania' : ' pobrań')),
   },
 };
@@ -435,7 +449,7 @@ function setLang(l) {
     if (n.hasAttribute('data-html')) n.innerHTML = v; else n.textContent = v.replace(/<[^>]+>/g, '');
   });
   words($('title'));
-  tell({ lang: l }); drawThemes(); drawLive();
+  tell({ lang: l }); drawThemes(); drawLive(); drawChanges();
   $('langBtn').innerHTML = `${flag(l)}<span class="lang-name">${LANGS[l]}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
   $('langMenu').innerHTML = Object.entries(LANGS).map(([k, v]) => `<button type="button" class="lang-item${k === l ? ' on' : ''}" data-l="${k}">${flag(k)}${v}</button>`).join('');
   const tk = (d.ticker || T.en.ticker).map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('');
@@ -447,9 +461,19 @@ $('langBtn').onclick = (e) => { e.stopPropagation(); $('lang').classList.toggle(
 $('langMenu').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) { setLang(b.dataset.l); $('lang').classList.remove('open'); } };
 document.addEventListener('click', () => $('lang').classList.remove('open'));
 
+// ---- changelog: the same list the program shows after an update (changes.js) ----
+const relDates = {}; let chAll = false;
+function drawChanges() {
+  const list = CHANGES[lang] || CHANGES.en, pl = lang === 'pl', K = { new: '✨', better: '⚡', fix: '🔧' }, e = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  $('chlog').innerHTML = (chAll ? list : list.slice(0, 2)).map(([v, its], i) => `<div class="chv ${i ? '' : 'new'}"><h3>${v}${i ? '' : `<span class="tag">${pl ? 'Najnowsza' : 'Latest'}</span>`}<span class="d">${relDates[v] ? new Date(relDates[v]).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</span></h3><div class="chl">${its.map(([k, t, d]) => `<div><i>${K[k]}</i><b>${e(t)}</b><p>${e(d)}</p></div>`).join('')}</div></div>`).join('');
+  const m = $('chMore'); m.hidden = chAll || list.length < 3; m.textContent = (pl ? 'Pokaż starsze wersje' : 'Show older versions') + ` (${list.length - 2})`;
+}
+$('chMore').onclick = () => { chAll = true; drawChanges(); };
+
 // download counter from GitHub releases (shown only when there is something to show)
 function showCount() { $('count').textContent = downloads ? T[lang].dlN(downloads) : ''; }
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then((r) => r.ok ? r.json() : []).then((rs) => {
+  for (const r of rs) relDates[String(r.tag_name || '').replace(/^v/, '')] = r.published_at; drawChanges();
   downloads = rs.reduce((s, r) => s + (r.assets || []).reduce((a, x) => a + x.download_count, 0), 0); showCount();
 }).catch(() => {});
 
@@ -549,12 +573,13 @@ function drawThemes() {
 let rz = 0, rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== rw || innerHeight > $('sky').height) { rw = innerWidth; paint(); } }, 120); });
 addEventListener('message', (e) => { if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return; if (e.data.harvestDemo === 'theme') { theme = e.data.key; paint(); } if (e.data.harvestDemo === 'ready' && world && world.active) tell({ world: [world.active, world.running, world.tables] }); if (e.data.harvestDemo === 'mini') { mini = e.data.on; fit(); } });
 // ---- live numbers: anonymous, from the counter in the program ----
-const STATS = 'https://harvest-stats.yasaiiek.workers.dev/stats';
+const STATS = 'https://orbek-stats.yasaiiek.workers.dev/stats?app=harvest';
 function drawLive() { if (!world || !world.active) { $('live').hidden = true; return; } const n = (v, d = 0) => v.toLocaleString(lang, { maximumFractionDigits: d }); $('lvR').textContent = n(world.running); $('lvT').textContent = n(world.tables); $('lvC').textContent = n(world.cpu, 1) + '%'; $('lvM').textContent = n(world.ram) + ' MB'; $('live').hidden = false; }
 const count = () => fetch(STATS).then((r) => r.json()).then((o) => { world = o; drawLive(); if (o.active) tell({ world: [o.active, o.running, o.tables] }); }).catch(() => {});
 count(); setInterval(() => { if (!document.hidden) count(); }, 60000);
 
-setLang(pick()); fit(); frame.src = `demo/index.html?lang=${lang}${mini ? '&mini=1' : ''}&auto=1`;
+setLang(pick()); fit(); new IntersectionObserver((a) => tell({ watch: a[0].isIntersecting })).observe(box); // the window rests when it is off the screen
+ frame.src = `demo/index.html?lang=${lang}${mini ? '&mini=1' : ''}&auto=1`;
 </script>
 <script>
 // Christmas, 1 December - 6 January (or ?xmas=1): snow, fairy lights and Santa behind the pointer

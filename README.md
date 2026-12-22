@@ -3,7 +3,7 @@
 <p align="center">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys, just like you would. It never touches the game itself.</p>
 <p align="center"><a href="README.md" title="English"><img src="docs/flags/en.svg" width="24" alt="English"></a> <a href="docs/readme/README.pl.md" title="Polski"><img src="docs/flags/pl.svg" width="24" alt="Polski"></a></p>
 <p align="center">
-  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/Harvest_Macro.zip"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest/download/HarvestMacro.exe"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/HarvestMacro-RobRun/"><b>🌐 Website</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
@@ -23,23 +23,25 @@
 - **Empties the bag**: opens the safe and Ctrl+clicks the bags into it.
 - **6 ready-made routes**, for 1 to 6 tables. Or record your own: walk it once with F4, and it repeats the same steps.
 - **Shows everything in 3D**: your room, the character, the route, a clock above every table (digital or round) and where to stand before you start.
-- **Your tables**: set the fan, water pump and UV lamp of each table and the colour of the plants. The clocks follow the upgrades, from 60 down to 40 minutes.
+- **Your tables**: click a table on the map to change its fan, water pump and UV lamp, and each of its 6 plants on its own (green, purple, gold or empty). The clocks follow the upgrades, from 60 down to 40 minutes.
 - **Safe T1, T2 or T3**: works out roughly how many packages are in the safe and what they are worth.
 - **12 themes, weather and effects**, or everything off in one click (*Settings → Performance*).
 - **A small window** that stays on top of the game: the 3D room, what is happening now and which key to press.
 - **Corrects itself**: checks the compass and the on-screen prompts after every leg, so the route doesn't drift.
-- **Nothing to install**: plain Python, no extra packages. `START.bat` installs Python for you if it's missing.
+- **Nothing to install**: one `.exe` file, no Python needed.
 - **8 languages**: English, Polish, German, Spanish, French, Portuguese, Russian and Ukrainian.
 - **Updates itself**: at start it checks GitHub for a new release, verifies its SHA-256 and keeps the previous version as `.bak`. You can turn it off in the settings.
 
 ## How to start
 
-1. **Download** `Harvest_Macro.zip` and unpack the whole folder.
-2. **Run `START.bat`**. The first time, it may offer to install Python; press **Y** and wait a minute.
+1. **Download** `HarvestMacro.exe` and put it in its own folder: settings and routes are kept next to it.
+2. **Double-click it**. The file is not signed, so Windows may show a blue window: *More info → Run anyway*.
 3. **In the game**, stand at your first table so the "Harvest" prompt shows.
 4. **Press F8.** That's it.
 
-If the game runs as administrator, right-click `START.bat` → *Run as administrator*.
+If the game runs as administrator, right-click the program → *Run as administrator*.
+
+Prefer the source? `Harvest_Macro.zip` has the same program as a readable Python file; `START.bat` runs it and installs Python if it's missing. The `.exe` is that file packed with PyInstaller.
 
 ### Your own route
 
@@ -72,7 +74,7 @@ Pick a ready-made route in the *Routes* tab first. If your tables stand differen
 
 ### Anonymous counter
 
-The website and the program show how many people are harvesting right now, on how many tables, and how much of the PC the program takes on average. For that, the program sends every 5 minutes (and when you start or stop): whether the macro is running, the number of tables on the route, the number of harvests, its average CPU and memory use, and its version. It uses a random number made up anew at every start. No names, accounts or anything from the game; IP addresses are not stored. Turn it off in *Settings → Program → Anonymous counter*. The server's code is in [`worker/`](worker/worker.js).
+The website and the program show how many people are harvesting right now, on how many tables, and how much of the PC the program takes on average. For that, the program sends every 10 minutes (and when you start or stop): whether the macro is running, the number of tables on the route, the number of harvests, its average CPU and memory use, and its version. It uses a random number made up anew at every start. No names, accounts or anything from the game; IP addresses are not stored; to stop anyone from faking the numbers, the server keeps a hash of the address and date for up to 3 days. Turn it off in *Settings → Program → Anonymous counter*. The server's code is in [`worker/`](worker/worker.js).
 
 ## Questions
 

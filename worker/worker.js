@@ -1,61 +1,127 @@
-/**
- * Harvest Macro - anonymous live counter for the website and the program.
- *
- * POST /ping   {id, v, run, tables, done, cpu, ram, ramPct}  (the program, every 5 minutes and on start/stop)
- * GET  /stats  -> {active, running, tables, done, cpu, ram, ramPct, at}
- *
- * `id` is a random number the program makes up anew every time it is started. Names, accounts and IP
- * addresses are not stored; entries disappear 11 minutes after the last ping.
- */
-import { DurableObject } from "cloudflare:workers";
+// Statystyki Orbka i Loorka: aktywni użytkownicy i średnie zużycie CPU/RAM.
+// Programy wysyłają co 15 minut anonimowy "ping" (losowy identyfikator instalacji, wersja, CPU, RAM),
+// strony pobierają podsumowanie. Żadnych nazw, adresów IP ani kont – IP nie jest zapisywane.
+//
+//   POST /ping   {"app":"orbek"|"loorek","id":"<32 hex>","v":"0.3.6","cpu":0.4,"ram":61,"ramPct":0.4}
+//   GET  /stats?app=orbek  ->  {"active":12,"cpu":0.6,"ram":58,"ramPct":0.4,"total":40,"at":...}
 
-const LIVE = 11 * 60e3, MAX_IDS = 5000, HEAD = { "content-type": "application/json", "access-control-allow-origin": "*", "x-content-type-options": "nosniff" };
-const reply = (o, status = 200, cache = "no-store") => new Response(JSON.stringify(o), { status, headers: { ...HEAD, "cache-control": cache } });
-const num = (v, max) => (typeof v === "number" && isFinite(v) && v >= 0 ? Math.min(v, max) : 0);
+//
+// Harvest Macro ("app":"harvest") liczy się osobno, bo ma też stoły: numer jest losowany przy każdym uruchomieniu
+// programu, a wpis znika sam po 25 minutach ciszy.
+//   POST /ping   {"app":"harvest","id":"<32 hex>","v":"1.5.0","run":true,"tables":6,"done":12,"cpu":1,"ram":180,"ramPct":1}
+//   GET  /stats?app=harvest  ->  {"active":5,"running":4,"tables":21,"done":900,"cpu":1,"ram":180,"ramPct":1,"at":...}
 
-export class Room extends DurableObject {
-  constructor(ctx, env) {
-    super(ctx, env);
-    this.seen = new Map(); this.done = 0; this.saved = 0; this.hits = new Map(); this.hitsAt = 0;
-    ctx.blockConcurrencyWhile(async () => {
-      const s = await ctx.storage.get("s"); if (s) { this.seen = new Map(s.seen); this.done = s.done; }
-    });
+const APPS = new Set(["orbek", "loorek"]);
+const HARVEST_MS = 25 * 60 * 1000;  // program pisze co 10 minut i przy starcie/zatrzymaniu
+const HARVEST_NEW_DAY = 40;         // uruchomień z jednego adresu na dobę
+const ACTIVE_MS = 20 * 60 * 1000;   // aktywny = ping w ostatnich 20 minutach
+const KEEP_DAYS = 30;               // starsze wpisy znikają
+const MIN_GAP_MS = 5 * 60 * 1000;   // częściej z jednej instalacji – ignorowane
+const NEW_PER_IP_DAY = 5;           // nowych instalacji z jednego adresu na dobę (przeciw nabijaniu licznika)
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+const json = (v, status = 200, extra = {}) =>
+  new Response(JSON.stringify(v), { status, headers: { "Content-Type": "application/json", ...cors, ...extra } });
+
+async function sha(text) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null; };
+
+const cut = (v, hi) => Math.floor(num(v, 0, hi) || 0);
+
+async function harvestStats(env) {
+  const now = Date.now(), r = (v, d) => (v == null ? 0 : Math.round(v * 10 ** d) / 10 ** d);
+  const [a, t] = await env.DB.batch([
+    env.DB.prepare("SELECT COUNT(*) AS n, SUM(run) AS run, SUM(tables) AS tables, AVG(NULLIF(cpu, 0)) AS cpu, AVG(NULLIF(ram, 0)) AS ram, AVG(NULLIF(ram_pct, 0)) AS pct FROM harvest WHERE at > ?1").bind(now - HARVEST_MS),
+    env.DB.prepare("SELECT n FROM totals WHERE k = 'harvest_done'"),
+  ]);
+  const x = a.results[0] || {};
+  return { app: "harvest", active: x.n || 0, running: x.run || 0, tables: x.tables || 0, done: (t.results[0] || {}).n || 0, cpu: r(x.cpu, 2), ram: r(x.ram, 0), ramPct: r(x.pct, 2), at: now };
+}
+
+async function harvestPing(b, id, ip, env) {
+  const now = Date.now(), last = await env.DB.prepare("SELECT at FROM harvest WHERE id = ?1").bind(id).first();
+  if (!last) {
+    const day = Math.floor(now / 864e5), h = await sha("harvest|" + ip + "|" + day + "|" + (env.SALT || "orbek"));
+    const row = await env.DB.prepare("SELECT n FROM newids WHERE h = ?1").bind(h).first();
+    if (row && row.n >= HARVEST_NEW_DAY) return json({ ok: false, err: "too many" }, 429);
+    await env.DB.prepare("INSERT INTO newids (h, n, day) VALUES (?1, 1, ?2) ON CONFLICT(h) DO UPDATE SET n = n + 1").bind(h, day).run();
   }
-  // who: used only here, in memory, against floods; forgotten every 10 minutes
-  ping(who, a) {
-    const now = Date.now(); if (now - this.hitsAt > 600e3) { this.hits.clear(); this.hitsAt = now; }
-    const h = (this.hits.get(who) || 0) + 1; this.hits.set(who, h); if (h > 60) return null;
-    const old = this.seen.get(a.id); if (!old && this.seen.size >= MAX_IDS) return this.sum(now);
-    // a table can be ready every 40 minutes at best, so 30 tables give at most a few harvests between two pings
-    const gone = old ? (now - old.t) / 60e3 : 5; this.done += Math.min(num(a.done, 60) | 0, Math.ceil(gone * 3) + 6);
-    this.seen.set(a.id, { t: now, r: a.run === true ? 1 : 0, n: a.run === true ? num(a.tables, 30) | 0 : 0, c: num(a.cpu, 100), m: num(a.ram, 16384), p: num(a.ramPct, 100) });
-    const out = this.sum(now);
-    if (now - this.saved > 60e3) { this.saved = now; this.ctx.storage.put("s", { seen: [...this.seen], done: this.done }); }
-    return out;
-  }
-  sum(now = Date.now()) {
-    let running = 0, tables = 0, cpu = 0, ram = 0, pct = 0, k = 0;
-    for (const [id, e] of this.seen) {
-      if (now - e.t > LIVE) { this.seen.delete(id); continue; }
-      running += e.r; tables += e.n; if (e.m) { cpu += e.c; ram += e.m; pct += e.p; k++; }
-    }
-    const avg = (v, d) => (k ? +(v / k).toFixed(d) : 0);
-    return { active: this.seen.size, running, tables, done: this.done, cpu: avg(cpu, 2), ram: avg(ram, 0), ramPct: avg(pct, 2), at: now };
-  }
+  const run = b.run === true ? 1 : 0, min = last ? (now - last.at) / 60000 : 5;
+  const done = Math.min(cut(b.done, 200), Math.ceil(min * 3) + 6); // stół jest gotowy najwyżej co 40 minut
+  const q = [env.DB.prepare(
+    `INSERT INTO harvest (id, v, run, tables, cpu, ram, ram_pct, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+     ON CONFLICT(id) DO UPDATE SET v = ?2, run = ?3, tables = ?4, cpu = ?5, ram = ?6, ram_pct = ?7, at = ?8`
+  ).bind(id, String(b.v || "").slice(0, 16), run, run ? cut(b.tables, 30) : 0, num(b.cpu, 0, 100) || 0, num(b.ram, 0, 65536) || 0, num(b.ramPct, 0, 100) || 0, now)];
+  if (done) q.push(env.DB.prepare("INSERT INTO totals (k, n) VALUES ('harvest_done', ?1) ON CONFLICT(k) DO UPDATE SET n = n + ?1").bind(done));
+  await env.DB.batch(q);
+  return json(await harvestStats(env));
 }
 
 export default {
   async fetch(req, env) {
-    const u = new URL(req.url), room = env.ROOM.get(env.ROOM.idFromName("all"));
-    if (req.method === "GET" && u.pathname === "/stats") return reply(await room.sum(), 200, "public, max-age=15");
-    if (req.method === "GET" && u.pathname === "/") return reply({ name: "harvest-stats", ok: true });
-    if (req.method === "POST" && u.pathname === "/ping") {
-      const raw = await req.text(); if (raw.length > 600) return reply({ err: "size" }, 413);
-      let a; try { a = JSON.parse(raw); } catch { return reply({ err: "json" }, 400); }
-      if (!a || typeof a.id !== "string" || !/^[0-9a-f]{32}$/.test(a.id)) return reply({ err: "id" }, 400);
-      const out = await room.ping(req.headers.get("cf-connecting-ip") || "?", a);
-      return out ? reply(out) : reply({ err: "slow down" }, 429);
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    if (url.pathname === "/ping" && req.method === "POST") {
+      let b;
+      try { b = await req.json(); } catch { return json({ ok: false, err: "bad json" }, 400); }
+      const app = String(b.app || ""), id = String(b.id || "");
+      if ((!APPS.has(app) && app !== "harvest") || !/^[0-9a-f]{32}$/.test(id)) return json({ ok: false, err: "bad ping" }, 400);
+      const ip = req.headers.get("CF-Connecting-IP") || "?";
+      if (env.PING_LIMIT) {
+        const { success } = await env.PING_LIMIT.limit({ key: ip });
+        if (!success) return json({ ok: false, err: "slow down" }, 429);
+      }
+      if (app === "harvest") return harvestPing(b, id, ip, env);
+      const now = Date.now();
+      const last = await env.DB.prepare("SELECT at FROM pings WHERE id = ?1 AND app = ?2").bind(id, app).first();
+      if (last && now - last.at < MIN_GAP_MS) return json({ ok: true, skipped: true });
+      if (!last) {
+        // nowa instalacja: najwyżej kilka z jednego adresu na dobę; adres jest tylko skrótem (nie da się go odczytać)
+        const day = Math.floor(now / 864e5);
+        const h = await sha(ip + "|" + day + "|" + (env.SALT || "orbek"));
+        const row = await env.DB.prepare("SELECT n FROM newids WHERE h = ?1").bind(h).first();
+        if (row && row.n >= NEW_PER_IP_DAY) return json({ ok: false, err: "too many" }, 429);
+        await env.DB.prepare("INSERT INTO newids (h, n, day) VALUES (?1, 1, ?2) ON CONFLICT(h) DO UPDATE SET n = n + 1").bind(h, day).run();
+      }
+      await env.DB.prepare(
+        `INSERT INTO pings (id, app, v, cpu, ram, ram_pct, at, first) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)
+         ON CONFLICT(id, app) DO UPDATE SET v = ?3, cpu = ?4, ram = ?5, ram_pct = ?6, at = ?7`
+      ).bind(id, app, String(b.v || "").slice(0, 16), num(b.cpu, 0, 100), num(b.ram, 0, 65536), num(b.ramPct, 0, 100), now).run();
+      return json({ ok: true });
     }
-    return reply({ err: "?" }, 404);
+
+    if (url.pathname === "/stats" && req.method === "GET") {
+      const app = url.searchParams.get("app") || "";
+      if (app === "harvest") return json(await harvestStats(env), 200, { "Cache-Control": "public, max-age=60" });
+      if (!APPS.has(app)) return json({ err: "app?" }, 400);
+      const now = Date.now();
+      const act = await env.DB.prepare(
+        "SELECT COUNT(*) AS n, AVG(cpu) AS cpu, AVG(ram) AS ram, AVG(ram_pct) AS ram_pct FROM pings WHERE app = ?1 AND at > ?2"
+      ).bind(app, now - ACTIVE_MS).first();
+      const all = await env.DB.prepare("SELECT COUNT(*) AS n FROM pings WHERE app = ?1").bind(app).first();
+      const r = (v, d = 1) => (v == null ? null : Math.round(v * 10 ** d) / 10 ** d);
+      return json(
+        { app, active: act.n || 0, cpu: r(act.cpu, 2), ram: r(act.ram, 0), ramPct: r(act.ram_pct, 2), total: all.n || 0, at: now },
+        200, { "Cache-Control": "public, max-age=60" }
+      );
+    }
+
+    return json({ name: "orbek-stats", ok: true });
+  },
+
+  // raz dziennie: usuń instalacje niewidziane od 30 dni
+  async scheduled(_ev, env) {
+    await env.DB.prepare("DELETE FROM pings WHERE at < ?1").bind(Date.now() - KEEP_DAYS * 864e5).run();
+    await env.DB.prepare("DELETE FROM harvest WHERE at < ?1").bind(Date.now() - 864e5).run();
+    await env.DB.prepare("DELETE FROM newids WHERE day < ?1").bind(Math.floor(Date.now() / 864e5) - 2).run();
   },
 };

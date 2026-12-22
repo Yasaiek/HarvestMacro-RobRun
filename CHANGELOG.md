@@ -1,0 +1,53 @@
+# Changelog
+
+## 1.5.0
+
+- **A normal .exe file**: HarvestMacro.exe runs with one click, without installing Python and without START.bat. It updates itself.
+- **Every plant on its own**: One table can hold different colours, and spots can be empty. The value of the harvest and the safe is worked out from what really grows.
+- **Quick changes on the map**: Click a table in the Preview to add or remove plants and change colours and upgrades. You can click the spots right on the 3D table.
+- **Resetting the counters**: A Reset button next to the numbers at the top and a separate one next to the total earned.
+- **My routes and ready-made ones apart**: Two tabs instead of one list. You can hide all ready-made routes at once.
+- **A smoother character**: Almost three times as many frames of movement, soft turns and stops, and even frames in the background too.
+- **Clearer names**: Instead of "to the safe" it now says "bags stored" and "value of the bags". Hover to see what each number means.
+- **A clearer round clock**: No more red hand.
+- **No more levels**: The level bar did nothing, so it is gone.
+
+## 1.4.0
+
+- **A completely new window**: Tabs on the left, a big 3D preview on the right. Animations are smooth and minimizing no longer stutters.
+- **A character on the map**: It walks along with the macro, harvests and puts the bags into the safe. A glowing spot shows where to stand before the start.
+- **12 themes and effects**: Every theme has its own colours, landscape and weather. Snow piles up on the tiles and you can sweep it with the mouse.
+- **Christmas**: At Christmas Santa does the harvesting, there is a tree in the room and a sleigh behind the cursor. Turn it off in the Look tab.
+- **Six ready-made routes**: From 1 to 6 tables, no recording needed. They can't be deleted, only hidden. You can have as many routes of your own as you like.
+- **Timers above the tables**: They show how long until the harvest. Only a rough guide: the macro always waits for the prompt in the game. Pick digital ones or a round clock that fills up.
+- **Upgrades and colours**: The fan, pump and UV lamp of each table change the map and the time on its timer. Plants can be green, purple or gold.
+- **Safe T1, T2 and T3**: Pick the size of your safe and the window works out roughly how many packages are in it, what they are worth and how many cycles still fit.
+- **How many people are harvesting**: The program and the website show how many people use the macro and how many tables they are harvesting. The counter is anonymous: a random number on every start, no names or accounts. Turn it off in Settings → Program.
+- **What the program uses**: The performance settings show how much CPU and memory the macro takes now and on average.
+- **Performance settings**: Full, light or everything off in one click. You can also turn off each effect separately and set how smooth the window is in the background.
+- **Small window**: Just the 3D view with a caption: what the macro is doing and which key to press.
+- **8 languages**: Polish, English, German, Spanish, French, Portuguese, Russian and Ukrainian.
+- **Simpler settings**: Split into work, keys, app and advanced.
+- **Routes and mouse sensitivity**: A route from someone else is converted to your sensitivity by itself.
+
+## 1.2.2
+
+- **A hint before recording**: You see right away that while recording you only walk and turn.
+
+## 1.2.1
+
+- **Clearer recording**: The app says what to record and what not to do.
+
+## 1.2.0
+
+- **Your own keys**: Change the macro keys and the ones used in the game.
+- **Any resolution**: The game image is fitted to the window size.
+
+## 1.1.0
+
+- **Automatic updates**: The app downloads a new version by itself and verifies its checksum.
+- **English and Polish**: The first start picks the Windows language.
+
+## 1.0.0
+
+- **First version**: Recording a route, harvesting and putting things into the safe.

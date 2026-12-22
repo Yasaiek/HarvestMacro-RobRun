@@ -1,15 +1,22 @@
-name = "harvest-stats"
+name = "orbek-stats"
 main = "worker.js"
-compatibility_date = "2026-10-01"
+compatibility_date = "2026-11-01"
 workers_dev = true
 
-[observability]
-enabled = false
+[triggers]
+crons = [ "17 3 * * *" ]
 
-[[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
+[[d1_databases]]
+binding = "DB"
+database_id = "<your-database-id>"
+database_name = "orbek-stats"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Room"]
+[unsafe]
+  [[unsafe.bindings]]
+  name = "PING_LIMIT"
+  namespace_id = "1001"
+  type = "ratelimit"
+
+    [unsafe.bindings.simple]
+    limit = 20
+    period = 60

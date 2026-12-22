@@ -4,6 +4,9 @@ Harvests your tables by itself and stores the bags in the safe.
 
 HOW TO START
 ------------
+The easiest way: get HarvestMacro.exe from GitHub and double-click it (no Python, no zip).
+This is the same program as a readable Python file:
+
 1. Unpack the whole folder (don't run it from inside the zip).
 2. Double-click START.bat.
    The first time it may offer to install Python - press Y and wait a moment.
@@ -16,10 +19,16 @@ and choose "Run as administrator".
 
 Change the language (8 to choose from) in Settings -> Program.
 New versions install themselves at start (you can turn this off in the settings:
-"Update automatically"). The previous version is kept as makro_harvest.pyw.bak.
+"Update automatically"). The previous version is kept next to it with .bak at the end.
 
 WARNING: for educational purposes only. Using macros in online games breaks
 their rules and can get your account banned.
+
+
+TABLES
+------
+In the Preview, click a table on the map to set its upgrades and each of its 6 plants on its own
+(green, purple, gold or empty). Click the safe to choose T1, T2 or T3.
 
 
 KEYS
