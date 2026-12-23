@@ -86,6 +86,8 @@ select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),
 #toMini{justify-content:flex-start;gap:11px;min-height:56px;padding:8px 12px;text-align:left;border-color:rgba(var(--acc),.55);background:linear-gradient(135deg,rgba(var(--acc),.26),rgba(var(--acc),.1)),rgba(var(--card),.8)}#toMini:hover{border-color:rgb(var(--acc))}#toMini svg{width:26px;height:26px;color:rgb(var(--acc))}#toMini div{min-width:0}#toMini b{display:block;font:700 14.5px/1.2 var(--disp)}#toMini small{display:block;margin-top:2px;font:500 11.5px/1.25 var(--disp);color:var(--sub)}
 #hint{left:24px;top:96px;width:268px;padding:14px;border-radius:16px;background:rgba(var(--card),.92);border:1px solid rgba(var(--acc),.5);box-shadow:0 18px 40px -22px #000;animation:pg .35s var(--ease)}#hint p{margin:0 0 11px;font-size:12.5px;color:var(--sub)}#hint b{display:block;margin-bottom:3px;font:700 14.5px var(--disp);color:var(--text)}#hint div{display:flex;flex-wrap:wrap;gap:7px}#hint .btn{padding:7px 13px;font-size:12.5px}
 @media (max-width:900px){body:not(.mini){grid-template-columns:62px minmax(0,1fr)}body:not(.mini) .nav span,body:not(.mini) .brand div,body:not(.mini) .pill,body:not(.mini) #toMini div{display:none}body:not(.mini) #toMini{justify-content:center;padding:0}#tabs2{grid-template-columns:1fr}}
+#updScr{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,rgba(var(--card),.9),rgba(var(--bg),.97) 62%);backdrop-filter:blur(10px);animation:pg .35s var(--ease);transition:opacity .5s,transform .5s var(--ease)}#updScr.out{opacity:0;transform:scale(1.05);pointer-events:none}.ub{width:min(400px,92vw);text-align:center}.uplant{position:relative;width:min(290px,44vh,72vw);aspect-ratio:358/345;margin:0 auto}.uplant canvas{position:relative;display:block;width:100%;height:100%}.uplant .gl{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--acc),.4),rgba(var(--acc),0));opacity:.3;transition:opacity .8s}.full .gl{opacity:1;animation:ugl 1.8s ease-in-out infinite}@keyframes ugl{50%{transform:scale(1.1)}}.full canvas{animation:upo .55s var(--spring)}@keyframes upo{0%{transform:scale(1)}45%{transform:scale(1.045,1.07)}100%{transform:scale(1)}}.uplant canvas{transform-origin:50% 96%}.uplant s{position:absolute;width:9px;height:9px;opacity:0;background:rgb(var(--acc));clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}.full .uplant s{animation:usp 2s ease-in-out infinite}@keyframes usp{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.5)}}
+.ub h2{margin:8px 0 8px;font-size:23px}.uv{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;color:var(--sub);font:600 13.5px var(--disp)}.uv b{padding:2px 11px;border-radius:99px;background:var(--grad);color:#fff}.ur{height:9px;border-radius:9px;overflow:hidden;background:rgba(var(--ink),.1)}.ur i{display:block;height:100%;width:0;border-radius:9px;background:var(--grad)}.ub p{margin:12px 0 14px;color:var(--sub);font-variant-numeric:tabular-nums}body.mini .ub h2{font-size:17px;margin:4px 0}body.mini .uv{margin-bottom:8px}body.mini .ub p{margin:7px 0;font-size:12px}body.mini .uplant{width:min(170px,42vh)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <canvas id="sky"></canvas>
@@ -438,6 +440,40 @@ addEventListener('mousemove', (e) => { mouse.vx = (e.clientX - mouse.x) * 60; mo
 document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; mouse.nx = mouse.ny = 0; });
 document.addEventListener('pointermove', (e) => { const c = e.target.closest && e.target.closest('.tile'); for (const o of $$('.tile[style*="rotateX"]')) if (o !== c) o.style.transform = ''; if (!c || !L.fx) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); c.style.transform = `perspective(700px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-3px)`; });
 document.addEventListener('pointerdown', (e) => { const b = e.target.closest && e.target.closest('.btn, .nav, .up, .col, .seg button, #six button, .tile'); if (!b) return; snd.tick(); uiSpark(e.clientX, e.clientY, b.id === 'go' ? 34 : 9); if (b.classList.contains('btn')) { const r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'rip'; s.style.left = e.clientX - r.left + 'px'; s.style.top = e.clientY - r.top + 'px'; b.append(s); setTimeout(() => s.remove(), 650); } });
+// ---------- ekran aktualizacji: roslina ze stolu rosnie razem z pobieraniem ----------
+const UpdScr = (() => {
+  let box = null, goal = 0, now = 0, raf = 0, last = 0, gone = '', done = false, pic = null;
+  const PIC16 = '', FW = 358, FH = 345; // 16 klatek wzrostu (4 x 4)
+  function make() {
+    box = document.createElement('div'); box.id = 'updScr';
+    box.innerHTML = `<div class="ub"><div class="uplant"><i class="gl"></i><canvas width="${FW}" height="${FH}" aria-hidden="true"></canvas>${[[18, 30, 0], [82, 24, .5], [28, 62, .9], [76, 58, 1.3], [50, 8, 1.7]].map(([x, y, d]) => `<s style="left:${x}%;top:${y}%;animation-delay:${d}s"></s>`).join('')}</div><h2></h2><div class="uv"></div><div class="ur"><i></i></div><p></p><button type="button" class="btn"></button></div>`;
+    box.querySelector('button').onclick = () => { gone = box.dataset.v || '?'; close(); }; document.body.append(box);
+    if (!pic) { pic = new Image(); pic.onload = () => { if (box) draw(); }; pic.src = 'data:image/webp;base64,' + PIC16; } draw();
+  }
+  function draw() { // dwie sasiednie klatki przenikaja sie, wiec wzrost jest plynny
+    box.querySelector('.ur i').style.width = (now * 100).toFixed(1) + '%'; box.classList.toggle('full', now > .985); if (!pic.naturalWidth) return;
+    const c = box.querySelector('canvas').getContext('2d'), f = clamp(now, 0, 1) * 15, a = Math.floor(f), k = f - a, put = (n) => c.drawImage(pic, (n % 4) * FW, Math.floor(n / 4) * FH, FW, FH, 0, 0, FW, FH);
+    c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, FW, FH); c.globalAlpha = 1 - k; put(a); if (k > .01) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = k; put(a + 1); }
+  }
+  function step(t) { raf = 0; if (!box) return; const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; const d = goal - now; now += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(.12, Math.abs(d) * 1.9)); draw(); if (Math.abs(goal - now) > .0005) raf = requestAnimationFrame(step); }
+  const grow = (to) => { goal = Math.max(goal, to); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  function text(head, ver, note, hide) { const q = (s) => box.querySelector(s), set = (e, v) => { if (e.textContent !== v) e.textContent = v; }; set(q('h2'), head); set(q('p'), note); const h = ver ? `<span>${esc(ver[0])}</span>${ICON.next || '→'}<b>${esc(ver[1])}</b>` : ''; if (q('.uv').dataset.h !== h) { q('.uv').dataset.h = h; q('.uv').innerHTML = h; } q('.uv').hidden = !ver; const b = q('button'); b.hidden = !hide; set(b, T('Schowaj')); }
+  function close() { if (!box) return; const b = box; box = null; goal = now = 0; cancelAnimationFrame(raf); raf = 0; b.classList.add('out'); setTimeout(() => b.remove(), 520); }
+  return {
+    // nowa wersja wlasnie wstala: roslina juz urosla, chwila radosci i znika
+    fresh() { if (box) return; make(); done = true; goal = now = 1; draw(); },
+    greet() { if (!done || !box) return; text(T('Zaktualizowano!'), null, T('Masz wersję %s.', B.version), false); setTimeout(() => { done = false; close(); }, 1500); },
+    see() {
+      if (done) return; const [k, v, part] = S.upd || ['', '', 0], on = (k === 'load' || k === 'ready') && !S.run && !S.rec && gone !== v;
+      if (!on) { if (k !== 'load' && k !== 'ready') gone = ''; close(); return; }
+      if (!box) make(); box.dataset.v = v; const inst = k === 'load' && part >= 100;
+      text(T('Aktualizuję'), [B.version, v], k === 'ready' ? T('Uruchamiam nową wersję…') : inst ? T('Sprawdzam i instaluję…') : T('Pobieram… %s', (part || 0) + '%'), k === 'load');
+      grow(k === 'ready' ? 1 : inst ? .86 : .1 + .62 * (part || 0) / 100);
+    },
+    state: () => ({ on: !!box, now, goal }),
+  };
+})();
+if (location.hash === '#up') { history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => UpdScr.fresh()); if (document.body) UpdScr.fresh(); }
 // ---------- zakladki ----------
 let room = null, room2 = null, setTab_ = 'work', stats = null, prevN = null, prevRun = null, popFor = null, keyWait = null, keyNew = null, editMap = null;
 const byId = (id) => B.routes.find((r) => r.id === id), cur = () => byId(B.route);
@@ -623,7 +659,7 @@ function live() {
   if (B.mini) { // male okienko: co sie dzieje i co wcisnac
     const k = B.keys, ks = S.rec ? [[k.record, 'Zapisz punkt'], [k.finish, 'Koniec nagrywania'], [k.start, 'Przerwij']] : S.run ? [[k.start, 'Stop']] : [[k.start, 'Start'], [k.test, 'Test trasy'], [k.record, 'Nagraj trasę']], head = S.run ? S.status : cur() ? cur().name : T('brak trasy'), html = `<b>${esc(head)}</b>${tip ? `<div class="${S.warn ? 'warn' : S.kind}">${esc(tip)}</div>` : ''}<div class="ks">${ks.map(([a, b]) => `<span><kbd>${esc(a)}</kbd>${esc(T(b))}</span>`).join('')}</div>`; if ($('#cap').dataset.h !== html) { $('#cap').dataset.h = html; $('#cap').innerHTML = html; }
   }
-  if (tab === 'logs') see();
+  UpdScr.see(); if (tab === 'logs') see();
   { const r = $('#updRow'), h = r && updHtml(); if (r && r.dataset.h !== h) { r.dataset.h = h; r.innerHTML = h; } }
 }
 function onState(s) {
@@ -662,7 +698,7 @@ document.addEventListener('visibilitychange', tick); addEventListener('focus', (
 let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { fitFx(); paintSky(); wantWeather(); go(tab); }, 60); });
 (async () => {
   fitFx(); applyTheme(); await Promise.all([loadPics(), reboot()]); applyTheme(); room = new Room($('#stage')); room2 = new Room($('#tprev'), { solo: true }); show(null); go('home');
-  const es = new EventSource('live'); es.onmessage = (e) => onState(JSON.parse(e.data)); let bad = 0; es.onerror = () => { if (++bad > 3) { es.close(); window.close(); } }; es.onopen = () => { bad = 0; }; window.__ready = true; if (B.from && !B.mini) { showNews(B.from); send('seen'); party(60); }
+  const es = new EventSource('live'); es.onmessage = (e) => onState(JSON.parse(e.data)); let bad = 0; es.onerror = () => { if (++bad > 3) { es.close(); window.close(); } }; es.onopen = () => { bad = 0; }; window.__ready = true; UpdScr.greet(); if (B.from && !B.mini) { showNews(B.from); send('seen'); party(60); }
 })();
 // Mikolaj w saniach za kursorem (ten sam co w Loorku i Orbku)
 (() => {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.13
+
+- **More reliable calibration**: When the game stutters for a moment, the macro no longer saves a wrong sensitivity or keeps spinning the camera. One turn is now usually enough to check it, and a wrong value from the previous version fixes itself.
+- **A plant grows while updating**: During an update a plant grows in the window and you can see the progress. The program no longer disappears halfway: the new version shows up in the same place.
+
 ## 1.5.12
 
 - **Check for updates**: Settings, Program tab, now has a "Check for updates" button. You see right away whether you have the latest version.
