@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.12
+
+- **Check for updates**: Settings, Program tab, now has a "Check for updates" button. You see right away whether you have the latest version.
+- **No more "Only one table"**: That option is gone. The macro harvests every table on the chosen route.
+
 ## 1.5.11
 
 - **The mini window stays on top**: The program now watches the mini window, so it is on top of the game also when it opens right at the start. Its button is bigger and there is a tip about it on the map.

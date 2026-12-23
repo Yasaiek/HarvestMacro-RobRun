@@ -5,7 +5,7 @@
   let lang = qs.get('lang') || 'en', boot = null, es = null, job = 0, rev = 1, lineNo = 0, evNo = 0;
   const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0, 0, 0, 0, 0, 0], A2: [1, 1, 0, 1, 0, 0, 1, 2, 0], B1: [1, 0, 1, 2, 2, 2, 2, 2, 2], B2: [0, 1, 0, 1, 1, 0, 0, 1, 1], C1: [1, 1, 1, 1, 1, 1, 1, 1, 1], C2: [0, 0, 0, 0, -1, 0, 0, 0, -1] };
   const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
-  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], sure: [true, true, true] };
+  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], sure: [true, true, true], upd: ['', ''] };
   try { const t = localStorage.getItem('demoTheme'); if (t) D.look.theme = t; } catch (e) {}
   const X = (k, ...a) => { let i = 0; return (boot.sim[k] || k).replace(/%[sd]/g, () => a[i++]); }, clock = () => new Date().toTimeString().slice(0, 8);
   const say = (t, kind = '') => { lines.push([++lineNo, `[${clock()}] ${t}`, kind]); if (lines.length > 80) lines.shift(); }, ev = (k, d) => evs.push([++evNo, k, d]);
@@ -52,7 +52,7 @@
   const bump = () => { rev++; push(); };
   const cmd = {
     start: () => (S.run || S.rec ? stop() : run(false)), test: () => (S.run || S.rec ? stop() : run(true)), record: () => (S.run ? 0 : S.rec ? 0 : record()),
-    mini: (a) => { D.mini = !!a.on; parent !== window && parent.postMessage({ harvestDemo: 'mini', on: D.mini }, location.origin); bump(); }, look: (a) => { D.look = a.look; theme(); }, set: (a) => { D.cfg[a.key] = a.value; bump(); },
+    update: () => { S.upd = ['check', '']; push(); setTimeout(() => { S.upd = ['none', boot.version]; push(); }, 1200); }, mini: (a) => { D.mini = !!a.on; parent !== window && parent.postMessage({ harvestDemo: 'mini', on: D.mini }, location.origin); bump(); }, look: (a) => { D.look = a.look; theme(); }, set: (a) => { D.cfg[a.key] = a.value; bump(); },
     lang: (a) => { if (!S.run) load(a.lang).then(bump); }, table: (a) => { const t = Object.assign({}, D.tables[a.slot]); for (const k of ['fan', 'pump', 'lamp', 'plants']) if (k in a) t[k] = a[k]; for (const s of a.all ? Object.keys(D.tables) : [a.slot]) D.tables[s] = Object.assign({}, t, { plants: t.plants.slice() }); bump(); },
     reset: (a) => { if (a.what === 'earned') S.earned = 0; else { S.n = [0, 0, 0]; S.money = S.dep = S.time = 0; S.t0 = Date.now(); } push(); },
     tier: (a) => { D.tier = a.tier; bump(); }, empty: () => { D.safe = [0, 0, 0]; bump(); }, timer: (a) => { if (a.start) timers[a.slot] = sec(); else delete timers[a.slot]; push(); }, keys: (a) => { D.keys = a.keys; bump(); },

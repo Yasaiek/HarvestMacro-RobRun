@@ -95,7 +95,6 @@ KEY_QUICK = "CTRL"          # szybkie przenoszenie (Ctrl + klik)
 HARVEST_MODE = "hold"       # [GUI] "hold" = trzymaj E az pasek dojdzie do konca, "tap" = jedno klikniecie E
 HARVEST_MAX = 12.0          # maks. sekund na jeden zbior
 
-USE_TABLE2 = True           # [GUI] False = tryb jednego stolu: zbiera tylko stol 1 (inne stoly z nagrania mija)
 TURN_TABLE2 = -174.0        # [GUI] obrot od stolu 1 do stolu 2 w stopniach (minus = w lewo)
 TURN_SAFE = -78.0           # [GUI] obrot od stolu 2 do sejfu
 WAIT_TABLES = True          # [GUI] przy kazdym kolejnym stole czekaj, AZ bedzie gotowy (bez limitu), dopiero potem dalej
@@ -126,7 +125,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.11"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.12"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -1132,22 +1131,6 @@ MORE = {
         "время работы",
         "час роботи",
     ),
-    "Tylko jeden stół": (
-        "Nur ein Tisch",
-        "Solo una mesa",
-        "Une seule table",
-        "Só uma mesa",
-        "Только один стол",
-        "Лише один стіл",
-    ),
-    "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów": (
-        "erntet nur Tisch 1; geht von selbst aus, wenn du mehr Tische aufnimmst",
-        "cosecha solo la mesa 1; se apaga solo si grabas más mesas",
-        "récolte seulement la table 1 ; se désactive si tu enregistres plus de tables",
-        "colhe só a mesa 1; desliga sozinho se você gravar mais mesas",
-        "собирает только стол 1; отключится сам, если запишешь больше столов",
-        "збирає лише стіл 1; вимкнеться сам, якщо запишеш більше столів",
-    ),
     "Trzymaj %s przy zbiorze": (
         "%s beim Ernten halten",
         "Mantener %s al cosechar",
@@ -1507,22 +1490,6 @@ MORE = {
         " (desligada)",
         " (выкл.)",
         " (вимк.)",
-    ),
-    "Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie.": (
-        "Die Route hat mehr Tische - „Nur ein Tisch“ ist jetzt aus, alle werden geerntet.",
-        "La ruta tiene más mesas - apagué “Solo una mesa”, se cosecharán todas.",
-        "Le trajet a plusieurs tables - « Une seule table » est désactivé, toutes seront récoltées.",
-        "A rota tem mais mesas - desliguei “Só uma mesa”, todas serão colhidas.",
-        "В маршруте больше столов - «Только один стол» выключено, собираться будут все.",
-        "У маршруті більше столів - «Лише один стіл» вимкнено, збиратимуться всі.",
-    ),
-    "Jest nowa wersja %s. Włącz „Aktualizuj automatycznie” albo pobierz ją z GitHuba.": (
-        "Neue Version %s verfügbar. Schalte „Automatisch aktualisieren“ ein oder lade sie von GitHub.",
-        "Hay una versión nueva %s. Activa “Actualizar solo” o descárgala de GitHub.",
-        "Nouvelle version %s disponible. Active « Mise à jour automatique » ou télécharge-la sur GitHub.",
-        "Há uma versão nova %s. Ligue “Atualizar sozinho” ou baixe do GitHub.",
-        "Есть новая версия %s. Включи «Обновляться автоматически» или скачай с GitHub.",
-        "Є нова версія %s. Увімкни «Оновлюватися автоматично» або завантаж з GitHub.",
     ),
     "Jest nowa wersja %s - pobieram...": (
         "Neue Version %s - lade herunter...",
@@ -2844,6 +2811,102 @@ MORE = {
         "Больше не показывать",
         "Більше не показувати",
     ),
+    "Aktualizacje": (
+        "Updates",
+        "Actualizaciones",
+        "Mises à jour",
+        "Atualizações",
+        "Обновления",
+        "Оновлення",
+    ),
+    "Sprawdź aktualizacje": (
+        "Nach Updates suchen",
+        "Buscar actualizaciones",
+        "Rechercher une mise à jour",
+        "Procurar atualizações",
+        "Проверить обновления",
+        "Перевірити оновлення",
+    ),
+    "Zaktualizuj": (
+        "Aktualisieren",
+        "Actualizar",
+        "Mettre à jour",
+        "Atualizar",
+        "Обновить",
+        "Оновити",
+    ),
+    "Masz wersję %s.": (
+        "Du hast Version %s.",
+        "Tienes la versión %s.",
+        "Tu as la version %s.",
+        "Você tem a versão %s.",
+        "У тебя версия %s.",
+        "У тебе версія %s.",
+    ),
+    "Sprawdzam…": (
+        "Wird geprüft…",
+        "Comprobando…",
+        "Vérification…",
+        "Verificando…",
+        "Проверяю…",
+        "Перевіряю…",
+    ),
+    "Masz najnowszą wersję (%s).": (
+        "Du hast die neueste Version (%s).",
+        "Tienes la última versión (%s).",
+        "Tu as la dernière version (%s).",
+        "Você tem a versão mais nova (%s).",
+        "У тебя последняя версия (%s).",
+        "У тебе найновіша версія (%s).",
+    ),
+    "Jest nowa wersja %s.": (
+        "Version %s ist da.",
+        "Hay una versión nueva: %s.",
+        "La version %s est disponible.",
+        "Há uma versão nova: %s.",
+        "Есть новая версия %s.",
+        "Є нова версія %s.",
+    ),
+    "Pobieram wersję %s…": (
+        "Version %s wird geladen…",
+        "Descargando la versión %s…",
+        "Téléchargement de la version %s…",
+        "Baixando a versão %s…",
+        "Скачиваю версию %s…",
+        "Завантажую версію %s…",
+    ),
+    "Wersja %s jest gotowa. Program włączy się ponownie, gdy makro nie pracuje.": (
+        "Version %s ist bereit. Das Programm startet neu, sobald das Makro nicht läuft.",
+        "La versión %s está lista. El programa se reinicia cuando la macro no está trabajando.",
+        "La version %s est prête. Le programme redémarre quand la macro ne travaille pas.",
+        "A versão %s está pronta. O programa reinicia quando a macro não estiver rodando.",
+        "Версия %s готова. Программа перезапустится, когда макрос не работает.",
+        "Версія %s готова. Програма перезапуститься, коли макрос не працює.",
+    ),
+    "Nie udało się sprawdzić. Sprawdź internet i spróbuj jeszcze raz.": (
+        "Prüfen hat nicht geklappt. Schau nach dem Internet und versuch es noch einmal.",
+        "No se pudo comprobar. Revisa internet e inténtalo otra vez.",
+        "Impossible de vérifier. Regarde ta connexion et réessaie.",
+        "Não deu para verificar. Veja a internet e tente de novo.",
+        "Не удалось проверить. Проверь интернет и попробуй ещё раз.",
+        "Не вдалося перевірити. Перевір інтернет і спробуй ще раз.",
+    ),
+    "Aktualizacja się nie udała, działa dalej poprzednia wersja. Spróbuj jeszcze raz.": (
+        "Das Update hat nicht geklappt, die alte Version läuft weiter. Versuch es noch einmal.",
+        "La actualización falló, sigue funcionando la versión anterior. Inténtalo otra vez.",
+        "La mise à jour a échoué, l'ancienne version continue. Réessaie.",
+        "A atualização falhou, a versão anterior continua funcionando. Tente de novo.",
+        "Обновить не удалось, работает прежняя версия. Попробуй ещё раз.",
+        "Оновити не вдалося, працює попередня версія. Спробуй ще раз.",
+    ),
+    "Jest nowa wersja %s. Zainstalujesz ją w Ustawieniach, w zakładce Program.": (
+        "Version %s ist da. Du installierst sie in den Optionen im Reiter Programm.",
+        "Hay una versión nueva: %s. La instalas en Ajustes, en la pestaña Programa.",
+        "La version %s est disponible. Tu l'installes dans les Options, onglet Programme.",
+        "Há uma versão nova: %s. Você instala em Ajustes, na aba Programa.",
+        "Есть новая версия %s. Её можно установить в Настройках, на вкладке Программа.",
+        "Є нова версія %s. Її можна встановити в Опціях, на вкладці Програма.",
+    ),
 }
 
 EN = {
@@ -2973,8 +3036,6 @@ EN = {
         "Waiting for table 1",
     "Test: w drodze do: %s punkty kontrolne: widziane %d, we wzorcu %d, zgodne %d, poprawek kroku %d.":
         "Test: on the way to: %s checkpoints: seen %d, in the reference %d, matching %d, step corrections %d.",
-    "Test: %s - mijam, NIE zbieram (włączone 'Tylko jeden stół')":
-        "Test: %s - passing, NOT harvesting ('Only one table' is on)",
     "Test: %s - OK":
         "Test: %s - OK",
     "%s: nie mam nic do odłożenia - idę dalej.":
@@ -2995,10 +3056,8 @@ EN = {
         "route calculated from turns",
     "PLAN: stoły do zbierania (%d): %s.":
         "PLAN: tables to harvest (%d): %s.",
-    "UWAGA: mijam bez zbierania, bo włączone jest 'Tylko jeden stół': %s.":
-        "WARNING: passing without harvesting because 'Only one table' is on: %s.",
-    "UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie zbieram (przełącznik 'Tylko jeden stół' nic tu nie zmienia). Żeby je zbierać: nagraj trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s.":
-        "WARNING: the recorded route has only table 1 - no other tables in it, so I don't harvest them (the 'Only one table' switch changes nothing here). To harvest them: record the route again (%s) and press %s at EVERY table.",
+    "UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie zbieram. Żeby je zbierać: nagraj trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s.":
+        "WARNING: the recorded route has only table 1 - no other tables in it, so I don't harvest them. To harvest them: record the route again (%s) and press %s at EVERY table.",
     "widzę stół, Harvest gotowy - zbieram teraz":
         "I see the table, Harvest ready - harvesting now",
     "poczekam tu, aż urośnie, i zbiorę":
@@ -3083,10 +3142,6 @@ EN = {
         "Route",
     "czas pracy":
         "run time",
-    "Tylko jeden stół":
-        "Only one table",
-    "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów":
-        "only table 1; turns off when you record more tables",
     "Trzymaj %s przy zbiorze":
         "Hold %s to harvest",
     "wyłącz, jeśli wystarcza jedno kliknięcie %s":
@@ -3189,8 +3244,6 @@ EN = {
         "recorded: tables %d, safes %d%s",
     " (wył.)":
         " (off)",
-    "Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie.":
-        "The recorded route has more tables - I turned off 'Only one table', all of them will be harvested.",
     "Masz za stary Python (%d.%d). Potrzebny jest 3.8 albo nowszy.\n\nOdpal START.bat - sam zainstaluje nowy.":
         "Your Python is too old (%d.%d). You need 3.8 or newer.\n\nRun START.bat - it installs a new one.",
     "Harvest Macro - czegoś brakuje":
@@ -3201,8 +3254,6 @@ EN = {
         "the checksum doesn't match",
     "wersja w pliku się nie zgadza":
         "the version in the file doesn't match",
-    "Jest nowa wersja %s. Włącz „Aktualizuj automatycznie” albo pobierz ją z GitHuba.":
-        "Version %s is out. Turn on “Update automatically” or download it from GitHub.",
     "Jest nowa wersja %s - pobieram...":
         "Version %s is out - downloading...",
     "UWAGA: aktualizacja się nie udała (%s). Działam dalej na starej wersji.":
@@ -3631,6 +3682,30 @@ EN = {
         "Turn on",
     "Nie pokazuj więcej":
         "Don't show again",
+    "Aktualizacje":
+        "Updates",
+    "Sprawdź aktualizacje":
+        "Check for updates",
+    "Zaktualizuj":
+        "Update",
+    "Masz wersję %s.":
+        "You have version %s.",
+    "Sprawdzam…":
+        "Checking…",
+    "Masz najnowszą wersję (%s).":
+        "You have the latest version (%s).",
+    "Jest nowa wersja %s.":
+        "Version %s is available.",
+    "Pobieram wersję %s…":
+        "Downloading version %s…",
+    "Wersja %s jest gotowa. Program włączy się ponownie, gdy makro nie pracuje.":
+        "Version %s is ready. The program restarts when the macro is not running.",
+    "Nie udało się sprawdzić. Sprawdź internet i spróbuj jeszcze raz.":
+        "Could not check. Check your internet and try again.",
+    "Aktualizacja się nie udała, działa dalej poprzednia wersja. Spróbuj jeszcze raz.":
+        "The update failed, the previous version keeps working. Try again.",
+    "Jest nowa wersja %s. Zainstalujesz ją w Ustawieniach, w zakładce Program.":
+        "Version %s is available. You can install it in Settings, in the Program tab.",
 }
 
 
@@ -6166,13 +6241,6 @@ class Macro:
                             log(_("Test: w drodze do: %s punkty kontrolne: widziane %d, we wzorcu %d, zgodne %d, "
                                 "poprawek kroku %d.") % ((name,) + gs))
                     self.at = (i + 1, False, 0.0, 0.0)
-                    if kind == "table" and not USE_TABLE2:
-                        # tryb jednego stolu: ten stol tylko mijamy - nie musi tam byc zadnej ramki
-                        self.pause(0.1, 0.2)
-                        self.fix_heading(stp.get("compass"))
-                        if test:
-                            log(_("Test: %s - mijam, NIE zbieram (włączone 'Tylko jeden stół')") % name)
-                        continue
                     self.arrive(stp, ("single",) if kind == "safe" else self.TABLE, name)
                     if kind == "table":
                         self.visit_table(name, test)
@@ -6187,9 +6255,8 @@ class Macro:
                         self.home_align(after_lap=True)
                         self.legs = []
             else:
-                if USE_TABLE2:
-                    self.goto(TURN_TABLE2, self.TABLE, _("stół 2"))
-                    self.visit_table(_("stół 2"), test)
+                self.goto(TURN_TABLE2, self.TABLE, _("stół 2"))
+                self.visit_table(_("stół 2"), test)
                 self.periodic_key_tick()
                 self.goto(TURN_TABLE2 + TURN_SAFE, ("single",), _("sejf"))
                 if test:
@@ -6212,24 +6279,21 @@ class Macro:
     # ---- test trasy: co makro zbiera, a co mija ---------------------------------------
     def plan_lines(self, rec, stops=None, names=None, test=False):
         """Opis trasy do dziennika: kolejnosc punktow oraz ktore stoly beda zbierane, a ktore mijane."""
-        path, take, skip = [_("stół 1")], [_("stół 1")], []
+        path, take = [_("stół 1")], [_("stół 1")]
         if rec:
             for name, stp in zip(names, stops):
                 path.append(name)
                 if stp["type"] == "table":
-                    (take if USE_TABLE2 else skip).append(name)
+                    take.append(name)
         else:
-            if USE_TABLE2:
-                path.append(_("stół 2"))
-                take.append(_("stół 2"))
+            path.append(_("stół 2"))
+            take.append(_("stół 2"))
             path += [_("sejf"), _("stół 1")]
         lines = [_("PLAN (%s): %s.") % (_("nagrana trasa") if rec else _("trasa wyliczana z obrotów"), " → ".join(path)),
                  _("PLAN: stoły do zbierania (%d): %s.") % (len(take), ", ".join(take))]
-        if skip:
-            lines.append(_("UWAGA: mijam bez zbierania, bo włączone jest 'Tylko jeden stół': %s.") % ", ".join(skip))
-        elif rec and test and len(take) == 1:
+        if rec and test and len(take) == 1:
             lines.append(_("UWAGA: w nagranej trasie jest tylko stół 1 - innych stołów w niej nie ma, więc ich nie "
-                         "zbieram (przełącznik 'Tylko jeden stół' nic tu nie zmienia). Żeby je zbierać: nagraj "
+                         "zbieram. Żeby je zbierać: nagraj "
                          "trasę od nowa (%s) i przy KAŻDYM stole wciśnij %s.") % (KEY_RECORD, KEY_RECORD))
         return lines
 
@@ -6357,6 +6421,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.12", (("new", "Sprawdzanie aktualizacji", "W Ustawieniach, w zakładce Program, jest przycisk „Sprawdź aktualizacje”. Od razu widać, czy masz najnowszą wersję."), ("better", "Bez „Tylko jeden stół”", "Ta opcja znikła. Makro zbiera wszystkie stoły z wybranej trasy."))),
         ("1.5.11", (("fix", "Miniokno zawsze na wierzchu", "Program pilnuje teraz miniokna: jest na wierzchu gry także wtedy, gdy otwiera się od razu przy starcie. Przycisk miniokna jest większy, a na mapce jest o nim podpowiedź."),)),
         ("1.5.10", (("fix", "Uparte otwieranie sejfu", "Gdy gra zgubi naciśnięcie E, makro próbuje dalej (do 5 razy) i dopiero potem się zatrzymuje. Wtedy zapisuje też zrzut, żeby było widać, co poszło nie tak."),)),
         ("1.5.9", (("better", "Klik obok zamyka okienko", "Okienko stołu i sejfu zamkniesz też kliknięciem obok, nie tylko ✕ albo Esc. Zmiana roślin i kolorów dalej go nie zamyka."),)),
@@ -6409,6 +6474,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.12", (("new", "Check for updates", "Settings, Program tab, now has a \"Check for updates\" button. You see right away whether you have the latest version."), ("better", "No more \"Only one table\"", "That option is gone. The macro harvests every table on the chosen route."))),
         ("1.5.11", (("fix", "The mini window stays on top", "The program now watches the mini window, so it is on top of the game also when it opens right at the start. Its button is bigger and there is a tip about it on the map."),)),
         ("1.5.10", (("fix", "The safe gets more tries", "If the game misses the E press, the macro keeps trying (up to 5 times) before it stops. It then also saves a screenshot, so you can see what went wrong."),)),
         ("1.5.9", (("better", "Click outside to close", "You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open."),)),
@@ -6463,6 +6529,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.12", (("new", "Nach Updates suchen", "In den Optionen im Reiter Programm gibt es den Knopf „Nach Updates suchen“. Du siehst sofort, ob du die neueste Version hast."), ("better", "Ohne „Nur ein Tisch“", "Diese Option ist weg. Das Makro erntet alle Tische der gewählten Route."))),
     ("1.5.11", (("fix", "Das Minifenster bleibt oben", "Das Programm achtet jetzt auf das Minifenster: Es liegt auch dann über dem Spiel, wenn es gleich beim Start aufgeht. Der Knopf ist größer und auf der Karte gibt es einen Tipp dazu."),)),
     ("1.5.10", (("fix", "Mehr Versuche beim Safe", "Wenn das Spiel den Druck auf E verschluckt, versucht es das Makro weiter (bis zu 5-mal), bevor es anhält. Dann speichert es auch ein Bild, damit man sieht, was schiefging."),)),
     ("1.5.9", (("better", "Klick daneben schließt das Fenster", "Das Tisch- und das Safe-Fenster schließt du jetzt auch mit einem Klick daneben, nicht nur mit ✕ oder Esc. Beim Ändern von Pflanzen und Farben bleiben sie offen."),)),
@@ -6521,6 +6588,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.12", (("new", "Buscar actualizaciones", "En Ajustes, en la pestaña Programa, hay un botón «Buscar actualizaciones». Ves al momento si tienes la última versión."), ("better", "Sin «Solo una mesa»", "Esa opción ya no está. La macro cosecha todas las mesas de la ruta elegida."))),
     ("1.5.11", (("fix", "La miniventana siempre encima", "El programa vigila ahora la miniventana: queda encima del juego también cuando se abre nada más arrancar. Su botón es más grande y en el mapa hay un consejo."),)),
     ("1.5.10", (("fix", "Más intentos con la caja fuerte", "Si el juego no registra la tecla E, la macro sigue probando (hasta 5 veces) antes de pararse. Entonces guarda también una captura para ver qué ha fallado."),)),
     ("1.5.9", (("better", "Clic fuera para cerrar", "Las ventanas de la mesa y de la caja fuerte se cierran también al hacer clic fuera, no solo con ✕ o Esc. Al cambiar plantas y colores siguen abiertas."),)),
@@ -6579,6 +6647,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.12", (("new", "Rechercher une mise à jour", "Dans les Options, onglet Programme, il y a un bouton « Rechercher une mise à jour ». Tu vois tout de suite si tu as la dernière version."), ("better", "Plus de « Une seule table »", "Cette option a disparu. La macro récolte toutes les tables du trajet choisi."))),
     ("1.5.11", (("fix", "La mini-fenêtre reste au-dessus", "Le programme surveille maintenant la mini-fenêtre : elle reste par-dessus le jeu même quand elle s'ouvre dès le démarrage. Son bouton est plus grand et une astuce s'affiche sur la carte."),)),
     ("1.5.10", (("fix", "Plus d'essais pour le coffre", "Si le jeu rate l'appui sur E, la macro réessaie (jusqu'à 5 fois) avant de s'arrêter. Elle enregistre alors aussi une capture pour voir ce qui a cloché."),)),
     ("1.5.9", (("better", "Un clic à côté ferme la fenêtre", "Les fenêtres de la table et du coffre se ferment aussi d'un clic à côté, pas seulement avec ✕ ou Échap. Changer les plantes et les couleurs les laisse ouvertes."),)),
@@ -6637,6 +6706,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.12", (("new", "Procurar atualizações", "Em Ajustes, na aba Programa, há o botão \"Procurar atualizações\". Dá para ver na hora se você tem a versão mais nova."), ("better", "Sem \"Só uma mesa\"", "Essa opção saiu. A macro colhe todas as mesas da rota escolhida."))),
     ("1.5.11", (("fix", "A minijanela fica sempre por cima", "O programa agora cuida da minijanela: ela fica por cima do jogo também quando abre logo no início. O botão dela está maior e há uma dica no mapa."),)),
     ("1.5.10", (("fix", "Mais tentativas no cofre", "Se o jogo não registrar a tecla E, a macro continua tentando (até 5 vezes) antes de parar. Aí ela também salva uma captura, para dar para ver o que deu errado."),)),
     ("1.5.9", (("better", "Clique fora para fechar", "As janelas da mesa e do cofre também fecham com um clique fora delas, não só com ✕ ou Esc. Mudar plantas e cores não fecha a janela."),)),
@@ -6695,6 +6765,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.12", (("new", "Проверка обновлений", "В Настройках, на вкладке Программа, есть кнопка «Проверить обновления». Сразу видно, последняя ли у тебя версия."), ("better", "Без «Только один стол»", "Этой опции больше нет. Макрос собирает все столы выбранного маршрута."))),
     ("1.5.11", (("fix", "Мини-окно всегда сверху", "Программа теперь следит за мини-окном: оно остаётся поверх игры, даже если открывается сразу при запуске. Кнопка стала больше, а на карте есть подсказка."),)),
     ("1.5.10", (("fix", "Больше попыток открыть сейф", "Если игра пропустит нажатие E, макрос пробует дальше (до 5 раз) и только потом останавливается. Тогда он сохраняет и снимок, чтобы было видно, что пошло не так."),)),
     ("1.5.9", (("better", "Клик рядом закрывает окно", "Окна стола и сейфа теперь закрываются и кликом рядом, а не только ✕ или Esc. При смене растений и цветов они остаются открытыми."),)),
@@ -6753,6 +6824,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.12", (("new", "Перевірка оновлень", "В Опціях, на вкладці Програма, є кнопка «Перевірити оновлення». Одразу видно, чи маєш найновішу версію."), ("better", "Без «Лише один стіл»", "Цієї опції більше немає. Макрос збирає всі столи вибраного маршруту."))),
     ("1.5.11", (("fix", "Міні-вікно завжди зверху", "Програма тепер стежить за міні-вікном: воно лишається поверх гри, навіть якщо відкривається одразу під час запуску. Кнопка стала більшою, а на мапі є підказка."),)),
     ("1.5.10", (("fix", "Більше спроб відкрити сейф", "Якщо гра пропустить натискання E, макрос пробує далі (до 5 разів) і лише потім зупиняється. Тоді він зберігає і знімок, щоб було видно, що пішло не так."),)),
     ("1.5.9", (("better", "Клік поруч закриває вікно", "Вікна столу й сейфа тепер закриваються і кліком поруч, а не лише ✕ чи Esc. Під час зміни рослин і кольорів вони лишаються відкритими."),)),
@@ -7171,7 +7243,7 @@ def packages(slots, bag):
 
 
 class App:
-    TOGGLES = ("use_table2", "hold", "use_route", "wait_tables", "keep_awake", "auto_update", "stats")
+    TOGGLES = ("hold", "use_route", "wait_tables", "keep_awake", "auto_update", "stats")
     NUMBERS = {"z_every": (0, 60), "speed": (0.6, 2.5), "test_laps": (1, 10), "turn_table2": (-360, 360), "turn_safe": (-360, 360)}
     FULL, MINI = (1180, 860), (400, 470)
 
@@ -7194,7 +7266,7 @@ class App:
         self.rev = 1                                 # rosnie, gdy strona ma pobrac od nowa ustawienia i trasy
         self.clients = 0
         self.last_client = 0.0
-        self.cfg = {"use_table2": USE_TABLE2, "hold": HARVEST_MODE == "hold", "turn_table2": TURN_TABLE2,
+        self.cfg = {"hold": HARVEST_MODE == "hold", "turn_table2": TURN_TABLE2,
                     "test_laps": TEST_LAPS, "use_route": USE_ROUTE, "keep_awake": KEEP_AWAKE, "wait_tables": WAIT_TABLES,
                     "z_every": Z_EVERY_MIN, "turn_safe": TURN_SAFE, "speed": SPEED, "mini": False, "c360": None,
                     "lang": LANG, "auto_update": True, "stats": True, "route": None, "look": {}, "total": 0, "safe": {}, "earned": 0}
@@ -7202,6 +7274,7 @@ class App:
         try:
             with open(SAVE_FILE, "r", encoding="utf-8") as f:
                 self.cfg.update(json.load(f))
+            self.cfg.pop("use_table2", None)         # dawna opcja: jeden stol
             seen = self.cfg.get("seen") or "1.2.2"      # starsze wersje tego nie zapisywaly
             self.news_from = seen if _ver(seen) and _ver(seen) < _ver(APP_VERSION) else None
         except Exception:
@@ -7213,7 +7286,7 @@ class App:
         self.timers = {k: v for k, v in (t if isinstance(t, dict) else {}).items() if k in SLOTS and _num(v, 0, time.time() + 60)}
         self._timers_dirty = False
         self._want, self.seen = None, (None, None, None)
-        self._pending_one = self._new_route = None
+        self._new_route = None
         self.macro.on_calibrated = self.on_calibrated
         self.macro.on_recorded = self.on_recorded
         self.macro.on_harvest = self.on_harvest
@@ -7231,6 +7304,8 @@ class App:
         self.routes = []
         self.load_routes()
         self.win = WebWindow()
+        self.upd = ("", "")                          # sprawdzanie aktualizacji: (etap, wersja)
+        self._upd_lock = threading.Lock()
         self._repin = [3.0, 6.0]                     # tyle sekund po otwarciu przypnij male okno jeszcze raz
         self._icon_t = 0.0
         self._mini_seen, self._mini_t = None, 0.0   # male okno: (miejsce, od kiedy tam stoi)
@@ -7306,11 +7381,6 @@ class App:
                 box["err"] = repr(e)
                 log(_("BŁĄD: %r") % (e,))
             box["ok"].set()
-        if self._pending_one is not None:
-            one, self._pending_one = self._pending_one, None
-            if bool(self.cfg["use_table2"]) == one:
-                self.set_cfg("use_table2", not one)
-                log(_("Nagrana trasa ma więcej stołów - wyłączyłem 'Tylko jeden stół', będą zbierane wszystkie."))
         if self._new_route:
             self.cfg["route"], self._new_route = self._new_route, None
             self.cfg["use_route"] = True
@@ -7396,13 +7466,13 @@ class App:
             route = _("brak nagrania (wyliczana)")
         else:
             nt, ns = route_counts(m.route)
-            route = _("nagrana: stołów %d, sejfów %d%s") % (nt if USE_TABLE2 else 1, ns, "" if USE_ROUTE else _(" (wył.)"))
+            route = _("nagrana: stołów %d, sejfów %d%s") % (nt, ns, "" if USE_ROUTE else _(" (wył.)"))
         size = (_("kliknij w grę") if not (self.target or self.demo) else "%d × %d%s" % (
             self.screen.W, self.screen.H, "" if abs(self.screen.W / float(self.screen.H) - 16 / 9.0) < 0.02 else _("  (nie 16:9)")))
         return {"rev": self.rev, "win": bool(self.win.hwnd), "run": run, "rec": bool(m.recording), "status": m.status if run else _("Zatrzymane"), "act": m.act if run else "",
                 "at": at, "n": [x - y for x, y in zip((m.cycles, m.harvests, m.deposited), self.base)], "total": int(self.cfg.get("total") or 0), "time": self.elapsed, "use": self.use,
                 "safe": self.cfg["safe"]["in"], "used": slots_used(self.cfg["safe"]["in"]), "money": self.money, "dep": self.packs, "earned": int(self.cfg.get("earned") or 0),
-                "sure": [bool(self.cfg["safe"].get("sure")) or not any(self.cfg["safe"]["in"]), self.money_sure or not self.money, bool(self.cfg.get("earned_sure")) or not self.cfg.get("earned")],
+                "upd": list(self.upd), "sure": [bool(self.cfg["safe"].get("sure")) or not any(self.cfg["safe"]["in"]), self.money_sure or not self.money, bool(self.cfg.get("earned_sure")) or not self.cfg.get("earned")],
                 "timers": {k: round(v, 1) for k, v in self.timers.items()}, "tip": tip, "kind": kind, "step": step,
                 "warn": self.overlap_warning(), "log": self.lines[-1][0] if self.lines else 0,
                 "ev": self.events[-1][0] if self.events else 0,
@@ -7470,6 +7540,9 @@ class App:
         if name == "seen":
             self.news_from = None
             return self.set_cfg("seen", APP_VERSION)
+        if name == "update":
+            threading.Thread(target=self.update_worker, args=(True, self.upd[0] in ("new", "fail")), daemon=True).start()
+            return None
         if name == "mini":
             self.set_cfg("mini", bool(a.get("on")))
             return self.resize()
@@ -7602,7 +7675,6 @@ class App:
     # ---- ustawienia -------------------------------------------------------------------------
     def apply_cfg(self):
         g = globals()
-        g["USE_TABLE2"] = bool(self.cfg["use_table2"])
         g["HARVEST_MODE"] = "hold" if self.cfg["hold"] else "tap"
         g["TURN_TABLE2"] = float(self.cfg["turn_table2"])
         g["TURN_SAFE"] = float(self.cfg["turn_safe"])
@@ -7631,8 +7703,6 @@ class App:
 
     def on_recorded(self, route):
         """Po nagraniu: nowa trasa od razu na liscie i wybrana (robi to petla programu)."""
-        if any(x["type"] == "table" for x in route["stops"]):
-            self._pending_one = False
         self._new_route = self.macro.route_file
 
     def on_calibrated(self):
@@ -7753,8 +7823,6 @@ class App:
             log(_("Wybrana trasa: %s.") % self.route_name(r))
             if not self.cfg["use_route"]:
                 self.set_cfg("use_route", True)
-            if route_counts(r)[0] > 1:
-                self._pending_one = False
         self.rev += 1
 
     def route_name(self, r):
@@ -7875,25 +7943,41 @@ class App:
         return bool(f)
 
     # ---- aktualizacje i ekran gry ---------------------------------------------------------------
-    def update_worker(self):
-        """W tle, przy starcie: czy na GitHubie jest nowsza wersja? Jesli tak - instaluje (albo tylko mowi)."""
+    def update_worker(self, asked=False, install=False):
+        """Czy na GitHubie jest nowsza wersja? W tle przy starcie i po kliknieciu w ustawieniach (asked).
+        self.upd = (etap, wersja) - pokazuje to strona ustawien."""
+        if not self._upd_lock.acquire(False):
+            return                                   # juz sprawdza albo pobiera
         try:
-            info = check_update()
-        except Exception:
-            return                                   # brak internetu / GitHub nie odpowiada - nic nie szkodzi
-        if not info:
-            return
-        if not self.cfg.get("auto_update", True):
-            log(_("Jest nowa wersja %s. Włącz „Aktualizuj automatycznie” albo pobierz ją z GitHuba.") % info[0])
-            return
-        log(_("Jest nowa wersja %s - pobieram...") % info[0])
-        try:
-            install_update(info)
-        except Exception as e:
-            log(_("UWAGA: aktualizacja się nie udała (%s). Działam dalej na starej wersji.") % (e,))
-            return
-        log(_("Zainstalowane. Uruchamiam nową wersję, gdy makro nie pracuje..."))
-        self._restart_pending = True
+            if self._restart_pending:
+                return
+            self.upd = ("check", "")
+            try:
+                info = check_update()
+            except Exception:
+                self.upd = ("err", "") if asked else ("", "")   # brak internetu / GitHub nie odpowiada - nic nie szkodzi
+                return
+            if not info:
+                self.upd = ("none", APP_VERSION)
+                return
+            if not install and not self.cfg.get("auto_update", True):
+                self.upd = ("new", info[0])
+                if not asked:
+                    log(_("Jest nowa wersja %s. Zainstalujesz ją w Ustawieniach, w zakładce Program.") % info[0])
+                return
+            self.upd = ("load", info[0])
+            log(_("Jest nowa wersja %s - pobieram...") % info[0])
+            try:
+                install_update(info)
+            except Exception as e:
+                self.upd = ("fail", info[0])
+                log(_("UWAGA: aktualizacja się nie udała (%s). Działam dalej na starej wersji.") % (e,))
+                return
+            log(_("Zainstalowane. Uruchamiam nową wersję, gdy makro nie pracuje..."))
+            self.upd = ("ready", info[0])
+            self._restart_pending = True
+        finally:
+            self._upd_lock.release()
 
     def restart(self):
         try:
@@ -7948,7 +8032,7 @@ class App:
 
     def route_tables(self):
         """Pola stolow na wybranej trasie."""
-        if not self.macro.route or not (USE_ROUTE and USE_TABLE2):
+        if not self.macro.route or not USE_ROUTE:
             return ["A1"]
         return sorted(set(x[:2] for x in route_map(self.macro.route)))
 
@@ -8017,7 +8101,7 @@ class App:
         if self.running():
             self.macro.stop_evt.set()
             return
-        if not self.macro.route and self.cfg["use_route"] and self.cfg["use_table2"]:
+        if not self.macro.route and self.cfg["use_route"]:
             log(_("UWAGA: najpierw wybierz trasę w zakładce Trasy albo nagraj własną (%s).") % KEY_RECORD)
             return
         target = self.pick_target(hotkey)
@@ -8269,7 +8353,7 @@ main{position:relative;min-width:0;height:100vh;overflow:hidden}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out forwards;pointer-events:none;width:220px;height:220px}@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 :focus{outline:none}:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:2px}
 .sw{appearance:none;margin:0;flex:none;width:44px;height:25px;border-radius:20px;background:rgba(var(--ink),.2);position:relative;cursor:pointer;transition:background .25s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .35s var(--spring),width .2s}.sw:active::after{width:23px}.sw:checked{background:rgb(var(--g1))}.sw:checked::after{transform:translateX(19px)}
-.row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid rgba(var(--ink),.07)}.row:first-of-type{border-top:0}.row>div:first-child{flex:1;min-width:0}.row b{font-weight:600}.row small{display:block;color:var(--dim);font-size:12px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid rgba(var(--ink),.07)}.row:first-of-type{border-top:0}#updRow .row{border-top:1px solid rgba(var(--ink),.07)}.row>div:first-child{flex:1;min-width:0}.row b{font-weight:600}.row small{display:block;color:var(--dim);font-size:12px}
 input[type=range]{appearance:none;width:150px;height:6px;border-radius:9px;background:linear-gradient(90deg,rgb(var(--g1)),rgb(var(--vio))) 0/var(--p,50%) 100% no-repeat,rgba(var(--ink),.18)}input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:grab;transition:transform .2s var(--spring)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 .step{display:flex;align-items:center;gap:5px}.step output{min-width:58px;text-align:center;font:650 13.5px var(--disp)}.step .btn{width:30px;height:30px;padding:0}
 select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),.16);background:rgba(var(--card),.9);padding:8px 12px}select option{background:rgb(var(--card));color:var(--text)}
@@ -8787,16 +8871,19 @@ const NUM = { z_every: ['Klikaj %s co', 'w spokojnej chwili; 0 = wyłączone', 1
 const num = (k) => { const [n, h, , u] = NUM[k]; return row(T(n, B.keys.periodic), T(h), `<div class="step" data-n="${k}"><button class="btn" data-d="-1">−</button><output>${+B.cfg[k].toFixed(1)}${u}</output><button class="btn" data-d="1">+</button></div>`); };
 const tog = (k, n, h) => row(T(n, B.keys.interact), T(h, B.keys.interact), sw(k, B.cfg[k]));
 const KEYN = { start: ['Start / stop', 'zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)'], test: ['Test trasy', 'przechodzi trasę kilka razy bez czekania i pisze, co widzi'], record: ['Nagraj trasę / zapisz punkt', 'zaczyna nagrywanie; potem zapisuje każdy stół i sejf'], finish: ['Koniec nagrywania', 'kończy nagrywanie po powrocie do pierwszego stołu'], calib: ['Kalibracja myszy', 'mierzy czułość myszy na kompasie - stój w miejscu'], diag: ['Diagnoza', 'pisze w dzienniku i zapisuje obrazki: co makro widzi'], quit: ['Wyjście z programu', 'zamyka program'], interact: ['Zbieranie / interakcja w grze', 'trzymany / klikany przy stole i sejfie'], periodic: ['Klikany co kilka minut', 'naciskany co kilka minut w spokojnej chwili'] };
+// aktualizacja na zadanie: etap podaje program (S.upd)
+const UPD = { '': 'Masz wersję %s.', check: 'Sprawdzam…', none: 'Masz najnowszą wersję (%s).', new: 'Jest nowa wersja %s.', load: 'Pobieram wersję %s…', ready: 'Wersja %s jest gotowa. Program włączy się ponownie, gdy makro nie pracuje.', err: 'Nie udało się sprawdzić. Sprawdź internet i spróbuj jeszcze raz.', fail: 'Aktualizacja się nie udała, działa dalej poprzednia wersja. Spróbuj jeszcze raz.' };
+const updHtml = () => { const [k, v] = (S && S.upd) || ['', ''], busy = k === 'check' || k === 'load' || k === 'ready', go = k === 'new' || k === 'fail'; return row(T('Aktualizacje'), T(UPD[k] || UPD[''], v || B.version), `<button class="btn ${go ? 'pri' : ''}" id="upd" ${busy ? 'disabled' : ''}>${esc(T(go ? 'Zaktualizuj' : 'Sprawdź aktualizacje'))}</button>`); };
 function settingsUi() {
   const tabs = [['work', 'Praca'], ['keys', 'Klawisze'], ['app', 'Program'], ['perf', 'Wydajność'], ['adv', 'Zaawansowane']], y = $('#settings').scrollTop;
-  const body = { work: () => row(T('Tylko jeden stół'), T('zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów'), `<input type="checkbox" class="sw" data-sw="use_table2" data-inv ${B.cfg.use_table2 ? '' : 'checked'}>`) + tog('hold', 'Trzymaj %s przy zbiorze', 'wyłącz, jeśli wystarcza jedno kliknięcie %s') + tog('wait_tables', 'Czekaj przy każdym stole', 'stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej') + num('z_every'),
-    app: () => `<div class="lgs">${B.langs.map(([k, n]) => `<button type="button" data-lang="${k}" class="${k === B.lang ? 'on' : ''}" aria-pressed="${k === B.lang}">${flagOf(k)}<span>${n}</span></button>`).join('')}</div>` + tog('keep_awake', 'Nie usypiaj komputera', 'co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu') + tog('auto_update', 'Aktualizuj automatycznie', 'przy starcie pobiera nową wersję z GitHuba') + tog('stats', 'Anonimowy licznik', 'wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont') + row(T('Co nowego'), 'Harvest Macro ' + B.version, `<button class="btn sm" id="news">${esc(T('Zobacz listę zmian'))}</button>`),
+  const body = { work: () => tog('hold', 'Trzymaj %s przy zbiorze', 'wyłącz, jeśli wystarcza jedno kliknięcie %s') + tog('wait_tables', 'Czekaj przy każdym stole', 'stoi przy stole, aż będzie gotowy, dopiero potem idzie dalej') + num('z_every'),
+    app: () => `<div class="lgs">${B.langs.map(([k, n]) => `<button type="button" data-lang="${k}" class="${k === B.lang ? 'on' : ''}" aria-pressed="${k === B.lang}">${flagOf(k)}<span>${n}</span></button>`).join('')}</div>` + tog('keep_awake', 'Nie usypiaj komputera', 'co minutę przypomina Windowsowi, żeby się nie usypiał; postać stoi w miejscu') + `<div id="updRow">${updHtml()}</div>` + tog('auto_update', 'Aktualizuj automatycznie', 'przy starcie pobiera nową wersję z GitHuba') + tog('stats', 'Anonimowy licznik', 'wysyła tylko: czy makro działa, liczbę stołów i zbiorów oraz zużycie procesora i pamięci; bez nazw i kont') + row(T('Co nowego'), 'Harvest Macro ' + B.version, `<button class="btn sm" id="news">${esc(T('Zobacz listę zmian'))}</button>`),
     perf: perfUi,
     adv: () => tog('use_route', 'Chodź po nagranej trasie', 'wyłączone = trasa wyliczana z obrotów poniżej') + num('speed') + num('test_laps') + num('turn_table2') + num('turn_safe'),
     keys: () => { const line = (k) => row(T(KEYN[k][0]), T(KEYN[k][1]), `<b class="btn sm">${esc(B.keys[k])}</b>`); return ['start', 'test', 'record', 'finish', 'calib', 'diag', 'quit', 'interact', 'periodic'].map(line).join('') + `<button class="btn pri" id="chKeys" style="margin-top:14px">${esc(T('Zmień klawisze…'))}</button>`; } }[setTab_]();
   $('#settings').innerHTML = `<header><h1>${esc(T('Ustawienia'))}</h1></header><div class="seg">${tabs.map(([k, n]) => `<button data-st="${k}" class="${k === setTab_ ? 'on' : ''}">${esc(T(n))}</button>`).join('')}</div><div class="card">${setTab_ === 'adv' ? `<p class="dim" style="margin-top:0">${esc(T('zwykle nie trzeba tu nic zmieniać'))}</p>` : ''}${body}</div>`; $('#settings').scrollTop = y;
 }
-$('#settings').addEventListener('click', (e) => { const s = e.target.closest('[data-st]'), d = e.target.closest('[data-d]'); if (s) { setTab_ = s.dataset.st; settingsUi(); } else if (d) { const k = d.parentNode.dataset.n, q = NUM[k], v = clamp(Math.round((B.cfg[k] + q[2] * +d.dataset.d) * 100) / 100, q[4], q[5]); B.cfg[k] = v; $('output', d.parentNode).textContent = +v.toFixed(1) + q[3]; send('set', { key: k, value: v }); } else if (e.target.closest('#chKeys')) keysUi(); else if (e.target.closest('#news')) showNews(); });
+$('#settings').addEventListener('click', (e) => { const s = e.target.closest('[data-st]'), d = e.target.closest('[data-d]'); if (s) { setTab_ = s.dataset.st; settingsUi(); } else if (d) { const k = d.parentNode.dataset.n, q = NUM[k], v = clamp(Math.round((B.cfg[k] + q[2] * +d.dataset.d) * 100) / 100, q[4], q[5]); B.cfg[k] = v; $('output', d.parentNode).textContent = +v.toFixed(1) + q[3]; send('set', { key: k, value: v }); } else if (e.target.closest('#upd')) { snd.tick(); send('update'); } else if (e.target.closest('#chKeys')) keysUi(); else if (e.target.closest('#news')) showNews(); });
 // ---------- co nowego: samo po aktualizacji, a potem po kliknieciu numeru wersji ----------
 const vnum = (v) => String(v).split('.').reduce((a, x) => a * 1000 + (+x || 0), 0);
 function showNews(from) {
@@ -8842,6 +8929,7 @@ function live() {
     const k = B.keys, ks = S.rec ? [[k.record, 'Zapisz punkt'], [k.finish, 'Koniec nagrywania'], [k.start, 'Przerwij']] : S.run ? [[k.start, 'Stop']] : [[k.start, 'Start'], [k.test, 'Test trasy'], [k.record, 'Nagraj trasę']], head = S.run ? S.status : cur() ? cur().name : T('brak trasy'), html = `<b>${esc(head)}</b>${tip ? `<div class="${S.warn ? 'warn' : S.kind}">${esc(tip)}</div>` : ''}<div class="ks">${ks.map(([a, b]) => `<span><kbd>${esc(a)}</kbd>${esc(T(b))}</span>`).join('')}</div>`; if ($('#cap').dataset.h !== html) { $('#cap').dataset.h = html; $('#cap').innerHTML = html; }
   }
   if (tab === 'logs') see();
+  { const r = $('#updRow'), h = r && updHtml(); if (r && r.dataset.h !== h) { r.dataset.h = h; r.innerHTML = h; } }
 }
 function onState(s) {
   const o = S; S = s; clock0 = s.now - performance.now() / 1000; if (s.at) atBase = performance.now() - s.at[2] * 1000; if (s.win) document.title = 'Harvest Macro';
@@ -9800,6 +9888,8 @@ ROOM_PICS = {
 PAGE_TEXTS = (
     "%d kl./s",
     "%d min na cykl",
+    "Aktualizacja się nie udała, działa dalej poprzednia wersja. Spróbuj jeszcze raz.",
+    "Aktualizacje",
     "Aktualizuj automatycznie",
     "Animacje okna",
     "Anonimowy licznik",
@@ -9831,6 +9921,7 @@ PAGE_TEXTS = (
     "Jak w motywie",
     "Jasne",
     "Jesień",
+    "Jest nowa wersja %s.",
     "Kalibracja myszy",
     "Klawisz makra: F1–F12, Insert, Home, End, PgUp, PgDn, Pause, Scroll Lock albo Num 0–9 (nie litery - te są potrzebne w grze).",
     "Klawisz w grze musi być literą albo cyfrą.",
@@ -9851,6 +9942,8 @@ PAGE_TEXTS = (
     "Liście",
     "Makro działa tak samo przy każdym ustawieniu.",
     "Mapka",
+    "Masz najnowszą wersję (%s).",
+    "Masz wersję %s.",
     "Miejsca starczy na ok. %d cykli.",
     "Mikołaj ma też choinkę i lampki w pokoju",
     "Mikołaj w święta",
@@ -9864,6 +9957,7 @@ PAGE_TEXTS = (
     "Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.",
     "Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.",
     "Nie pokazuj więcej",
+    "Nie udało się sprawdzić. Sprawdź internet i spróbuj jeszcze raz.",
     "Nie usypiaj komputera",
     "Nowe",
     "Obrót do sejfu",
@@ -9875,6 +9969,7 @@ PAGE_TEXTS = (
     "Oszczędna",
     "Padający śnieg i pogoda",
     "Pełna",
+    "Pobieram wersję %s…",
     "Podgląd",
     "Pogoda",
     "Pokaż pliki",
@@ -9899,6 +9994,8 @@ PAGE_TEXTS = (
     "Schowane",
     "Sejf",
     "Sejf jest prawie pełny.",
+    "Sprawdzam…",
+    "Sprawdź aktualizacje",
     "Sprzedane, sejf jest pusty",
     "Start",
     "Start / stop",
@@ -9913,13 +10010,13 @@ PAGE_TEXTS = (
     "Trasa",
     "Trasy",
     "Trzymaj %s przy zbiorze",
-    "Tylko jeden stół",
     "UWAGA: to nie jest plik z trasą: %s",
     "Ustaw tak samo na wszystkich stołach",
     "Ustawienia",
     "Usuń",
     "Usuń trasę",
     "Według pory roku",
+    "Wersja %s jest gotowa. Program włączy się ponownie, gdy makro nie pracuje.",
     "Wiatrak",
     "Wstrząs przy zbiorze",
     "Wszystkie gotowe trasy są schowane.",
@@ -9934,6 +10031,7 @@ PAGE_TEXTS = (
     "Włącz",
     "Włącz miniokno",
     "Zaawansowane",
+    "Zaktualizuj",
     "Zamienione: „%s” ma teraz %s.",
     "Zamknij",
     "Zapisz",
@@ -10007,7 +10105,6 @@ PAGE_TEXTS = (
     "zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)",
     "zamyka program",
     "zawsze na wierzchu gry",
-    "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów",
     "zebrane stoły",
     "zeruje liczby obok; sejf i zarobione łącznie zostają",
     "zwykle nie trzeba tu nic zmieniać",
