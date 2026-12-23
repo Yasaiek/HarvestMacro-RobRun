@@ -126,7 +126,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.10"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.11"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -371,14 +371,6 @@ MORE = {
         "Esta rota foi gravada com outra sensibilidade do mouse - convertendo para a sua.",
         "Маршрут записан с другой чувствительностью мыши - пересчитываю под твою.",
         "Маршрут записано з іншою чутливістю миші - перераховую під твою.",
-    ),
-    "Małe okno": (
-        "Kleines Fenster",
-        "Ventana pequeña",
-        "Petite fenêtre",
-        "Janela pequena",
-        "Мини-окно",
-        "Міні-вікно",
     ),
     "Start": (
         "Start",
@@ -2804,6 +2796,54 @@ MORE = {
         "Снимок этого момента лежит рядом с программой: %s.",
         "Знімок цього моменту лежить поруч із програмою: %s.",
     ),
+    "Miniokno": (
+        "Minifenster",
+        "Miniventana",
+        "Mini-fenêtre",
+        "Minijanela",
+        "Мини-окно",
+        "Міні-вікно",
+    ),
+    "zawsze na wierzchu gry": (
+        "immer über dem Spiel",
+        "siempre encima del juego",
+        "toujours par-dessus le jeu",
+        "sempre por cima do jogo",
+        "всегда поверх игры",
+        "завжди поверх гри",
+    ),
+    "Włącz miniokno": (
+        "Minifenster einschalten",
+        "Activa la miniventana",
+        "Active la mini-fenêtre",
+        "Ligue a minijanela",
+        "Включи мини-окно",
+        "Увімкни міні-вікно",
+    ),
+    "Zostaje na wierzchu gry, więc widzisz mapkę i to, co robi makro.": (
+        "Es bleibt über dem Spiel, so siehst du die Karte und was das Makro gerade macht.",
+        "Se queda encima del juego, así ves el mapa y lo que hace la macro.",
+        "Elle reste par-dessus le jeu : tu vois la carte et ce que fait la macro.",
+        "Ela fica por cima do jogo, então você vê o mapa e o que a macro está fazendo.",
+        "Оно остаётся поверх игры, поэтому видно карту и то, что делает макрос.",
+        "Воно лишається поверх гри, тож видно мапу і те, що робить макрос.",
+    ),
+    "Włącz": (
+        "Einschalten",
+        "Activar",
+        "Activer",
+        "Ligar",
+        "Включить",
+        "Увімкнути",
+    ),
+    "Nie pokazuj więcej": (
+        "Nicht mehr zeigen",
+        "No mostrar más",
+        "Ne plus afficher",
+        "Não mostrar mais",
+        "Больше не показывать",
+        "Більше не показувати",
+    ),
 }
 
 EN = {
@@ -3285,8 +3325,6 @@ EN = {
         "usually nothing to change here",
     "Co widzę w grze":
         "What I see in the game",
-    "Małe okno":
-        "Small window",
     "Start":
         "Start",
     "Ustawienia":
@@ -3581,6 +3619,18 @@ EN = {
         "The safe did not open - pressing %s again.",
     "Zrzut z tej chwili jest obok programu: %s.":
         "A screenshot of this moment is next to the program: %s.",
+    "Miniokno":
+        "Mini window",
+    "zawsze na wierzchu gry":
+        "always on top of the game",
+    "Włącz miniokno":
+        "Turn on the mini window",
+    "Zostaje na wierzchu gry, więc widzisz mapkę i to, co robi makro.":
+        "It stays on top of the game, so you can see the map and what the macro is doing.",
+    "Włącz":
+        "Turn on",
+    "Nie pokazuj więcej":
+        "Don't show again",
 }
 
 
@@ -6307,6 +6357,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.11", (("fix", "Miniokno zawsze na wierzchu", "Program pilnuje teraz miniokna: jest na wierzchu gry także wtedy, gdy otwiera się od razu przy starcie. Przycisk miniokna jest większy, a na mapce jest o nim podpowiedź."),)),
         ("1.5.10", (("fix", "Uparte otwieranie sejfu", "Gdy gra zgubi naciśnięcie E, makro próbuje dalej (do 5 razy) i dopiero potem się zatrzymuje. Wtedy zapisuje też zrzut, żeby było widać, co poszło nie tak."),)),
         ("1.5.9", (("better", "Klik obok zamyka okienko", "Okienko stołu i sejfu zamkniesz też kliknięciem obok, nie tylko ✕ albo Esc. Zmiana roślin i kolorów dalej go nie zamyka."),)),
         ("1.5.8", (("better", "Sejf zgodny z grą", "Po odłożeniu makro sprawdza, co naprawdę leży w sejfie, i samo rozpoznaje sejf T2 (Medium Safe). Przy każdej roślinie widać teraz działanie, np. 2 × $8k = $16k, a znak „~” tylko wtedy, gdy coś jest policzone w przybliżeniu."),)),
@@ -6358,6 +6409,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.11", (("fix", "The mini window stays on top", "The program now watches the mini window, so it is on top of the game also when it opens right at the start. Its button is bigger and there is a tip about it on the map."),)),
         ("1.5.10", (("fix", "The safe gets more tries", "If the game misses the E press, the macro keeps trying (up to 5 times) before it stops. It then also saves a screenshot, so you can see what went wrong."),)),
         ("1.5.9", (("better", "Click outside to close", "You can now close the table and safe windows by clicking next to them, not only with ✕ or Esc. Changing plants and colours still keeps them open."),)),
         ("1.5.8", (("better", "The safe matches the game", "After putting bags away, the macro checks what is really in the safe and recognises the T2 safe (Medium Safe) by itself. Every plant now shows the sum, e.g. 2 × $8k = $16k, and \"~\" appears only when something is a rough count."),)),
@@ -6411,6 +6463,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.11", (("fix", "Das Minifenster bleibt oben", "Das Programm achtet jetzt auf das Minifenster: Es liegt auch dann über dem Spiel, wenn es gleich beim Start aufgeht. Der Knopf ist größer und auf der Karte gibt es einen Tipp dazu."),)),
     ("1.5.10", (("fix", "Mehr Versuche beim Safe", "Wenn das Spiel den Druck auf E verschluckt, versucht es das Makro weiter (bis zu 5-mal), bevor es anhält. Dann speichert es auch ein Bild, damit man sieht, was schiefging."),)),
     ("1.5.9", (("better", "Klick daneben schließt das Fenster", "Das Tisch- und das Safe-Fenster schließt du jetzt auch mit einem Klick daneben, nicht nur mit ✕ oder Esc. Beim Ändern von Pflanzen und Farben bleiben sie offen."),)),
     ("1.5.8", (("better", "Der Safe stimmt mit dem Spiel überein", "Nach dem Einlagern prüft das Makro, was wirklich im Safe liegt, und erkennt den T2-Safe (Medium Safe) von selbst. Bei jeder Pflanze steht jetzt die Rechnung, z. B. 2 × $8k = $16k, und „~“ nur noch, wenn etwas geschätzt ist."),)),
@@ -6468,6 +6521,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.11", (("fix", "La miniventana siempre encima", "El programa vigila ahora la miniventana: queda encima del juego también cuando se abre nada más arrancar. Su botón es más grande y en el mapa hay un consejo."),)),
     ("1.5.10", (("fix", "Más intentos con la caja fuerte", "Si el juego no registra la tecla E, la macro sigue probando (hasta 5 veces) antes de pararse. Entonces guarda también una captura para ver qué ha fallado."),)),
     ("1.5.9", (("better", "Clic fuera para cerrar", "Las ventanas de la mesa y de la caja fuerte se cierran también al hacer clic fuera, no solo con ✕ o Esc. Al cambiar plantas y colores siguen abiertas."),)),
     ("1.5.8", (("better", "La caja fuerte coincide con el juego", "Después de guardar, la macro comprueba qué hay de verdad en la caja fuerte y reconoce sola la T2 (Medium Safe). Cada planta muestra ahora la cuenta, p. ej. 2 × $8k = $16k, y «~» solo sale si algo está calculado más o menos."),)),
@@ -6525,6 +6579,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.11", (("fix", "La mini-fenêtre reste au-dessus", "Le programme surveille maintenant la mini-fenêtre : elle reste par-dessus le jeu même quand elle s'ouvre dès le démarrage. Son bouton est plus grand et une astuce s'affiche sur la carte."),)),
     ("1.5.10", (("fix", "Plus d'essais pour le coffre", "Si le jeu rate l'appui sur E, la macro réessaie (jusqu'à 5 fois) avant de s'arrêter. Elle enregistre alors aussi une capture pour voir ce qui a cloché."),)),
     ("1.5.9", (("better", "Un clic à côté ferme la fenêtre", "Les fenêtres de la table et du coffre se ferment aussi d'un clic à côté, pas seulement avec ✕ ou Échap. Changer les plantes et les couleurs les laisse ouvertes."),)),
     ("1.5.8", (("better", "Le coffre correspond au jeu", "Après le rangement, la macro vérifie ce qu'il y a vraiment dans le coffre et reconnaît seule le coffre T2 (Medium Safe). Chaque plante affiche le calcul, par ex. 2 × $8k = $16k, et « ~ » n'apparaît plus que pour un compte approximatif."),)),
@@ -6582,6 +6637,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.11", (("fix", "A minijanela fica sempre por cima", "O programa agora cuida da minijanela: ela fica por cima do jogo também quando abre logo no início. O botão dela está maior e há uma dica no mapa."),)),
     ("1.5.10", (("fix", "Mais tentativas no cofre", "Se o jogo não registrar a tecla E, a macro continua tentando (até 5 vezes) antes de parar. Aí ela também salva uma captura, para dar para ver o que deu errado."),)),
     ("1.5.9", (("better", "Clique fora para fechar", "As janelas da mesa e do cofre também fecham com um clique fora delas, não só com ✕ ou Esc. Mudar plantas e cores não fecha a janela."),)),
     ("1.5.8", (("better", "O cofre bate com o jogo", "Depois de guardar, a macro confere o que está mesmo no cofre e reconhece sozinha o cofre T2 (Medium Safe). Cada planta mostra agora a conta, p. ex. 2 × $8k = $16k, e \"~\" só aparece quando algo foi contado por alto."),)),
@@ -6639,6 +6695,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.11", (("fix", "Мини-окно всегда сверху", "Программа теперь следит за мини-окном: оно остаётся поверх игры, даже если открывается сразу при запуске. Кнопка стала больше, а на карте есть подсказка."),)),
     ("1.5.10", (("fix", "Больше попыток открыть сейф", "Если игра пропустит нажатие E, макрос пробует дальше (до 5 раз) и только потом останавливается. Тогда он сохраняет и снимок, чтобы было видно, что пошло не так."),)),
     ("1.5.9", (("better", "Клик рядом закрывает окно", "Окна стола и сейфа теперь закрываются и кликом рядом, а не только ✕ или Esc. При смене растений и цветов они остаются открытыми."),)),
     ("1.5.8", (("better", "Сейф совпадает с игрой", "После складывания макрос проверяет, что на самом деле лежит в сейфе, и сам узнаёт сейф T2 (Medium Safe). У каждого растения теперь виден расчёт, например 2 × $8k = $16k, а «~» появляется, только если что-то посчитано примерно."),)),
@@ -6696,6 +6753,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.11", (("fix", "Міні-вікно завжди зверху", "Програма тепер стежить за міні-вікном: воно лишається поверх гри, навіть якщо відкривається одразу під час запуску. Кнопка стала більшою, а на мапі є підказка."),)),
     ("1.5.10", (("fix", "Більше спроб відкрити сейф", "Якщо гра пропустить натискання E, макрос пробує далі (до 5 разів) і лише потім зупиняється. Тоді він зберігає і знімок, щоб було видно, що пішло не так."),)),
     ("1.5.9", (("better", "Клік поруч закриває вікно", "Вікна столу й сейфа тепер закриваються і кліком поруч, а не лише ✕ чи Esc. Під час зміни рослин і кольорів вони лишаються відкритими."),)),
     ("1.5.8", (("better", "Сейф збігається з грою", "Після складання макрос перевіряє, що насправді лежить у сейфі, і сам упізнає сейф T2 (Medium Safe). Біля кожної рослини тепер видно розрахунок, наприклад 2 × $8k = $16k, а «~» з'являється, лише якщо щось пораховано приблизно."),)),
@@ -7024,6 +7082,25 @@ class WebWindow:
             x, y = max(0, min(x, sw - w)), max(0, min(y, sh - int(44 * k) - h))
         user32.SetWindowPos(self.hwnd, -1 if top else -2, x, y, w, h, 0x0010)        # bez zabierania fokusu
 
+    def buried(self):
+        """Male okno nie jest na wierzchu: stracilo przypiecie albo aktywne okno (gra) lezy nad nim."""
+        if not user32.GetWindowLongW(self.hwnd, -20) & 8:        # WS_EX_TOPMOST
+            return True
+        fg = user32.GetForegroundWindow()
+        if not fg or fg == self.hwnd or user32.GetWindowLongW(fg, -20) & 8:
+            return False
+        h = self.hwnd
+        for _i in range(300):
+            h = user32.GetWindow(h, 3)                           # nastepne okno nad naszym
+            if not h or h == fg:
+                return bool(h)
+        return False
+
+    def pin(self):
+        """Przypnij od nowa (odepnij i przypnij), bez ruszania miejsca i bez zabierania fokusu grze."""
+        for after in (-2, -1):
+            user32.SetWindowPos(self.hwnd, after, 0, 0, 0, 0, 0x0013)
+
     def scale(self):
         try:
             return max(1.0, user32.GetDpiForWindow(self.hwnd) / 96.0)
@@ -7034,6 +7111,9 @@ class WebWindow:
 if IS_WIN:
     _ENUM = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND] + [ctypes.c_int] * 4 + [wintypes.UINT]
+    user32.GetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int]
+    user32.GetWindow.argtypes, user32.GetWindow.restype = [wintypes.HWND, wintypes.UINT], wintypes.HWND
+    user32.GetForegroundWindow.restype = wintypes.HWND
     user32.MonitorFromRect.argtypes = [ctypes.POINTER(wintypes.RECT), wintypes.DWORD]
     user32.MonitorFromRect.restype = wintypes.HANDLE
     user32.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
@@ -7151,6 +7231,7 @@ class App:
         self.routes = []
         self.load_routes()
         self.win = WebWindow()
+        self._repin = [3.0, 6.0]                     # tyle sekund po otwarciu przypnij male okno jeszcze raz
         self._icon_t = 0.0
         self._mini_seen, self._mini_t = None, 0.0   # male okno: (miejsce, od kiedy tam stoi)
         self.server = PageServer(self)
@@ -7505,6 +7586,12 @@ class App:
         if not self.cfg.get("mini"):
             return
         rc = None if self.win.iconic() else self.win.rect()
+        if rc and not last:                              # Windows albo Edge potrafi je odpiac, zwlaszcza zaraz po starcie
+            age = t - self.win.opened
+            again = [s for s in self._repin if age >= s]
+            if again or self.win.buried():
+                self._repin = [s for s in self._repin if s not in again]
+                self.win.pin()
         seen, now = self._mini_seen, list(rc[:2]) if rc else None
         if now and (not seen or seen[0] != now):
             self._mini_seen = seen = (now, t)
@@ -8221,8 +8308,10 @@ select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),
 #modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}#modal>.card{width:min(460px,92vw);max-height:86vh;overflow:auto;animation:popin .3s var(--spring);background:rgb(var(--card))}#modal .txt{width:100%;user-select:text;-webkit-user-select:text}
 /* male okienko */
 #cap{position:absolute;left:8px;right:8px;bottom:8px;padding:9px 12px 10px;border-radius:15px;background:rgba(var(--card),.86);border:1px solid rgba(var(--ink),.13);text-align:center;font-size:12.5px}#cap b{display:block;font:700 15px/1.3 var(--disp)}#cap .warn{color:var(--warn)}#cap .hit{color:var(--ok)}#cap .ks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:6px;color:var(--sub)}#cap kbd{font:700 11.5px var(--disp);padding:1px 7px;border-radius:6px;color:#fff;background:var(--grad);margin-right:5px}#toFull{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:0;opacity:.45}#toFull:hover{opacity:1}
-.mini{grid-template-columns:1fr}.mini aside{display:none}.mini #hTop,.mini #hBot,.mini #tip{display:none}body:not(.mini) .mini-only{display:none!important}
-@media (max-width:900px){body:not(.mini){grid-template-columns:62px minmax(0,1fr)}body:not(.mini) .nav span,body:not(.mini) .brand div,body:not(.mini) .foot{display:none}#tabs2{grid-template-columns:1fr}}
+.mini{grid-template-columns:1fr}.mini aside{display:none}.mini #hTop,.mini #hBot,.mini #tip,.mini #hint{display:none}body:not(.mini) .mini-only{display:none!important}
+#toMini{justify-content:flex-start;gap:11px;min-height:56px;padding:8px 12px;text-align:left;border-color:rgba(var(--acc),.55);background:linear-gradient(135deg,rgba(var(--acc),.26),rgba(var(--acc),.1)),rgba(var(--card),.8)}#toMini:hover{border-color:rgb(var(--acc))}#toMini svg{width:26px;height:26px;color:rgb(var(--acc))}#toMini div{min-width:0}#toMini b{display:block;font:700 14.5px/1.2 var(--disp)}#toMini small{display:block;margin-top:2px;font:500 11.5px/1.25 var(--disp);color:var(--sub)}
+#hint{left:24px;top:96px;width:268px;padding:14px;border-radius:16px;background:rgba(var(--card),.92);border:1px solid rgba(var(--acc),.5);box-shadow:0 18px 40px -22px #000;animation:pg .35s var(--ease)}#hint p{margin:0 0 11px;font-size:12.5px;color:var(--sub)}#hint b{display:block;margin-bottom:3px;font:700 14.5px var(--disp);color:var(--text)}#hint div{display:flex;flex-wrap:wrap;gap:7px}#hint .btn{padding:7px 13px;font-size:12.5px}
+@media (max-width:900px){body:not(.mini){grid-template-columns:62px minmax(0,1fr)}body:not(.mini) .nav span,body:not(.mini) .brand div,body:not(.mini) .pill,body:not(.mini) #toMini div{display:none}body:not(.mini) #toMini{justify-content:center;padding:0}#tabs2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <canvas id="sky"></canvas>
@@ -8234,11 +8323,11 @@ select,.txt{appearance:none;border-radius:10px;border:1px solid rgba(var(--ink),
 <button class="nav" data-tab="look"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="16" cy="9" r="1"/></svg><span data-t="Wygląd"></span></button>
 <button class="nav" data-tab="settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span data-t="Ustawienia"></span></button>
 <button class="nav" data-tab="logs"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg><span data-t="Dziennik"></span></button>
-<div class="foot"><div class="pill"><span id="status"></span></div><button class="btn sm" id="toMini"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h7v5h-7z"/></svg><span data-t="Małe okno"></span></button></div></aside>
+<div class="foot"><div class="pill"><span id="status"></span></div><button class="btn" id="toMini"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h7v5h-7z"/></svg><div><b data-t="Miniokno"></b><small data-t="zawsze na wierzchu gry"></small></div></button></div></aside>
 <main>
 <section class="page" id="home"><canvas id="stage"></canvas>
 <div class="hud" id="hTop"><div><h1 id="rName"></h1><div class="sub" id="rInfo"></div></div><div id="stats"></div></div>
-<div id="tip" class="hud"></div><div id="pop" hidden></div>
+<div id="tip" class="hud"></div><div id="hint" class="hud" hidden><p><b data-t="Włącz miniokno"></b><span data-t="Zostaje na wierzchu gry, więc widzisz mapkę i to, co robi makro."></span></p><div><button class="btn pri" id="hintOn" data-t="Włącz"></button><button class="btn" id="hintNo" data-t="Nie pokazuj więcej"></button></div></div><div id="pop" hidden></div>
 <div class="hud" id="hBot"><button class="btn side big-only" id="bRec"></button><button class="btn pri" id="go"></button><button class="btn side big-only" id="bTest"></button></div><div id="cap" class="mini-only"></div><button class="btn mini-only" id="toFull"><svg class="i" viewBox="0 0 24 24"><path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/></svg></button></section>
 <section class="page" id="routes" hidden></section>
 <section class="page" id="tables" hidden><header><h1 data-t="Stoły"></h1><p data-t="Kliknij stół, żeby ustawić jego ulepszenia, kolor i licznik."></p></header><div id="tabs2"><div class="card"><canvas id="tprev"></canvas></div><div class="card" id="tedit"></div><div class="card" id="tsafe" style="grid-column:1/-1;max-width:none"></div></div></section>
@@ -8769,9 +8858,9 @@ function show(old) {
   if (room) { const r = cur(), sig = JSON.stringify(r) + B.lang; if (sig !== room.sig) { room.sig = sig; room.setRoute(r); if (popFor && popFor !== 'safe' && !(r && r.keys.includes(popFor))) closePop(); } }
   if (!old || old.lang !== B.lang) homeUi(); if (!editMap && !keyNew) { const f = document.activeElement; if (!(tab === 'settings' && old && old.lang === B.lang && f && f.closest && f.closest('#settings select'))) { if (tab !== 'look' || !old || old.lang !== B.lang) build(tab); } } if (tab !== 'home') homeUi(); applyMini();
 }
-const applyMini = () => { window.SANTA_ON = L.fx && L.santa && (XMAS() || themeKey() === 'xmas') && !B.mini; };
+const applyMini = () => { window.SANTA_ON = L.fx && L.santa && (XMAS() || themeKey() === 'xmas') && !B.mini; $('#hint').hidden = !!(B.mini || L.noHint); }; // podpowiedz, dopoki ktos nie wlaczy miniokna albo jej nie zamknie
 for (const n of $$('.nav')) n.onclick = () => go(n.dataset.tab);
-$('#go').onclick = () => send('start'); $('#bTest').onclick = () => send('test'); $('#bRec').onclick = () => send('record'); $('#toMini').onclick = () => send('mini', { on: true }); $('#toFull').onclick = () => send('mini', { on: false });
+$('#go').onclick = () => send('start'); $('#bTest').onclick = () => send('test'); $('#bRec').onclick = () => send('record'); const goMini = () => { L.noHint = true; saveLook(); send('mini', { on: true }); }; $('#toMini').onclick = $('#hintOn').onclick = goMini; $('#hintNo').onclick = () => { snd.tick(); L.noHint = true; saveLook(); applyMini(); }; $('#toFull').onclick = () => send('mini', { on: false });
 
 // ---------- klatki: plynnie, gdy patrzysz; oszczednie, gdy grasz; wcale, gdy okno schowane ----------
 let raf = 0, tm = 0, lastF = 0, hoverWin = false; document.addEventListener('mouseenter', () => { hoverWin = true; tick(); }); document.addEventListener('mouseleave', () => { hoverWin = false; });
@@ -9762,10 +9851,10 @@ PAGE_TEXTS = (
     "Liście",
     "Makro działa tak samo przy każdym ustawieniu.",
     "Mapka",
-    "Małe okno",
     "Miejsca starczy na ok. %d cykli.",
     "Mikołaj ma też choinkę i lampki w pokoju",
     "Mikołaj w święta",
+    "Miniokno",
     "Moje trasy",
     "Motyw zmienia kolory, krajobraz i pogodę.",
     "Nagraj trasę",
@@ -9774,6 +9863,7 @@ PAGE_TEXTS = (
     "Neon",
     "Nie masz jeszcze własnej trasy. Stań przy stole 1 i wciśnij %s.",
     "Nie masz jeszcze żadnej trasy. Stań przy stole 1 i wciśnij %s.",
+    "Nie pokazuj więcej",
     "Nie usypiaj komputera",
     "Nowe",
     "Obrót do sejfu",
@@ -9841,6 +9931,8 @@ PAGE_TEXTS = (
     "Wyjście z programu",
     "Wyzerować zarobione łącznie?",
     "Wyzeruj",
+    "Włącz",
+    "Włącz miniokno",
     "Zaawansowane",
     "Zamienione: „%s” ma teraz %s.",
     "Zamknij",
@@ -9859,6 +9951,7 @@ PAGE_TEXTS = (
     "Zmień klawisze…",
     "Zmień nazwę",
     "Zobacz listę zmian",
+    "Zostaje na wierzchu gry, więc widzisz mapkę i to, co robi makro.",
     "Złoto",
     "Złoty",
     "Złoty pył",
@@ -9913,6 +10006,7 @@ PAGE_TEXTS = (
     "zaczyna nagrywanie; potem zapisuje każdy stół i sejf",
     "zaczyna pracę; drugi raz zatrzymuje wszystko (też test i nagrywanie)",
     "zamyka program",
+    "zawsze na wierzchu gry",
     "zbiera sam stół 1; wyłącza się samo, gdy nagrasz więcej stołów",
     "zebrane stoły",
     "zeruje liczby obok; sejf i zarobione łącznie zostają",
