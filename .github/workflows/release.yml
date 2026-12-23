@@ -1,44 +1,57 @@
 name: Release
 
-# Push a tag like v1.1.0 and GitHub builds Harvest_Macro.zip and attaches it to a release,
-# together with makro_harvest.pyw and SHA256SUMS.txt, which the app's auto-update downloads.
+# The files of a release (HarvestMacro.exe, Harvest_Macro.zip, makro_harvest.pyw, SHA256SUMS.txt) are uploaded
+# together with it. This checks every new release: the version, that no file is missing, the checksums the app's
+# auto-update relies on, and that the published program is the same as the one in this repository.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release to check, for example v1.5.13"
+        required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  check:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Check that the tag matches APP_VERSION
         run: |
           ver=$(grep -oP '^APP_VERSION = "\K[^"]+' makro/makro_harvest.pyw)
-          if [ "v$ver" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match APP_VERSION $ver in makro/makro_harvest.pyw"
+          if [ "v$ver" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match APP_VERSION $ver in makro/makro_harvest.pyw"
             exit 1
           fi
-      - name: Build the zip and checksums
+      - name: Download the release
         run: |
-          mkdir -p out/Harvest_Macro
-          cp makro/makro_harvest.pyw makro/START.bat makro/INSTRUKCJA.txt makro/INSTRUCTIONS.txt out/Harvest_Macro/
-          cp makro/makro_harvest.pyw .
-          (cd out && zip -r ../Harvest_Macro.zip Harvest_Macro)
-          sha256sum makro_harvest.pyw Harvest_Macro.zip > SHA256SUMS.txt
-          cat SHA256SUMS.txt
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ github.token }}
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf out && mkdir out
+            if gh release download "$TAG" --dir out \
+              && [ -f out/HarvestMacro.exe ] && [ -f out/Harvest_Macro.zip ] \
+              && [ -f out/makro_harvest.pyw ] && [ -f out/SHA256SUMS.txt ]; then
+              ls -l out
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Release $TAG is missing or does not have all four files"
+          exit 1
+      - name: Check the files
         run: |
-          printf '%s\n' \
-            "Download **Harvest_Macro.zip**, unpack it and run **START.bat**. Already have it? It updates itself at start." \
-            "" \
-            "English and Polish · keys you can change (Settings → Keys) · any resolution from 720p to 4K · automatic updates from GitHub." \
-            "" \
-            "**For educational purposes only** - using it in a game breaks the game's rules and can get your account banned." \
-            > notes.md
-          gh release create "$GITHUB_REF_NAME" Harvest_Macro.zip makro_harvest.pyw SHA256SUMS.txt \
-            --title "Harvest Macro $GITHUB_REF_NAME" --notes-file notes.md
+          cd out
+          sha256sum -c SHA256SUMS.txt
+          for f in HarvestMacro.exe Harvest_Macro.zip makro_harvest.pyw; do
+            grep -q " $f\$" SHA256SUMS.txt || { echo "::error::$f has no checksum"; exit 1; }
+          done
+          diff -q --strip-trailing-cr makro_harvest.pyw ../makro/makro_harvest.pyw
+          unzip -p Harvest_Macro.zip Harvest_Macro/makro_harvest.pyw | cmp - makro_harvest.pyw
