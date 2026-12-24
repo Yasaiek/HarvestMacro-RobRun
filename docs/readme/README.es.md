@@ -22,7 +22,7 @@
 - **Recorre tu ruta**: Mesa → mesa → caja fuerte → vuelta. Todas las mesas y cajas que quieras.
 - **Vacía la bolsa**: Abre la caja fuerte, pasa las bolsas con Ctrl+clic y vuelve a la primera mesa.
 - **Ruta lista o propia**: Elige una de las 6 rutas incluidas, o recorre la tuya una vez con F4 y la macro la repite.
-- **Modo automático (beta)**: anda sin ruta, encuentra solo las mesas, comprueba las plantas y las mejoras, cosecha y llena la caja fuerte.
+- **Modo automático (beta)**: sin elegir ni grabar rutas. Comprueba qué mesas tienes, lee las plantas y las mejoras, cosecha y llena la caja fuerte.
 - **Lo muestra todo en 3D**: Tu habitación, el personaje, la ruta, un reloj sobre cada mesa y el valor de la caja fuerte.
 - **Mesas como las tuyas**: Haz clic en una mesa y cámbiala al momento: ventilador, bomba, lámpara UV y cada uno de los 6 huecos por separado: verde, morado, dorado o vacío.
 - **Caja fuerte T1, T2 o T3**: 54, 108 o 162 huecos, cada una más alta. La ventana calcula más o menos cuántas bolsas hay dentro y cuánto valen.
@@ -48,15 +48,15 @@
 
 En la ventana principal cambia de *Rutas* a *Automático*. No hay que grabar nada:
 
-1. Ponte en la caja fuerte y apunta hasta que salga el aviso «Open».
+1. Ponte en la mesa 1 y apunta a la mesa hasta que aparezca «Harvest».
 2. Pulsa **F5** para dar una vuelta de prueba o directamente **F8**.
-3. La macro mira la sala, encuentra las mesas por los iconos que tienen encima y empieza. Anota el color de las plantas, el ventilador, la bomba y la lámpara en la pestaña *Mesas*.
+3. En la primera vuelta la macro comprueba cada sitio de mesa y anota el color de las plantas, el ventilador, la bomba y la lámpara en la pestaña *Mesas*. Después espera en la mesa 1 y sale cuando hay algo listo.
 
 **Qué aporta**  
-No grabas nada ni eliges ruta. La macro encuentra las mesas que tienes, se salta las vacías, va solo a donde hay algo listo o a punto de estarlo y anota sola el color de las plantas, el ventilador, la bomba y la lámpara UV. Si se desvía, comprueba dónde está y vuelve.
+No grabas nada ni eliges ruta. La macro comprueba qué mesas tienes, se salta las vacías y anota sola el color de las plantas, el ventilador, la bomba y la lámpara UV. Recuerda cuándo estará lista cada mesa, así que solo sale cuando hay algo que cosechar y va solo hasta donde hace falta.
 
 **Cómo funciona**  
-Mira la imagen del juego: los iconos sobre las mesas indican dónde hay una mesa y si la planta ha crecido, y la brújula, hacia dónde mira la cámara. Con eso calcula dónde está, se acerca, espera el aviso «Harvest», cosecha y llena la caja fuerte. La cámara gira con suavidad. Conoce la sala con 6 mesas en dos filas; si las tuyas están de otra forma, usa una ruta.
+La primera vuelta es para conocer la sala: la macro se acerca a cada sitio de mesa, mira si aparece el aviso «Harvest» y luego abre la ventana de la mesa. Camina por recorridos grabados por una persona, los mismos de las rutas incluidas, y la brújula y los avisos corrigen cada paso. Después espera en la mesa 1. Conoce la sala con 6 mesas en dos filas; si las tuyas están de otra forma, graba tu propia ruta.
 
 **¿Puede detectarlo el juego?**  
 Sí, puede. La macro no lee la memoria del juego, no cambia sus archivos ni inyecta nada: hace capturas de pantalla y pulsa teclas a través de Windows. Aun así, un juego puede reconocer pulsaciones simuladas o muchas horas del mismo bucle, y otros jugadores pueden denunciarte. El riesgo de baneo es el mismo que con las rutas y nadie puede prometer que no exista.

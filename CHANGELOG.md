@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2
+
+- **Automatic mode no longer gets lost**: It now walks the same paths as the built-in routes instead of guessing from the icons. You start at table 1, just like with routes.
+- **It waits instead of wandering**: It remembers when each table will be ready and sets off only when there is something to harvest.
+
 ## 1.7.1
 
 - **A soft glow at the start spot**: The green glow at “Stand here” is round and soft. Before, its rectangular edge was showing.

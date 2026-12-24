@@ -22,7 +22,7 @@
 - **Anda pela sua rota**: Mesa → mesa → cofre → volta. Quantas mesas e cofres você quiser.
 - **Esvazia a bolsa**: Abre o cofre, passa os sacos com Ctrl+clique e volta para a primeira mesa.
 - **Rota pronta ou sua**: Escolha uma das 6 rotas incluídas, ou ande a sua uma vez com F4 e a macro repete.
-- **Modo automático (beta)**: anda sem rota, acha as mesas sozinho, confere as plantas e as melhorias, colhe e enche o cofre.
+- **Modo automático (beta)**: sem escolher nem gravar rota. Confere quais mesas você tem, lê as plantas e as melhorias, colhe e enche o cofre.
 - **Mostra tudo em 3D**: Seu quarto, o personagem, a rota, um relógio sobre cada mesa e o valor do cofre.
 - **Mesas como as suas**: Clique em uma mesa e mude na hora: ventilador, bomba, lâmpada UV e cada um dos 6 lugares separadamente – verde, roxo, dourado ou vazio.
 - **Cofre T1, T2 ou T3**: 54, 108 ou 162 espaços, cada um mais alto. A janela calcula mais ou menos quantos sacos há dentro e quanto valem.
@@ -48,15 +48,15 @@ O jogo roda como administrador? Clique com o botão direito no programa → *Exe
 
 Na janela principal, mude de *Rotas* para *Automático*. Não precisa gravar nada:
 
-1. Fique no cofre e mire nele até aparecer o aviso “Open”.
+1. Fique na mesa 1 e mire na mesa até aparecer “Harvest”.
 2. Aperte **F5** para uma volta de teste ou direto **F8**.
-3. A macro olha a sala, acha as mesas pelos ícones acima delas e começa. Ela anota a cor das plantas, o ventilador, a bomba e a lâmpada na aba *Mesas*.
+3. Na primeira volta a macro confere cada lugar de mesa e anota a cor das plantas, o ventilador, a bomba e a lâmpada na aba *Mesas*. Depois espera na mesa 1 e sai quando algo fica pronto.
 
 **O que você ganha**  
-Você não grava nada nem escolhe rota. A macro acha as mesas que você tem, pula as vazias, vai só aonde algo está pronto ou quase e anota sozinha a cor das plantas, o ventilador, a bomba e a lâmpada UV. Se sair do caminho, confere onde está e volta.
+Você não grava nada nem escolhe rota. A macro confere quais mesas você tem, pula as vazias e anota sozinha a cor das plantas, o ventilador, a bomba e a lâmpada UV. Ela lembra quando cada mesa vai ficar pronta, então só sai quando há algo para colher e vai só até onde precisa.
 
 **Como funciona**  
-Ela olha a imagem do jogo: os ícones acima das mesas mostram onde há uma mesa e se a planta cresceu, e a bússola mostra para onde a câmera aponta. Com isso calcula onde está, chega perto, espera o aviso “Harvest”, colhe e enche o cofre. A câmera gira com suavidade. Ela conhece a sala com 6 mesas em duas fileiras; se as suas estão de outro jeito, use uma rota.
+A primeira volta é para conhecer a sala: a macro vai até cada lugar de mesa, vê se aparece o aviso “Harvest” e depois abre a janela da mesa. Ela anda por caminhos gravados por uma pessoa, os mesmos das rotas prontas, e a bússola e os avisos corrigem cada passo. Depois espera na mesa 1. Ela conhece a sala com 6 mesas em duas fileiras; se as suas estão de outro jeito, grave sua própria rota.
 
 **O jogo pode detectar?**  
 Pode. A macro não lê a memória do jogo, não muda os arquivos dele nem injeta nada: ela tira capturas de tela e aperta teclas pelo Windows. Mesmo assim, um jogo pode reconhecer teclas simuladas ou muitas horas do mesmo ciclo, e outros jogadores podem denunciar você. O risco de ban é o mesmo das rotas, e ninguém pode prometer que ele não existe.

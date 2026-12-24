@@ -73,6 +73,7 @@ class Core:
             return
         m = self.m
         fn = {"run": m.run, "test": lambda: m.run(test=True), "auto": m.run_auto, "autotest": lambda: m.run_auto(test=True), "calibrate": m.calibrate, "record": m.record_route}[a["kind"]]
+        m.ways = a.get("ways") or m.ways
         self.target = a["hwnd"]
         m.stop_evt.clear()
         self.screen.set_window(self.target)
@@ -112,15 +113,13 @@ class Core:
     def push(self):
         m = self.m
         at = m.at
-        pos = m.live or m.pos                        # tylko tryb automatyczny: [x, y, kierunek, przy czym stoi]
-        pos = [round(pos[0], 2), round(pos[1], 2), round(m.deg()) % 360, m.slot if m.live is None else None] if pos else None
-        tabs = [n for n in auto.SLOTS if m.tab[n]["has"]] if pos and m.tab else []
-        now = (pos, tabs, m.status, m.act, at, m.cycles, m.harvests, m.deposited, m.recording, tuple(m.rec_stops), m.last_state, m.c360)
+        tabs = [n for n in auto.SLOTS if m.tab[n]["has"]] if m.way else []      # tryb automatyczny: znalezione stoly
+        now = (m.way, tabs, m.status, m.act, at, m.cycles, m.harvests, m.deposited, m.recording, tuple(m.rec_stops), m.last_state, m.c360)
         if now != self.last:
             self.last = now
             send("state", status=m.status, act=m.act, at=[at[0], bool(at[1]), max(0.0, m.now() - at[2]) if at[1] else 0.0, at[3]] if at is not None else None,
                  cycles=m.cycles, harvests=m.harvests, deposited=m.deposited, recording=bool(m.recording), stops=list(m.rec_stops),
-                 last=m.last_state, c360=m.c360, pos=pos, tabs=tabs)
+                 last=m.last_state, c360=m.c360, way=m.way, tabs=tabs)
 
     def push_size(self):
         """Wielkosc gry i miejsca na ekranie, ktore makro czyta (do ostrzezenia o zaslanianiu)."""

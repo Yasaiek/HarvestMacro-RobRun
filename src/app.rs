@@ -61,7 +61,7 @@ fn round(v: f64, n: i32) -> f64 { let k = 10f64.powi(n); (v * k).round() / k }
 
 /// What the macro said about itself last.
 #[derive(Default)]
-struct Macro { status: String, act: String, at: Option<(i64, bool, f64, f64, Instant)>, n: [i64; 3], recording: bool, stops: Vec<String>, last: Option<String>, c360: f64, comp: f64, pos: J }
+struct Macro { status: String, act: String, at: Option<(i64, bool, f64, f64, Instant)>, n: [i64; 3], recording: bool, stops: Vec<String>, last: Option<String>, c360: f64, comp: f64, way: usize }
 /// The game's window: its size and how its picture lies on the screen (as at 1920x1080).
 struct Game { w: i32, h: i32, k: f64, x: f64, y: f64 }
 impl Game {
@@ -172,6 +172,8 @@ impl St {
         let v: Vec<String> = SLOTS.iter().map(|s| s.0.to_string()).filter(|s| self.cfg["auto_tables"].as_array().is_some_and(|a| a.iter().any(|x| x == s))).collect();
         if v.is_empty() { SLOTS.iter().map(|s| s.0.to_string()).collect() } else { v }
     }
+    /// The automatic mode walks the program's own routes: the one for this many tables.
+    fn way(&self) -> usize { if self.m.way > 0 { self.m.way } else { let f = self.found(); SLOTS.iter().zip([1, 2, 3, 4, 5, 6]).filter(|(s, _)| f.iter().any(|x| x == s.0)).map(|(_, n)| n).max().unwrap_or(6) } }
     /// The tables on the chosen route.
     pub fn route_tables(&self) -> Vec<String> {
         if self.is("auto") { return self.found() }
@@ -208,7 +210,7 @@ impl St {
             "rev": self.rev, "lang": text::lang(), "langs": text::LANGS, "version": VERSION, "mark": mark, "routes": list, "route": self.cfg["route"],
             "slots": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), json!([s.1, s.2]))).collect()), "grow": J::Object(GROW.iter().map(|g| (g.0.to_string(), json!(g.1))).collect()),
             "tables": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), table(&self.cfg["tables"], s.0))).collect()), "tier": self.cfg["safe"]["tier"],
-            "found": self.found(), "caps": {"1": SAFE_SLOTS[0], "2": SAFE_SLOTS[1], "3": SAFE_SLOTS[2]}, "price": PRICE, "mini": self.mini(), "look": if self.cfg["look"].is_object() { self.cfg["look"].clone() } else { json!({}) },
+            "found": self.found(), "way": self.way(), "caps": {"1": SAFE_SLOTS[0], "2": SAFE_SLOTS[1], "3": SAFE_SLOTS[2]}, "price": PRICE, "mini": self.mini(), "look": if self.cfg["look"].is_object() { self.cfg["look"].clone() } else { json!({}) },
             "cfg": cfg, "keys": keys(&|a| self.key(a.0).into()), "defkeys": keys(&|a| a.2.into()), "news": news.get(text::lang()).unwrap_or(&news["en"]), "from": self.news_from, "text": words})
     }
     /// What changes while the macro works.
@@ -227,7 +229,7 @@ impl St {
         let earned = self.number("earned", 0.0) as i64;
         json!({
             "rev": self.rev, "win": self.top != 0, "run": run, "rec": m.recording, "status": if run { m.status.clone() } else { tr("Zatrzymane") }, "act": if run { m.act.as_str() } else { "" },
-            "at": at, "pos": if run { &m.pos } else { &J::Null }, "n": ([0, 1, 2].map(|i| m.n[i] - self.base[i])), "total": self.number("total", 0.0) as i64, "time": self.elapsed, "use": self.usage,
+            "at": at, "n": ([0, 1, 2].map(|i| m.n[i] - self.base[i])), "total": self.number("total", 0.0) as i64, "time": self.elapsed, "use": self.usage,
             "safe": safe["in"], "used": slots_used(three(&safe["in"])), "money": self.money, "dep": self.packs, "earned": earned,
             "upd": [json!(self.upd.0), json!(self.upd.1), json!(if self.upd.0 == "load" { update::PART.load(Relaxed) } else { 0 })],
             "sure": [truthy(&safe["sure"]) || !any(&safe["in"]), self.money_sure || self.money == 0, truthy(&self.cfg["earned_sure"]) || earned == 0],
@@ -259,11 +261,6 @@ impl St {
         let g = &self.game;
         if !g.wide() { return (say!("Okno gry ma %d × %d (nie 16:9). Makro dopasuje obraz, ale jeśli nie widzi ramki albo kompasu, ustaw w grze proporcje 16:9 (np. 1280×720, 1920×1080, 2560×1440).", g.w, g.h), "warn", 0) }
         if comp == Some(false) { return (tr("Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), nic nie może jej zasłaniać."), "warn", 0) }
-        if self.is("auto") {
-            if safe || self.demo { return (tr("Wciśnij F8 - makro rozejrzy się po pokoju i zacznie pracę (drugi raz F8 = stop)"), "", 3) }
-            if table { return (tr("Teraz celujesz w stół - tryb automatyczny startuje spod sejfu."), "warn", 0) }
-            return (tr("W grze stań przy sejfie i wyceluj w niego, aż pokaże się ramka „Open”"), "", 2);
-        }
         if safe { return (tr("Teraz celujesz w sejf - makro startuje spod stołu 1."), "warn", 0) }
         if table || self.demo { return (tr("Wciśnij F8 - makro zaczyna pracę (drugi raz F8 = stop)"), "", 3) }
         (tr("W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”"), "", 2)
@@ -422,10 +419,11 @@ impl App {
         match v["t"].as_str().unwrap_or("") {
             "log" => s.line(text(&v["s"])),
             "state" => {
+                if v["way"].as_u64().unwrap_or(0) as usize != s.m.way { s.rev += 1 } // the window draws the route it walks now
                 let at = v["at"].as_array().map(|a| (a[0].as_i64().unwrap_or(0), truthy(&a[1]), a[2].as_f64().unwrap_or(0.0), a[3].as_f64().unwrap_or(0.0), Instant::now()));
                 s.m = Macro {
                     status: text(&v["status"]), act: text(&v["act"]), at, n: ["cycles", "harvests", "deposited"].map(|k| v[k].as_i64().unwrap_or(0)), recording: truthy(&v["recording"]),
-                    stops: v["stops"].as_array().into_iter().flatten().map(text).collect(), last: v["last"].as_str().map(Into::into), c360: v["c360"].as_f64().unwrap_or(s.m.c360), comp: s.m.comp, pos: v["pos"].clone(),
+                    stops: v["stops"].as_array().into_iter().flatten().map(text).collect(), last: v["last"].as_str().map(Into::into), c360: v["c360"].as_f64().unwrap_or(s.m.c360), comp: s.m.comp, way: v["way"].as_u64().unwrap_or(0) as usize,
                 };
                 if v["tabs"].as_array().is_some_and(|t| !t.is_empty()) && v["tabs"] != s.cfg["auto_tables"] { s.cfg["auto_tables"] = v["tabs"].clone(); s.save(); s.rev += 1 }
             }
@@ -461,7 +459,8 @@ impl App {
             let held = awake.then(win::Awake::new);
             if let Some(a) = &held { me.st().log(say!("Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak aktywności podczas czekania.", if a.0 { String::new() } else { tr(" (odrzucona)") })) }
             if me.ready(target, own) {
-                me.core.send(json!({"do": "job", "kind": what, "hwnd": target}));
+                let ways: Vec<J> = if what.starts_with("auto") { builtin().into_iter().map(|r| r.1).collect() } else { vec![] };
+                me.core.send(json!({"do": "job", "kind": what, "hwnd": target, "ways": ways}));
                 if me.stop.load(Relaxed) { me.core.send(json!({"do": "stop"})) }
                 while !me.done.load(Relaxed) && !me.left() { nap_ms(15) }
             } else {
@@ -472,7 +471,8 @@ impl App {
             let mut s = me.st();
             s.running = false;
             s.m.at = None;
-            s.m.pos = J::Null;
+            s.m.way = 0;
+            s.rev += 1;
             s.m.recording = false;
             s.m.status = tr("Zatrzymane");
         });

@@ -22,7 +22,7 @@
 - **Suit ton trajet** : Table → table → coffre → retour. Autant de tables et de coffres que tu veux.
 - **Vide le sac** : Ouvre le coffre, y met les sachets avec Ctrl+clic, puis retourne à la première table.
 - **Trajet prêt ou à toi** : Choisis l'un des 6 trajets inclus, ou fais le tien une fois avec F4 et la macro le répète.
-- **Mode automatique (bêta)** : marche sans trajet, trouve les tables tout seul, vérifie les plantes et les améliorations, récolte et remplit le coffre.
+- **Mode automatique (bêta)** : aucun trajet à choisir ni à enregistrer. Il vérifie quelles tables tu as, lit les plantes et les améliorations, récolte et remplit le coffre.
 - **Montre tout en 3D** : Ta pièce, le personnage, le trajet, une horloge au-dessus de chaque table et la valeur du coffre.
 - **Des tables comme les tiennes** : Clique sur une table et change-la tout de suite : ventilateur, pompe, lampe UV et chacun des 6 emplacements : vert, violet, or ou vide.
 - **Coffre T1, T2 ou T3** : 54, 108 ou 162 emplacements, chacun plus haut que le précédent. La fenêtre estime combien de sachets il contient et ce qu'ils valent.
@@ -48,15 +48,15 @@ Le jeu tourne en administrateur ? Clic droit sur le programme → *Exécuter en 
 
 Dans la fenêtre principale, passe de *Trajets* à *Automatique*. Il n'y a rien à enregistrer :
 
-1. Place-toi au coffre et vise-le jusqu'à voir « Open ».
+1. Place-toi à la table 1 et vise la table jusqu'à voir « Harvest ».
 2. Appuie sur **F5** pour un tour d'essai, ou directement sur **F8**.
-3. La macro regarde la pièce, trouve les tables grâce aux icônes au-dessus et se met au travail. Elle note la couleur des plantes, le ventilateur, la pompe et la lampe dans l'onglet *Tables*.
+3. Au premier tour, la macro vérifie chaque emplacement de table et note la couleur des plantes, le ventilateur, la pompe et la lampe dans l'onglet *Tables*. Ensuite, elle attend à la table 1 et repart dès que quelque chose est prêt.
 
 **Ce que ça apporte**  
-Tu n'enregistres rien et tu ne choisis pas de trajet. La macro trouve tes tables, saute celles qui sont vides, va seulement là où c'est prêt ou presque et note elle-même la couleur des plantes, le ventilateur, la pompe et la lampe UV. Si elle s'écarte, elle vérifie où elle est et revient.
+Tu n'enregistres rien et tu ne choisis pas de trajet. La macro vérifie quelles tables tu as, saute celles qui sont vides et note elle-même la couleur des plantes, le ventilateur, la pompe et la lampe UV. Elle retient quand chaque table sera prête : elle ne part que s'il y a quelque chose à récolter et ne va pas plus loin que nécessaire.
 
 **Comment ça marche**  
-Elle regarde l'image du jeu : les icônes au-dessus des tables indiquent où se trouve une table et si la plante a poussé, et la boussole, dans quel sens regarde la caméra. Elle en déduit sa position, s'approche, attend « Harvest », récolte et remplit le coffre. La caméra tourne en douceur. Elle connaît la pièce avec 6 tables sur deux rangées ; si les tiennes sont placées autrement, utilise un trajet.
+Le premier tour sert à découvrir la pièce : la macro s'approche de chaque emplacement de table, regarde si « Harvest » s'affiche, puis ouvre la fenêtre de la table. Elle suit des chemins enregistrés par une personne, les mêmes que ceux des trajets fournis, et la boussole et les cadres corrigent chaque pas. Ensuite, elle attend à la table 1. Elle connaît la pièce avec 6 tables sur deux rangées ; si les tiennes sont placées autrement, enregistre ton propre trajet.
 
 **Le jeu peut-il la détecter ?**  
 Oui, c'est possible. La macro ne lit pas la mémoire du jeu, ne modifie pas ses fichiers et n'y injecte rien : elle fait des captures d'écran et appuie sur des touches via Windows. Mais un jeu peut reconnaître des appuis simulés ou des heures de la même boucle, et d'autres joueurs peuvent te signaler. Le risque de ban est le même qu'avec les trajets, et personne ne peut promettre qu'il n'existe pas.

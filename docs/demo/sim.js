@@ -4,7 +4,6 @@
   const qs = new URLSearchParams(location.search), wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sec = () => Date.now() / 1000;
   let lang = qs.get('lang') || 'en', boot = null, es = null, job = 0, rev = 1, lineNo = 0, evNo = 0;
   const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0, 0, 0, 0, 0, 0], A2: [1, 1, 0, 1, 0, 0, 1, 2, 0], B1: [1, 0, 1, 2, 2, 2, 2, 2, 2], B2: [0, 1, 0, 1, 1, 0, 0, 1, 1], C1: [1, 1, 1, 1, 1, 1, 1, 1, 1], C2: [0, 0, 0, 0, -1, 0, 0, 0, -1] };
-  const WALK = { A1: [-1.65, 0, -90], B1: [1.65, 0, -90], C1: [1.65, 0, 90], A2: [-1.65, -3.3, -90], B2: [1.65, -3.3, -90], C2: [1.65, -3.3, 90], safe: [1.35, 2.35, 0] };
   const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
   const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], sure: [true, true, true], upd: ['', ''] };
   try { const t = localStorage.getItem('demoTheme'); if (t) D.look.theme = t; } catch (e) {}
@@ -16,7 +15,7 @@
   const seed = () => ['A1', 'A2', 'B2', 'B1', 'C1', 'C2'].forEach((n, i) => { timers[n] = sec() - grow(n) * [1.1, .82, .66, .5, .34, .16][i]; });
   let sentLine = 0, sentEv = 0;
   const push = () => {
-    if (!es || !es.onmessage || !boot) return; const m = Object.assign({}, S, { rev, at: S.at && [S.at[0], S.at[1], S.at[1] ? sec() - S.at[2] : 0, S.at[3]], safe: D.safe.slice(), used: used(), timers: Object.assign({}, timers), warn: '', log: lineNo, ev: evNo, now: sec(), status: S.status || X('Zatrzymane'), tip: S.rec ? S.tip : S.run ? '' : X(D.cfg.auto ? 'Wciśnij F8 - makro rozejrzy się po pokoju i zacznie pracę (drugi raz F8 = stop)' : 'Wciśnij F8 - makro zaczyna pracę (drugi raz F8 = stop)').replace(/F8/g, D.keys.start), step: S.run || S.rec ? 0 : 3, lines: lines.filter((l) => l[0] > sentLine).map((l) => l.slice(1)), evs: evs.filter((l) => l[0] > sentEv).map((l) => l.slice(1)), see: [X(S.act === 'harvest' ? 'STÓŁ GOTOWY' : 'nic'), S.act === 'deposit' ? X('otwarty') : X('zamknięty'), X('widoczny'), '1920 × 1080', X('%.0f / obrót').replace('%.0f', '2180'), D.cfg.auto ? X('niepotrzebna (tryb automatyczny)') : cur() ? cur().name : '—'] });
+    if (!es || !es.onmessage || !boot) return; const m = Object.assign({}, S, { rev, at: S.at && [S.at[0], S.at[1], S.at[1] ? sec() - S.at[2] : 0, S.at[3]], safe: D.safe.slice(), used: used(), timers: Object.assign({}, timers), warn: '', log: lineNo, ev: evNo, now: sec(), status: S.status || X('Zatrzymane'), tip: S.rec ? S.tip : S.run ? '' : X('Wciśnij F8 - makro zaczyna pracę (drugi raz F8 = stop)').replace(/F8/g, D.keys.start), step: S.run || S.rec ? 0 : 3, lines: lines.filter((l) => l[0] > sentLine).map((l) => l.slice(1)), evs: evs.filter((l) => l[0] > sentEv).map((l) => l.slice(1)), see: [X(S.act === 'harvest' ? 'STÓŁ GOTOWY' : 'nic'), S.act === 'deposit' ? X('otwarty') : X('zamknięty'), X('widoczny'), '1920 × 1080', X('%.0f / obrót').replace('%.0f', '2180'), D.cfg.auto ? X('niepotrzebna (tryb automatyczny)') : cur() ? cur().name : '—'] });
     sentLine = lineNo; sentEv = evNo; es.onmessage({ data: JSON.stringify(m) });
   };
   const tableName = (n) => X('stół %d', NO[n]);
@@ -24,8 +23,8 @@
           if (used() + Math.ceil(n / 10) > boot.caps[D.tier]) { D.safe = [0, 0, 0]; say(X('Sprzedane, sejf jest pusty')); }
           D.safe = D.safe.map((x, j) => x + got[j]); S.dep += n; S.n[2] += Math.ceil(n / 10); S.money += v; S.earned += v; if (n) ev('deposit', [n, v]); say(X('Sejf: przełożone %d, zostało w plecaku %d.', Math.ceil(n / 10), 0)); };
   async function run(test) {
-    if (D.cfg.auto) return auto(test);
-    const me = ++job, r = cur(), on = () => job === me; if (!r) return; let bag = [0, 0, 0]; S.run = true; S.t0 = Date.now(); S.n = [0, 0, 0]; S.money = S.dep = 0; say(test ? X('Test trasy') : 'Start', 'ok');
+    // the automatic mode walks the program's own route
+    const au = D.cfg.auto, seen = {}, me = ++job, r = au ? routes().find((x) => x.id === 'builtin:6') : cur(), on = () => job === me; if (!r) return; let bag = [0, 0, 0]; S.run = true; S.t0 = Date.now(); S.n = [0, 0, 0]; S.money = S.dep = 0; say(au ? X('Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.') : test ? X('Test trasy') : 'Start', 'ok');
     const leg = (i) => Math.max(1.3, Math.min(3.2, r.secs / Math.max(1, r.keys.length - 1) * .75));
     for (let lap = 0; on() && lap < (test ? 2 : 1e9); lap++) {
       for (let i = 0; i < r.keys.length && on(); i++) {
@@ -35,6 +34,8 @@
         if (key === 'safe') {
           S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; put(bag); bag = [0, 0, 0]; push(); await wait(1);
         } else {
+          const left = () => grow(key) - (sec() - (timers[key] || 0)), bare = !D.tables[key].plants.some((c) => c >= 0); if (au && !seen[key]) { seen[key] = 1; S.status = X('Ogląda: ') + tableName(key); push(); await wait(.7); if (!on()) return; }
+          if (au && (bare || (test || i) && left() > (test ? 0 : 150))) continue; // not ready: it goes on and comes back later
           while (on() && !test && sec() - (timers[key] || 0) < grow(key)) { S.status = X('Czeka na ') + tableName(key); push(); await wait(.25); } if (!on()) return;
           S.status = X('Zbiera: ') + tableName(key); S.act = 'harvest'; say(X('Zbieram: %s', tableName(key))); push(); await wait(1.7); if (!on()) return;
           timers[key] = sec(); D.tables[key].plants.forEach((c) => { if (c >= 0) bag[c]++; }); S.n[1]++; S.total++; S.act = ''; ev('harvest', key); push(); await wait(.35);
@@ -45,28 +46,7 @@
     }
     if (on()) stop();
   }
-  // tryb automatyczny: rozglada sie, chodzi od stolu do stolu po przejsciach i odklada
-  async function auto(test) {
-    const me = ++job, on = () => job === me, all = ['B1', 'C1', 'B2', 'C2', 'A2', 'A1']; let bag = [0, 0, 0], at = WALK.safe.slice(); Object.assign(S, { run: true, t0: Date.now(), n: [0, 0, 0], money: 0, dep: 0, at: null, pos: [...at, 'safe'] });
-    const step = async (x, y, h) => { const d = Math.hypot(x - at[0], y - at[1]), n = Math.max(1, Math.round(d / .22)), a = at.slice(); for (let i = 1; i <= n && on(); i++) { at = [a[0] + (x - a[0]) * i / n, a[1] + (y - a[1]) * i / n, h]; S.pos = [...at, null]; push(); await wait(.09); } };
-    const go = async (key) => { const [x, y, h] = WALK[key]; S.act = ''; S.status = X('Idzie: ') + (key === 'safe' ? X('sejf') : tableName(key)); if (Math.sign(x) !== Math.sign(at[0])) { await step(at[0], 1.62, at[1] < 1.62 ? 0 : 180); await step(x > 0 ? 1.65 : -1.65, 1.62, x > 0 ? 90 : -90); } if (!on()) return; await step(x, y, y > at[1] ? 0 : 180); if (on()) { at[2] = h; S.pos = [...at, key]; push(); await wait(.35); } };
-    say(X('Tryb automatyczny: rozglądam się po pokoju...'), 'ok'); S.status = X('Rozgląda się'); for (const h of [90, 180, 270, 0]) { S.pos = [at[0], at[1], h, 'safe']; push(); await wait(.45); if (!on()) return; }
-    say(X('Widzę stoły: %s.', all.map((n) => NO[n]).sort().join(', '))); const seen = {};
-    for (let lap = 0; on() && lap < (test ? 1 : 1e9); lap++) {
-      const full = all.filter((n) => D.tables[n].plants.some((c) => c >= 0)), left = (n) => grow(n) - (sec() - (timers[n] || 0)), ripe = full.filter((n) => test || !seen[n] || left(n) < 150), todo = ripe.length ? ripe : full.slice().sort((a, b) => left(a) - left(b)).slice(0, 1); if (!todo.length) break;
-      for (const key of todo) {
-        await go(key); if (!on()) return;
-        if (!seen[key]) { seen[key] = 1; S.status = X('Ogląda: ') + tableName(key); push(); await wait(.6); if (!on()) return; if (left(key) > 300) continue; }
-        while (on() && !test && left(key) > 0) { S.status = X('Czeka na ') + tableName(key); push(); await wait(.25); } if (!on()) return; if (left(key) > 0) continue;
-        S.status = X('Zbiera: ') + tableName(key); S.act = 'harvest'; say(X('Zbieram: %s', tableName(key))); push(); await wait(1.5); if (!on()) return;
-        timers[key] = sec(); D.tables[key].plants.forEach((c) => { if (c >= 0) bag[c]++; }); S.n[1]++; S.total++; S.act = ''; ev('harvest', key); push(); await wait(.3); if (!on()) return;
-      }
-      if (bag.some((n) => n)) { await go('safe'); if (!on()) return; S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; put(bag); bag = [0, 0, 0]; push(); await wait(.8); if (!on()) return; }
-      S.act = ''; S.n[0]++; push();
-    }
-    if (on()) stop();
-  }
-  const stop = () => { job++; Object.assign(S, { pos: null, run: false, rec: false, at: null, act: '', status: '', tip: '', t0: 0 }); say('Stop'); push(); };
+  const stop = () => { job++; Object.assign(S, { run: false, rec: false, at: null, act: '', status: '', tip: '', t0: 0 }); say('Stop'); push(); };
   async function record() {
     const me = ++job, k = D.keys; S.rec = true; S.status = X('Nagrywanie');
     for (const t of [X('Podejdź albo obróć się do następnego stołu lub sejfu i wyceluj w niego, aż pokaże się ramka. Wtedy %s', k.record), X('Widzę STÓŁ nr %d. Puść klawisze i wciśnij %s, żeby go zapisać', 2, k.record), X('Widzę SEJF. Puść klawisze i wciśnij %s, żeby go zapisać', k.record), X('Widzę STÓŁ. Kolejny stół (nr %d)? Wciśnij %s. Wróciłeś pod stół 1? Wciśnij %s', 3, k.record, k.finish)]) { S.tip = t; S.kind = 'hit'; push(); await wait(2.6); if (job !== me) return; }

@@ -22,7 +22,7 @@
 - **Walks your route**: table → table → safe → back, as many tables and safes as you like.
 - **Empties the bag**: opens the safe and Ctrl+clicks the bags into it.
 - **6 ready-made routes**, for 1 to 6 tables. Or record your own: walk it once with F4, and it repeats the same steps.
-- **Automatic mode (beta)**: walks without a route, finds the tables by itself, checks the plants and upgrades, harvests and fills the safe.
+- **Automatic mode (beta)**: no route to pick or record. It checks which tables you have, reads the plants and upgrades, harvests and fills the safe.
 - **Shows everything in 3D**: your room, the character, the route, a clock above every table (digital or round) and where to stand before you start.
 - **Your tables**: click a table on the map to change its fan, water pump and UV lamp, and each of its 6 plants on its own (green, purple, gold or empty). The clocks follow the upgrades, from 60 down to 40 minutes.
 - **Safe T1, T2 or T3**: works out roughly how many packages are in the safe and what they are worth.
@@ -48,15 +48,15 @@ If the game runs as administrator, right-click the program → *Run as administr
 
 In the main window, switch from *Routes* to *Automatic*. There is nothing to record:
 
-1. Stand at the safe and aim at it until the "Open" prompt shows.
+1. Stand at table 1 and aim at the table until “Harvest” shows up.
 2. Press **F5** for a trial round, or go straight to **F8**.
-3. The macro looks around the room, finds the tables by the icons above them and starts working. It fills in the plant colours, fan, pump and lamp in the *Tables* tab.
+3. On the first lap the macro checks every table spot and fills in the plant colours, fan, pump and lamp in the *Tables* tab. Then it waits at table 1 and sets off when something is ready.
 
 **What you get**  
-You don't record anything or pick a route. The macro finds the tables you have, skips the empty ones, goes only where something is ready or about to be, and fills in the plant colours, fan, pump and UV lamp by itself. When it strays, it checks where it is and comes back.
+You don't record anything or pick a route. The macro checks which tables you have, skips the empty ones and fills in the plant colours, fan, pump and UV lamp by itself. It remembers when each table will be ready, so it sets off only when there is something to harvest and goes only as far as it has to.
 
 **How it works**  
-It looks at the picture of the game: the icons above the tables tell it where a table is and whether the plant has grown, and the compass tells it which way the camera faces. From that it works out where it stands, walks up, waits for the “Harvest” prompt, harvests and fills the safe. The camera turns smoothly. It knows the room with 6 tables in two rows; if yours stand differently, use a route.
+The first lap is for getting to know the room: the macro walks up to every table spot, checks for the “Harvest” prompt and looks into the table’s window. It walks on paths recorded by a person, the same ones the built-in routes use, and the compass and the prompts correct every step. Then it waits at table 1. It knows the room with 6 tables in two rows; if yours stand differently, record your own route.
 
 **Can the game detect it?**  
 Yes, it can. The macro doesn't read the game's memory, change its files or inject anything: it takes screenshots and presses keys through Windows. Still, a game can recognise simulated key presses or many hours of the same loop, and other players can report you. The ban risk is the same as with routes, and nobody can promise there is none.

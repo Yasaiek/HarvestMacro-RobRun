@@ -22,7 +22,7 @@
 - **Läuft deine Route**: Tisch → Tisch → Tresor → zurück. So viele Tische und Tresore, wie du willst.
 - **Leert die Tasche**: Öffnet den Tresor, legt die Beutel mit Strg+Klick hinein und geht zurück zum ersten Tisch.
 - **Fertige oder eigene Route**: Nimm eine der 6 fertigen Routen oder lauf deine einmal mit F4 ab, und das Makro wiederholt sie.
-- **Automatikmodus (Beta)**: läuft ohne Route, findet die Tische selbst, prüft Pflanzen und Upgrades, erntet und füllt den Tresor.
+- **Automatikmodus (Beta)**: ohne Route auszuwählen oder aufzunehmen. Er prüft, welche Tische du hast, liest Pflanzen und Upgrades aus, erntet und füllt den Tresor.
 - **Zeigt alles in 3D**: Dein Raum, die Figur, die Route, eine Uhr über jedem Tisch und der Wert des Tresors.
 - **Tische wie deine**: Klick einen Tisch an und ändere ihn sofort: Ventilator, Pumpe, UV-Lampe und jeden der 6 Plätze einzeln – grün, lila, gold oder leer.
 - **Tresor T1, T2 oder T3**: 54, 108 oder 162 Plätze, jeder höher als der vorige. Das Fenster rechnet aus, wie viele Beutel ungefähr drin sind und was sie wert sind.
@@ -48,15 +48,15 @@ Läuft das Spiel als Administrator? Rechtsklick auf das Programm → *Als Admini
 
 Schalte im Hauptfenster von *Routen* auf *Automatisch* um. Aufnehmen musst du nichts:
 
-1. Stell dich an den Tresor und ziele auf ihn, bis der Hinweis „Open“ erscheint.
+1. Stell dich an Tisch 1 und ziele auf den Tisch, bis „Harvest“ erscheint.
 2. Drück **F5** für eine Proberunde oder gleich **F8**.
-3. Das Makro schaut sich im Raum um, findet die Tische an den Symbolen darüber und legt los. Pflanzenfarben, Ventilator, Pumpe und Lampe trägt es im Tab *Tische* ein.
+3. In der ersten Runde prüft das Makro jeden Tischplatz und trägt Pflanzenfarben, Ventilator, Pumpe und Lampe im Tab *Tische* ein. Danach wartet es an Tisch 1 und läuft los, sobald etwas reif ist.
 
 **Was es bringt**  
-Du nimmst nichts auf und wählst keine Route. Das Makro findet deine Tische selbst, lässt leere aus, geht nur dorthin, wo etwas reif ist oder es gleich wird, und trägt Pflanzenfarben, Ventilator, Pumpe und UV-Lampe selbst ein. Kommt es vom Weg ab, prüft es, wo es ist, und findet zurück.
+Du nimmst nichts auf und wählst keine Route. Das Makro prüft selbst, welche Tische du hast, lässt leere aus und trägt Pflanzenfarben, Ventilator, Pumpe und UV-Lampe ein. Es merkt sich, wann welcher Tisch reif ist, läuft also erst los, wenn es etwas zu ernten gibt, und nur so weit wie nötig.
 
 **Wie es funktioniert**  
-Es schaut auf das Bild des Spiels: Die Symbole über den Tischen zeigen, wo ein Tisch steht und ob die Pflanze reif ist, der Kompass zeigt die Blickrichtung. Daraus berechnet es, wo es steht, geht hin, wartet auf den Hinweis „Harvest“, erntet und füllt den Tresor. Die Kamera dreht sich weich. Es kennt den Raum mit 6 Tischen in zwei Reihen; stehen deine anders, nimm eine Route.
+In der ersten Runde lernt es den Raum kennen: Das Makro geht zu jedem Tischplatz, schaut, ob dort der Hinweis „Harvest“ erscheint, und sieht dann ins Fenster des Tisches. Es läuft auf Wegen, die ein Mensch aufgenommen hat, denselben wie bei den fertigen Routen, und Kompass und Hinweise korrigieren jeden Schritt. Danach wartet es an Tisch 1. Es kennt den Raum mit 6 Tischen in zwei Reihen; stehen deine anders, nimm eine eigene Route auf.
 
 **Kann das Spiel es erkennen?**  
 Ja, das kann es. Das Makro liest nicht den Speicher des Spiels, ändert keine Dateien und schleust nichts ein: Es macht Bildschirmfotos und drückt Tasten über Windows. Trotzdem kann ein Spiel künstliche Tastendrücke oder stundenlang gleiche Abläufe erkennen, und andere Spieler können dich melden. Das Bann-Risiko ist so hoch wie bei Routen, und niemand kann versprechen, dass es keins gibt.

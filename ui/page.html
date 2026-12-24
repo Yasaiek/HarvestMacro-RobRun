@@ -249,8 +249,8 @@ class Room {
     return true;
   }
   setRoute(r) {
-    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n) => { this.num[n] = NO[n]; });
-    this.auto = !!(r && r.auto); this.world = null; this.legs = r ? r.legs : []; this.lines = this.legs.map((leg) => this.smooth(leg.map((p) => this.sc(p[0], p[1])))); this.order = Object.keys(B.slots).sort((a, b) => up(...B.slots[b]) - up(...B.slots[a]));
+    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? r.stand || [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n) => { this.num[n] = NO[n]; });
+    this.legs = r ? r.legs : []; this.lines = this.legs.map((leg) => this.smooth(leg.map((p) => this.sc(p[0], p[1])))); this.order = Object.keys(B.slots).sort((a, b) => up(...B.slots[b]) - up(...B.slots[a]));
     this.path = new Path2D(); for (const l of this.lines) l.pts.forEach((p, i) => i ? this.path.lineTo(p[0], p[1]) : this.path.moveTo(p[0], p[1])); this.hero = null; this.dirty = true;
   }
   smooth(p) {
@@ -271,7 +271,7 @@ class Room {
   }
   draw(ts, dt) {
     if (!S) return;
-    if (!this.fit() || !B) return; const c = this.c, real = ts / 1000, t = L.fx && L.move ? real : 1.3, solo = this.o.solo, pos = this.auto && S.pos, run = !!(S && (S.at || pos)) && !solo, at = run ? S.at || [0, false, 0, 0] : null, act = run ? S.act : '';
+    if (!this.fit() || !B) return; const c = this.c, real = ts / 1000, t = L.fx && L.move ? real : 1.3, solo = this.o.solo, run = !!(S && S.at) && !solo, at = run ? S.at : null, act = run ? S.act : '';
     if (this.dirty) this.drawBase(run);
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.cv.width, this.cv.height);
     this.tx += (mouse.nx - this.tx) * .06; this.ty += (mouse.ny - this.ty) * .06; this.shake *= Math.exp(-dt * 7);
@@ -281,7 +281,7 @@ class Room {
     c.drawImage(this.base, 0, 0);
     const xm = santaHero(), A = {}; for (const n of this.shown) A[n] = this.ease(n, dt);
     c.globalCompositeOperation = 'lighter'; for (const n of this.shown) this.put('pool_m', ...B.slots[n], 0, A[n].lamp * (.42 + .06 * Math.sin(t * 2 + up(...B.slots[n]))), tint('pool_m', '#8a3cff')); c.globalCompositeOperation = 'source-over';
-    let idx = 0, going = false, here = this.keys[0]; if (run) { idx = Math.min(at[0], this.keys.length - 1); going = at[1]; here = pos ? pos[3] : this.keys[idx]; }
+    let idx = 0, going = false, here = this.keys[0]; if (run) { idx = Math.min(at[0], this.keys.length - 1); going = at[1]; here = this.keys[idx]; }
     this.drawRoute(t, run, idx, going);
     if (xm) { this.lights(t); this.put('tree', 4.65, -5.4, 0); }
     // sejf
@@ -324,21 +324,18 @@ class Room {
   }
   heroPos(t, dt, run, idx, going, act, here) {
     let x, y, f = 16, d;
-    if (this.auto) { // bez trasy: postac stoi tam, gdzie makro mysli, ze jest
-      const g = run && S.pos ? S.pos : [1.35, 2.35, 0], w = this.world || (this.world = { x: g[0], y: g[1], s: 0, v: 0 }); if (Math.hypot(g[0] - w.x, g[1] - w.y) > 2.5) { w.x = g[0]; w.y = g[1]; } const e = 1 - Math.exp(-dt * 7), a = this.sc(w.x, w.y); w.x += (g[0] - w.x) * e; w.y += (g[1] - w.y) * e;
-      [x, y] = this.sc(w.x, w.y); const m = Math.hypot(x - a[0], y - a[1]); w.s += m; w.v += (m / dt - w.v) * Math.min(1, dt * 12); d = ((Math.round(g[2] / 45) % 8) + 8) % 8; f = w.v > 14 ? Math.floor(w.s / 3.6) % 16 : 16; if (run && f === 16 && (act === 'harvest' || act === 'deposit')) f = 17 + Math.round(2 - 2 * Math.cos(t * 7));
-    } else if (run && going && idx && this.lines[idx - 1].pts.length > 1) { const l = this.lines[idx - 1], T_ = Math.max(.1, S.at[3]), q0 = clamp((performance.now() - atBase) / 1000 / T_, 0, 1), e0 = Math.min(.2, .22 / T_), s = l.len * (q0 < e0 ? q0 * q0 / (2 * e0) : q0 > 1 - e0 ? 1 - e0 - (1 - q0) * (1 - q0) / (2 * e0) : q0 - e0 / 2) / (1 - e0), p = this.on(l, s); x = p[0]; y = p[1]; d = this.dir(p[2]); f = q0 >= 1 ? 16 : Math.floor(s / 3.6) % 16; }
+    if (run && going && idx && this.lines[idx - 1].pts.length > 1) { const l = this.lines[idx - 1], T_ = Math.max(.1, S.at[3]), q0 = clamp((performance.now() - atBase) / 1000 / T_, 0, 1), e0 = Math.min(.2, .22 / T_), s = l.len * (q0 < e0 ? q0 * q0 / (2 * e0) : q0 > 1 - e0 ? 1 - e0 - (1 - q0) * (1 - q0) / (2 * e0) : q0 - e0 / 2) / (1 - e0), p = this.on(l, s); x = p[0]; y = p[1]; d = this.dir(p[2]); f = q0 >= 1 ? 16 : Math.floor(s / 3.6) % 16; }
     else { const l = idx ? this.lines[idx - 1] : this.lines[0], leg = idx ? this.legs[idx - 1] : this.legs[0], p = idx ? l.pts[l.pts.length - 1] : l.pts[0], e = idx ? leg[leg.length - 1] : leg[0]; x = p[0]; y = p[1]; d = here === 'safe' ? 0 : e[0] > B.slots[here][0] ? 6 : 2; if (run && (act === 'harvest' || act === 'deposit')) f = 17 + Math.round(2 - 2 * Math.cos(t * 7)); }
     if (!this.hero) this.hero = { x, y, d, d0: d, mixD: 1 }; const q = this.hero; q.x = x; q.y = y; if (q.d !== d) { q.d0 = q.d; q.mixD = 0; } q.mixD = Math.min(1, q.mixD + dt * 9); q.d = d; q.f = f; return q;
   }
   startSpot(t) { // gdzie stanac w grze, zanim ruszy makro: krag na podlodze i strzalka w strone stolu 1
-    const au = this.auto, f = au ? [1.35, 2.35] : this.legs.length ? this.legs[0][0] : [B.slots[this.keys[0]][0] + 1.65, B.slots[this.keys[0]][1]], c = this.c, s = au ? 1 : Math.sign(B.slots[this.keys[0]][0] - f[0]) || 1, p = this.sc(...f), ring = (r, w, a, col) => { c.beginPath(); for (let i = 0; i <= 40; i++) { const q = this.sc(f[0] + Math.cos(i * .15708) * r, f[1] + Math.sin(i * .15708) * r); i ? c.lineTo(...q) : c.moveTo(...q); } c.globalAlpha = a; if (w) { c.lineWidth = w; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } };
+    const f = this.legs.length ? this.legs[0][0] : [B.slots[this.keys[0]][0] + 1.65, B.slots[this.keys[0]][1]], c = this.c, s = Math.sign(B.slots[this.keys[0]][0] - f[0]) || 1, p = this.sc(...f), ring = (r, w, a, col) => { c.beginPath(); for (let i = 0; i <= 40; i++) { const q = this.sc(f[0] + Math.cos(i * .15708) * r, f[1] + Math.sin(i * .15708) * r); i ? c.lineTo(...q) : c.moveTo(...q); } c.globalAlpha = a; if (w) { c.lineWidth = w; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } };
     ring(.74, 0, .30, '#5dff97'); ring(.74, 4, 1, '#5dff97'); for (let i = 0; i < 2; i++) { const q = (t * .6 + i / 2) % 1; ring(.74 + q * .75, 3, (1 - q) * .8, '#5dff97'); }
     c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(0, 0, 0, 0, 0, 100); g.addColorStop(0, 'rgba(93,255,151,.34)'); g.addColorStop(.5, 'rgba(93,255,151,.13)'); g.addColorStop(1, 'rgba(93,255,151,0)'); c.globalAlpha = 1; c.fillStyle = g; c.save(); c.translate(p[0], p[1] - 46); c.scale(.8, 1.05); c.beginPath(); c.arc(0, 0, 100, 0, 7); c.fill(); c.restore(); c.globalCompositeOperation = 'source-over';
-    const m = .1 * Math.sin(t * 5), P = (a, b) => au ? this.sc(f[0] + b, f[1] + a - .1 + m) : this.sc(f[0] + s * (a + m), f[1] + b); c.fillStyle = '#5dff97'; c.beginPath(); [[.84, -.26], [1.2, 0], [.84, .26]].forEach((q, i) => i ? c.lineTo(...P(...q)) : c.moveTo(...P(...q))); c.fill(); this.spot = p;
+    const m = .1 * Math.sin(t * 5), P = (a, b) => this.sc(f[0] + s * (a + m), f[1] + b); c.fillStyle = '#5dff97'; c.beginPath(); [[.84, -.26], [1.2, 0], [.84, .26]].forEach((q, i) => i ? c.lineTo(...P(...q)) : c.moveTo(...P(...q))); c.fill(); this.spot = p;
   }
   startTag(t, h) { // podpis nad postacia
-    const c = this.c, s = T('Stań tutaj'), x = h.x, y = h.y - 150 + Math.sin(t * 3) * 4; c.font = '750 20px "Segoe UI Variable Display","Segoe UI"'; const w = c.measureText(s).width / 2 + 13; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 10; c.fillStyle = '#5dff97'; c.beginPath(); const m = this.auto ? x - 48 : x; c.roundRect(m - w, y - 17, w * 2, 34, 12); c.moveTo(x + 9, y + 16); c.lineTo(x, y + 27); c.lineTo(x - 9, y + 16); c.fill(); c.shadowBlur = 0; c.fillStyle = '#08240f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, m, y + 1);
+    const c = this.c, s = T('Stań tutaj'), x = h.x, y = h.y - 150 + Math.sin(t * 3) * 4; c.font = '750 20px "Segoe UI Variable Display","Segoe UI"'; const w = c.measureText(s).width / 2 + 13; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 10; c.fillStyle = '#5dff97'; c.beginPath(); c.roundRect(x - w, y - 17, w * 2, 34, 12); c.moveTo(x + 9, y + 16); c.lineTo(x, y + 27); c.lineTo(x - 9, y + 16); c.fill(); c.shadowBlur = 0; c.fillStyle = '#08240f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y + 1);
   }
   safeTag(t) { // nad sejfem: zapelnienie i wartosc
     const c = this.c, p = this.sc(SAFE[0], SAFE[1], [1.95, 2.45, 2.95][B.tier - 1]), cap = capOf(), q = clamp(S.used / cap, 0, 1), W = 128, x = p[0] - W / 2 + (B.tier - 1) * 6, y = p[1] - 24, on = this.hover === 'safe'; c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 10; c.fillStyle = 'rgba(16,18,28,.9)'; c.beginPath(); c.roundRect(x, y, W, 50, 11); c.fill(); c.shadowBlur = 0; c.lineWidth = 2; c.strokeStyle = on || picked === 'safe' ? '#fff' : q >= 1 ? '#ff6f6f' : 'rgba(255,211,77,.65)'; c.stroke();
@@ -560,7 +557,7 @@ const UpdScr = (() => {
 if (location.hash === '#up') { history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => UpdScr.fresh()); if (document.body) UpdScr.fresh(); }
 // ---------- zakladki ----------
 let room = null, room2 = null, setTab_ = 'work', stats = null, prevN = null, prevRun = null, popFor = null, keyWait = null, keyNew = null, editMap = null;
-const byId = (id) => B.routes.find((r) => r.id === id), cur = () => B.cfg.auto ? { id: 'auto', auto: 1, name: T('Tryb automatyczny'), builtin: true, tables: B.found.length, safes: 1, secs: 0, legs: [], keys: [...B.found, 'safe'] } : byId(B.route);
+const byId = (id) => B.routes.find((r) => r.id === id), cur = () => B.cfg.auto ? { ...byId('builtin:' + B.way), id: 'auto', auto: 1, name: T('Tryb automatyczny'), tables: B.found.length, stand: B.found } : byId(B.route); // the automatic mode walks the program's own routes
 const label = (el, k) => { el.textContent = T(k); };
 const tablesT = (n) => B.text['#t' + n] || n;
 const info = (r) => r.auto ? T('sam patrzy na ekran, chodzi, zbiera i odkłada') : [tablesT(r.tables), r.safes ? '' : T('bez sejfu'), T('chodzenie %d s', r.secs)].filter(Boolean).join(' · ');
@@ -595,7 +592,7 @@ function homeUi() {
 function setMode(on) { if (on === !!B.cfg.auto) return; if (S.run) return toast(T('Zatrzymaj makro (F8), zanim zmienisz tryb.')); snd[on ? 'on' : 'off'](); send('set', { key: 'auto', value: on }); }
 $('#mode').addEventListener('click', (e) => {
   const b = e.target.closest('[data-m]'); if (!b) return; const on = !!+b.dataset.m; if (!on || L.autoSeen || B.cfg.auto || S.run) return setMode(on);
-  modal(`<h2>${esc(T('Tryb automatyczny'))} <span class="beta">BETA</span></h2><p>${esc(T('Nie potrzebuje żadnej trasy. Patrzy na ikony nad stołami i na kompas, sam podchodzi do stołów, sprawdza rośliny, wiatrak, pompę i lampę, zbiera gotowe i odkłada do sejfu.'))}</p><p>${esc(T('Zacznij przy sejfie: wyceluj w niego, aż pokaże się „Open”, i wciśnij %s.', B.keys.start))}</p><p>${esc(T('Czy gra może to wykryć? Tak, ryzyko bana jest takie samo jak przy trasach. Makro tylko patrzy na ekran i naciska klawisze, nie rusza pamięci ani plików gry, ale to nie daje gwarancji.'))}</p><p class="dim">${esc(T('To wersja eksperymentalna. Może się zgubić albo zahaczyć o coś w pokoju, więc na początku miej ją na oku. Trasy działają jak dotąd.'))}</p>`, T('Włącz'), () => { L.autoSeen = true; saveLook(); setMode(true); });
+  modal(`<h2>${esc(T('Tryb automatyczny'))} <span class="beta">BETA</span></h2><p>${esc(T('Nie wybierasz ani nie nagrywasz trasy. Makro samo sprawdza, które stoły masz, co na nich rośnie i czy są wiatrak, pompa i lampa. Pamięta, kiedy który będzie gotowy, zbiera go i odkłada do sejfu.'))}</p><p>${esc(T('W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”'))}.</p><p>${esc(T('Czy gra może to wykryć? Tak, ryzyko bana jest takie samo jak przy trasach. Makro tylko patrzy na ekran i naciska klawisze, nie rusza pamięci ani plików gry, ale to nie daje gwarancji.'))}</p><p class="dim">${esc(T('To wersja eksperymentalna. Może się zgubić albo zahaczyć o coś w pokoju, więc na początku miej ją na oku. Trasy działają jak dotąd.'))}</p>`, T('Włącz'), () => { L.autoSeen = true; saveLook(); setMode(true); });
 });
 function routesUi() {
   const card = (r) => `<div class="tile ${r.id === B.route && !B.cfg.auto ? 'on' : ''} ${r.hidden ? 'off' : ''}" data-r="${esc(r.id)}"><div class="gl"></div>${routeSvg(r)}<h3>${esc(r.name)}</h3><div class="dim">${esc(info(r))}</div><div class="acts">${r.hidden ? `<button class="btn sm" data-a="unhide">${esc(T('Przywróć'))}</button>` : `<button class="btn sm" data-a="hide">${esc(T('Schowaj'))}</button>`}${r.builtin ? '' : `<button class="btn sm" data-a="rename">${esc(T('Zmień nazwę'))}</button><button class="btn sm" data-a="map">${esc(T('Popraw stoły'))}</button><button class="btn sm bad" data-a="delete">${esc(T('Usuń'))}</button>`}</div></div>`;
