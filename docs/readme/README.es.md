@@ -41,7 +41,7 @@
 
 ¿El juego se ejecuta como administrador? Clic derecho en el programa → *Ejecutar como administrador*.
 
-¿Prefieres el código? `Harvest_Macro.zip` trae el mismo programa como archivo de Python legible; `START.bat` lo ejecuta e instala Python si falta. El `.exe` es ese mismo archivo empaquetado con PyInstaller.
+**¿Con qué está hecho?** La ventana, los ajustes, las rutas y las actualizaciones están en Rust (`src/`); la macro en sí, en Python (`core/macro.py`), y el Python que necesita ya va dentro del `.exe`. GitHub genera cada versión a partir de este código.
 
 ### Tu propia ruta
 
@@ -95,7 +95,7 @@ No. Hace una captura de parte de la ventana del juego y mira los píxeles. Las t
 El juego debe estar visible (en ventana o sin bordes). Sirve cualquier resolución, de 1280×720 a 4K; 16:9 es lo más seguro y las demás se adaptan. Las superposiciones (Discord, contador de FPS) no deben tapar el centro de la pantalla ni la brújula. Pulsa F6 para ver lo que ve la macro; los detalles van a makro_harvest_log.txt.
 
 **Windows avisa sobre el archivo .exe.**  
-El archivo no está firmado, porque un certificado cuesta unos cientos de dólares al año, así que la primera vez Windows muestra una ventana azul: pulsa «Más información» → «Ejecutar de todas formas». El código es abierto y cada versión trae sumas SHA-256. ¿Prefieres ver exactamente qué ejecutas? Descarga el .zip: trae el mismo programa como archivo de Python legible, con START.bat.
+El archivo no está firmado, porque un certificado cuesta unos cientos de dólares al año, así que la primera vez Windows muestra una ventana azul: pulsa «Más información» → «Ejecutar de todas formas». El código es abierto y cada versión trae sumas SHA-256. ¿Prefieres ver exactamente qué ejecutas? El .exe se genera automáticamente a partir del código de GitHub, y allí puedes leerlo entero.
 
 **¿De qué está hecha la ventana?**  
 Es una página dentro del propio archivo de la macro, mostrada por Microsoft Edge (o Chrome) sin barra de direcciones. Solo funciona en tu PC, y nada más puede controlar la macro a través de ella.

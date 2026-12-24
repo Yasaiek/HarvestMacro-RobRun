@@ -41,7 +41,7 @@
 
 Le jeu tourne en administrateur ? Clic droit sur le programme → *Exécuter en tant qu'administrateur*.
 
-Tu préfères le code source ? `Harvest_Macro.zip` contient le même programme en fichier Python lisible ; `START.bat` le lance et installe Python s'il manque. Le `.exe` est ce même fichier, empaqueté avec PyInstaller.
+**Avec quoi est-ce écrit ?** La fenêtre, les réglages, les trajets et les mises à jour sont en Rust (`src/`) ; la macro elle-même est en Python (`core/macro.py`), et le Python nécessaire est déjà dans le `.exe`. GitHub génère chaque version à partir de ce code.
 
 ### Ton propre trajet
 
@@ -95,7 +95,7 @@ Non. Elle prend une capture d'une partie de la fenêtre du jeu et regarde les pi
 Le jeu doit être visible (fenêtré ou sans bordure). Toutes les résolutions conviennent, de 1280×720 à 4K ; le 16:9 est le plus sûr, les autres formats sont adaptés. Les superpositions (Discord, compteur de FPS) ne doivent cacher ni le milieu de l'écran ni la boussole. Appuie sur F6 pour voir ce que voit la macro ; les détails vont dans makro_harvest_log.txt.
 
 **Windows met en garde contre le fichier .exe.**  
-Le fichier n'est pas signé, car un certificat coûte quelques centaines de dollars par an. La première fois, Windows affiche donc une fenêtre bleue : clique sur « Informations complémentaires » → « Exécuter quand même ». Le code est ouvert et chaque version est fournie avec ses sommes SHA-256. Tu préfères voir exactement ce qui tourne ? Télécharge le .zip : il contient le même programme en fichier Python lisible, avec START.bat.
+Le fichier n'est pas signé, car un certificat coûte quelques centaines de dollars par an. La première fois, Windows affiche donc une fenêtre bleue : clique sur « Informations complémentaires » → « Exécuter quand même ». Le code est ouvert et chaque version est fournie avec ses sommes SHA-256. Tu préfères voir exactement ce qui tourne ? Le .exe est généré automatiquement à partir du code sur GitHub, et tu peux tout y lire.
 
 **De quoi est faite la fenêtre ?**  
 C'est une page contenue dans le fichier de la macro, affichée par Microsoft Edge (ou Chrome) sans barre d'adresse. Elle ne marche que sur ton PC, et rien d'autre ne peut contrôler la macro par ce biais.

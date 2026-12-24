@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- **Rewritten in Rust**: The window, settings, routes and updates are written anew in Rust. The program starts several times faster and its file is half the size. The macro itself has not changed, and your settings and routes stay.
+- **Tidy after an update**: Once the new version is running, the old .bak file is deleted and no longer takes up space.
+- **One file**: The separate edition with the Python script (`makro_harvest.pyw` and the .zip) ends with 1.5.14. Put `HarvestMacro.exe` in the same folder and it takes over your settings and routes.
+
 ## 1.5.14
 
 - **Direction after calibration**: After calibration the camera goes back exactly to where you were aiming, even if the game stutters meanwhile. Before, it could stay turned and the macro walked off at an angle. If the camera cannot be set, the macro stops and tells you what to do.

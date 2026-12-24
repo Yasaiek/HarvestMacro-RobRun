@@ -41,7 +41,7 @@
 
 Läuft das Spiel als Administrator? Rechtsklick auf das Programm → *Als Administrator ausführen*.
 
-Lieber der Quellcode? In `Harvest_Macro.zip` ist dasselbe Programm als lesbare Python-Datei; `START.bat` startet sie und installiert Python, falls es fehlt. Die `.exe` ist genau diese Datei, gepackt mit PyInstaller.
+**Womit ist es geschrieben?** Fenster, Einstellungen, Routen und Updates sind in Rust (`src/`), das Makro selbst in Python (`core/macro.py`). Das nötige Python steckt schon in der `.exe`. Jede Version baut GitHub aus diesem Code.
 
 ### Deine eigene Route
 
@@ -95,7 +95,7 @@ Nein. Es macht ein Bild von einem Teil des Spielfensters und schaut auf die Pixe
 Das Spiel muss sichtbar sein (Fenster oder randlos). Jede Auflösung geht, von 1280×720 bis 4K; 16:9 ist am sichersten, andere Formate werden angepasst. Overlays (Discord, FPS-Anzeige) dürfen weder die Bildmitte noch den Kompass verdecken. Drück F6, um zu sehen, was das Makro sieht; Details stehen in makro_harvest_log.txt.
 
 **Windows warnt vor der .exe-Datei.**  
-Die Datei ist nicht signiert, weil ein Zertifikat ein paar Hundert Dollar im Jahr kostet. Deshalb zeigt Windows beim ersten Mal ein blaues Fenster: Klick auf „Weitere Informationen“ → „Trotzdem ausführen“. Der Code ist offen, und zu jeder Version gibt es SHA-256-Prüfsummen. Du willst genau sehen, was läuft? Lade die .zip: Darin ist dasselbe Programm als lesbare Python-Datei mit START.bat.
+Die Datei ist nicht signiert, weil ein Zertifikat ein paar Hundert Dollar im Jahr kostet. Deshalb zeigt Windows beim ersten Mal ein blaues Fenster: Klick auf „Weitere Informationen“ → „Trotzdem ausführen“. Der Code ist offen, und zu jeder Version gibt es SHA-256-Prüfsummen. Du willst genau sehen, was läuft? Die .exe wird automatisch aus dem Code auf GitHub gebaut, und dort kannst du alles nachlesen.
 
 **Woraus besteht das Fenster?**  
 Es ist eine Seite in der Datei des Makros selbst, angezeigt von Microsoft Edge (oder Chrome) ohne Adressleiste. Sie funktioniert nur auf deinem PC, und nichts anderes kann das Makro darüber steuern.

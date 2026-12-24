@@ -4,3 +4,5 @@ makro_harvest_trasa.json
 makro_harvest_log.txt
 __pycache__/
 *.zip
+target/
+pack/

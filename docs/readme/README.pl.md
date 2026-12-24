@@ -30,7 +30,7 @@
 - **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.
 - **Nic do instalowania**: jeden plik `.exe`, bez Pythona.
 - **8 języków**: polski, angielski, niemiecki, hiszpański, francuski, portugalski, rosyjski i ukraiński.
-- **Sam się aktualizuje**: przy starcie sprawdza nowe wydanie na GitHubie, weryfikuje sumę SHA-256, a poprzednią wersję zostawia jako `.bak`. Można to wyłączyć w ustawieniach.
+- **Sam się aktualizuje**: przy starcie sprawdza nowe wydanie na GitHubie, weryfikuje sumę SHA-256 i dopiero wtedy podmienia plik. Można to wyłączyć w ustawieniach.
 
 ## Jak zacząć
 
@@ -41,7 +41,7 @@
 
 Gra działa jako administrator? Kliknij program prawym → *Uruchom jako administrator*.
 
-Wolisz kod? W `Harvest_Macro.zip` jest ten sam program jako czytelny plik Pythona; `START.bat` go uruchamia i w razie potrzeby instaluje Pythona. Plik `.exe` to ten sam kod spakowany PyInstallerem.
+**W czym to jest napisane?** Okno, ustawienia, trasy i aktualizacje są w Ruście (`src/`), a samo makro w Pythonie (`core/macro.py`). Potrzebny mu Python jest już w środku pliku `.exe`. Każde wydanie buduje z tego kodu GitHub.
 
 ### Własna trasa
 

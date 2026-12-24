@@ -41,7 +41,7 @@
 
 O jogo roda como administrador? Clique com o botão direito no programa → *Executar como administrador*.
 
-Prefere o código? O `Harvest_Macro.zip` traz o mesmo programa como arquivo Python legível; o `START.bat` o executa e instala o Python se faltar. O `.exe` é esse mesmo arquivo, empacotado com PyInstaller.
+**Em que foi escrito?** A janela, as configurações, as rotas e as atualizações são em Rust (`src/`); a macro em si é em Python (`core/macro.py`), e o Python necessário já vem dentro do `.exe`. O GitHub gera cada versão a partir deste código.
 
 ### Sua própria rota
 
@@ -95,7 +95,7 @@ Não. Ela captura uma parte da janela do jogo e olha os pixels. Teclas e mouse s
 O jogo precisa estar visível (em janela ou sem bordas). Qualquer resolução serve, de 1280×720 a 4K; 16:9 é a mais segura, as outras são adaptadas. Sobreposições (Discord, contador de FPS) não podem cobrir o meio da tela nem a bússola. Aperte F6 para ver o que a macro vê; os detalhes vão para makro_harvest_log.txt.
 
 **O Windows alerta sobre o arquivo .exe.**  
-O arquivo não é assinado, porque um certificado custa algumas centenas de dólares por ano, então na primeira vez o Windows mostra uma janela azul: clique em “Mais informações” → “Executar assim mesmo”. O código é aberto e cada versão vem com somas SHA-256. Prefere ver exatamente o que roda? Baixe o .zip: ele traz o mesmo programa como arquivo Python legível, com START.bat.
+O arquivo não é assinado, porque um certificado custa algumas centenas de dólares por ano, então na primeira vez o Windows mostra uma janela azul: clique em “Mais informações” → “Executar assim mesmo”. O código é aberto e cada versão vem com somas SHA-256. Prefere ver exatamente o que roda? O .exe é gerado automaticamente a partir do código no GitHub, e você pode ler tudo lá.
 
 **De que é feita a janela?**  
 É uma página dentro do próprio arquivo da macro, mostrada pelo Microsoft Edge (ou Chrome) sem a barra de endereço. Ela só funciona no seu PC, e nada mais consegue controlar a macro por ela.

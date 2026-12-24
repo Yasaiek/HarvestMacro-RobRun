@@ -30,7 +30,7 @@
 - **Corrects itself**: checks the compass and the on-screen prompts after every leg, so the route doesn't drift.
 - **Nothing to install**: one `.exe` file, no Python needed.
 - **8 languages**: English, Polish, German, Spanish, French, Portuguese, Russian and Ukrainian.
-- **Updates itself**: at start it checks GitHub for a new release, verifies its SHA-256 and keeps the previous version as `.bak`. You can turn it off in the settings.
+- **Updates itself**: at start it checks GitHub for a new release, verifies its SHA-256, and only then replaces itself. You can turn it off in the settings.
 
 ## How to start
 
@@ -41,7 +41,7 @@
 
 If the game runs as administrator, right-click the program → *Run as administrator*.
 
-Prefer the source? `Harvest_Macro.zip` has the same program as a readable Python file; `START.bat` runs it and installs Python if it's missing. The `.exe` is that file packed with PyInstaller.
+**What is it written in?** The window, settings, routes and updates are in Rust (`src/`); the macro itself is in Python (`core/macro.py`), and the Python it needs is inside the `.exe`. GitHub builds every release from this code.
 
 ### Your own route
 
