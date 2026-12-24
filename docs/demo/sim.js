@@ -24,7 +24,7 @@
           D.safe = D.safe.map((x, j) => x + got[j]); S.dep += n; S.n[2] += Math.ceil(n / 10); S.money += v; S.earned += v; if (n) ev('deposit', [n, v]); say(X('Sejf: przełożone %d, zostało w plecaku %d.', Math.ceil(n / 10), 0)); };
   async function run(test) {
     // the automatic mode walks the program's own route
-    const au = D.cfg.auto, seen = {}, me = ++job, r = au ? routes().find((x) => x.id === 'builtin:6') : cur(), on = () => job === me; if (!r) return; let bag = [0, 0, 0]; S.run = true; S.t0 = Date.now(); S.n = [0, 0, 0]; S.money = S.dep = 0; say(au ? X('Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.') : test ? X('Test trasy') : 'Start', 'ok');
+    const au = D.cfg.auto, seen = {}, me = ++job, r = au ? routes().find((x) => x.id === 'builtin:6') : cur(), on = () => job === me; if (!r) return; let bag = [0, 0, 0]; S.run = true; S.t0 = Date.now(); S.n = [0, 0, 0]; S.money = S.dep = 0; say(au ? X(D.cfg.auto_check === false ? 'Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.' : 'Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.') : test ? X('Test trasy') : 'Start', 'ok');
     const leg = (i) => Math.max(1.3, Math.min(3.2, r.secs / Math.max(1, r.keys.length - 1) * .75));
     for (let lap = 0; on() && lap < (test ? 2 : 1e9); lap++) {
       for (let i = 0; i < r.keys.length && on(); i++) {
@@ -34,7 +34,7 @@
         if (key === 'safe') {
           S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; put(bag); bag = [0, 0, 0]; push(); await wait(1);
         } else {
-          const left = () => grow(key) - (sec() - (timers[key] || 0)), bare = !D.tables[key].plants.some((c) => c >= 0); if (au && !seen[key]) { seen[key] = 1; S.status = X('Ogląda: ') + tableName(key); push(); await wait(.7); if (!on()) return; }
+          const left = () => grow(key) - (sec() - (timers[key] || 0)), bare = !D.tables[key].plants.some((c) => c >= 0); if (au && D.cfg.auto_check !== false && !seen[key]) { seen[key] = 1; S.status = X('Ogląda: ') + tableName(key); push(); await wait(.7); if (!on()) return; }
           if (au && (bare || (test || i) && left() > (test ? 0 : 150))) continue; // not ready: it goes on and comes back later
           while (on() && !test && sec() - (timers[key] || 0) < grow(key)) { S.status = X('Czeka na ') + tableName(key); push(); await wait(.25); } if (!on()) return;
           S.status = X('Zbiera: ') + tableName(key); S.act = 'harvest'; say(X('Zbieram: %s', tableName(key))); push(); await wait(1.7); if (!on()) return;

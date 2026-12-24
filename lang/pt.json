@@ -372,5 +372,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Modo automático: primeira volta, conferindo quais mesas você tem.",
  "Tu nie ma stołu: %s - idę dalej.": "Não há mesa aqui: %s - seguindo.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "não cheguei a: %s. Fique na mesa 1 e comece de novo ou use uma rota",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: passei pelas mesas e voltei à mesa 1 (colhidas: %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: passei pelas mesas e voltei à mesa 1 (colhidas: %d).",
+ "Sprawdzaj stoły na początku": "Conferir as mesas no início",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "Na primeira volta ela olha cada mesa e salva as plantas e as melhorias.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "Colhe na hora e pega as melhorias da aba “Mesas”. Tem uma mesa nova? Ligue isto por uma volta.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Modo automático: sem conferir as mesas, colhendo na hora."
 }

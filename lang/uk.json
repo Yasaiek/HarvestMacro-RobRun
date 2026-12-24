@@ -372,5 +372,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Автоматичний режим: перше коло, перевіряю, які в тебе столи.",
  "Tu nie ma stołu: %s - idę dalej.": "Тут немає столу: %s - іду далі.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "не дійшов до: %s. Стань біля столу 1 і запусти ще раз або використай маршрут",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "ТЕСТ OK: обійшов столи й повернувся до столу 1 (зібрано: %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "ТЕСТ OK: обійшов столи й повернувся до столу 1 (зібрано: %d).",
+ "Sprawdzaj stoły na początku": "Спочатку перевіряти столи",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "На першому колі зазирає в кожен стіл і записує рослини та покращення.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "Одразу збирає, а покращення бере з вкладки «Столи». З’явився новий стіл? Увімкни це на одне коло.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Автоматичний режим: без перевірки столів, одразу збираю."
 }

@@ -2,7 +2,7 @@
 use crate::{core::Core, pack, routes::{self, *}, say, text, text::tr, update, util::*, win, VERSION};
 use std::{collections::VecDeque, fmt::Display, io::Write, path::PathBuf, sync::{atomic::{AtomicBool, AtomicI32, Ordering::*}, Arc, Mutex}, time::Instant};
 
-const TOGGLES: [&str; 7] = ["hold", "auto", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
+const TOGGLES: [&str; 8] = ["hold", "auto", "auto_check", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
 const NUMBERS: [(&str, f64, f64); 5] = [("z_every", 0.0, 60.0), ("speed", 0.6, 2.5), ("test_laps", 1.0, 10.0), ("turn_table2", -360.0, 360.0), ("turn_safe", -360.0, 360.0)];
 /// (name in the settings, name in the macro, the key at first)
 const HOTKEYS: [(&str, &str, &str); 7] = [("start", "KEY_START", "F8"), ("test", "KEY_TEST", "F5"), ("record", "KEY_RECORD", "F4"), ("finish", "KEY_FINISH", "F3"), ("calib", "KEY_CALIB", "F7"), ("diag", "KEY_DIAG", "F6"), ("quit", "KEY_QUIT", "F9")];
@@ -119,7 +119,7 @@ impl St {
         let mut s = json!({
             "HARVEST_MODE": if self.is("hold") { "hold" } else { "tap" }, "TURN_TABLE2": self.number("turn_table2", -174.0), "TURN_SAFE": self.number("turn_safe", -78.0),
             "SPEED": self.number("speed", 1.0), "TEST_LAPS": self.number("test_laps", 3.0).round_ties_even() as i64, "USE_ROUTE": self.is("use_route"), "KEEP_AWAKE": self.is("keep_awake"),
-            "WAIT_TABLES": self.is("wait_tables"), "Z_EVERY_MIN": self.number("z_every", 3.0).max(0.0)});
+            "WAIT_TABLES": self.is("wait_tables"), "AUTO_CHECK": self.is("auto_check"), "Z_EVERY_MIN": self.number("z_every", 3.0).max(0.0)});
         for a in HOTKEYS.iter().chain(&GAME_KEYS) { s[a.1] = json!(self.key(a.0)) }
         json!({"do": "cfg", "set": s, "c360": self.cfg["c360"].as_f64(), "comp": self.number("comp", 1.0).clamp(0.25, 4.0)})
     }
@@ -167,9 +167,19 @@ impl St {
     }
     fn stopped(&mut self, why: &str) -> bool { if self.running { self.log(tr(why)) } !self.running }
     fn can_change(&mut self) -> bool { self.stopped("Zatrzymaj makro (F8), zanim zmienisz trasę.") }
+    /// What the automatic mode may use instead of checking: the tables from its last full lap, the boosts, how long ago each table was harvested.
+    fn memo(&self) -> J {
+        let all: Vec<&str> = SLOTS.iter().map(|s| s.0).collect();
+        let set: Vec<&str> = all.iter().copied().filter(|s| self.cfg["tables"][*s].is_object()).collect();
+        let boost: serde_json::Map<String, J> = set.iter().map(|s| { let t = table(&self.cfg["tables"], s); (s.to_string(), json!([t["fan"], t["pump"], t["lamp"]])) }).collect();
+        let age: serde_json::Map<String, J> = all.iter().filter_map(|s| { let a = now() - self.timers.get(*s)?.as_f64()?; (0.0..3600.0).contains(&a).then(|| (s.to_string(), json!(a))) }).collect();
+        let bare: Vec<&str> = set.iter().copied().filter(|s| plant_counts(&table(&self.cfg["tables"], s)) == [0; 3]).collect();
+        json!({"known": self.cfg["auto_known"], "boost": boost, "age": age, "bare": bare})
+    }
     /// The tables the automatic mode found last time (all of them until it has looked around).
     fn found(&self) -> Vec<String> {
-        let v: Vec<String> = SLOTS.iter().map(|s| s.0.to_string()).filter(|s| self.cfg["auto_tables"].as_array().is_some_and(|a| a.iter().any(|x| x == s))).collect();
+        let from = if self.m.way == 0 && self.cfg["auto_known"].is_array() { "auto_known" } else { "auto_tables" }; // a lap stopped halfway does not count
+        let v: Vec<String> = SLOTS.iter().map(|s| s.0.to_string()).filter(|s| self.cfg[from].as_array().is_some_and(|a| a.iter().any(|x| x == s))).collect();
         if v.is_empty() { SLOTS.iter().map(|s| s.0.to_string()).collect() } else { v }
     }
     /// The automatic mode walks the program's own routes: the one for this many tables.
@@ -352,7 +362,7 @@ impl App {
     pub fn new(demo: bool) -> Arc<App> {
         let saved = read_value(&settings_file()).filter(J::is_object);
         text::set_lang(saved.as_ref().and_then(|s| text::known(s["lang"].as_str()?)).unwrap_or_else(text::of_windows));
-        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false,
+        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false, "auto_check": true,
             "c360": null, "lang": text::lang(), "auto_update": true, "stats": true, "route": null, "look": {}, "total": 0, "safe": {}, "earned": 0});
         let mut news_from = None;
         if let Some(J::Object(s)) = saved {
@@ -426,6 +436,7 @@ impl App {
                     stops: v["stops"].as_array().into_iter().flatten().map(text).collect(), last: v["last"].as_str().map(Into::into), c360: v["c360"].as_f64().unwrap_or(s.m.c360), comp: s.m.comp, way: v["way"].as_u64().unwrap_or(0) as usize,
                 };
                 if v["tabs"].as_array().is_some_and(|t| !t.is_empty()) && v["tabs"] != s.cfg["auto_tables"] { s.cfg["auto_tables"] = v["tabs"].clone(); s.save(); s.rev += 1 }
+                if truthy(&v["known"]) && v["tabs"].as_array().is_some_and(|t| !t.is_empty()) && v["tabs"] != s.cfg["auto_known"] { s.cfg["auto_known"] = v["tabs"].clone(); s.save() }
             }
             "seen" => { let a = &v["v"]; s.seen = (a[0].as_str().map(Into::into), a[1].as_bool(), a[2].as_bool()) }
             "harvest" => s.on_harvest(v["at"].as_i64(), v["slot"].as_str().map(Into::into)),
@@ -460,7 +471,8 @@ impl App {
             if let Some(a) = &held { me.st().log(say!("Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak aktywności podczas czekania.", if a.0 { String::new() } else { tr(" (odrzucona)") })) }
             if me.ready(target, own) {
                 let ways: Vec<J> = if what.starts_with("auto") { builtin().into_iter().map(|r| r.1).collect() } else { vec![] };
-                me.core.send(json!({"do": "job", "kind": what, "hwnd": target, "ways": ways}));
+                let memo = if what.starts_with("auto") { me.st().memo() } else { J::Null };
+                me.core.send(json!({"do": "job", "kind": what, "hwnd": target, "ways": ways, "memo": memo}));
                 if me.stop.load(Relaxed) { me.core.send(json!({"do": "stop"})) }
                 while !me.done.load(Relaxed) && !me.left() { nap_ms(15) }
             } else {

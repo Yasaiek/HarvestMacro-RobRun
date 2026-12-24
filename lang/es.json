@@ -372,5 +372,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Modo automático: primera vuelta, compruebo qué mesas tienes.",
  "Tu nie ma stołu: %s - idę dalej.": "Aquí no hay mesa: %s - sigo.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "no llegué a: %s. Ponte en la mesa 1 y empieza de nuevo o usa una ruta",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: recorrí las mesas y volví a la mesa 1 (cosechadas: %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: recorrí las mesas y volví a la mesa 1 (cosechadas: %d).",
+ "Sprawdzaj stoły na początku": "Comprobar las mesas al empezar",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "En la primera vuelta mira cada mesa y guarda las plantas y las mejoras.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "Cosecha enseguida y toma las mejoras de la pestaña «Mesas». ¿Tienes una mesa nueva? Actívalo durante una vuelta.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Modo automático: sin comprobar las mesas, cosecho enseguida."
 }

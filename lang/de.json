@@ -372,5 +372,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Automatikmodus: erste Runde, ich prüfe, welche Tische du hast.",
  "Tu nie ma stołu: %s - idę dalej.": "Hier steht kein Tisch: %s - ich gehe weiter.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "nicht erreicht: %s. Stell dich an Tisch 1 und starte neu oder nutze eine Route",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: alle Tische abgelaufen und zurück an Tisch 1 (geerntet: %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: alle Tische abgelaufen und zurück an Tisch 1 (geerntet: %d).",
+ "Sprawdzaj stoły na początku": "Tische zuerst prüfen",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "In der ersten Runde schaut es in jeden Tisch und speichert Pflanzen und Upgrades.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "Es erntet sofort und nimmt die Upgrades aus dem Tab „Tische“. Neuer Tisch? Schalte das für eine Runde ein.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Automatikmodus: ohne Tische zu prüfen, ich ernte sofort."
 }

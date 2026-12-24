@@ -432,5 +432,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Automatic mode: first lap, checking which tables you have.",
  "Tu nie ma stołu: %s - idę dalej.": "No table here: %s - moving on.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "didn't reach: %s. Stand at table 1 and start again, or use a route",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: walked around the tables and back to table 1 (harvested: %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK: walked around the tables and back to table 1 (harvested: %d).",
+ "Sprawdzaj stoły na początku": "Check the tables first",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "On the first lap it looks into every table and saves the plants and upgrades.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "It harvests right away and takes the upgrades from the “Tables” tab. Got a new table? Turn this on for one lap.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Automatic mode: not checking the tables, harvesting right away."
 }

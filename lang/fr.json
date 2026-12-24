@@ -372,5 +372,9 @@
  "Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.": "Mode automatique : premier tour, je vérifie quelles tables tu as.",
  "Tu nie ma stołu: %s - idę dalej.": "Pas de table ici : %s - je continue.",
  "nie doszedłem do: %s. Stań przy stole 1 i włącz jeszcze raz albo użyj trybu tras": "pas atteint : %s. Place-toi à la table 1 et relance, ou utilise un trajet",
- "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK : tour des tables fait, retour à la table 1 (récoltées : %d)."
+ "TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).": "TEST OK : tour des tables fait, retour à la table 1 (récoltées : %d).",
+ "Sprawdzaj stoły na początku": "Vérifier les tables au départ",
+ "Na pierwszym okrążeniu zagląda do każdego stołu i zapisuje rośliny oraz ulepszenia.": "Au premier tour, elle regarde chaque table et note les plantes et les améliorations.",
+ "Od razu zbiera, a ulepszenia bierze z zakładki „Stoły”. Masz nowy stół? Włącz to na jedno okrążenie.": "Elle récolte tout de suite et prend les améliorations dans l'onglet « Tables ». Une nouvelle table ? Active ceci le temps d'un tour.",
+ "Tryb automatyczny: bez sprawdzania stołów, od razu zbieram.": "Mode automatique : sans vérifier les tables, je récolte tout de suite."
 }

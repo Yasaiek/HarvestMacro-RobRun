@@ -56,7 +56,7 @@ W głównym oknie przełącz *Trasy* na *Automatyczny*. Nie trzeba niczego nagry
 Niczego nie nagrywasz i nie wybierasz trasy. Makro samo sprawdza, które stoły masz, omija puste i samo wpisuje kolory roślin, wiatrak, pompę i lampę UV. Pamięta, kiedy który stół będzie gotowy, więc rusza dopiero wtedy, gdy jest co zbierać, i idzie tylko tak daleko, jak trzeba.
 
 **Jak działa**  
-Pierwsze okrążenie to rozpoznanie: makro podchodzi do każdego miejsca na stół i patrzy, czy jest tam ramka „Harvest”, a potem zagląda do okna stołu. Chodzi przejściami nagranymi przez człowieka, tymi samymi co w gotowych trasach, a kompas i ramki poprawiają każdy krok. Potem czeka przy stole 1. Zna pokój z 6 stołami w dwóch rzędach, przy innym ustawieniu nagraj własną trasę.
+Pierwsze okrążenie to rozpoznanie: makro podchodzi do każdego miejsca na stół i patrzy, czy jest tam ramka „Harvest”, a potem zagląda do okna stołu. Chodzi przejściami nagranymi przez człowieka, tymi samymi co w gotowych trasach, a kompas i ramki poprawiają każdy krok. Potem czeka przy stole 1. Zna pokój z 6 stołami w dwóch rzędach, przy innym ustawieniu nagraj własną trasę. Zaglądanie do stołów możesz wyłączyć w głównym oknie, wtedy makro od razu zbiera.
 
 **Czy gra może to wykryć?**  
 Może. Makro nie czyta pamięci gry, nie zmienia jej plików i niczego do niej nie wstrzykuje: robi zrzuty ekranu i naciska klawisze przez Windows. Gra może jednak rozpoznać sztuczne naciśnięcia albo wielogodzinne granie w kółko tak samo, a inni gracze mogą Cię zgłosić. Ryzyko bana jest takie jak przy trasach i nikt nie może obiecać, że go nie ma.

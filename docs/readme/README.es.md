@@ -56,7 +56,7 @@ En la ventana principal cambia de *Rutas* a *Automático*. No hay que grabar nad
 No grabas nada ni eliges ruta. La macro comprueba qué mesas tienes, se salta las vacías y anota sola el color de las plantas, el ventilador, la bomba y la lámpara UV. Recuerda cuándo estará lista cada mesa, así que solo sale cuando hay algo que cosechar y va solo hasta donde hace falta.
 
 **Cómo funciona**  
-La primera vuelta es para conocer la sala: la macro se acerca a cada sitio de mesa, mira si aparece el aviso «Harvest» y luego abre la ventana de la mesa. Camina por recorridos grabados por una persona, los mismos de las rutas incluidas, y la brújula y los avisos corrigen cada paso. Después espera en la mesa 1. Conoce la sala con 6 mesas en dos filas; si las tuyas están de otra forma, graba tu propia ruta.
+La primera vuelta es para conocer la sala: la macro se acerca a cada sitio de mesa, mira si aparece el aviso «Harvest» y luego abre la ventana de la mesa. Camina por recorridos grabados por una persona, los mismos de las rutas incluidas, y la brújula y los avisos corrigen cada paso. Después espera en la mesa 1. Conoce la sala con 6 mesas en dos filas; si las tuyas están de otra forma, graba tu propia ruta. En la ventana principal puedes desactivar que mire las mesas; entonces la macro cosecha enseguida.
 
 **¿Puede detectarlo el juego?**  
 Sí, puede. La macro no lee la memoria del juego, no cambia sus archivos ni inyecta nada: hace capturas de pantalla y pulsa teclas a través de Windows. Aun así, un juego puede reconocer pulsaciones simuladas o muchas horas del mismo bucle, y otros jugadores pueden denunciarte. El riesgo de baneo es el mismo que con las rutas y nadie puede prometer que no exista.

@@ -90,6 +90,8 @@ class Auto(M.Macro):
     slot = None                      # przy ktorym stole jest
     soft = False                     # plynne obroty
     lost = 0                         # ile razy z rzedu nie doszlo do stolu
+    memo = {}                        # co pamieta program: "known" stoly z ostatniego sprawdzenia, "boost" ulepszenia, "age" sekundy od zbioru, "bare" puste
+    known = False                    # czy pierwsze okrazenie wlasnie ustalilo, ktore stoly stoja
     LOOK = (240.0, 420.0)            # co ile zagladac do stolu, o ktorym nie wiadomo, kiedy bedzie gotowy
 
     def __init__(self, screen, inp, reader=None, eyes=None):
@@ -134,6 +136,29 @@ class Auto(M.Macro):
             self.sleep(random.uniform(0.004, 0.009))
         self.inp.move_rel(n - sx, -sy)
         self.yaw += n
+
+    @property
+    def check(self):
+        """Czy zagladac w okna stolow (przelacznik na glownym ekranie, dziala od razu)."""
+        return bool(getattr(M, "AUTO_CHECK", True))
+
+    def mine(self):
+        """Stoly do pokazania w programie: znalezione, a bez sprawdzania takze te z pamieci, do ktorych jeszcze nie doszlo."""
+        return [n for n in SLOTS if self.tab[n]["has"] or (self.tab[n]["has"] is None and self.tab[n].get("sure"))]
+
+    def recall(self):
+        """Zacznij od tego, co pamieta program. Zwraca, na ile stolow ma byc pierwsze okrazenie."""
+        known = [] if self.check else [n for n in SLOTS if n in (self.memo.get("known") or ())]
+        for n in SLOTS:
+            t, age = self.tab[n], (self.memo.get("age") or {}).get(n)
+            t["boost"] = (self.memo.get("boost") or {}).get(n)
+            if age is not None:
+                t["at"] = self.now() - age
+            if known:
+                t["has"], t["sure"] = None if n in known else False, n in known
+            t["poor"] = not self.check and n in (self.memo.get("bare") or ())
+        self.fresh = not known                       # z pamieci sie tylko korzysta, a nowa lista powstaje przy sprawdzaniu
+        return max([SLOTS.index(n) + 1 for n in known] or [len(SLOTS)])
 
     @staticmethod
     def name(n):
@@ -312,7 +337,7 @@ class Auto(M.Macro):
         """Przy stole: pierwszy raz go obejrzyj, zbierz, jesli gotowy, a jak brakuje chwili, poczekaj."""
         name, t = self.name(n), self.tab[n]
         ready = self.state() == "grow_ready"
-        if t.get("plants") is None and t.get("tries", 0) < 2:
+        if self.check and t.get("plants") is None and t.get("tries", 0) < 2:
             self.survey(n)
             ready = self.state() == "grow_ready"
         due = self.due(n)
@@ -327,7 +352,7 @@ class Auto(M.Macro):
                 log(_("%s jest pusty - pomijam.") % name.capitalize())
             return
         if due is None or due < 90:                  # nie wiadomo, ile zostalo (albo rosnie dluzej, niz wychodzi z ulepszen)
-            t["at"], t["look"] = None, self.now() + random.uniform(*self.LOOK)
+            t["at"], t["look"] = None, self.now() + random.uniform(*self.LOOK) * (3 if t.get("poor") else 1)
         log(_("%s jeszcze nie gotowy - %s") % (name.capitalize(), _("idę dalej.")))
 
     def cut(self, n):
@@ -335,7 +360,7 @@ class Auto(M.Macro):
         t = self.tab[n]
         if not self.harvest(self.name(n)):
             return False
-        t["at"], t["look"] = self.now(), None
+        t["at"], t["look"], t["poor"] = self.now(), None, False
         if t.get("plants") == [-1] * 6:              # byl pusty, a jednak cos uroslo: obejrzyj go jeszcze raz
             t["plants"], t["tries"] = None, 0
         self.got += 1
@@ -374,7 +399,7 @@ class Auto(M.Macro):
     def run_auto(self, test=False):
         self.yaw, self.legs, self.leg_time, self.carrying = 0, [], {}, False
         self.tab = {n: {"has": None, "at": None} for n in SLOTS}
-        self.way, self.slot, self.lost = 0, None, 0
+        self.way, self.slot, self.lost, self.known = 0, None, 0, False
         if self.eyes.fn is None or len(self.ways) != len(SLOTS):
             raise Stop(_("tryb automatyczny nie działa w tej wersji programu"))
         self.prepare()
@@ -385,8 +410,8 @@ class Auto(M.Macro):
         self._z_last = self.now()
         self.soft = True
         try:
-            log(_("Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz."))
-            self.take(len(SLOTS))
+            log(_("Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.") if self.check else _("Tryb automatyczny: bez sprawdzania stołów, od razu zbieram."))
+            self.take(self.recall())
             self.tab["A1"]["has"], self.slot = True, "A1"
             first, self.got = True, 0
             self.visit("A1", test)
@@ -395,7 +420,7 @@ class Auto(M.Macro):
                     self.take(3)
                     continue
                 if first:
-                    first = False
+                    first, self.known = False, self.fresh
                     log(_("Widzę stoły: %s.") % ", ".join(str(M.TABLE_NO[n]) for n in self.order() if self.tab[n]["has"]))
                 if test:
                     log(_("TEST OK: obszedłem stoły i wróciłem do stołu 1 (zebrane: %d).") % self.got)

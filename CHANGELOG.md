@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3
+
+- **You can turn off checking the tables**: When you switch to automatic mode, a switch appears on the main screen. Turn it off and the macro harvests right away instead of looking into the tables.
+- **It remembers earlier harvests**: After a restart, automatic mode knows when the tables were last harvested, on a route too, so it makes fewer trips for nothing.
+
 ## 1.7.2
 
 - **Automatic mode no longer gets lost**: It now walks the same paths as the built-in routes instead of guessing from the icons. You start at table 1, just like with routes.

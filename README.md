@@ -56,7 +56,7 @@ In the main window, switch from *Routes* to *Automatic*. There is nothing to rec
 You don't record anything or pick a route. The macro checks which tables you have, skips the empty ones and fills in the plant colours, fan, pump and UV lamp by itself. It remembers when each table will be ready, so it sets off only when there is something to harvest and goes only as far as it has to.
 
 **How it works**  
-The first lap is for getting to know the room: the macro walks up to every table spot, checks for the “Harvest” prompt and looks into the table’s window. It walks on paths recorded by a person, the same ones the built-in routes use, and the compass and the prompts correct every step. Then it waits at table 1. It knows the room with 6 tables in two rows; if yours stand differently, record your own route.
+The first lap is for getting to know the room: the macro walks up to every table spot, checks for the “Harvest” prompt and looks into the table’s window. It walks on paths recorded by a person, the same ones the built-in routes use, and the compass and the prompts correct every step. Then it waits at table 1. It knows the room with 6 tables in two rows; if yours stand differently, record your own route. You can turn off looking into the tables in the main window; the macro then harvests right away.
 
 **Can the game detect it?**  
 Yes, it can. The macro doesn't read the game's memory, change its files or inject anything: it takes screenshots and presses keys through Windows. Still, a game can recognise simulated key presses or many hours of the same loop, and other players can report you. The ban risk is the same as with routes, and nobody can promise there is none.

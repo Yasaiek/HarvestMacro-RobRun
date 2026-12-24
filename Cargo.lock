@@ -150,7 +150,7 @@ dependencies = [
 
 [[package]]
 name = "harvest-macro"
-version = "1.7.2"
+version = "1.7.3"
 dependencies = [
  "native-tls",
  "serde",
