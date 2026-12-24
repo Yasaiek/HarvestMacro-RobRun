@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4
+
+- **Updating works with two windows open too**: When the program was open twice, the older window could not update and showed an error. Now it simply switches to the new version.
+
 ## 1.7.3
 
 - **You can turn off checking the tables**: When you switch to automatic mode, a switch appears on the main screen. Turn it off and the macro harvests right away instead of looking into the tables.
