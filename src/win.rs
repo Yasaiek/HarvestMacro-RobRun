@@ -34,6 +34,13 @@ fn set_pos(w: isize, after: HWND, x: i32, y: i32, cx: i32, cy: i32, f: SET_WINDO
 /// Moves a window without changing its size or order.
 pub fn shift(w: isize, x: i32, y: i32) { set_pos(w, HWND_TOP, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE) }
 pub fn minimize(w: isize) { unsafe { let _ = ShowWindow(h(w), SW_SHOWMINNOACTIVE); } }
+/// Brings a window up, also from the taskbar.
+pub fn show(w: isize) {
+    unsafe {
+        if iconic(w) { let _ = ShowWindowAsync(h(w), SW_RESTORE); }
+        let _ = SetForegroundWindow(h(w));
+    }
+}
 /// The work area (left, top, right, bottom) of the monitor this rectangle is on; None: no such monitor now.
 pub fn work_area(x: i32, y: i32, w: i32, hh: i32) -> Option<Rect> {
     let r = RECT { left: x, top: y, right: x + w, bottom: y + hh };
@@ -156,6 +163,35 @@ pub fn focus(w: isize, own: isize) -> bool {
     for _ in 0..20 { if front() == w { nap_ms(600); return true } nap_ms(50) }
     false
 }
+
+/// One open copy per folder, because the settings and routes are there. The open copy holds two events: with the first one
+/// a copy started later asks it to show its window, with the second one it answers.
+pub struct Only { show: HANDLE, done: HANDLE }
+impl Only {
+    /// None: another copy is open and has shown its window. next: this is the new version, the old one is just closing.
+    pub fn new(next: bool) -> Option<Only> {
+        use sha2::{Digest, Sha256};
+        let id = hex(&Sha256::digest(here().to_string_lossy().to_lowercase().as_bytes()));
+        let event = |what: &str| unsafe {
+            let n = wide(format!("Local\\HarvestMacro-{}-{what}", &id[..16]));
+            let e = CreateEventW(None, false, false, PCWSTR(n.as_ptr())).unwrap_or_default();
+            (e, GetLastError() == ERROR_ALREADY_EXISTS)
+        };
+        let ((show, open), (done, _)) = (event("show"), event("done"));
+        let me = Only { show, done };
+        if !open || next { return Some(me) }
+        unsafe {
+            let _ = AllowSetForegroundWindow(ASFW_ANY); // the player has just clicked this copy, so it may let the other one come up
+            let _ = (ResetEvent(done), SetEvent(show));
+            if WaitForSingleObject(done, 5000) == WAIT_OBJECT_0 { return None }
+            let _ = ResetEvent(show); // it hangs, so this copy works instead
+        }
+        Some(me)
+    }
+    pub fn asked(&self) -> bool { unsafe { WaitForSingleObject(self.show, 0) == WAIT_OBJECT_0 } }
+    pub fn answer(&self) { unsafe { let _ = SetEvent(self.done); } }
+}
+impl Drop for Only { fn drop(&mut self) { unsafe { let _ = (CloseHandle(self.show), CloseHandle(self.done)); } } }
 
 /// While it lives, Windows does not put the PC to sleep or turn the screen off (the macro reads the screen).
 pub struct Awake(pub bool);

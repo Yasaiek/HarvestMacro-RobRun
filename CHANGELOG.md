@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.5
+
+- **The program no longer opens twice**: Click it a second time and the window you already have open comes up, even if it was minimized. Before, a second one opened and both reacted to the same keys.
+
 ## 1.7.4
 
 - **Updating works with two windows open too**: When the program was open twice, the older window could not update and showed an error. Now it simply switches to the new version.

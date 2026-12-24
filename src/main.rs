@@ -34,8 +34,9 @@ fn main() {
     // left by the version before, which was packed in another way
     for k in std::env::vars().map(|v| v.0).filter(|k| k.starts_with("_PYI") || k.starts_with("PYINSTALLER")) { std::env::remove_var(k) }
     std::panic::set_hook(Box::new(|p| { use std::io::Write; if let Ok(mut f) = std::fs::OpenOptions::new().append(true).create(true).open(here().join("makro_harvest_log.txt")) { let _ = writeln!(f, "{} {p}\r", VERSION); } }));
+    let only = if has("--demo") { None } else { match win::Only::new(std::env::var_os("HARVEST_OLD").is_some()) { None => return, o => o } };
     let app = App::new(has("--demo"));
-    match server::start(&app) { Ok(url) => run(&app, &url, &args), Err(e) => win::message(&text::tr("Harvest Macro - błąd przy starcie"), &e.to_string()) }
+    match server::start(&app) { Ok(url) => run(&app, &url, &args, only), Err(e) => win::message(&text::tr("Harvest Macro - błąd przy starcie"), &e.to_string()) }
 }
 
 /// The program's window: where the small one stands, its icon, its pin.
@@ -65,7 +66,7 @@ impl Window {
     }
 }
 
-fn run(app: &Arc<App>, url: &str, args: &[String]) {
+fn run(app: &Arc<App>, url: &str, args: &[String], only: Option<win::Only>) {
     // the window of the old version, which this one replaces
     let mut old: isize = env("HARVEST_OLD").parse().unwrap_or(0);
     std::env::remove_var("HARVEST_OLD");
@@ -114,12 +115,16 @@ fn run(app: &Arc<App>, url: &str, args: &[String]) {
         let (tab, running) = { let s = app.st(); (s.tab, s.running) };
         if show && alone && gone.is_none() && !tab && win_.opened.elapsed().as_secs() > 20 { app.st().tab = true; win::shell(url); }
         if alone && gone.is_some_and(|t| t.elapsed().as_secs() > 20) && top == 0 && !running { break }
+        if let Some(o) = only.as_ref().filter(|o| child.is_none() && o.asked()) { // the program was started once more
+            if top != 0 { win::show(top) } else if tab { win::shell(url); }
+            o.answer();
+        }
         let go = { let mut s = app.st(); !s.running && std::mem::take(&mut s.restart) };
         if go {
             win_.watch(app, true);
             let mut c = std::process::Command::new(exe());
             c.args(args).current_dir(here());
-            if top != 0 { c.env("HARVEST_OLD", top.to_string()); }
+            c.env("HARVEST_OLD", top.to_string()); // 0: no window of its own, but the new version still has to know it comes after this one
             match c.spawn() {
                 Ok(_) if top == 0 => break,
                 Ok(c) => child = Some((c, Instant::now())),
@@ -128,6 +133,7 @@ fn run(app: &Arc<App>, url: &str, args: &[String]) {
         }
         nap_ms(25);
     }
+    drop(only); // from now on a new copy can start
     if child.is_none() { win_.watch(app, true) } // a new version already runs and saves the settings itself
     app.leaving.store(true, Relaxed);
     app.core.quit();
