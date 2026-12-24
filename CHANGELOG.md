@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- **A soft glow at the start spot**: The green glow at “Stand here” is round and soft. Before, its rectangular edge was showing.
+
 ## 1.7.0
 
 - **Automatic mode (beta)**: The macro works without a route: it looks around the room, walks to the tables, checks the plants, fan, pump and lamp, harvests what is ready and puts it in the safe. Turn it on with the switch in the main window. This is an experimental version, and routes work as before.

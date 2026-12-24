@@ -1,6 +1,6 @@
 <p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
 <h1 align="center">Harvest Macro</h1>
-<p align="center">Małe makro na Windowsa, które czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze, tak jak Ty. Nie dotyka samej gry.</p>
+<p align="center">Małe makro na Windowsa do gry Rob Run. Czeka, aż rośliny na stołach (Grow Table) urosną, zbiera je i przekłada woreczki do sejfu. Tylko patrzy na ekran i naciska klawisze – nie dotyka samej gry.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a> <a href="README.de.md" title="Deutsch"><img src="../flags/de.svg" width="24" alt="Deutsch"></a> <a href="README.es.md" title="Español"><img src="../flags/es.svg" width="24" alt="Español"></a> <a href="README.fr.md" title="Français"><img src="../flags/fr.svg" width="24" alt="Français"></a> <a href="README.pt.md" title="Português"><img src="../flags/pt.svg" width="24" alt="Português"></a> <a href="README.ru.md" title="Русский"><img src="../flags/ru.svg" width="24" alt="Русский"></a> <a href="README.uk.md" title="Українська"><img src="../flags/uk.svg" width="24" alt="Українська"></a></p>
 <p align="center">
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest"><b>⬇ Pobierz na Windowsa</b></a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Tylko w celach edukacyjnych.** Ten projekt pokazuje, jak w Pythonie działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online **jest zabronione przez regulaminy większości gier** i **może skończyć się banem**, nawet na stałe. Autor nie zachęca do używania go w grze i nie odpowiada za to, co stanie się z Twoim kontem. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.
+> **Tylko w celach edukacyjnych.** Ten projekt pokazuje na przykładzie Rob Run, jak działa czytanie ekranu i automatyczne sterowanie klawiaturą i myszą. Używanie takich makr w grach online **jest zabronione przez regulaminy większości gier** i **może skończyć się banem**, nawet na stałe. Autor nie zachęca do używania go w grze i **nie odpowiada** za bany, utracony postęp ani żadne inne skutki. Jeśli go uruchamiasz, to Twoja decyzja i Twoje ryzyko.
 
 <p align="center"><img src="../img/panel-pl.png" alt="Okno Harvest Macro" width="820"></p>
 
@@ -119,4 +119,4 @@ Projekt jest darmowy i robiony przez jedną osobę po godzinach. Jeśli Ci się 
 
 ## Zastrzeżenie
 
-Projekt powstał wyłącznie w celach edukacyjnych. Używanie go w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do jego używania i nie odpowiada za bany, utracone postępy ani inne skutki. Harvest Macro nie jest powiązane z żadną grą ani jej twórcami. Licencja MIT.
+Projekt powstał wyłącznie w celach edukacyjnych. Używanie go w grze online łamie jej regulamin i może skończyć się banem. Autor nie zachęca do jego używania i nie odpowiada za bany, utracone postępy ani inne skutki. Harvest Macro nie jest powiązane z Rob Run ani twórcami tej gry. Licencja MIT.

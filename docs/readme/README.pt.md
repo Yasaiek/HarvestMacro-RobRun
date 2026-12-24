@@ -1,6 +1,6 @@
 <p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
 <h1 align="center">Harvest Macro</h1>
-<p align="center">Uma pequena macro para Windows que espera as plantas das suas Grow Tables crescerem, colhe e guarda os sacos no cofre. Ela só olha a tela e aperta teclas – nunca mexe no jogo em si.</p>
+<p align="center">Uma pequena macro de Windows para Rob Run. Ela espera as plantas das suas Grow Tables crescerem, colhe e guarda os saquinhos no cofre. Só olha a tela e aperta teclas – não mexe no jogo.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a> <a href="README.de.md" title="Deutsch"><img src="../flags/de.svg" width="24" alt="Deutsch"></a> <a href="README.es.md" title="Español"><img src="../flags/es.svg" width="24" alt="Español"></a> <a href="README.fr.md" title="Français"><img src="../flags/fr.svg" width="24" alt="Français"></a> <a href="README.pt.md" title="Português"><img src="../flags/pt.svg" width="24" alt="Português"></a> <a href="README.ru.md" title="Русский"><img src="../flags/ru.svg" width="24" alt="Русский"></a> <a href="README.uk.md" title="Українська"><img src="../flags/uk.svg" width="24" alt="Українська"></a></p>
 <p align="center">
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest"><b>⬇ Baixar para Windows</b></a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Apenas para fins educativos.** Este projeto mostra como funcionam a leitura de tela e a entrada automática em Python. Usar macros assim em jogos online **é contra as regras da maioria dos jogos** e **pode fazer sua conta ser banida**, às vezes para sempre. O autor não incentiva o uso em jogos e não se responsabiliza pela sua conta. Se você executar, a decisão e o risco são seus.
+> **Apenas para fins educativos.** Este projeto mostra, com Rob Run como exemplo, como funcionam a leitura de tela e o controle automático de teclado e mouse. Usar macros assim em jogos online **é contra as regras da maioria dos jogos** e **pode dar ban**, às vezes permanente. O autor não incentiva o uso no jogo e **não se responsabiliza** por bans, progresso perdido nem outras consequências. Se você rodar, a decisão e o risco são seus.
 
 <p align="center"><img src="../img/panel-pt.png" alt="Janela do Harvest Macro" width="820"></p>
 
@@ -132,4 +132,4 @@ O arquivo não é assinado, porque um certificado custa algumas centenas de dól
 
 ## Aviso legal
 
-Apenas para fins educativos. Usar isto em um jogo online quebra as regras dele e pode fazer sua conta ser banida. O autor não incentiva o uso e não se responsabiliza por banimentos, progresso perdido ou outras consequências. Sem ligação com nenhum jogo ou seus desenvolvedores. Licença MIT.
+Apenas para fins educativos. Usar isto em um jogo online quebra as regras dele e pode fazer sua conta ser banida. O autor não incentiva o uso e não se responsabiliza por banimentos, progresso perdido ou outras consequências. Sem ligação com Rob Run nem com seus desenvolvedores. Licença MIT.

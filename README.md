@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/img/icon.svg" width="104" alt=""></p>
 <h1 align="center">Harvest Macro</h1>
-<p align="center">A small Windows macro that waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys, just like you would. It never touches the game itself.</p>
+<p align="center">A small Windows macro for Rob Run. It waits for the plants on your Grow Tables, harvests them and moves the bags to your safe. It only reads the screen and presses keys – it never touches the game itself.</p>
 <p align="center"><a href="README.md" title="English"><img src="docs/flags/en.svg" width="24" alt="English"></a> <a href="docs/readme/README.pl.md" title="Polski"><img src="docs/flags/pl.svg" width="24" alt="Polski"></a> <a href="docs/readme/README.de.md" title="Deutsch"><img src="docs/flags/de.svg" width="24" alt="Deutsch"></a> <a href="docs/readme/README.es.md" title="Español"><img src="docs/flags/es.svg" width="24" alt="Español"></a> <a href="docs/readme/README.fr.md" title="Français"><img src="docs/flags/fr.svg" width="24" alt="Français"></a> <a href="docs/readme/README.pt.md" title="Português"><img src="docs/flags/pt.svg" width="24" alt="Português"></a> <a href="docs/readme/README.ru.md" title="Русский"><img src="docs/flags/ru.svg" width="24" alt="Русский"></a> <a href="docs/readme/README.uk.md" title="Українська"><img src="docs/flags/uk.svg" width="24" alt="Українська"></a></p>
 <p align="center">
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
 </p>
 
 > [!WARNING]
-> **For educational purposes only.** This project shows how screen reading and input automation work in Python. Using macros like this in online games **is against most games' rules** and **can get your account banned**, sometimes permanently. The author does not encourage using it in a game and takes no responsibility for what happens to your account. If you run it, that is your own decision and your own risk.
+> **For educational purposes only.** This project shows how screen reading and input automation work, with Rob Run as the example. Using macros like this in online games **is against most games' rules** and **can get your account banned**, sometimes for good. The author does not encourage using it in a game and **takes no responsibility** for bans, lost progress or any other consequences. If you run it, it is your decision and your risk.
 
 <p align="center"><img src="docs/img/panel.png" alt="Harvest Macro window" width="820"></p>
 
@@ -125,4 +125,4 @@ This is free and made by one person after hours. If you found it interesting, a 
 
 ## Disclaimer
 
-This project is for educational purposes only. Using it in an online game breaks that game's rules and can get your account banned. The author does not encourage using it and is not responsible for any bans, lost progress or other consequences. Harvest Macro is not affiliated with any game or its developers. MIT licence.
+This project is for educational purposes only. Using it in an online game breaks that game's rules and can get your account banned. The author does not encourage using it and is not responsible for any bans, lost progress or other consequences. Harvest Macro is not affiliated with Rob Run or its developers. MIT licence.

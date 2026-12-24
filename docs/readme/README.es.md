@@ -1,6 +1,6 @@
 <p align="center"><img src="../img/icon.svg" width="104" alt=""></p>
 <h1 align="center">Harvest Macro</h1>
-<p align="center">Una pequeña macro para Windows que espera a que crezcan las plantas de tus Grow Tables, las cosecha y guarda las bolsas en la caja fuerte. Solo mira la pantalla y pulsa teclas: nunca toca el juego en sí.</p>
+<p align="center">Una pequeña macro de Windows para Rob Run. Espera a que crezcan las plantas de tus Grow Tables, las cosecha y guarda las bolsas en la caja fuerte. Solo mira la pantalla y pulsa teclas – no toca el juego.</p>
 <p align="center"><a href="../../README.md" title="English"><img src="../flags/en.svg" width="24" alt="English"></a> <a href="README.pl.md" title="Polski"><img src="../flags/pl.svg" width="24" alt="Polski"></a> <a href="README.de.md" title="Deutsch"><img src="../flags/de.svg" width="24" alt="Deutsch"></a> <a href="README.es.md" title="Español"><img src="../flags/es.svg" width="24" alt="Español"></a> <a href="README.fr.md" title="Français"><img src="../flags/fr.svg" width="24" alt="Français"></a> <a href="README.pt.md" title="Português"><img src="../flags/pt.svg" width="24" alt="Português"></a> <a href="README.ru.md" title="Русский"><img src="../flags/ru.svg" width="24" alt="Русский"></a> <a href="README.uk.md" title="Українська"><img src="../flags/uk.svg" width="24" alt="Українська"></a></p>
 <p align="center">
   <a href="https://github.com/Yasaiek/HarvestMacro-RobRun/releases/latest"><b>⬇ Descargar para Windows</b></a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Solo con fines educativos.** Este proyecto muestra cómo funcionan en Python la lectura de pantalla y la entrada automática. Usar macros así en juegos online **va contra las normas de la mayoría de los juegos** y **puede hacer que baneen tu cuenta**, a veces para siempre. El autor no anima a usarla en un juego ni se hace responsable de tu cuenta. Si la ejecutas, es tu decisión y tu riesgo.
+> **Solo con fines educativos.** Este proyecto muestra, con Rob Run como ejemplo, cómo funcionan la lectura de pantalla y el control automático de teclado y ratón. Usar macros así en juegos online **va contra las normas de la mayoría de los juegos** y **puede acabar en un baneo**, a veces para siempre. El autor no anima a usarla en el juego y **no se hace responsable** de baneos, progreso perdido ni otras consecuencias. Si la ejecutas, es tu decisión y tu riesgo.
 
 <p align="center"><img src="../img/panel-es.png" alt="Ventana de Harvest Macro" width="820"></p>
 
@@ -132,4 +132,4 @@ Es gratis y lo hace una sola persona en su tiempo libre. Si te pareció interesa
 
 ## Aviso legal
 
-Solo con fines educativos. Usarla en un juego online incumple sus normas y puede hacer que baneen tu cuenta. El autor no anima a usarla y no responde de baneos, progreso perdido ni otras consecuencias. Sin relación con ningún juego ni sus desarrolladores. Licencia MIT.
+Solo con fines educativos. Usarla en un juego online incumple sus normas y puede hacer que baneen tu cuenta. El autor no anima a usarla y no responde de baneos, progreso perdido ni otras consecuencias. Sin relación con Rob Run ni con sus desarrolladores. Licencia MIT.
