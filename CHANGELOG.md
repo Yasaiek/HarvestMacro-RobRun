@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0
+
+- **Automatic mode (beta)**: The macro works without a route: it looks around the room, walks to the tables, checks the plants, fan, pump and lamp, harvests what is ready and puts it in the safe. Turn it on with the switch in the main window. This is an experimental version, and routes work as before.
+- **Smooth camera moves**: In automatic mode the camera turns softly: it starts slowly, speeds up and slows down, without jerking.
+- **A room like in the game**: The 3D room is drawn anew after the game: purple foil on the walls, pipes, stairs, mats and the table with tape.
+- **A nicer plant while updating**: The plant grows smoothly from a sprout to flowers and stays sharp at any window size.
+
 ## 1.6.0
 
 - **Rewritten in Rust**: The window, settings, routes and updates are written anew in Rust. The program starts several times faster and its file is half the size. The macro itself has not changed, and your settings and routes stay.

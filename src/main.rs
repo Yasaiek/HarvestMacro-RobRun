@@ -3,6 +3,7 @@
 #![windows_subsystem = "windows"]
 mod app;
 mod core;
+mod eyes;
 mod net;
 mod pack;
 mod routes;
@@ -70,7 +71,8 @@ fn run(app: &Arc<App>, url: &str, args: &[String]) {
     std::env::remove_var("HARVEST_OLD");
     let demo = {
         let mut s = app.st();
-        s.log(text::tr("Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy)."));
+        let auto = s.cfg["auto"] == serde_json::json!(true);
+        s.log(text::tr(if auto { "W grze stań przy sejfie i wyceluj w niego, aż pokaże się ramka „Open”" } else { "Gotowe. Wejdź do gry, stań przy stole 1 i wciśnij F8 (albo F5 = test trasy)." }));
         s.demo
     };
     let show = env("HARVEST_NO_WINDOW").is_empty();

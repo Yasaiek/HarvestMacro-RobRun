@@ -2,7 +2,7 @@
 use crate::{core::Core, pack, routes::{self, *}, say, text, text::tr, update, util::*, win, VERSION};
 use std::{collections::VecDeque, fmt::Display, io::Write, path::PathBuf, sync::{atomic::{AtomicBool, AtomicI32, Ordering::*}, Arc, Mutex}, time::Instant};
 
-const TOGGLES: [&str; 6] = ["hold", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
+const TOGGLES: [&str; 7] = ["hold", "auto", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
 const NUMBERS: [(&str, f64, f64); 5] = [("z_every", 0.0, 60.0), ("speed", 0.6, 2.5), ("test_laps", 1.0, 10.0), ("turn_table2", -360.0, 360.0), ("turn_safe", -360.0, 360.0)];
 /// (name in the settings, name in the macro, the key at first)
 const HOTKEYS: [(&str, &str, &str); 7] = [("start", "KEY_START", "F8"), ("test", "KEY_TEST", "F5"), ("record", "KEY_RECORD", "F4"), ("finish", "KEY_FINISH", "F3"), ("calib", "KEY_CALIB", "F7"), ("diag", "KEY_DIAG", "F6"), ("quit", "KEY_QUIT", "F9")];
@@ -61,7 +61,7 @@ fn round(v: f64, n: i32) -> f64 { let k = 10f64.powi(n); (v * k).round() / k }
 
 /// What the macro said about itself last.
 #[derive(Default)]
-struct Macro { status: String, act: String, at: Option<(i64, bool, f64, f64, Instant)>, n: [i64; 3], recording: bool, stops: Vec<String>, last: Option<String>, c360: f64, comp: f64 }
+struct Macro { status: String, act: String, at: Option<(i64, bool, f64, f64, Instant)>, n: [i64; 3], recording: bool, stops: Vec<String>, last: Option<String>, c360: f64, comp: f64, pos: J }
 /// The game's window: its size and how its picture lies on the screen (as at 1920x1080).
 struct Game { w: i32, h: i32, k: f64, x: f64, y: f64 }
 impl Game {
@@ -167,8 +167,14 @@ impl St {
     }
     fn stopped(&mut self, why: &str) -> bool { if self.running { self.log(tr(why)) } !self.running }
     fn can_change(&mut self) -> bool { self.stopped("Zatrzymaj makro (F8), zanim zmienisz trasę.") }
+    /// The tables the automatic mode found last time (all of them until it has looked around).
+    fn found(&self) -> Vec<String> {
+        let v: Vec<String> = SLOTS.iter().map(|s| s.0.to_string()).filter(|s| self.cfg["auto_tables"].as_array().is_some_and(|a| a.iter().any(|x| x == s))).collect();
+        if v.is_empty() { SLOTS.iter().map(|s| s.0.to_string()).collect() } else { v }
+    }
     /// The tables on the chosen route.
     pub fn route_tables(&self) -> Vec<String> {
+        if self.is("auto") { return self.found() }
         let Some(r) = self.route.as_ref().filter(|_| self.is("use_route")) else { return vec!["A1".into()] };
         let mut v: Vec<String> = r["map"].as_array().into_iter().flatten().map(|x| text(x)[..2].to_string()).collect();
         v.sort();
@@ -202,7 +208,7 @@ impl St {
             "rev": self.rev, "lang": text::lang(), "langs": text::LANGS, "version": VERSION, "mark": mark, "routes": list, "route": self.cfg["route"],
             "slots": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), json!([s.1, s.2]))).collect()), "grow": J::Object(GROW.iter().map(|g| (g.0.to_string(), json!(g.1))).collect()),
             "tables": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), table(&self.cfg["tables"], s.0))).collect()), "tier": self.cfg["safe"]["tier"],
-            "caps": {"1": SAFE_SLOTS[0], "2": SAFE_SLOTS[1], "3": SAFE_SLOTS[2]}, "price": PRICE, "mini": self.mini(), "look": if self.cfg["look"].is_object() { self.cfg["look"].clone() } else { json!({}) },
+            "found": self.found(), "caps": {"1": SAFE_SLOTS[0], "2": SAFE_SLOTS[1], "3": SAFE_SLOTS[2]}, "price": PRICE, "mini": self.mini(), "look": if self.cfg["look"].is_object() { self.cfg["look"].clone() } else { json!({}) },
             "cfg": cfg, "keys": keys(&|a| self.key(a.0).into()), "defkeys": keys(&|a| a.2.into()), "news": news.get(text::lang()).unwrap_or(&news["en"]), "from": self.news_from, "text": words})
     }
     /// What changes while the macro works.
@@ -212,7 +218,7 @@ impl St {
         let (tip, kind, step) = self.guide(run, st.as_deref(), comp);
         let m = &self.m;
         let at = m.at.map(|a| json!([a.0, a.1, if a.1 { json!(round(a.2 + a.4.elapsed().as_secs_f64(), 1)) } else { json!(0) }, round(a.3, 2)]));
-        let route = if m.recording { tr("nagrywam...") } else if let Some(r) = &self.route { let (t, s) = counts(r); say!("nagrana: stołów %d, sejfów %d%s", t, s, if self.is("use_route") { String::new() } else { tr(" (wył.)") }) } else { tr("brak nagrania (wyliczana)") };
+        let route = if m.recording { tr("nagrywam...") } else if self.is("auto") { tr("niepotrzebna (tryb automatyczny)") } else if let Some(r) = &self.route { let (t, s) = counts(r); say!("nagrana: stołów %d, sejfów %d%s", t, s, if self.is("use_route") { String::new() } else { tr(" (wył.)") }) } else { tr("brak nagrania (wyliczana)") };
         let g = &self.game;
         let size = if self.target == 0 && !self.demo { tr("kliknij w grę") } else { format!("{} × {}{}", g.w, g.h, if g.wide() { String::new() } else { tr("  (nie 16:9)") }) };
         let yn = |v: Option<bool>, a: &str, b: &str| v.map_or("—".to_string(), |v| tr(if v { a } else { b }));
@@ -221,7 +227,7 @@ impl St {
         let earned = self.number("earned", 0.0) as i64;
         json!({
             "rev": self.rev, "win": self.top != 0, "run": run, "rec": m.recording, "status": if run { m.status.clone() } else { tr("Zatrzymane") }, "act": if run { m.act.as_str() } else { "" },
-            "at": at, "n": ([0, 1, 2].map(|i| m.n[i] - self.base[i])), "total": self.number("total", 0.0) as i64, "time": self.elapsed, "use": self.usage,
+            "at": at, "pos": if run { &m.pos } else { &J::Null }, "n": ([0, 1, 2].map(|i| m.n[i] - self.base[i])), "total": self.number("total", 0.0) as i64, "time": self.elapsed, "use": self.usage,
             "safe": safe["in"], "used": slots_used(three(&safe["in"])), "money": self.money, "dep": self.packs, "earned": earned,
             "upd": [json!(self.upd.0), json!(self.upd.1), json!(if self.upd.0 == "load" { update::PART.load(Relaxed) } else { 0 })],
             "sure": [truthy(&safe["sure"]) || !any(&safe["in"]), self.money_sure || self.money == 0, truthy(&self.cfg["earned_sure"]) || earned == 0],
@@ -253,6 +259,11 @@ impl St {
         let g = &self.game;
         if !g.wide() { return (say!("Okno gry ma %d × %d (nie 16:9). Makro dopasuje obraz, ale jeśli nie widzi ramki albo kompasu, ustaw w grze proporcje 16:9 (np. 1280×720, 1920×1080, 2560×1440).", g.w, g.h), "warn", 0) }
         if comp == Some(false) { return (tr("Nie widzę kompasu u góry gry. Gra musi być widoczna na ekranie (okno albo bez ramki), nic nie może jej zasłaniać."), "warn", 0) }
+        if self.is("auto") {
+            if safe || self.demo { return (tr("Wciśnij F8 - makro rozejrzy się po pokoju i zacznie pracę (drugi raz F8 = stop)"), "", 3) }
+            if table { return (tr("Teraz celujesz w stół - tryb automatyczny startuje spod sejfu."), "warn", 0) }
+            return (tr("W grze stań przy sejfie i wyceluj w niego, aż pokaże się ramka „Open”"), "", 2);
+        }
         if safe { return (tr("Teraz celujesz w sejf - makro startuje spod stołu 1."), "warn", 0) }
         if table || self.demo { return (tr("Wciśnij F8 - makro zaczyna pracę (drugi raz F8 = stop)"), "", 3) }
         (tr("W grze stań przy stole 1 i wyceluj w stół, aż pokaże się ramka „Harvest”"), "", 2)
@@ -272,14 +283,14 @@ impl St {
 
     // ---- what the macro reports
     /// A table was just harvested: the clock above it starts again.
-    fn on_harvest(&mut self, at: Option<i64>) {
+    fn on_harvest(&mut self, at: Option<i64>, here: Option<String>) {
         self.cfg["total"] = json!(self.number("total", 0.0) as i64 + 1);
-        let slot = self.route.as_ref().zip(at).and_then(|(r, at)| {
+        let slot = here.filter(|s| is_slot(s)).or_else(|| self.route.as_ref().zip(at).and_then(|(r, at)| {
             let m: Vec<String> = r["map"].as_array()?.iter().map(|x| text(x)[..2].to_string()).collect();
             let mut left = m.iter().skip(1);
             let all: Vec<Option<&String>> = [m.first()].into_iter().chain(stops(r).iter().map(|s| match kind(s) { "table" => left.next(), "safe" => None, _ => m.first() })).collect();
             all.get(at as usize).copied().flatten().cloned()
-        });
+        }));
         if let Some(s) = &slot {
             self.timers.insert(s.clone(), json!(now()));
             let n = plant_counts(&table(&self.cfg["tables"], s));
@@ -287,6 +298,17 @@ impl St {
         }
         self.keep_timers();
         self.event("harvest", json!(slot));
+    }
+    /// The automatic mode looked at a table: what grows there and which boosts are on.
+    fn on_table(&mut self, a: &J) {
+        let Some(slot) = a["slot"].as_str().filter(|s| is_slot(s)) else { return };
+        let mut t = table(&self.cfg["tables"], slot);
+        if plants(&a["plants"]).is_some() { t["plants"] = a["plants"].clone() }
+        if let Some(b) = a["boost"].as_array().filter(|b| b.len() == 3) { for (k, v) in ["fan", "pump", "lamp"].iter().zip(b) { t[*k] = json!(truthy(v) as i64) } }
+        if !self.cfg["tables"].is_object() { self.cfg["tables"] = json!({}) }
+        self.cfg["tables"][slot] = table(&json!({"x": t}), "x");
+        self.save();
+        self.rev += 1;
     }
     fn keep_timers(&mut self) { self.cfg["timers"] = J::Object(self.timers.clone()); self.save(); self.rev += 1 }
     /// This many slots went into the safe. read: what was read in the bag (plant, amount, price), the rest is worked out from
@@ -298,7 +320,7 @@ impl St {
         let mut bag = [0, 1, 2].map(|i| (self.bag[i] - seen[i]).max(0));
         if rest > 0 && bag == [0; 3] { bag = self.bag }
         if bag == [0; 3] { // nobody knows of what: as the tables on this route
-            let on = self.route.as_ref().map_or(vec!["A1".to_string()], |r| { let mut v: Vec<String> = r["map"].as_array().into_iter().flatten().map(|x| text(x)[..2].to_string()).collect(); v.sort(); v.dedup(); v });
+            let on = if self.is("auto") { self.found() } else { self.route.as_ref().map_or(vec!["A1".to_string()], |r| { let mut v: Vec<String> = r["map"].as_array().into_iter().flatten().map(|x| text(x)[..2].to_string()).collect(); v.sort(); v.dedup(); v }) };
             for s in on { for (b, n) in bag.iter_mut().zip(plant_counts(&table(&self.cfg["tables"], &s))) { *b += n } }
         }
         let mut got = packages(rest, bag);
@@ -308,7 +330,7 @@ impl St {
         let sum: i64 = got.iter().sum();
         let mut safe = self.cfg["safe"].clone();
         if truthy(&a["medium"]) && safe["tier"] != json!(2) { safe["tier"] = json!(2); self.rev += 1 } // the game itself says MEDIUM SAFE
-        let one = self.route.as_ref().is_none_or(|r| counts(r).1 <= 1);
+        let one = self.is("auto") || self.route.as_ref().is_none_or(|r| counts(r).1 <= 1);
         let old = three(&safe["in"]);
         let inside = a["inside"].is_array().then(|| three(&a["inside"])).filter(|i| one && i.iter().zip(seen).all(|(x, y)| *x >= y));
         if let Some(i) = inside { safe["in"] = json!(i); safe["sure"] = json!(true) }
@@ -333,7 +355,7 @@ impl App {
     pub fn new(demo: bool) -> Arc<App> {
         let saved = read_value(&settings_file()).filter(J::is_object);
         text::set_lang(saved.as_ref().and_then(|s| text::known(s["lang"].as_str()?)).unwrap_or_else(text::of_windows));
-        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false,
+        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false,
             "c360": null, "lang": text::lang(), "auto_update": true, "stats": true, "route": null, "look": {}, "total": 0, "safe": {}, "earned": 0});
         let mut news_from = None;
         if let Some(J::Object(s)) = saved {
@@ -403,16 +425,19 @@ impl App {
                 let at = v["at"].as_array().map(|a| (a[0].as_i64().unwrap_or(0), truthy(&a[1]), a[2].as_f64().unwrap_or(0.0), a[3].as_f64().unwrap_or(0.0), Instant::now()));
                 s.m = Macro {
                     status: text(&v["status"]), act: text(&v["act"]), at, n: ["cycles", "harvests", "deposited"].map(|k| v[k].as_i64().unwrap_or(0)), recording: truthy(&v["recording"]),
-                    stops: v["stops"].as_array().into_iter().flatten().map(text).collect(), last: v["last"].as_str().map(Into::into), c360: v["c360"].as_f64().unwrap_or(s.m.c360), comp: s.m.comp,
-                }
+                    stops: v["stops"].as_array().into_iter().flatten().map(text).collect(), last: v["last"].as_str().map(Into::into), c360: v["c360"].as_f64().unwrap_or(s.m.c360), comp: s.m.comp, pos: v["pos"].clone(),
+                };
+                if v["tabs"].as_array().is_some_and(|t| !t.is_empty()) && v["tabs"] != s.cfg["auto_tables"] { s.cfg["auto_tables"] = v["tabs"].clone(); s.save(); s.rev += 1 }
             }
             "seen" => { let a = &v["v"]; s.seen = (a[0].as_str().map(Into::into), a[1].as_bool(), a[2].as_bool()) }
-            "harvest" => s.on_harvest(v["at"].as_i64()),
+            "harvest" => s.on_harvest(v["at"].as_i64(), v["slot"].as_str().map(Into::into)),
+            "table" => s.on_table(v),
             "deposit" => s.on_deposit(v),
             "calibrated" => { s.cfg["c360"] = v["c360"].clone(); s.cfg["comp"] = v["comp"].clone(); (s.m.c360, s.m.comp) = (v["c360"].as_f64().unwrap_or(0.0), v["comp"].as_f64().unwrap_or(1.0)); s.save() }
             "recorded" => { // a new route is on the list at once, and chosen
                 s.cfg["route"] = v["file"].clone();
                 s.cfg["use_route"] = json!(true);
+                s.cfg["auto"] = json!(false);
                 s.routes = St::all_routes();
                 s.apply_route();
                 s.save();
@@ -447,6 +472,7 @@ impl App {
             let mut s = me.st();
             s.running = false;
             s.m.at = None;
+            s.m.pos = J::Null;
             s.m.recording = false;
             s.m.status = tr("Zatrzymane");
         });
@@ -474,9 +500,9 @@ impl App {
     }
     fn toggle(self: &Arc<Self>, s: &mut St, hotkey: bool, test: bool) {
         if s.running { return self.halt() }
-        if s.route.is_none() && s.is("use_route") { let k = s.key("record").to_string(); s.log(say!("UWAGA: najpierw wybierz trasę w zakładce Trasy albo nagraj własną (%s).", k)); return }
+        if s.route.is_none() && s.is("use_route") && !s.is("auto") { let k = s.key("record").to_string(); s.log(say!("UWAGA: najpierw wybierz trasę w zakładce Trasy albo nagraj własną (%s).", k)); return }
         let t = self.pick(s, hotkey);
-        if t != 0 { s.t0 = Some(now()); s.testing = test; self.job(s, if test { "test" } else { "run" }, t) }
+        if t != 0 { s.t0 = Some(now()); s.testing = test; let auto = s.is("auto"); self.job(s, match (auto, test) { (true, true) => "autotest", (true, false) => "auto", (false, true) => "test", _ => "run" }, t) }
     }
     fn other(self: &Arc<Self>, s: &mut St, hotkey: bool, what: &'static str) {
         if s.running { return } // while recording the recorder reads its keys itself
@@ -528,7 +554,7 @@ impl App {
             "look" if a["look"].is_object() && a["look"].to_string().len() < 4000 => { s.cfg["look"] = a["look"].clone(); s.save() } // the page shows it already, only save it
             "set" => {
                 let (k, v) = (a["key"].as_str().unwrap_or(""), &a["value"]);
-                if TOGGLES.contains(&k) { self.set(s, k, json!(truthy(v))) } else if let Some(n) = NUMBERS.iter().find(|n| n.0 == k && is_num(v, n.1, n.2)) { self.set(s, n.0, json!(round(v.as_f64().unwrap(), 2))) } else { return Err(name.into()) }
+                if k == "auto" { if truthy(v) != s.is(k) && s.stopped("Zatrzymaj makro (F8), zanim zmienisz tryb.") { self.set(s, k, json!(truthy(v))) } } else if TOGGLES.contains(&k) { self.set(s, k, json!(truthy(v))) } else if let Some(n) = NUMBERS.iter().find(|n| n.0 == k && is_num(v, n.1, n.2)) { self.set(s, n.0, json!(round(v.as_f64().unwrap(), 2))) } else { return Err(name.into()) }
             }
             "lang" => { let Some(l) = text::known(a["lang"].as_str().unwrap_or("")) else { return Err(name.into()) }; if l != text::lang() && s.stopped("Zatrzymaj makro (F8), zanim zmienisz język.") { text::set_lang(l); self.set(s, "lang", json!(l)); self.words(s) } }
             "table" if slot.is_some() => {
@@ -589,10 +615,10 @@ impl App {
         true
     }
     fn pick_route(&self, s: &mut St, id: &str) {
-        if s.cfg["route"].as_str() == Some(id) || !s.can_change() { return }
+        if s.cfg["route"].as_str() == Some(id) && !s.is("auto") || !s.can_change() { return }
         s.cfg["route"] = json!(id);
         s.apply_route();
-        if let Some(r) = &s.route { let n = St::route_name(r); s.log(say!("Wybrana trasa: %s.", n)); s.cfg["use_route"] = json!(true) }
+        if let Some(r) = &s.route { let n = St::route_name(r); s.log(say!("Wybrana trasa: %s.", n)); s.cfg["use_route"] = json!(true); s.cfg["auto"] = json!(false) }
         self.routed(s);
     }
     /// The route the macro walks may have changed.

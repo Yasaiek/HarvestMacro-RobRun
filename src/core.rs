@@ -46,6 +46,9 @@ pub fn check() -> bool {
 /// The macro's process.
 pub fn python(check: bool) -> i32 {
     let dir = std::path::PathBuf::from(env("HARVEST_CORE"));
+    // the macro finds the icons above the tables with this
+    let eyes: extern "C" fn(*const u8, i32, i32, f32, f32, f32, *mut f32, i32) -> i32 = crate::eyes::harvest_icons;
+    std::env::set_var("HARVEST_EYES", (eyes as usize).to_string());
     // libraries only from the unpacked folder and from Windows
     let t = std::thread::Builder::new().stack_size(4 << 20).spawn(move || unsafe {
         let _ = SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);

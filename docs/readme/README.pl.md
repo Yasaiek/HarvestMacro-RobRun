@@ -22,6 +22,7 @@
 - **Chodzi po Twojej trasie**: stół → stół → sejf → z powrotem, dowolna liczba stołów i sejfów.
 - **Opróżnia plecak**: otwiera sejf i przekłada woreczki Ctrl+klikiem.
 - **6 gotowych tras**, od 1 do 6 stołów. Możesz też nagrać własną: przejdź ją raz z F4, a makro będzie powtarzać te same kroki.
+- **Tryb automatyczny (beta)**: chodzi bez trasy, sam znajduje stoły, sprawdza rośliny i ulepszenia, zbiera i odkłada do sejfu.
 - **Wszystko widać w 3D**: pokój, postać, trasa, zegar nad każdym stołem (cyfrowy albo okrągły) i miejsce, w którym masz stanąć przed startem.
 - **Twoje stoły**: klikasz stół na mapce i zmieniasz wiatrak, pompę wodną, lampę UV i każdą z 6 roślin osobno (zielona, fioletowa, złota albo puste miejsce). Zegary liczą czas według ulepszeń, od 60 do 40 minut.
 - **Sejf T1, T2 albo T3**: liczy, ile mniej więcej woreczków jest w sejfie i ile są warte.
@@ -41,7 +42,26 @@
 
 Gra działa jako administrator? Kliknij program prawym → *Uruchom jako administrator*.
 
-**W czym to jest napisane?** Okno, ustawienia, trasy i aktualizacje są w Ruście (`src/`), a samo makro w Pythonie (`core/macro.py`). Potrzebny mu Python jest już w środku pliku `.exe`. Każde wydanie buduje z tego kodu GitHub.
+**W czym to jest napisane?** Okno, ustawienia, trasy i aktualizacje są w Ruście (`src/`), a samo makro w Pythonie (`core/macro.py`, `core/auto.py`). Potrzebny mu Python jest już w środku pliku `.exe`. Każde wydanie buduje z tego kodu GitHub.
+
+### Tryb automatyczny (beta)
+
+W głównym oknie przełącz *Trasy* na *Automatyczny*. Nie trzeba niczego nagrywać:
+
+1. Stań przy sejfie i wyceluj w niego, aż pokaże się ramka „Open”.
+2. Wciśnij **F5**, żeby zrobić próbny obchód, albo od razu **F8**.
+3. Makro rozejrzy się po pokoju, znajdzie stoły po ikonach nad nimi i zacznie pracę. Kolory roślin, wiatrak, pompę i lampę wpisze w zakładce *Stoły*.
+
+**Co daje**  
+Niczego nie nagrywasz i nie wybierasz trasy. Makro samo znajduje stoły, które masz, omija puste, idzie tylko tam, gdzie coś jest gotowe albo zaraz będzie, i samo wpisuje kolory roślin, wiatrak, pompę i lampę UV. Gdy zejdzie z drogi, sprawdza, gdzie jest, i wraca.
+
+**Jak działa**  
+Patrzy na obraz gry: ikony nad stołami mówią, gdzie jest stół i czy roślina urosła, a kompas – w którą stronę patrzy kamera. Z tego liczy, gdzie stoi, podchodzi, czeka na ramkę „Harvest”, zbiera i odkłada do sejfu. Kamera obraca się płynnie. Zna pokój z 6 stołami w dwóch rzędach, przy innym ustawieniu użyj trasy.
+
+**Czy gra może to wykryć?**  
+Może. Makro nie czyta pamięci gry, nie zmienia jej plików i niczego do niej nie wstrzykuje: robi zrzuty ekranu i naciska klawisze przez Windows. Gra może jednak rozpoznać sztuczne naciśnięcia albo wielogodzinne granie w kółko tak samo, a inni gracze mogą Cię zgłosić. Ryzyko bana jest takie jak przy trasach i nikt nie może obiecać, że go nie ma.
+
+To wersja eksperymentalna. Może się zgubić albo zahaczyć o coś w pokoju, więc na początku miej ją na oku.
 
 ### Własna trasa
 

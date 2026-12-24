@@ -38,7 +38,7 @@ def code(path):
 
 def stdlib():
     """Which parts of Python the macro really loads."""
-    t = ("import sys,os;sys.path.insert(0,sys.argv[1]);import runpy,importlib.util,macro,bridge,heapq,winsound,encodings.idna,traceback,encodings.cp1252,encodings.utf_8_sig;"
+    t = ("import sys,os;sys.path.insert(0,sys.argv[1]);import runpy,importlib.util,macro,auto,bridge,heapq,winsound,encodings.idna,traceback,encodings.cp1252,encodings.utf_8_sig;"
          "print('\\n'.join(f'{n}|{m.__spec__.origin}|{int(hasattr(m, \"__path__\"))}' for n,m in sys.modules.items() if getattr(m,'__spec__',None) and m.__spec__.origin))")
     o = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", t, os.path.join(R, "core")], capture_output=True, text=True, check=True).stdout
     lib = os.path.join(PY, "Lib").lower() + os.sep
@@ -62,7 +62,7 @@ def main():
     write("ui", ui)
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_STORED) as z:
-        for n, f in sorted(list(stdlib().items()) + [(m + ".pyc", os.path.join(R, "core", m + ".py")) for m in ("macro", "bridge")]):
+        for n, f in sorted(list(stdlib().items()) + [(m + ".pyc", os.path.join(R, "core", m + ".py")) for m in ("macro", "auto", "bridge")]):
             z.writestr(zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)), code(f))
     dll = [f for f in ("vcruntime140.dll", "vcruntime140_1.dll", "python314.dll")]
     core = [(f, rd(PY, f)) for f in dll] + [(f, rd(PY, "DLLs", f)) for f in ("_ctypes.pyd", "libffi-8.dll", "winsound.pyd")]

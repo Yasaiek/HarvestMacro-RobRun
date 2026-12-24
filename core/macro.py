@@ -661,6 +661,7 @@ if IS_WIN:
     KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE = 0x0002, 0x0008
     MOUSEEVENTF_MOVE, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP = 0x0001, 0x0002, 0x0004
     MOUSEEVENTF_VIRTUALDESK, MOUSEEVENTF_ABSOLUTE = 0x4000, 0x8000
+    MOUSEEVENTF_WHEEL = 0x0800
     SRCCOPY = 0x00CC0020
 
     REC_VK = {"W": 0x57, "A": 0x41, "S": 0x53, "D": 0x44, "SHIFT": 0xA0, "SPACE": 0x20, "CTRL": 0xA2, "C": 0x43}
@@ -909,6 +910,13 @@ if IS_WIN:
         def move_rel(self, dx, dy):
             if dx or dy:
                 self._mouse(dx, dy, MOUSEEVENTF_MOVE)
+
+        def wheel(self, n):
+            """Kolko myszy o n zabkow (+ w gore)."""
+            inp = INPUT()
+            inp.type = INPUT_MOUSE
+            inp.mi = MOUSEINPUT(0, 0, (120 * n) & 0xFFFFFFFF, MOUSEEVENTF_WHEEL, 0, 0)
+            self._send(inp)
 
         def move_abs(self, x, y):
             s = self.s

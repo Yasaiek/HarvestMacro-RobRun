@@ -22,6 +22,7 @@
 - **Läuft deine Route**: Tisch → Tisch → Tresor → zurück. So viele Tische und Tresore, wie du willst.
 - **Leert die Tasche**: Öffnet den Tresor, legt die Beutel mit Strg+Klick hinein und geht zurück zum ersten Tisch.
 - **Fertige oder eigene Route**: Nimm eine der 6 fertigen Routen oder lauf deine einmal mit F4 ab, und das Makro wiederholt sie.
+- **Automatikmodus (Beta)**: läuft ohne Route, findet die Tische selbst, prüft Pflanzen und Upgrades, erntet und füllt den Tresor.
 - **Zeigt alles in 3D**: Dein Raum, die Figur, die Route, eine Uhr über jedem Tisch und der Wert des Tresors.
 - **Tische wie deine**: Klick einen Tisch an und ändere ihn sofort: Ventilator, Pumpe, UV-Lampe und jeden der 6 Plätze einzeln – grün, lila, gold oder leer.
 - **Tresor T1, T2 oder T3**: 54, 108 oder 162 Plätze, jeder höher als der vorige. Das Fenster rechnet aus, wie viele Beutel ungefähr drin sind und was sie wert sind.
@@ -41,7 +42,26 @@
 
 Läuft das Spiel als Administrator? Rechtsklick auf das Programm → *Als Administrator ausführen*.
 
-**Womit ist es geschrieben?** Fenster, Einstellungen, Routen und Updates sind in Rust (`src/`), das Makro selbst in Python (`core/macro.py`). Das nötige Python steckt schon in der `.exe`. Jede Version baut GitHub aus diesem Code.
+**Womit ist es geschrieben?** Fenster, Einstellungen, Routen und Updates sind in Rust (`src/`), das Makro selbst in Python (`core/macro.py`, `core/auto.py`). Das nötige Python steckt schon in der `.exe`. Jede Version baut GitHub aus diesem Code.
+
+### Automatikmodus (Beta)
+
+Schalte im Hauptfenster von *Routen* auf *Automatisch* um. Aufnehmen musst du nichts:
+
+1. Stell dich an den Tresor und ziele auf ihn, bis der Hinweis „Open“ erscheint.
+2. Drück **F5** für eine Proberunde oder gleich **F8**.
+3. Das Makro schaut sich im Raum um, findet die Tische an den Symbolen darüber und legt los. Pflanzenfarben, Ventilator, Pumpe und Lampe trägt es im Tab *Tische* ein.
+
+**Was es bringt**  
+Du nimmst nichts auf und wählst keine Route. Das Makro findet deine Tische selbst, lässt leere aus, geht nur dorthin, wo etwas reif ist oder es gleich wird, und trägt Pflanzenfarben, Ventilator, Pumpe und UV-Lampe selbst ein. Kommt es vom Weg ab, prüft es, wo es ist, und findet zurück.
+
+**Wie es funktioniert**  
+Es schaut auf das Bild des Spiels: Die Symbole über den Tischen zeigen, wo ein Tisch steht und ob die Pflanze reif ist, der Kompass zeigt die Blickrichtung. Daraus berechnet es, wo es steht, geht hin, wartet auf den Hinweis „Harvest“, erntet und füllt den Tresor. Die Kamera dreht sich weich. Es kennt den Raum mit 6 Tischen in zwei Reihen; stehen deine anders, nimm eine Route.
+
+**Kann das Spiel es erkennen?**  
+Ja, das kann es. Das Makro liest nicht den Speicher des Spiels, ändert keine Dateien und schleust nichts ein: Es macht Bildschirmfotos und drückt Tasten über Windows. Trotzdem kann ein Spiel künstliche Tastendrücke oder stundenlang gleiche Abläufe erkennen, und andere Spieler können dich melden. Das Bann-Risiko ist so hoch wie bei Routen, und niemand kann versprechen, dass es keins gibt.
+
+Das ist eine experimentelle Version. Sie kann sich verlaufen oder irgendwo hängen bleiben, behalte sie also anfangs im Auge.
 
 ### Deine eigene Route
 

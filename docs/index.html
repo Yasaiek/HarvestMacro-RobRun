@@ -188,6 +188,7 @@ h2 span { background: linear-gradient(100deg, var(--text), var(--mint)); -webkit
 .soon .sic svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .soon h3 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .soon h3 b { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--violet); border-radius: 99px; padding: 3px 10px; animation: glow 3.2s ease-in-out infinite; }
+.soon .row2 { margin-top: 14px; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; } @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
 .soon p { margin: 0; color: var(--sub); font-size: 15px; max-width: 700px; }
 @media (max-width: 700px) { .soon { flex-direction: column; align-items: flex-start; } }
 /* faq */
@@ -258,7 +259,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   <div class="live" id="live" hidden><div><b id="lvA">0</b><span data-i="lvA">programs open now</span></div><div><b id="lvR">0</b><span data-i="lvR">harvesting right now</span></div><div><b id="lvT">0</b><span data-i="lvT">tables being harvested</span></div><div><b id="lvC">0%</b><span data-i="lvC">average CPU</span></div><div><b id="lvM">0 MB</b><span data-i="lvM">average memory</span></div><p class="lnote" data-i="lvN">Anonymous numbers from copies that have the counter switched on. No names, no accounts.</p></div>
 
   <div class="stage" id="try">
-    <div class="try"><button class="chip go" data-do='{"tab":"home","start":1}' data-i="tr1">▶ Start the macro</button><button class="chip" data-do='{"tab":"routes"}' data-i="tr2">Routes</button><button class="chip" data-do='{"tab":"tables"}' data-i="tr3">Tables and safe</button><button class="chip" data-do='{"tab":"look"}' data-i="tr4">Look</button><button class="chip" data-do='{"tab":"settings","settings":"perf"}' data-i="tr5">Performance</button><button class="chip" data-do='{"mini":true}' data-i="tr6">Small window</button><button class="chip" data-do='{"news":1}' data-i="tr7">What's new</button></div>
+    <div class="try"><button class="chip go" data-do='{"tab":"home","start":1}' data-i="tr1">▶ Start the macro</button><button class="chip" data-do='{"tab":"home","auto":1,"start":1}' data-i="tr8">Automatic mode</button><button class="chip" data-do='{"tab":"routes"}' data-i="tr2">Routes</button><button class="chip" data-do='{"tab":"tables"}' data-i="tr3">Tables and safe</button><button class="chip" data-do='{"tab":"look"}' data-i="tr4">Look</button><button class="chip" data-do='{"tab":"settings","settings":"perf"}' data-i="tr5">Performance</button><button class="chip" data-do='{"mini":true}' data-i="tr6">Small window</button><button class="chip" data-do='{"news":1}' data-i="tr7">What's new</button></div>
     <div class="shot"><div class="frame">
       <div class="chrome"><i></i><i></i><i></i><img src="img/icon.svg" alt=""><span>Harvest Macro</span></div>
       <div id="demoBox"><iframe id="demo" title="Harvest Macro" scrolling="no" allow="autoplay"></iframe><div id="demoLoad" role="status"><img src="img/icon.svg" alt=""><b data-i="ldT">Loading the 3D preview…</b><div class="ldBar"><i id="ldBar"></i></div><button type="button" class="chip" id="ldTry" data-i="ldR" hidden>Try again</button></div></div>
@@ -292,6 +293,22 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
   </div>
 </section>
 
+<section id="auto">
+  <div class="soon rv">
+    <div class="sic"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div>
+      <h3><span data-i="autoT">Automatic mode</span><b data-i="autoB">Beta</b></h3>
+      <p data-i="autoD">No route and no recording: stand at the safe, press F8 and the macro walks around the room by itself. This is an experimental version, so keep an eye on it at first. Routes stay and work as before, and a switch in the main window changes the mode.</p>
+      <div class="row2"><button class="chip go" data-do='{"tab":"home","auto":1,"start":1}' data-i="tr8">Automatic mode</button></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card rv"><h3 data-i="autoGT">What you get</h3><p data-i="autoG">You don't record anything or pick a route. The macro finds the tables you have, skips the empty ones, goes only where something is ready or about to be, and fills in the plant colours, fan, pump and UV lamp by itself. When it strays, it checks where it is and comes back.</p></div>
+    <div class="card rv"><h3 data-i="autoHT">How it works</h3><p data-i="autoH">It looks at the picture of the game: the icons above the tables tell it where a table is and whether the plant has grown, and the compass tells it which way the camera faces. From that it works out where it stands, walks up, waits for the “Harvest” prompt, harvests and fills the safe. The camera turns smoothly. It knows the room with 6 tables in two rows; if yours stand differently, use a route.</p></div>
+    <div class="card rv"><h3 data-i="autoRT">Can the game detect it?</h3><p data-i="autoR">Yes, it can. The macro doesn't read the game's memory, change its files or inject anything: it takes screenshots and presses keys through Windows. Still, a game can recognise simulated key presses or many hours of the same loop, and other players can report you. The ban risk is the same as with routes, and nobody can promise there is none.</p></div>
+  </div>
+</section>
+
 <section id="features">
   <h2><span data-i="featT">What it does</span></h2>
   <div class="grid">
@@ -302,7 +319,7 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><h3 data-i="f5t">Corrects itself</h3><p data-i="f5">Checks the compass and the prompts after every leg, so the route doesn't drift.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3 data-i="f6t">Nothing to install</h3><p data-i="f6">One .exe file. No installer and no Python needed.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg></div><h3 data-i="f7t">Shows everything in 3D</h3><p data-i="f7">Your room, the character, the route, a clock above every table and the value of the safe.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg></div><h3 data-i="f8t">Updates itself</h3><p data-i="f8">At start it fetches a new release from GitHub, checks its SHA-256 and keeps the old version as a backup.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg></div><h3 data-i="f8t">Updates itself</h3><p data-i="f8">At start it fetches a new release from GitHub, checks its SHA-256 and only then replaces the file.</p></div>
   </div>
 </section>
 
@@ -412,7 +429,8 @@ const T = {
     f5t: 'Samo się poprawia', f5: 'Po każdym odcinku sprawdza kompas i ramki, żeby trasa się nie rozjeżdżała.',
     f6t: 'Nic do instalowania', f6: 'Jeden plik .exe. Bez instalatora i bez Pythona.',
     f7t: 'Wszystko widać w 3D', f7: 'Twój pokój, postać, trasa, zegar nad każdym stołem i wartość sejfu.',
-    f8t: 'Sam się aktualizuje', f8: 'Przy starcie pobiera nowe wydanie z GitHuba, sprawdza sumę SHA-256, a starą wersję zostawia jako kopię.',
+    f8t: 'Sam się aktualizuje', f8: 'Przy starcie pobiera nowe wydanie z GitHuba, sprawdza sumę SHA-256 i dopiero wtedy podmienia plik.',
+    tr8: 'Tryb automatyczny', autoT: 'Tryb automatyczny', autoB: 'Beta', autoD: 'Bez trasy i bez nagrywania: stajesz przy sejfie, wciskasz F8, a makro samo chodzi po pokoju. To wersja eksperymentalna, więc na początku miej ją na oku. Trasy zostają i działają jak dotąd, a tryb zmieniasz przełącznikiem w głównym oknie.', autoGT: 'Co daje', autoG: 'Niczego nie nagrywasz i nie wybierasz trasy. Makro samo znajduje stoły, które masz, omija puste, idzie tylko tam, gdzie coś jest gotowe albo zaraz będzie, i samo wpisuje kolory roślin, wiatrak, pompę i lampę UV. Gdy zejdzie z drogi, sprawdza, gdzie jest, i wraca.', autoHT: 'Jak działa', autoH: 'Patrzy na obraz gry: ikony nad stołami mówią, gdzie jest stół i czy roślina urosła, a kompas – w którą stronę patrzy kamera. Z tego liczy, gdzie stoi, podchodzi, czeka na ramkę „Harvest”, zbiera i odkłada do sejfu. Kamera obraca się płynnie. Zna pokój z 6 stołami w dwóch rzędach, przy innym ustawieniu użyj trasy.', autoRT: 'Czy gra może to wykryć?', autoR: 'Może. Makro nie czyta pamięci gry, nie zmienia jej plików i niczego do niej nie wstrzykuje: robi zrzuty ekranu i naciska klawisze przez Windows. Gra może jednak rozpoznać sztuczne naciśnięcia albo wielogodzinne granie w kółko tak samo, a inni gracze mogą Cię zgłosić. Ryzyko bana jest takie jak przy trasach i nikt nie może obiecać, że go nie ma.',
     tutT: 'Jak zacząć',
     s1t: 'Pobierz .exe', s1: 'Ściągnij HarvestMacro.exe i wrzuć do osobnego folderu: obok zapisują się Twoje ustawienia i trasy.',
     s2t: 'Kliknij dwa razy', s2: 'Nic nie instalujesz. Gdy Windows pokaże niebieskie okno, kliknij „Więcej informacji” → „Uruchom mimo to”. Pierwszy start trwa kilka sekund.',
