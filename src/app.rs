@@ -440,7 +440,8 @@ impl App {
                 if me.stop.load(Relaxed) { me.core.send(json!({"do": "stop"})) }
                 while !me.done.load(Relaxed) && !me.left() { nap_ms(15) }
             } else {
-                me.st().log(say!("STOP: %s", tr("okno gry straciło fokus (alt-tab)")));
+                let why = if me.stop.load(Relaxed) { "zatrzymane klawiszem" } else { "okno gry straciło fokus (alt-tab)" };
+                me.st().log(say!("STOP: %s", tr(why)));
                 win::beep(500, 160);
             }
             let mut s = me.st();
