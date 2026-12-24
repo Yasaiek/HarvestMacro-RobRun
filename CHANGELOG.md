@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.14
+
+- **Direction after calibration**: After calibration the camera goes back exactly to where you were aiming, even if the game stutters meanwhile. Before, it could stay turned and the macro walked off at an angle. If the camera cannot be set, the macro stops and tells you what to do.
+- **Table numbers**: The numbers are now the same everywhere: the right column from the top is 1, 2, 3 and the left one 4, 5, 6. This changed in the Tables tab, on the route thumbnails, in the 3D room and in the log.
+
 ## 1.5.13
 
 - **More reliable calibration**: When the game stutters for a moment, the macro no longer saves a wrong sensitivity or keeps spinning the camera. One turn is now usually enough to check it, and a wrong value from the previous version fixes itself.

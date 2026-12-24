@@ -125,7 +125,7 @@ LOG_FILE = os.path.join(HERE, "makro_harvest_log.txt")
 ROUTE_FILE = os.path.join(HERE, "makro_harvest_trasa.json")     # trasa ze starszych wersji (jedna)
 ROUTES_DIR = os.path.join(HERE, "trasy")                          # wszystkie trasy: jedna = jeden plik
 
-APP_VERSION = "1.5.13"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
+APP_VERSION = "1.5.14"                       # wersja tego pliku; aktualizacje porownuja ja z wydaniami na GitHubie
 GITHUB_REPO = "Yasaiek/HarvestMacro-RobRun"
 
 
@@ -355,13 +355,21 @@ MORE = {
         "Карта исправлена.",
         "Карту виправлено.",
     ),
-    "Kliknij na mapce miejsce, gdzie stoi stół nr %d (z %d).": (
-        "Klicke auf der Karte, wo Tisch %d (von %d) steht.",
-        "Haz clic en el mapa donde está la mesa %d (de %d).",
-        "Clique sur la carte à l'endroit de la table %d (sur %d).",
-        "Clique no mapa onde fica a mesa %d (de %d).",
-        "Щёлкни на карте место, где стоит стол %d (из %d).",
-        "Клацни на карті місце, де стоїть стіл %d (з %d).",
+    "Klikaj miejsca stołów po kolei, tak jak idzie trasa. Teraz %d. stół z %d.": (
+        "Klicke die Tische in der Reihenfolge der Route an. Jetzt Tisch %d von %d.",
+        "Haz clic en las mesas en el orden de la ruta. Ahora la mesa %d de %d.",
+        "Clique sur les tables dans l'ordre du trajet. Maintenant la table %d sur %d.",
+        "Clique nas mesas na ordem da rota. Agora a mesa %d de %d.",
+        "Нажимай на столы в том порядке, в каком идёт маршрут. Сейчас стол %d из %d.",
+        "Натискай на столи в тому порядку, у якому йде маршрут. Зараз стіл %d з %d.",
+    ),
+    "po kalibracji nie umiem ustawić kamery z powrotem - wyceluj w stół 1 i wciśnij F8 jeszcze raz": (
+        "nach der Kalibrierung konnte ich die Kamera nicht zurückdrehen - ziele auf Tisch 1 und drücke noch einmal F8",
+        "no pude devolver la cámara a su sitio tras la calibración: apunta a la mesa 1 y pulsa F8 otra vez",
+        "je n'ai pas pu remettre la caméra en place après le calibrage : vise la table 1 et appuie encore sur F8",
+        "não consegui voltar a câmera depois da calibração - mire na mesa 1 e aperte F8 de novo",
+        "после калибровки не удалось вернуть камеру на место - наведись на стол 1 и нажми F8 ещё раз",
+        "після калібрування не вдалося повернути камеру на місце - наведися на стіл 1 і натисни F8 ще раз",
     ),
     "Ta trasa była nagrana przy innej czułości myszy - przeliczam ją na Twoją.": (
         "Diese Route wurde mit anderer Mausempfindlichkeit aufgenommen - ich rechne sie auf deine um.",
@@ -3432,8 +3440,10 @@ EN = {
         "Routes folder: %s (%s)",
     "Mapka poprawiona.":
         "Map corrected.",
-    "Kliknij na mapce miejsce, gdzie stoi stół nr %d (z %d).":
-        "Click the place on the map where table %d (of %d) stands.",
+    "Klikaj miejsca stołów po kolei, tak jak idzie trasa. Teraz %d. stół z %d.":
+        "Click the tables in the order the route visits them. Now table %d of %d.",
+    "po kalibracji nie umiem ustawić kamery z powrotem - wyceluj w stół 1 i wciśnij F8 jeszcze raz":
+        "I could not turn the camera back after the calibration - aim at table 1 and press F8 again",
     "Ta trasa była nagrana przy innej czułości myszy - przeliczam ją na Twoją.":
         "This route was recorded with a different mouse sensitivity - converting it to yours.",
     "Dodaj z pliku":
@@ -5013,6 +5023,7 @@ def scale_route(route, c360):
 # Gra stawia stoly po kolei: prawa kolumna od gory do dolu (A1, B1, C1), potem lewa od gory (A2, B2, C2).
 # Metry: y rosnie w strone sciany z sejfem (na mapce w prawo), x rosnie w dol mapki.
 SLOTS = {"A1": (-3.3, 0.0), "B1": (0.0, 0.0), "C1": (3.3, 0.0), "A2": (-3.3, -3.5), "B2": (0.0, -3.5), "C2": (3.3, -3.5)}
+TABLE_NO = {"A1": 1, "B1": 2, "C1": 3, "A2": 4, "B2": 5, "C2": 6}      # numery w oknie i w dzienniku
 SAFE_POS = (1.35, 3.52)
 SAFE_STAND = (1.35, 2.6)
 LANE = 1.65                 # przejscie jest tyle na bok od srodka stolu
@@ -5516,6 +5527,15 @@ class Macro:
         self.settle(was)
         return None
 
+    def sure_turn(self, turn):
+        """check_turn, ale wynik inny niz oczekiwany mierzy jeszcze raz: gra mogla zgubic czesc ruchu w polowie obrotu."""
+        for _try in range(3):
+            got = self.check_turn(turn)
+            if not got or abs(got - turn) <= 0.004 * turn:
+                return got
+            turn = got
+        return got
+
     def compass_scale(self, turn):
         """Jak gesto gra rysuje kompas wzgledem nagran (1.0 = tak samo), zmierzone malymi ruchami przy znanej czulosci."""
         n, got, was = int(round(turn / 90.0)), [], self.settle()           # 4 stopnie = 14 px
@@ -5597,21 +5617,62 @@ class Macro:
         self.yaw = yaw
         return found
 
+    def aim_back(self, aim):
+        """Ustaw kamere tam, gdzie celowal gracz (aim = pasek kompasu sprzed kalibracji). Gra potrafi zgubic czesc ruchu
+        myszy, wiec samo odjecie tych samych krokow nie wystarcza: szukaj na kompasie, w razie czego po calym kole."""
+        if sum(aim) < 150 or not self.c360:
+            return True                              # kompasu nie bylo widac: nie ma z czym porownac
+        yaw, moved = self.yaw, 0
+        for deg in [0] + [40] * 9 + [25] * 15:       # drugie kolo gesciej
+            self.turn_counts(self.deg2c(deg))
+            moved += self.deg2c(deg)
+            self.settle()
+            s, c, margin = profile_match(aim, self.rd.compass(), 100)
+            if c >= 0.9 and margin >= HEADING_MARGIN and self.fix_heading(aim):
+                self.yaw = yaw
+                return True
+        self.turn_counts(-moved)
+        self.yaw = yaw
+        return False
+
+    def keep_aim(self, fn):
+        """Kalibracja kreci kamera; po niej ma patrzec dokladnie tam, gdzie patrzyla przedtem."""
+        aim, comp = self.rd.compass(), getattr(self.rd, "comp", 1.0)
+
+        def back():
+            now, self.rd.comp = getattr(self.rd, "comp", 1.0), comp      # ta sama skala paska co w 'aim'
+            try:
+                return self.aim_back(aim)
+            finally:
+                self.rd.comp = now
+        try:
+            fn(back)
+        except CalError:
+            back()
+            raise
+        if not back():
+            raise Stop(_("po kalibracji nie umiem ustawić kamery z powrotem - wyceluj w stół 1 i wciśnij F8 jeszcze raz"))
+
     def prepare(self):
         """Pierwszy start po wlaczeniu programu: zmierz czulosc od nowa (gracz mogl ja zmienic w grze).
         Gdy pomiar sie nie uda, a jest zapisany wczesniejszy, pracuj na nim."""
         if self.cal_done or COUNTS_PER_360 is not None:
             return
+        self.keep_aim(self._prepare)
+
+    def _prepare(self, back):
         old, comp = self.c360, getattr(self.rd, "comp", 1.0)
         try:
             if old:                                  # zwykle nic sie nie zmienilo: wystarczy jeden obrot
                 self.status = _("Kalibracja")
                 log(_("Kalibracja: sprawdzam zapisaną czułość jednym obrotem kamery..."))
-                turn = self.check_turn(old)
+                turn = self.sure_turn(old)
+                if not turn and back():              # gra sie przyciela? ustaw kamere z powrotem i sprawdz jeszcze raz
+                    turn = self.sure_turn(old)
                 if turn:
                     return self.accept(turn)
                 log(_("Zapisana czułość się nie zgadza - mierzę od nowa."))
-            self.calibrate()
+            self._calibrate()
         except Stop as e:
             if old is None or not self.cal_failed(e):
                 raise
@@ -5623,6 +5684,9 @@ class Macro:
         return isinstance(e, CalError)
 
     def calibrate(self):
+        self.keep_aim(lambda _back: self._calibrate())
+
+    def _calibrate(self):
         self.status = _("Kalibracja")
         self.rd.comp = 1.0
         log(_("Kalibracja: mierze czulosc myszy na kompasie (kilka malych ruchow kamera)..."))
@@ -5681,7 +5745,7 @@ class Macro:
         log(_("Sprawdzam czułość pełnym obrotem kamery..."))
         self.sleep(0.4)
         full = self.full_turn()
-        turn = full and self.check_turn(full)
+        turn = full and self.sure_turn(full)
         if turn:
             left = int(round(turn * round(full / turn) - full))
             self.inp.move_rel(left, 0)               # niedokladnosc pierwszego obrotu: kamera ma stac jak na poczatku
@@ -6111,13 +6175,17 @@ class Macro:
     # ---- petla glowna ---------------------------------------------------------------
     # ---- nagrana trasa ---------------------------------------------------------------
     @staticmethod
-    def stop_names(stops):
-        """Nazwy punktow trasy do dziennika: stol 2, stol 3, sejf 1, sejf 2, ..., stol 1 (powrot)."""
+    def stop_names(stops, spots=None):
+        """Nazwy punktow trasy do dziennika: stol 2, stol 3, sejf 1, sejf 2, ..., stol 1 (powrot).
+        spots = miejsca stolow w pokoju: wtedy numery sa takie jak w oknie programu (TABLE_NO)."""
+        nos = [TABLE_NO.get(str(x)[:2]) for x in spots or ()]
+        if not nos or nos[0] != 1 or len(nos) != 1 + sum(1 for x in stops if x["type"] == "table") or len(set(nos)) != len(nos):
+            nos = None                               # nie wiadomo, gdzie co stoi: numery po kolei
         names, t, sf = [], 1, 0
         for st in stops:
             if st["type"] == "table":
                 t += 1
-                names.append(_("stół %d") % t)
+                names.append(_("stół %d") % (nos[t - 1] if nos else t))
             elif st["type"] == "safe":
                 sf += 1
                 names.append(_("sejf %d") % sf if sum(1 for x in stops if x["type"] == "safe") > 1 else _("sejf"))
@@ -6146,16 +6214,20 @@ class Macro:
             self.turn_counts(int(round(s / PX_PER_DEG * self.c360 / 360.0)), slow)
         return True
 
+    home_ref = None
+
     def home_align(self, after_lap=False):
         """Pod stolem 1: ten sam kierunek kamery co przy nagrywaniu (wg kompasu). Bez krokow w bok / w tyl."""
         self.status = _("Ustawia kamerę")
-        ref = self.play.get("start_compass")
+        ref = self.home_ref if after_lap and self.home_ref else self.play.get("start_compass")
         if not self.fix_heading(ref, 1.0 if after_lap else 2.2):
             if after_lap and self.yaw:
                 self.turn_counts(-self.yaw)          # kompas nieczytelny: cofnij dokladnie tyle, ile obrocono
             else:
                 log(_("UWAGA: kamera patrzy w inną stronę niż przy nagrywaniu (albo nie widzę kompasu) - nie obracam "
                     "jej na siłę. Stań i wyceluj jak na początku nagrywania."))
+                own = self.rd.compass()              # pokoj obrocony inaczej niz na nagraniu: po kazdym okrazeniu
+                self.home_ref = own if sum(own) >= 150 else None      # wracaj do kierunku z tego startu
         if after_lap:                                # kamera gora/dol: cofnij sume ruchow z calej trasy
             dy = -sum(e[3] for seg in self.play["stops"] for e in seg["events"] if e[1] == "m")
             steps = max(1, min(12, abs(dy) // 40))
@@ -6422,7 +6494,7 @@ class Macro:
                 log(_("Ta trasa była nagrana przy innej czułości myszy - przeliczam ją na Twoją."))
             stops = list(self.play["stops"])
             self.at = (0, False, 0.0, 0.0)
-            names = self.stop_names(stops)
+            names = self.stop_names(stops, self.play.get("map"))
             safes = [i for i, x in enumerate(stops) if x["type"] == "safe"]
             self._gate_ref = {i: x["gates"] for i, x in enumerate(stops) if isinstance(x.get("gates"), dict)}
             if GATE_SYNC and len(self._gate_ref) < len(stops):
@@ -6430,6 +6502,7 @@ class Macro:
                     "od nowa (%s) wzorcem będzie samo nagranie.") % KEY_RECORD)
             log(_("Chodzę po NAGRANEJ trasie (stołów %d, sejfów %d). Ustawiam kamerę jak na nagraniu...")
                 % (1 + sum(1 for x in stops if x["type"] == "table"), len(safes)))
+            self.home_ref = None
             self.home_align()
         self.legs = []
         lap = 0
@@ -6646,6 +6719,7 @@ STATE_TEXT = state_texts()
 # new = nowe, better = ulepszone, fix = naprawione; kazdy wpis: (rodzaj, tytul, opis)
 NEWS = {
     "pl": (
+        ("1.5.14", (("fix", "Kierunek po kalibracji", "Po kalibracji kamera wraca dokładnie tam, gdzie celowałeś, nawet gdy gra się w tym czasie przytnie. Wcześniej potrafiła zostać przekręcona i makro szło krzywo. Jeśli kamery nie da się ustawić, makro się zatrzyma i powie, co zrobić."), ("fix", "Numery stołów", "W całym programie numery są takie same: prawa kolumna od góry to 1, 2, 3, a lewa 4, 5, 6. Zmieniły się w zakładce Stoły, na miniaturach tras, w pokoju 3D i w dzienniku."))),
         ("1.5.13", (("fix", "Pewniejsza kalibracja", "Gdy gra na chwilę się przytnie, makro nie zapisze już złej czułości i nie będzie kręcić kamerą w kółko. Zwykle wystarcza teraz jeden obrót na sprawdzenie, a zła czułość z poprzedniej wersji naprawi się sama."), ("new", "Roślina przy aktualizacji", "Podczas aktualizacji w oknie rośnie roślina i widać postęp. Program nie znika już w trakcie, nowa wersja pojawia się w tym samym miejscu."))),
         ("1.5.12", (("new", "Sprawdzanie aktualizacji", "W Ustawieniach, w zakładce Program, jest przycisk „Sprawdź aktualizacje”. Od razu widać, czy masz najnowszą wersję."), ("better", "Bez „Tylko jeden stół”", "Ta opcja znikła. Makro zbiera wszystkie stoły z wybranej trasy."))),
         ("1.5.11", (("fix", "Miniokno zawsze na wierzchu", "Program pilnuje teraz miniokna: jest na wierzchu gry także wtedy, gdy otwiera się od razu przy starcie. Przycisk miniokna jest większy, a na mapce jest o nim podpowiedź."),)),
@@ -6700,6 +6774,7 @@ NEWS = {
         ("1.0.0", (("new", "Pierwsza wersja", "Nagrywanie trasy, zbieranie i odkładanie do sejfu."),)),
     ),
     "en": (
+        ("1.5.14", (("fix", "Direction after calibration", "After calibration the camera goes back exactly to where you were aiming, even if the game stutters meanwhile. Before, it could stay turned and the macro walked off at an angle. If the camera cannot be set, the macro stops and tells you what to do."), ("fix", "Table numbers", "The numbers are now the same everywhere: the right column from the top is 1, 2, 3 and the left one 4, 5, 6. This changed in the Tables tab, on the route thumbnails, in the 3D room and in the log."))),
         ("1.5.13", (("fix", "More reliable calibration", "When the game stutters for a moment, the macro no longer saves a wrong sensitivity or keeps spinning the camera. One turn is now usually enough to check it, and a wrong value from the previous version fixes itself."), ("new", "A plant grows while updating", "During an update a plant grows in the window and you can see the progress. The program no longer disappears halfway: the new version shows up in the same place."))),
         ("1.5.12", (("new", "Check for updates", "Settings, Program tab, now has a \"Check for updates\" button. You see right away whether you have the latest version."), ("better", "No more \"Only one table\"", "That option is gone. The macro harvests every table on the chosen route."))),
         ("1.5.11", (("fix", "The mini window stays on top", "The program now watches the mini window, so it is on top of the game also when it opens right at the start. Its button is bigger and there is a tip about it on the map."),)),
@@ -6756,6 +6831,7 @@ NEWS = {
 }
 # pozostale jezyki (te same teksty co na stronie: site_lang/*.txt)
 NEWS["de"] = (
+    ("1.5.14", (("fix", "Richtung nach der Kalibrierung", "Nach der Kalibrierung schaut die Kamera wieder genau dorthin, wohin du gezielt hast, auch wenn das Spiel dabei ruckelt. Vorher konnte sie verdreht bleiben und das Makro lief schräg los. Lässt sich die Kamera nicht ausrichten, hält das Makro an und sagt dir, was zu tun ist."), ("fix", "Tischnummern", "Die Nummern sind jetzt überall gleich: rechte Spalte von oben 1, 2, 3, linke Spalte 4, 5, 6. Das gilt für den Reiter Tische, die Routenbilder, den 3D-Raum und das Protokoll."))),
     ("1.5.13", (("fix", "Zuverlässigere Kalibrierung", "Wenn das Spiel kurz ruckelt, speichert das Makro keine falsche Empfindlichkeit mehr und dreht die Kamera nicht endlos im Kreis. Zum Prüfen reicht jetzt meist eine Drehung, und ein falscher Wert aus der letzten Version korrigiert sich von selbst."), ("new", "Eine Pflanze wächst beim Update", "Während des Updates wächst im Fenster eine Pflanze und du siehst den Fortschritt. Das Programm verschwindet nicht mehr zwischendurch, die neue Version erscheint an derselben Stelle."))),
     ("1.5.12", (("new", "Nach Updates suchen", "In den Optionen im Reiter Programm gibt es den Knopf „Nach Updates suchen“. Du siehst sofort, ob du die neueste Version hast."), ("better", "Ohne „Nur ein Tisch“", "Diese Option ist weg. Das Makro erntet alle Tische der gewählten Route."))),
     ("1.5.11", (("fix", "Das Minifenster bleibt oben", "Das Programm achtet jetzt auf das Minifenster: Es liegt auch dann über dem Spiel, wenn es gleich beim Start aufgeht. Der Knopf ist größer und auf der Karte gibt es einen Tipp dazu."),)),
@@ -6816,6 +6892,7 @@ NEWS["de"] = (
     )),
 )
 NEWS["es"] = (
+    ("1.5.14", (("fix", "Dirección tras la calibración", "Tras la calibración, la cámara vuelve justo adonde apuntabas, aunque el juego se trabe mientras tanto. Antes podía quedarse girada y la macro salía torcida. Si no se puede colocar la cámara, la macro se detiene y te dice qué hacer."), ("fix", "Números de las mesas", "Los números ahora son iguales en todas partes: la columna derecha desde arriba es 1, 2, 3 y la izquierda 4, 5, 6. Cambia en la pestaña Mesas, en las miniaturas de las rutas, en la sala 3D y en el registro."))),
     ("1.5.13", (("fix", "Calibración más fiable", "Si el juego se traba un momento, la macro ya no guarda una sensibilidad equivocada ni da vueltas y vueltas con la cámara. Ahora suele bastar una vuelta para comprobarla, y un valor malo de la versión anterior se corrige solo."), ("new", "Una planta crece al actualizar", "Durante la actualización crece una planta en la ventana y se ve el progreso. El programa ya no desaparece a medias: la nueva versión sale en el mismo sitio."))),
     ("1.5.12", (("new", "Buscar actualizaciones", "En Ajustes, en la pestaña Programa, hay un botón «Buscar actualizaciones». Ves al momento si tienes la última versión."), ("better", "Sin «Solo una mesa»", "Esa opción ya no está. La macro cosecha todas las mesas de la ruta elegida."))),
     ("1.5.11", (("fix", "La miniventana siempre encima", "El programa vigila ahora la miniventana: queda encima del juego también cuando se abre nada más arrancar. Su botón es más grande y en el mapa hay un consejo."),)),
@@ -6876,6 +6953,7 @@ NEWS["es"] = (
     )),
 )
 NEWS["fr"] = (
+    ("1.5.14", (("fix", "Direction après le calibrage", "Après le calibrage, la caméra revient exactement là où tu visais, même si le jeu saccade entre-temps. Avant, elle pouvait rester tournée et la macro partait de travers. Si la caméra ne peut pas être replacée, la macro s'arrête et te dit quoi faire."), ("fix", "Numéros des tables", "Les numéros sont maintenant les mêmes partout : colonne de droite en partant du haut 1, 2, 3, colonne de gauche 4, 5, 6. Cela change dans l'onglet Tables, sur les miniatures des trajets, dans la pièce 3D et dans le journal."))),
     ("1.5.13", (("fix", "Calibrage plus fiable", "Si le jeu saccade un instant, la macro n'enregistre plus une mauvaise sensibilité et ne fait plus tourner la caméra en boucle. Un seul tour suffit en général pour vérifier, et une mauvaise valeur de la version précédente se corrige toute seule."), ("new", "Une plante pousse pendant la mise à jour", "Pendant la mise à jour, une plante pousse dans la fenêtre et tu vois la progression. Le programme ne disparaît plus en cours de route : la nouvelle version s'affiche au même endroit."))),
     ("1.5.12", (("new", "Rechercher une mise à jour", "Dans les Options, onglet Programme, il y a un bouton « Rechercher une mise à jour ». Tu vois tout de suite si tu as la dernière version."), ("better", "Plus de « Une seule table »", "Cette option a disparu. La macro récolte toutes les tables du trajet choisi."))),
     ("1.5.11", (("fix", "La mini-fenêtre reste au-dessus", "Le programme surveille maintenant la mini-fenêtre : elle reste par-dessus le jeu même quand elle s'ouvre dès le démarrage. Son bouton est plus grand et une astuce s'affiche sur la carte."),)),
@@ -6936,6 +7014,7 @@ NEWS["fr"] = (
     )),
 )
 NEWS["pt"] = (
+    ("1.5.14", (("fix", "Direção depois da calibração", "Depois da calibração, a câmera volta exatamente para onde você mirava, mesmo se o jogo travar no meio. Antes ela podia ficar virada e a macro saía torta. Se não der para acertar a câmera, a macro para e diz o que fazer."), ("fix", "Números das mesas", "Os números agora são iguais em todo lugar: a coluna da direita, de cima para baixo, é 1, 2, 3 e a da esquerda 4, 5, 6. Mudou na aba Mesas, nas miniaturas das rotas, na sala 3D e no registro."))),
     ("1.5.13", (("fix", "Calibração mais confiável", "Se o jogo travar por um instante, a macro não salva mais uma sensibilidade errada nem fica girando a câmera sem parar. Agora uma volta costuma bastar para conferir, e um valor errado da versão anterior se corrige sozinho."), ("new", "Uma planta cresce ao atualizar", "Durante a atualização cresce uma planta na janela e dá para ver o progresso. O programa não some mais no meio: a nova versão aparece no mesmo lugar."))),
     ("1.5.12", (("new", "Procurar atualizações", "Em Ajustes, na aba Programa, há o botão \"Procurar atualizações\". Dá para ver na hora se você tem a versão mais nova."), ("better", "Sem \"Só uma mesa\"", "Essa opção saiu. A macro colhe todas as mesas da rota escolhida."))),
     ("1.5.11", (("fix", "A minijanela fica sempre por cima", "O programa agora cuida da minijanela: ela fica por cima do jogo também quando abre logo no início. O botão dela está maior e há uma dica no mapa."),)),
@@ -6996,6 +7075,7 @@ NEWS["pt"] = (
     )),
 )
 NEWS["ru"] = (
+    ("1.5.14", (("fix", "Направление после калибровки", "После калибровки камера возвращается точно туда, куда ты целился, даже если игра в это время подвиснет. Раньше она могла остаться повёрнутой, и макрос шёл криво. Если камеру не удаётся выставить, макрос остановится и подскажет, что делать."), ("fix", "Номера столов", "Номера теперь везде одинаковые: правый ряд сверху вниз - 1, 2, 3, левый - 4, 5, 6. Это касается вкладки «Столы», миниатюр маршрутов, 3D-комнаты и журнала."))),
     ("1.5.13", (("fix", "Надёжнее калибровка", "Если игра на миг подвиснет, макрос больше не сохранит неверную чувствительность и не будет крутить камеру по кругу. Для проверки теперь обычно хватает одного оборота, а неверное значение из прошлой версии исправится само."), ("new", "При обновлении растёт куст", "Во время обновления в окне растёт куст и виден ход загрузки. Программа больше не пропадает на полпути: новая версия появляется на том же месте."))),
     ("1.5.12", (("new", "Проверка обновлений", "В Настройках, на вкладке Программа, есть кнопка «Проверить обновления». Сразу видно, последняя ли у тебя версия."), ("better", "Без «Только один стол»", "Этой опции больше нет. Макрос собирает все столы выбранного маршрута."))),
     ("1.5.11", (("fix", "Мини-окно всегда сверху", "Программа теперь следит за мини-окном: оно остаётся поверх игры, даже если открывается сразу при запуске. Кнопка стала больше, а на карте есть подсказка."),)),
@@ -7056,6 +7136,7 @@ NEWS["ru"] = (
     )),
 )
 NEWS["uk"] = (
+    ("1.5.14", (("fix", "Напрямок після калібрування", "Після калібрування камера повертається точно туди, куди ти цілився, навіть якщо гра в цей час підвисне. Раніше вона могла лишитися поверненою, і макрос ішов криво. Якщо камеру не вдається виставити, макрос зупиниться і підкаже, що робити."), ("fix", "Номери столів", "Номери тепер скрізь однакові: правий ряд згори вниз - 1, 2, 3, лівий - 4, 5, 6. Це стосується вкладки «Столи», мініатюр маршрутів, 3D-кімнати та журналу."))),
     ("1.5.13", (("fix", "Надійніше калібрування", "Якщо гра на мить підвисне, макрос більше не збереже хибну чутливість і не крутитиме камеру по колу. Для перевірки тепер зазвичай вистачає одного оберту, а хибне значення з минулої версії виправиться саме."), ("new", "Під час оновлення росте кущ", "Під час оновлення у вікні росте кущ і видно перебіг завантаження. Програма більше не зникає на півдорозі: нова версія з'являється на тому самому місці."))),
     ("1.5.12", (("new", "Перевірка оновлень", "В Опціях, на вкладці Програма, є кнопка «Перевірити оновлення». Одразу видно, чи маєш найновішу версію."), ("better", "Без «Лише один стіл»", "Цієї опції більше немає. Макрос збирає всі столи вибраного маршруту."))),
     ("1.5.11", (("fix", "Міні-вікно завжди зверху", "Програма тепер стежить за міні-вікном: воно лишається поверх гри, навіть якщо відкривається одразу під час запуску. Кнопка стала більшою, а на мапі є підказка."),)),
@@ -8803,6 +8884,8 @@ const snd = {
 // ---------- mapka 3D ----------
 const CR = [.4539905, .8910065], CU = [-.7021189, .3577475, .6156615], PCOL = ['#7bd64e', '#b667f2', '#ffc433'], LAMPS = ['#ff4b4b', '#ffd34d', '#4dd07a', '#58a6ff'];
 const SAFE = [1.35, 3.52], IMG = {}, TINT = new Map();
+// numer stolu = jego miejsce w pokoju, wszedzie taki sam: prawa kolumna z gory na dol 1-3, potem lewa z gory na dol 4-6
+const NO = { A1: 1, B1: 2, C1: 3, A2: 4, B2: 5, C2: 6 };
 const up = (x, y) => x * CU[0] + y * CU[1];
 async function loadPics() {
   PIC = await (await fetch('pics')).json();
@@ -8834,7 +8917,7 @@ class Room {
     return true;
   }
   setRoute(r) {
-    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n, i) => { this.num[n] = i + 1; });
+    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n) => { this.num[n] = NO[n]; });
     this.legs = r ? r.legs : []; this.lines = this.legs.map((leg) => this.smooth(leg.map((p) => this.sc(p[0], p[1])))); this.order = Object.keys(B.slots).sort((a, b) => up(...B.slots[b]) - up(...B.slots[a]));
     this.path = new Path2D(); for (const l of this.lines) l.pts.forEach((p, i) => i ? this.path.lineTo(p[0], p[1]) : this.path.moveTo(p[0], p[1])); this.hero = null; this.dirty = true;
   }
@@ -9076,7 +9159,7 @@ const row = (name, hint, ctl) => `<div class="row"><div><b>${esc(name)}</b>${hin
 function routeSvg(r) { // miniatura trasy w tej samej perspektywie co mapka
   const P = (x, y, z = 0) => [(x * CR[0] + y * CR[1]) * 13 + 112, 62 - (x * CU[0] + y * CU[1] + z * CU[2]) * 13], used = new Set(r.keys), pts = (a) => a.map((p) => P(...p).map((v) => v.toFixed(1)).join()).join(' ');
   let s = `<svg class="rt" viewBox="0 0 224 126"><defs><linearGradient id="g${r.id.length}${r.tables}"><stop stop-color="rgb(var(--g1))"/><stop offset="1" stop-color="rgb(var(--vio))"/></linearGradient></defs><polygon points="${pts([[-5.6, -6], [5.4, -6], [5.4, 4.2], [-5.6, 4.2]])}" fill="rgba(var(--ink),.06)" stroke="rgba(var(--ink),.16)"/>`;
-  for (const [n, [x, y]] of Object.entries(B.slots).sort((a, b) => up(...b[1]) - up(...a[1]))) { const on = used.has(n), w = .8, h = 1.35, z = .9, num = [...new Set(r.keys.filter((k) => k !== 'safe'))].indexOf(n) + 1, m = P(x, y, z); s += on ? `<polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y - h], [x - w, y - h]])}" fill="rgba(var(--g1),.55)"/><polygon points="${pts([[x + w, y - h, z], [x + w, y + h, z], [x + w, y + h], [x + w, y - h]])}" fill="rgba(var(--g1),.75)"/><polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y + h, z], [x - w, y + h, z]])}" fill="rgb(var(--g1))"/><text x="${m[0]}" y="${m[1] + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${num}</text>` : `<polygon points="${pts([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]])}" fill="none" stroke="rgba(var(--ink),.16)" stroke-dasharray="3 3"/>`; }
+  for (const [n, [x, y]] of Object.entries(B.slots).sort((a, b) => up(...b[1]) - up(...a[1]))) { const on = used.has(n), w = .8, h = 1.35, z = .9, num = NO[n], m = P(x, y, z); s += on ? `<polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y - h], [x - w, y - h]])}" fill="rgba(var(--g1),.55)"/><polygon points="${pts([[x + w, y - h, z], [x + w, y + h, z], [x + w, y + h], [x + w, y - h]])}" fill="rgba(var(--g1),.75)"/><polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y + h, z], [x - w, y + h, z]])}" fill="rgb(var(--g1))"/><text x="${m[0]}" y="${m[1] + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${num}</text>` : `<polygon points="${pts([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]])}" fill="none" stroke="rgba(var(--ink),.16)" stroke-dasharray="3 3"/>`; }
   for (const l of r.legs) if (l.length > 1) s += `<polyline class="pt" points="${pts(l)}" fill="none" stroke="rgb(var(--acc))" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   if (r.keys.includes('safe')) { const p = P(...SAFE, .5); s += `<rect x="${p[0] - 6}" y="${p[1] - 6}" width="12" height="12" rx="3" fill="#ffd34d" stroke="#7a5200"/>`; }
   return s + '</svg>';
@@ -9105,7 +9188,7 @@ $('#routes').addEventListener('click', async (e) => {
   else if (k === 'map') { editMap = { id, n: byId(id).tables, got: [] }; drawEdit(); }
 });
 function drawEdit() {
-  const m = editMap; modal(`<h2>${esc(T('Popraw stoły'))}</h2><p class="sub">${esc(T('Kliknij na mapce miejsce, gdzie stoi stół nr %d (z %d).', Math.min(m.n, m.got.length + 1), m.n))}</p><div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((n) => `<button data-e="${n}" class="${m.got.includes(n) ? 'on' : ''}"><b>${m.got.includes(n) ? m.got.indexOf(n) + 1 : '+'}</b></button>`).join('')}</div>`, null, null);
+  const m = editMap; modal(`<h2>${esc(T('Popraw stoły'))}</h2><p class="sub">${esc(T('Klikaj miejsca stołów po kolei, tak jak idzie trasa. Teraz %d. stół z %d.', Math.min(m.n, m.got.length + 1), m.n))}</p><div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((n) => `<button data-e="${n}" class="${m.got.includes(n) ? 'on' : ''}"><b>${m.got.includes(n) ? m.got.indexOf(n) + 1 : '+'}</b></button>`).join('')}</div>`, null, null);
   for (const b of $$('#modal [data-e]')) b.onclick = () => { if (m.got.includes(b.dataset.e) && m.got.length < 6) return; m.got.push(b.dataset.e); if (m.got.length >= m.n) { send('map', { id: m.id, slots: m.got }); closeModal(); } else drawEdit(); };
 }
 function modal(html, ok, fn) { const m = $('#modal'); m.hidden = false; m.innerHTML = `<div class="card">${html}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn" data-no>${esc(T('Anuluj'))}</button>${ok ? `<button class="btn pri" data-ok>${esc(ok)}</button>` : ''}</div></div>`; $('[data-no]', m).onclick = closeModal; if (ok) $('[data-ok]', m).onclick = () => { if (fn() !== false) closeModal(); }; }
@@ -9133,7 +9216,7 @@ function tableClick(e, n) { // wspolne dla dymka na mapce i zakladki Stoly
   else if (m) { if (+m.dataset.tm) S.timers[n] = now(); else delete S.timers[n]; send('timer', { slot: n, start: !!+m.dataset.tm }); }
   else if (e.target.closest('[data-all]')) { for (const k in B.tables) B.tables[k] = Object.assign({}, t, { plants: t.plants.slice() }); send('table', Object.assign({ slot: n, all: true }, t)); snd.safe(); toast(T('gotowe')); } else return false; return true;
 }
-const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${esc(T('Zamknij'))}" title="${esc(T('Zamknij'))}">✕</button>` + (n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', room.num[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`);
+const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${esc(T('Zamknij'))}" title="${esc(T('Zamknij'))}">✕</button>` + (n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', NO[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`);
 function openPop(n) { picked = popFor = n; const p = $('#pop'), [x, y, r] = room.screen(n); p.innerHTML = popHtml(n); p.hidden = false; const h = p.offsetHeight; p.style.left = clamp(x + (x > r.width / 2 ? -410 : 105), 12, r.width - p.offsetWidth - 12) + 'px'; p.style.top = clamp(y - h / 2, 78, r.height - h - 92) + 'px'; }
 function closePop() { if (popFor) { popFor = null; $('#pop').hidden = true; $('#pop').innerHTML = ''; if (tab === 'home') picked = null; } }
 $('#pop').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { snd.tick(); closePop(); return; } const n = popFor; if (n && (n === 'safe' ? safeClick(e) : tableClick(e, n))) { $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(n); } });
@@ -9146,7 +9229,7 @@ $('#tprev').addEventListener('click', (e) => { const h = room2 ? room2.hole(e, 0
 function tablesUi() {
   $('#tsafe').innerHTML = `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}`;
   const r = cur(), nums = r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : [], n = picked;
-  $('#tedit').innerHTML = `<div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((k) => `<button data-s="${k}" class="${k === n ? 'on' : ''} ${nums.includes(k) ? '' : 'none'}"><b>${nums.includes(k) ? nums.indexOf(k) + 1 : '–'}</b><i>${[2, 1, 0, 5, 4, 3].map((j) => `<u class="${tcfg(k).plants[j] < 0 ? '' : 'c' + tcfg(k).plants[j]}"></u>`).join('')}</i></button>`).join('')}</div><h2>${esc(nums.includes(n) ? T('stół %d', nums.indexOf(n) + 1) : T('Tej trasy tu nie ma'))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn" data-all style="width:100%;margin-top:14px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button><p class="dim">${esc(T('Liczniki są tylko orientacyjne. Makro i tak czeka na napis „Harvest” w grze.'))}</p>`;
+  $('#tedit').innerHTML = `<div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((k) => `<button data-s="${k}" class="${k === n ? 'on' : ''} ${nums.includes(k) ? '' : 'none'}"><b>${NO[k]}</b><i>${[2, 1, 0, 5, 4, 3].map((j) => `<u class="${tcfg(k).plants[j] < 0 ? '' : 'c' + tcfg(k).plants[j]}"></u>`).join('')}</i></button>`).join('')}</div><h2>${esc(nums.includes(n) ? T('stół %d', NO[n]) : T('Tej trasy tu nie ma'))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn" data-all style="width:100%;margin-top:14px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button><p class="dim">${esc(T('Liczniki są tylko orientacyjne. Makro i tak czeka na napis „Harvest” w grze.'))}</p>`;
 }
 $('#tedit').addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s) { picked = s.dataset.s; tablesUi(); } else if (tableClick(e, picked)) tablesUi(); });
 
@@ -10243,7 +10326,7 @@ PAGE_TEXTS = (
     "Klikaj %s co",
     "Klikany co kilka minut",
     "Kliknij klawisz po prawej i naciśnij nowy. Esc = anuluj.",
-    "Kliknij na mapce miejsce, gdzie stoi stół nr %d (z %d).",
+    "Klikaj miejsca stołów po kolei, tak jak idzie trasa. Teraz %d. stół z %d.",
     "Kliknij stół, żeby ustawić jego ulepszenia, kolor i licznik.",
     "Kliknij trasę, żeby ją wybrać.",
     "Kompas",

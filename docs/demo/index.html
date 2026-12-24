@@ -217,6 +217,8 @@ const snd = {
 // ---------- mapka 3D ----------
 const CR = [.4539905, .8910065], CU = [-.7021189, .3577475, .6156615], PCOL = ['#7bd64e', '#b667f2', '#ffc433'], LAMPS = ['#ff4b4b', '#ffd34d', '#4dd07a', '#58a6ff'];
 const SAFE = [1.35, 3.52], IMG = {}, TINT = new Map();
+// numer stolu = jego miejsce w pokoju, wszedzie taki sam: prawa kolumna z gory na dol 1-3, potem lewa z gory na dol 4-6
+const NO = { A1: 1, B1: 2, C1: 3, A2: 4, B2: 5, C2: 6 };
 const up = (x, y) => x * CU[0] + y * CU[1];
 async function loadPics() {
   PIC = await (await fetch('pics')).json();
@@ -252,7 +254,7 @@ class Room {
     return true;
   }
   setRoute(r) {
-    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n, i) => { this.num[n] = i + 1; });
+    this.route = r; this.lines = []; this.keys = r ? r.keys : []; this.shown = this.o.solo ? [] : r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : []; this.num = {}; this.shown.forEach((n) => { this.num[n] = NO[n]; });
     this.legs = r ? r.legs : []; this.lines = this.legs.map((leg) => this.smooth(leg.map((p) => this.sc(p[0], p[1])))); this.order = Object.keys(B.slots).sort((a, b) => up(...B.slots[b]) - up(...B.slots[a]));
     this.path = new Path2D(); for (const l of this.lines) l.pts.forEach((p, i) => i ? this.path.lineTo(p[0], p[1]) : this.path.moveTo(p[0], p[1])); this.hero = null; this.dirty = true;
   }
@@ -494,7 +496,7 @@ const row = (name, hint, ctl) => `<div class="row"><div><b>${esc(name)}</b>${hin
 function routeSvg(r) { // miniatura trasy w tej samej perspektywie co mapka
   const P = (x, y, z = 0) => [(x * CR[0] + y * CR[1]) * 13 + 112, 62 - (x * CU[0] + y * CU[1] + z * CU[2]) * 13], used = new Set(r.keys), pts = (a) => a.map((p) => P(...p).map((v) => v.toFixed(1)).join()).join(' ');
   let s = `<svg class="rt" viewBox="0 0 224 126"><defs><linearGradient id="g${r.id.length}${r.tables}"><stop stop-color="rgb(var(--g1))"/><stop offset="1" stop-color="rgb(var(--vio))"/></linearGradient></defs><polygon points="${pts([[-5.6, -6], [5.4, -6], [5.4, 4.2], [-5.6, 4.2]])}" fill="rgba(var(--ink),.06)" stroke="rgba(var(--ink),.16)"/>`;
-  for (const [n, [x, y]] of Object.entries(B.slots).sort((a, b) => up(...b[1]) - up(...a[1]))) { const on = used.has(n), w = .8, h = 1.35, z = .9, num = [...new Set(r.keys.filter((k) => k !== 'safe'))].indexOf(n) + 1, m = P(x, y, z); s += on ? `<polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y - h], [x - w, y - h]])}" fill="rgba(var(--g1),.55)"/><polygon points="${pts([[x + w, y - h, z], [x + w, y + h, z], [x + w, y + h], [x + w, y - h]])}" fill="rgba(var(--g1),.75)"/><polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y + h, z], [x - w, y + h, z]])}" fill="rgb(var(--g1))"/><text x="${m[0]}" y="${m[1] + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${num}</text>` : `<polygon points="${pts([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]])}" fill="none" stroke="rgba(var(--ink),.16)" stroke-dasharray="3 3"/>`; }
+  for (const [n, [x, y]] of Object.entries(B.slots).sort((a, b) => up(...b[1]) - up(...a[1]))) { const on = used.has(n), w = .8, h = 1.35, z = .9, num = NO[n], m = P(x, y, z); s += on ? `<polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y - h], [x - w, y - h]])}" fill="rgba(var(--g1),.55)"/><polygon points="${pts([[x + w, y - h, z], [x + w, y + h, z], [x + w, y + h], [x + w, y - h]])}" fill="rgba(var(--g1),.75)"/><polygon points="${pts([[x - w, y - h, z], [x + w, y - h, z], [x + w, y + h, z], [x - w, y + h, z]])}" fill="rgb(var(--g1))"/><text x="${m[0]}" y="${m[1] + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${num}</text>` : `<polygon points="${pts([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]])}" fill="none" stroke="rgba(var(--ink),.16)" stroke-dasharray="3 3"/>`; }
   for (const l of r.legs) if (l.length > 1) s += `<polyline class="pt" points="${pts(l)}" fill="none" stroke="rgb(var(--acc))" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   if (r.keys.includes('safe')) { const p = P(...SAFE, .5); s += `<rect x="${p[0] - 6}" y="${p[1] - 6}" width="12" height="12" rx="3" fill="#ffd34d" stroke="#7a5200"/>`; }
   return s + '</svg>';
@@ -523,7 +525,7 @@ $('#routes').addEventListener('click', async (e) => {
   else if (k === 'map') { editMap = { id, n: byId(id).tables, got: [] }; drawEdit(); }
 });
 function drawEdit() {
-  const m = editMap; modal(`<h2>${esc(T('Popraw stoły'))}</h2><p class="sub">${esc(T('Kliknij na mapce miejsce, gdzie stoi stół nr %d (z %d).', Math.min(m.n, m.got.length + 1), m.n))}</p><div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((n) => `<button data-e="${n}" class="${m.got.includes(n) ? 'on' : ''}"><b>${m.got.includes(n) ? m.got.indexOf(n) + 1 : '+'}</b></button>`).join('')}</div>`, null, null);
+  const m = editMap; modal(`<h2>${esc(T('Popraw stoły'))}</h2><p class="sub">${esc(T('Klikaj miejsca stołów po kolei, tak jak idzie trasa. Teraz %d. stół z %d.', Math.min(m.n, m.got.length + 1), m.n))}</p><div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((n) => `<button data-e="${n}" class="${m.got.includes(n) ? 'on' : ''}"><b>${m.got.includes(n) ? m.got.indexOf(n) + 1 : '+'}</b></button>`).join('')}</div>`, null, null);
   for (const b of $$('#modal [data-e]')) b.onclick = () => { if (m.got.includes(b.dataset.e) && m.got.length < 6) return; m.got.push(b.dataset.e); if (m.got.length >= m.n) { send('map', { id: m.id, slots: m.got }); closeModal(); } else drawEdit(); };
 }
 function modal(html, ok, fn) { const m = $('#modal'); m.hidden = false; m.innerHTML = `<div class="card">${html}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn" data-no>${esc(T('Anuluj'))}</button>${ok ? `<button class="btn pri" data-ok>${esc(ok)}</button>` : ''}</div></div>`; $('[data-no]', m).onclick = closeModal; if (ok) $('[data-ok]', m).onclick = () => { if (fn() !== false) closeModal(); }; }
@@ -551,7 +553,7 @@ function tableClick(e, n) { // wspolne dla dymka na mapce i zakladki Stoly
   else if (m) { if (+m.dataset.tm) S.timers[n] = now(); else delete S.timers[n]; send('timer', { slot: n, start: !!+m.dataset.tm }); }
   else if (e.target.closest('[data-all]')) { for (const k in B.tables) B.tables[k] = Object.assign({}, t, { plants: t.plants.slice() }); send('table', Object.assign({ slot: n, all: true }, t)); snd.safe(); toast(T('gotowe')); } else return false; return true;
 }
-const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${esc(T('Zamknij'))}" title="${esc(T('Zamknij'))}">✕</button>` + (n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', room.num[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`);
+const popHtml = (n) => `<button type="button" class="px" data-x aria-label="${esc(T('Zamknij'))}" title="${esc(T('Zamknij'))}">✕</button>` + (n === 'safe' ? `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}` : `<h2>${esc(T('stół %d', NO[n]))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn sm" data-all style="width:100%;margin-top:10px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button>`);
 function openPop(n) { picked = popFor = n; const p = $('#pop'), [x, y, r] = room.screen(n); p.innerHTML = popHtml(n); p.hidden = false; const h = p.offsetHeight; p.style.left = clamp(x + (x > r.width / 2 ? -410 : 105), 12, r.width - p.offsetWidth - 12) + 'px'; p.style.top = clamp(y - h / 2, 78, r.height - h - 92) + 'px'; }
 function closePop() { if (popFor) { popFor = null; $('#pop').hidden = true; $('#pop').innerHTML = ''; if (tab === 'home') picked = null; } }
 $('#pop').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { snd.tick(); closePop(); return; } const n = popFor; if (n && (n === 'safe' ? safeClick(e) : tableClick(e, n))) { $('#pop').style.animation = 'none'; $('#pop').innerHTML = popHtml(n); } });
@@ -564,7 +566,7 @@ $('#tprev').addEventListener('click', (e) => { const h = room2 ? room2.hole(e, 0
 function tablesUi() {
   $('#tsafe').innerHTML = `<h2>${esc(T('Sejf'))}</h2>${safeHtml()}`;
   const r = cur(), nums = r ? [...new Set(r.keys.filter((k) => k !== 'safe'))] : [], n = picked;
-  $('#tedit').innerHTML = `<div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((k) => `<button data-s="${k}" class="${k === n ? 'on' : ''} ${nums.includes(k) ? '' : 'none'}"><b>${nums.includes(k) ? nums.indexOf(k) + 1 : '–'}</b><i>${[2, 1, 0, 5, 4, 3].map((j) => `<u class="${tcfg(k).plants[j] < 0 ? '' : 'c' + tcfg(k).plants[j]}"></u>`).join('')}</i></button>`).join('')}</div><h2>${esc(nums.includes(n) ? T('stół %d', nums.indexOf(n) + 1) : T('Tej trasy tu nie ma'))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn" data-all style="width:100%;margin-top:14px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button><p class="dim">${esc(T('Liczniki są tylko orientacyjne. Makro i tak czeka na napis „Harvest” w grze.'))}</p>`;
+  $('#tedit').innerHTML = `<div id="six">${['A2', 'A1', 'B2', 'B1', 'C2', 'C1'].map((k) => `<button data-s="${k}" class="${k === n ? 'on' : ''} ${nums.includes(k) ? '' : 'none'}"><b>${NO[k]}</b><i>${[2, 1, 0, 5, 4, 3].map((j) => `<u class="${tcfg(k).plants[j] < 0 ? '' : 'c' + tcfg(k).plants[j]}"></u>`).join('')}</i></button>`).join('')}</div><h2>${esc(nums.includes(n) ? T('stół %d', NO[n]) : T('Tej trasy tu nie ma'))}</h2>${upsHtml(n)}${timerHtml(n)}<button class="btn" data-all style="width:100%;margin-top:14px">${esc(T('Ustaw tak samo na wszystkich stołach'))}</button><p class="dim">${esc(T('Liczniki są tylko orientacyjne. Makro i tak czeka na napis „Harvest” w grze.'))}</p>`;
 }
 $('#tedit').addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s) { picked = s.dataset.s; tablesUi(); } else if (tableClick(e, picked)) tablesUi(); });
 

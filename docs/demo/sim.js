@@ -18,28 +18,27 @@
     if (!es || !es.onmessage || !boot) return; const m = Object.assign({}, S, { rev, at: S.at && [S.at[0], S.at[1], S.at[1] ? sec() - S.at[2] : 0, S.at[3]], safe: D.safe.slice(), used: used(), timers: Object.assign({}, timers), warn: '', log: lineNo, ev: evNo, now: sec(), status: S.status || X('Zatrzymane'), tip: S.rec ? S.tip : S.run ? '' : X('Wciśnij F8 - makro zaczyna pracę (drugi raz F8 = stop)').replace(/F8/g, D.keys.start), step: S.run || S.rec ? 0 : 3, lines: lines.filter((l) => l[0] > sentLine).map((l) => l.slice(1)), evs: evs.filter((l) => l[0] > sentEv).map((l) => l.slice(1)), see: [X(S.act === 'harvest' ? 'STÓŁ GOTOWY' : 'nic'), S.act === 'deposit' ? X('otwarty') : X('zamknięty'), X('widoczny'), '1920 × 1080', X('%.0f / obrót').replace('%.0f', '2180'), cur() ? cur().name : '—'] });
     sentLine = lineNo; sentEv = evNo; es.onmessage({ data: JSON.stringify(m) });
   };
-  const tableName = (k) => X('stół %d', k + 1);
+  const tableName = (n) => X('stół %d', NO[n]);
   async function run(test) {
     const me = ++job, r = cur(), on = () => job === me; if (!r) return; let bag = [0, 0, 0]; S.run = true; S.t0 = Date.now(); S.n = [0, 0, 0]; S.money = S.dep = 0; say(test ? X('Test trasy') : 'Start', 'ok');
     const leg = (i) => Math.max(1.3, Math.min(3.2, r.secs / Math.max(1, r.keys.length - 1) * .75));
     for (let lap = 0; on() && lap < (test ? 2 : 1e9); lap++) {
-      const nr = {}; let k = 0;
       for (let i = 0; i < r.keys.length && on(); i++) {
-        const key = r.keys[i], back = i === r.keys.length - 1 && i && key === r.keys[0]; if (!(key in nr) && key !== 'safe') nr[key] = k++;
-        if (i) { S.at = [i, true, sec(), leg(i)]; S.act = ''; S.status = X('Idzie: ') + (key === 'safe' ? X('sejf') : tableName(nr[key])); push(); await wait(leg(i)); if (!on()) return; }
+        const key = r.keys[i], back = i === r.keys.length - 1 && i && key === r.keys[0];
+        if (i) { S.at = [i, true, sec(), leg(i)]; S.act = ''; S.status = X('Idzie: ') + (key === 'safe' ? X('sejf') : tableName(key)); push(); await wait(leg(i)); if (!on()) return; }
         S.at = [i, false, sec(), 0]; if (back) break;
         if (key === 'safe') {
           S.status = X('Sejf: odkłada'); S.act = 'deposit'; push(); await wait(1.5); if (!on()) return; const got = bag.map((n) => n * 3), n = got.reduce((a, b) => a + b, 0), v = got.reduce((s, x, j) => s + x * boot.price[j], 0);
           if (used() + Math.ceil(n / 10) > boot.caps[D.tier]) { D.safe = [0, 0, 0]; say(X('Sprzedane, sejf jest pusty')); }
           D.safe = D.safe.map((x, j) => x + got[j]); bag = [0, 0, 0]; S.dep += n; S.n[2] += Math.ceil(n / 10); S.money += v; S.earned += v; if (n) ev('deposit', [n, v]); say(X('Sejf: przełożone %d, zostało w plecaku %d.', Math.ceil(n / 10), 0)); push(); await wait(1);
         } else {
-          while (on() && !test && sec() - (timers[key] || 0) < grow(key)) { S.status = X('Czeka na ') + tableName(nr[key]); push(); await wait(.25); } if (!on()) return;
-          S.status = X('Zbiera: ') + tableName(nr[key]); S.act = 'harvest'; say(X('Zbieram: %s', tableName(nr[key]))); push(); await wait(1.7); if (!on()) return;
+          while (on() && !test && sec() - (timers[key] || 0) < grow(key)) { S.status = X('Czeka na ') + tableName(key); push(); await wait(.25); } if (!on()) return;
+          S.status = X('Zbiera: ') + tableName(key); S.act = 'harvest'; say(X('Zbieram: %s', tableName(key))); push(); await wait(1.7); if (!on()) return;
           timers[key] = sec(); D.tables[key].plants.forEach((c) => { if (c >= 0) bag[c]++; }); S.n[1]++; S.total++; S.act = ''; ev('harvest', key); push(); await wait(.35);
         }
         S.act = '';
       }
-      if (!on()) return; S.n[0]++; push(); S.status = X('Czeka na ') + tableName(0);
+      if (!on()) return; S.n[0]++; push(); S.status = X('Czeka na ') + tableName(r.keys[0]);
     }
     if (on()) stop();
   }
