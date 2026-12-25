@@ -443,5 +443,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "ein Update ändert die vorige Nachricht, statt eine neue zu senden",
  "Co ma być w aktualizacji": "Was im Update steht",
  "Osobne wiadomości": "Eigene Nachrichten",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Die Webhook-Adresse ist auf diesem PC verschlüsselt gespeichert. Zeig sie niemandem."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Die Webhook-Adresse ist auf diesem PC verschlüsselt gespeichert. Zeig sie niemandem.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Der Raum ist anders gedreht als in der Aufnahme (Kompass %d°, Aufnahme %d°) - wird berücksichtigt.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Der Safe ist immer noch nicht zu sehen - ich suche weiter herum..."
 }

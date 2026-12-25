@@ -503,5 +503,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "an update changes the previous message instead of sending a new one",
  "Co ma być w aktualizacji": "What the update shows",
  "Osobne wiadomości": "Separate messages",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "The webhook address is stored encrypted on this computer. Do not show it to anyone."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "The webhook address is stored encrypted on this computer. Do not show it to anyone.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "The room is turned differently than in the recording (compass %d°, recording %d°) - taking that into account.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Still no safe in sight - searching a wider area..."
 }

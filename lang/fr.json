@@ -443,5 +443,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "la mise à jour modifie le message précédent au lieu d'en envoyer un nouveau",
  "Co ma być w aktualizacji": "Contenu de la mise à jour",
  "Osobne wiadomości": "Messages séparés",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "L'adresse du webhook est enregistrée chiffrée sur cet ordinateur. Ne la montre à personne."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "L'adresse du webhook est enregistrée chiffrée sur cet ordinateur. Ne la montre à personne.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "La pièce est orientée autrement que dans l'enregistrement (boussole %d°, enregistrement %d°) : j'en tiens compte.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Toujours pas de coffre en vue : je cherche plus loin..."
 }

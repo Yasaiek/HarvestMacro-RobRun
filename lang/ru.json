@@ -443,5 +443,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "сводка меняет прошлое сообщение, а не отправляет новое",
  "Co ma być w aktualizacji": "Что будет в сводке",
  "Osobne wiadomości": "Отдельные сообщения",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адрес вебхука хранится на этом компьютере в зашифрованном виде. Никому его не показывай."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адрес вебхука хранится на этом компьютере в зашифрованном виде. Никому его не показывай.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Комната повёрнута не так, как в записи (компас %d°, в записи %d°) - учитываю это.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа всё ещё не видно - ищу шире..."
 }

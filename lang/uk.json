@@ -443,5 +443,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "зведення змінює попереднє повідомлення, а не надсилає нове",
  "Co ma być w aktualizacji": "Що буде у зведенні",
  "Osobne wiadomości": "Окремі повідомлення",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адреса вебхука зберігається на цьому комп’ютері в зашифрованому вигляді. Нікому її не показуй."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адреса вебхука зберігається на цьому комп’ютері в зашифрованому вигляді. Нікому її не показуй.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Кімната повернута не так, як у записі (компас %d°, у записі %d°) - враховую це.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа досі не видно - шукаю ширше..."
 }

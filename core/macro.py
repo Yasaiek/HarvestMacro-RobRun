@@ -27,6 +27,7 @@ KEY_FINISH = "F3"           # nagrywanie trasy: "wrocilem pod stol 1 - koniec"
 
 KEY_INTERACT = "E"          # klawisz interakcji
 KEY_FORWARD = "W"           # chodzenie do przodu
+KEY_BACK = "S"              # krok w tyl - tylko przy szukaniu sejfu
 KEY_LEFT, KEY_RIGHT = "A", "D"   # krok w bok - tylko do szukania ramki, gdy po dojsciu do celu jej nie widac
 REC_KEYS = ("W", "A", "S", "D", "SHIFT", "SPACE", "CTRL", "C")   # klawisze ruchu zapisywane przy nagrywaniu trasy
 USE_ROUTE = True            # [GUI] jesli jest nagrana trasa - chodz po niej zamiast po wyliczonych obrotach
@@ -52,6 +53,7 @@ GATE_SYNC = True            # pilnuj punktow kontrolnych w marszu (ramka pojawia
 GATE_MIN, GATE_MAX = 0.03, 0.35   # poprawka kroku: mniejszych roznic (s) nie ruszaj, wiekszych nie ufaj
 GATE_TOTAL = 0.8            # najwieksza suma poprawek w jednym odcinku (s)
 MOVE_KEYS = ("W", "A", "S", "D")
+HEADING_FAR = 75.0          # najwiekszy blad kierunku (stopnie), jaki makro poprawia na podstawie calego kompasu
 HEADING_MIN, HEADING_MARGIN = 0.82, 0.08   # kompas: minimalna zgodnosc i przewaga nad dopasowaniem "o jedna liczbe obok"
 
 BAG_ROWS = 3                # ile gornych rzedow plecaka sprawdzac (woreczki = sloty z kolorowym tlem)
@@ -247,6 +249,51 @@ def profile_match(p, q, maxs=100):
         if d < 0:
             sh += 0.5 * (y0 - y2) / d
     return sh, scores[i], scores[i] - other
+
+
+# Caly kompas dookola (3.5 kolumny na stopien, kolumna 0 = N), zlozony z paskow z prawdziwych nagran.
+COMPASS_DATA = "eNqV08mOxDAIBFAvLAW48/+f25XO3MNYiqwcUOClMPPrukb37BVVY3gEAqtXIx6eqRapGdYqqXNM7Zwz+Lh7r4ptWUAWUrofGmOJQ/fQMIO1HWhWwSNdtqocQoFKTOJl+FvNfKgNEYntWdTTjkEhTsqfnHYIFpsbbIt6i7+JeqPRHWuG3WzyXE09i3BDYY//2G24pzfpHrO5V9aYyDt30per4wcVeRoBVzPXOUUt11LIDrzXuIPTM6wOZyj42qHbfn1QhU/F52B21gEcg2bJY6S7t/a9OXBZxdJutCd1b3ZMmtlvW61vJ9zqBAF5xR0KVbx2J8buYi/RrFq/kZqx48L6F/UYC8E="
+_RING = []
+
+
+def compass_ring():
+    if not _RING:
+        _RING.extend(zlib.decompress(base64.b64decode(COMPASS_DATA)))
+    return _RING
+
+
+def compass_view(deg, w=520):
+    """Jak wyglada pasek kompasu, gdy kamera patrzy w kierunku deg (0 = N, 90 = E)."""
+    ring = compass_ring()
+    n = len(ring)
+    c = deg * PX_PER_DEG
+    a = int(math.floor(c))
+    f = c - a
+    return [ring[(a + i - w // 2) % n] * (1.0 - f) + ring[(a + i + 1 - w // 2) % n] * f for i in range(w)]
+
+
+def compass_deg(p):
+    """W ktora strone patrzy kamera: kierunek w stopniach z paska kompasu albo None, gdy nie jest to pewne.
+    Porownuje srodek paska (brzegi gra wygasza) z calym kompasem dookola."""
+    ring, half = compass_ring(), 150
+    n, m = len(ring), len(p) // 2
+    q = [min(14, v) for v in p[m - half:m + half]]
+    nq = math.sqrt(sum(v * v for v in q))
+    if nq == 0:
+        return None
+    r2 = ring + ring + ring
+    scores = []
+    for c in range(n):
+        b = r2[n + c - half:n + c + half]
+        nb = math.sqrt(sum(v * v for v in b))
+        scores.append(sum(x * y for x, y in zip(q, b)) / (nq * nb) if nb else 0.0)
+    i = max(range(n), key=scores.__getitem__)
+    other = max(v for j, v in enumerate(scores) if min(abs(j - i), n - abs(j - i)) >= 20)
+    if scores[i] < HEADING_MIN or scores[i] - other < HEADING_MARGIN:
+        return None
+    y0, y1, y2 = scores[i - 1], scores[i], scores[(i + 1) % n]
+    d = y0 - 2 * y1 + y2
+    return ((i + (0.5 * (y0 - y2) / d if d < 0 else 0.0)) / PX_PER_DEG) % 360.0
 
 
 def frame_class(st):
@@ -1619,6 +1666,7 @@ class Macro:
 
     def keep_aim(self, fn):
         """Kalibracja kreci kamera; po niej ma patrzec dokladnie tam, gdzie patrzyla przedtem."""
+        self.room = None
         aim, comp = self.rd.compass(), getattr(self.rd, "comp", 1.0)
 
         def back():
@@ -2186,26 +2234,73 @@ class Macro:
         w przypadkowa strone, bo pomylil sasiednie liczby na kompasie."""
         if not ref or not self.c360:
             return False
+        want = None
+        if self.room is not None:                    # wiadomo, jak stoi pokoj: licz na kierunkach z calego kompasu
+            want = self.route_deg(ref)
+            if want is not None and self.room:
+                want = (want + self.room) % 360.0
+                ref = compass_view(want)
+            elif self.room:
+                return False
         for _try in range(3):
             self.sleep(0.12)
-            s, c, margin = profile_match(ref, self.rd.compass(), 100)
+            now = self.rd.compass()
+            s, c, margin = profile_match(ref, now, 100)
             if c < HEADING_MIN or margin < HEADING_MARGIN:
-                return False
+                deg = compass_deg(now) if want is not None else None
+                if deg is None:
+                    return False
+                off = (want - deg + 180.0) % 360.0 - 180.0
+                if abs(off) > HEADING_FAR:
+                    return False
+                if abs(off) < 0.5:
+                    return True
+                self.turn_counts(self.deg2c(off), slow)
+                continue
             if abs(s) < 1.5:
                 return True
             self.turn_counts(int(round(s / PX_PER_DEG * self.c360 / 360.0)), slow)
         return True
 
     home_ref = None
+    room = None                      # o ile stopni pokoj jest obrocony wzgledem nagrania (None = nie wiadomo)
+    _degs = {}
+
+    def route_deg(self, ref):
+        """Kierunek zapisany na trasie, w stopniach kompasu (albo None)."""
+        k = tuple(ref)
+        if k not in self._degs:
+            self._degs[k] = compass_deg(ref)
+        return self._degs[k]
+
+    def learn_room(self):
+        """Porownaj kompas pod stolem 1 z nagraniem. Jesli da sie go odczytac, zapamietaj, o ile pokoj jest obrocony,
+        i od tej pory licz wszystkie kierunki trasy z ta poprawka. Zwraca, czy sie udalo."""
+        self.sleep(0.12)
+        now, ref = self.rd.compass(), self.play.get("start_compass")
+        now = compass_deg(now) if sum(now) >= 150 else None
+        ref = self.route_deg(ref) if ref else None
+        if now is None or ref is None:
+            return False
+        off = (now - ref + 180.0) % 360.0 - 180.0
+        if abs(off) <= 28.0:                         # ten sam pokoj, tylko krzywo wycelowane
+            self.turn_counts(-self.deg2c(off), 2.2)
+            off = 0.0
+        self.room = off
+        if off:
+            log(_("Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.") % (round(now) % 360, round(ref) % 360))
+        return True
 
     def home_align(self, after_lap=False):
         """Pod stolem 1: ten sam kierunek kamery co przy nagrywaniu (wg kompasu). Bez krokow w bok / w tyl."""
         self.status = _("Ustawia kamerę")
         ref = self.home_ref if after_lap and self.home_ref else self.play.get("start_compass")
+        if self.room is None and not after_lap:      # najpierw caly kompas: napisy co 90 stopni bywaja mylaco podobne
+            self.learn_room()
         if not self.fix_heading(ref, 1.0 if after_lap else 2.2):
             if after_lap and self.yaw:
                 self.turn_counts(-self.yaw)          # kompas nieczytelny: cofnij dokladnie tyle, ile obrocono
-            else:
+            elif self.room is None:
                 log(_("UWAGA: kamera patrzy w inną stronę niż przy nagrywaniu (albo nie widzę kompasu) - nie obracam "
                     "jej na siłę. Stań i wyceluj jak na początku nagrywania."))
                 own = self.rd.compass()              # pokoj obrocony inaczej niz na nagraniu: po kazdym okrazeniu
@@ -2228,6 +2323,9 @@ class Macro:
         punktow - pierwsze okrazenie po starcie.
         watch (lista, test trasy): dopisywane sa pary (czas, stan ramki)."""
         self.status = _("Idzie: ") + name
+        if self.aside is not None:                   # przy sejfie patrzyl w bok: najpierw wroc na kierunek trasy
+            self.turn_counts(self.aside - self.yaw)
+            self.aside = None
         ev = seg["events"]
         i, n = 0, len(ev)
         turned = 0
@@ -2313,12 +2411,84 @@ class Macro:
         self.fix_heading(seg.get("compass"))
         if self.state() in want:
             return
+        safe = "single" in want
+        at = [0.0, 0.0]
+        if safe and self.hint and self.hunt(want, [self.hint], at):
+            return                                   # tam, gdzie znalazl go poprzednio
         log(_("Po odtworzeniu nie widzę ramki (%s) - poprawiam pozycję...") % name)
-        if self.walk_until(want, 0.7) or self.side_search(want) or self.seek(want):
+        base, t0 = self.yaw, self.now()
+        seen = self.walk_until(want, 0.7)
+        at[0] += self.now() - t0
+        if not seen:
+            seen = self.side_search(want)
+            at[1] -= 0.0 if seen else 0.7            # tyle zostaje w lewo po calym szukaniu w bok
+        if seen or self.seek(want):
+            if safe and self.yaw != base and self.state() in want:
+                self.aside = base                    # sejf jest z boku: odloz stad, a na kierunek trasy wroc potem
+                return
             self.fix_heading(seg.get("compass"))
             if self.state() in want or self.walk_until(want, 0.5):
                 return
+        if safe:
+            log(_("Dalej nie widzę sejfu - szukam szerzej..."))
+            if self.hunt(want, self.HUNT, at):
+                return
+            self.screen_shot("makro_harvest_sejf.png")
         raise Stop(_("po nagranej trasie nie znalazłem: %s. Nagraj trasę jeszcze raz (F4) albo wklej dziennik") % name)
+
+    aside = None                     # kierunek trasy, do ktorego trzeba wrocic po sejfie znalezionym z boku
+    hint = None                      # gdzie ostatnio znalazl sejf: (do przodu, w prawo) w sekundach marszu i kat
+    HUNT = ((0.3, 0.0, 0), (0.3, 0.8, 0), (0.3, -1.4, 0), (-0.5, 0.0, 0), (1.1, 0.0, 0))
+
+    def slip(self, key, t, want):
+        """Idz w jedna strone, az minie czas albo pojawi sie ramka. Zwraca (czy widac, ile szedl)."""
+        t0 = self.now()
+        seen = False
+        self.inp.key_down(key)
+        try:
+            while self.now() - t0 < t:
+                self.sleep(0.03)
+                if self.state() in want:
+                    seen = True
+                    self.sleep(random.uniform(0.04, 0.09))
+                    break
+        finally:
+            self.inp.key_up(key)
+        return seen, self.now() - t0
+
+    def hunt(self, want, spots, at):
+        """Szukaj sejfu z kilku miejsc dookola: w kazdym rozejrzyj sie na boki. at = gdzie teraz stoi wzgledem konca odcinka."""
+        base = self.yaw
+        for f, r, first in spots:
+            for axis, goal, plus, minus in ((0, f, KEY_FORWARD, KEY_BACK), (1, r, KEY_RIGHT, KEY_LEFT)):
+                left = goal - at[axis]
+                if abs(left) >= 0.05:
+                    seen, t = self.slip(plus if left > 0 else minus, abs(left), want)
+                    at[axis] += t if left > 0 else -t
+                    self.pause(0.05, 0.1)
+                    if seen and self.state() in want:
+                        return self.found_aside(base, at)
+            for d in sorted((0, 18, -18, 36, -36, 54, -54), key=lambda d: abs(d - first)):
+                self.turn_counts(base + self.deg2c(d) - self.yaw)
+                self.pause(0.1, 0.16)
+                if self.state() in want:
+                    return self.found_aside(base, at)
+            self.turn_counts(base - self.yaw)
+        return False
+
+    def found_aside(self, base, at):
+        self.aside = base
+        self.hint = (at[0], at[1], round((self.yaw - base) * 360.0 / self.c360))
+        return True
+
+    def screen_shot(self, name):
+        """Zapisz obok programu, co widac w grze, zeby dalo sie sprawdzic, na czym stanelo."""
+        try:
+            self.bag_shot = (1920, 1080, self.s.grab(0, 0, 1920, 1080))
+        except Exception:
+            return
+        self.write_shot(name)
+        log(_("Zrzut z tej chwili jest obok programu: %s.") % name)
 
     def record_route(self):
         """Nagrywanie trasy z dowolna liczba stolow i sejfow. Uzytkownik sam chodzi; przy kazdym stole/sejfie
@@ -2461,6 +2631,7 @@ class Macro:
         Test pisze tez w dzienniku, co widzi przy kazdym stole i po drodze, a na koniec podsumowanie."""
         self.yaw = 0
         self.legs = []
+        self.room = self.aside = self.hint = None
         self.prepare()
         st = self.state()
         if st not in self.TABLE:

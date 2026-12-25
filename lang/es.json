@@ -443,5 +443,7 @@
  "aktualizacja zmienia poprzednią wiadomość zamiast wysyłać nową": "la actualización cambia el mensaje anterior en vez de enviar otro",
  "Co ma być w aktualizacji": "Qué incluye la actualización",
  "Osobne wiadomości": "Mensajes aparte",
- "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "La dirección del webhook se guarda cifrada en este ordenador. No se la enseñes a nadie."
+ "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "La dirección del webhook se guarda cifrada en este ordenador. No se la enseñes a nadie.",
+ "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "La sala está girada de otra forma que en la grabación (brújula %d°, grabación %d°): lo tengo en cuenta.",
+ "Dalej nie widzę sejfu - szukam szerzej...": "Sigo sin ver la caja fuerte: busco en una zona más amplia..."
 }

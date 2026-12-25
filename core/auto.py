@@ -89,6 +89,7 @@ class Auto(M.Macro):
     on_table = None                  # wywolywane po obejrzeniu stolu: (stol, rosliny, wiatrak, pompa, lampa)
     slot = None                      # przy ktorym stole jest
     soft = False                     # plynne obroty
+    shot = False                     # czy byl juz zrzut okna stolu, ktorego nie zna
     lost = 0                         # ile razy z rzedu nie doszlo do stolu
     memo = {}                        # co pamieta program: "known" stoly z ostatniego sprawdzenia, "boost" ulepszenia, "age" sekundy od zbioru, "bare" puste
     known = False                    # czy pierwsze okrazenie wlasnie ustalilo, ktore stoly stoja
@@ -178,38 +179,60 @@ class Auto(M.Macro):
             self.pause(0.12, 0.22)
         return False
 
-    def open_panel(self, row, kind):
-        """Otworz okno stolu z danego wiersza, przeczytaj je i zamknij. ESC tylko wtedy, gdy okno naprawde jest otwarte."""
+    def open_panel(self, row):
+        """Otworz okno stolu z danego wiersza, przeczytaj je i zamknij. Zwraca (ktore okno, co w nim jest) albo None.
+        Ramka znika tylko wtedy, gdy cos sie otworzylo, wiec okno, ktorego makro nie zna, tez zostanie zamkniete:
+        z otwartym oknem kamera sie nie obraca i cala dalsza droga jest zla."""
         if not self.pick_row(row):
             return None
         self.tap(M.KEY_INTERACT)
-        got = None
+        got = kind = None
         end = self.now() + 1.8
         while self.now() < end:
             self.sleep(0.08)
-            if self.eyes.panel():
+            kind = self.eyes.panel()
+            if kind:
                 self.pause(0.25, 0.4)
                 if self.eyes.panel() == kind:
-                    got = self.eyes.plants() if kind == "plants" else self.eyes.boosts()
+                    got = kind, self.eyes.plants() if kind == "plants" else self.eyes.boosts()
                 break
-        for _try in range(3):
+        blind = 0 if kind else 2                     # najwyzej dwa razy: gdyby okna nie bylo, drugie ESC zamknie menu gry
+        for _try in range(4):
             if not self.eyes.panel():
-                break
+                if self.state() in self.TABLE or not blind:
+                    break
+                blind -= 1
+                if not self.shot:
+                    self.shot = True
+                    self.screen_shot("makro_harvest_stol.png")
             self.tap(M.KEY_CLOSE)
             self.pause(0.3, 0.45)
-        end = self.now() + 1.2
-        while self.state() not in self.TABLE and self.now() < end:
-            self.sleep(0.06)
+            end = self.now() + 0.9
+            while self.state() not in self.TABLE and self.now() < end:
+                self.sleep(0.06)
         return got
+
+    def over(self):
+        """Jaka ikona wisi nad stolem, przed ktorym stoi: "grow", "ready", "empty" albo None."""
+        x0, side, least, most = NEAR
+        near = [(abs(x - x0), k) for k, x, size in self.eyes.icons() if abs(x - x0) < side and least <= size <= most]
+        return KINDS[min(near)[1]] if near else None
 
     def survey(self, n):
         """Pierwszy raz przy stole: jakie sa rosliny i co jest zamontowane."""
         self.status = _("Ogląda: ") + self.name(n)
         t = self.tab[n]
-        plants = self.open_panel(1, "plants")
-        self.pause(0.15, 0.3)
-        boost = self.open_panel(2, "boost")
+        empty = self.over() == "empty" and self.over() == "empty"
+        seen = {}
+        for row in (1, 2):
+            got = self.open_panel(row)
+            if got:
+                seen[got[0]] = got[1]
+            self.pause(0.15, 0.3)
         self.pick_row(0)
+        plants, boost = seen.get("plants"), seen.get("boost")
+        if plants is None and empty:
+            plants = [-1] * 6                        # gra pokazuje nad stolem, ze nic na nim nie rosnie
         t["tries"] = t.get("tries", 0) + 1
         if plants is None or boost is None:
             log(_("%s: nie udało się przeczytać okna stołu.") % self.name(n).capitalize())
@@ -288,9 +311,12 @@ class Auto(M.Macro):
             self.play_segment(seg, _("sejf") if n == "safe" else self.name("A1" if n == "home" else n), None, i)
             self.at = (i + 1, False, 0.0, 0.0)
             if n == "safe":
-                self.arrive(seg, ("single",), _("sejf"))
                 if self.carrying:
+                    self.arrive(seg, ("single",), _("sejf"))
                     self.deposit()
+                else:                                # nie ma czego odlozyc: sejf nie jest potrzebny, tylko dobry kierunek
+                    self.pause(0.1, 0.2)
+                    self.fix_heading(seg.get("compass"))
             elif n == "home":
                 self.arrive(seg, self.TABLE, self.name("A1"))
                 self.home_align(after_lap=True)
@@ -399,7 +425,8 @@ class Auto(M.Macro):
     def run_auto(self, test=False):
         self.yaw, self.legs, self.leg_time, self.carrying = 0, [], {}, False
         self.tab = {n: {"has": None, "at": None} for n in SLOTS}
-        self.way, self.slot, self.lost, self.known = 0, None, 0, False
+        self.way, self.slot, self.lost, self.known, self.shot = 0, None, 0, False, False
+        self.room = self.aside = self.hint = None
         if self.eyes.fn is None or len(self.ways) != len(SLOTS):
             raise Stop(_("tryb automatyczny nie działa w tej wersji programu"))
         self.prepare()

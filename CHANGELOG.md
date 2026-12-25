@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- **An empty table no longer stops automatic mode**: The macro closes the window of an empty table and moves on. Before, it left the window open, so the camera did not turn and it missed the safe.
+- **The right direction in every room**: The macro reads from the compass how the room is turned and corrects its direction on the way, on routes too. Before, it could drift off in a room turned differently than in the recording.
+- **Better at finding the safe**: When it does not see the safe right away, it looks around from a few spots and remembers where it found it. In automatic mode it does not look for the safe at all when there is nothing to put away.
+
 ## 1.8.0
 
 - **A safe window like in the game**: Click the safe in the 3D room and a window with slots and bags opens: how many you have, which kinds and what they are worth.
