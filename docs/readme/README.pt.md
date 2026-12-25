@@ -25,7 +25,8 @@
 - **Modo automático (beta)**: sem escolher nem gravar rota. Confere quais mesas você tem, lê as plantas e as melhorias, colhe e enche o cofre.
 - **Mostra tudo em 3D**: Seu quarto, o personagem, a rota, um relógio sobre cada mesa e o valor do cofre.
 - **Mesas como as suas**: Clique em uma mesa e mude na hora: ventilador, bomba, lâmpada UV e cada um dos 6 lugares separadamente – verde, roxo, dourado ou vazio.
-- **Cofre T1, T2 ou T3**: 54, 108 ou 162 espaços, cada um mais alto. A janela calcula mais ou menos quantos sacos há dentro e quanto valem.
+- **Cofre como no jogo**: Clique no cofre do quarto 3D e abre uma janela com os espaços e os saquinhos: quantos há de cada tipo e quanto valem. Funciona com T1, T2 e T3, com 54, 108 ou 162 espaços.
+- **Discord**: Cole o endereço de um webhook e o programa escreve no seu canal, no idioma dele. Você escolhe a frequência e o conteúdo: valor do cofre, quanto está cheio, voltas, ganhos. Também avisa quando a macro para sozinha.
 - **12 temas, clima e efeitos** ou tudo desligado com um clique (*Ajustes → Desempenho*).
 - **Uma janela pequena**: Só o quarto em 3D, o que está acontecendo e qual tecla apertar. Fica por cima do jogo.
 - **Se corrige sozinha**: Confere a bússola e os avisos depois de cada trecho, para a rota não desviar.

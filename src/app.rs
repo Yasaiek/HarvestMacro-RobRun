@@ -1,4 +1,5 @@
 //! The program: settings, routes, counters, what the page shows and what it may ask for.
+mod discord;
 use crate::{core::Core, pack, routes::{self, *}, say, text, text::tr, update, util::*, win, VERSION};
 use std::{collections::VecDeque, fmt::Display, io::Write, path::PathBuf, sync::{atomic::{AtomicBool, AtomicI32, Ordering::*}, Arc, Mutex}, time::Instant};
 
@@ -79,11 +80,12 @@ pub struct St {
     timers: serde_json::Map<String, J>, pub lines: VecDeque<(u64, String, &'static str)>, pub events: VecDeque<(u64, &'static str, J)>,
     pub rev: u64, keys: Vec<(&'static str, String)>, held: Vec<&'static str>, keys_open: bool,
     want: Option<(isize, bool)>, seen: Seen, news_from: Option<String>, pub upd: (&'static str, String), pub restart: bool, pub resize: bool,
-    pub usage: J, rec: (Option<usize>, Option<char>, bool), core_pid: u32,
+    pub usage: J, rec: (Option<usize>, Option<char>, bool), core_pid: u32, dc: discord::Dc,
 }
 pub struct App {
     pub s: Mutex<St>, pub core: Core, pub mark: String, pub leaving: AtomicBool, pub clients: AtomicI32, pub last_client: Mutex<Option<Instant>>,
-    stop: AtomicBool, done: AtomicBool, updating: Mutex<()>,
+    stop: AtomicBool, done: AtomicBool, updating: Mutex<()>, /// the last messages to Discord are out
+    pub dc_done: AtomicBool,
 }
 
 impl St {
@@ -96,6 +98,7 @@ impl St {
     fn line(&mut self, l: String) {
         let has = |w: &[&str]| w.iter().any(|w| l.contains(w));
         let kind = if has(&["STOP:", "STOP :", "BŁĄD", "BLAD", "ERROR"]) { "bad" } else if has(&["UWAGA", "WARNING", "ACHTUNG", "ATENCIÓN", "ATTENTION", "ATENÇÃO", "ВНИМАНИЕ", "УВАГА"]) { "warn" } else if has(&["OK"]) { "ok" } else { "" };
+        if kind == "bad" { self.dc.why = l.split_once("] ").map_or(&*l, |x| x.1).trim_start_matches("STOP:").trim_start_matches("STOP :").trim().into() }
         self.lines.push_back((self.lines.back().map_or(1, |x| x.0 + 1), l, kind));
         while self.lines.len() > 300 { self.lines.pop_front(); }
     }
@@ -221,7 +224,7 @@ impl St {
             "slots": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), json!([s.1, s.2]))).collect()), "grow": J::Object(GROW.iter().map(|g| (g.0.to_string(), json!(g.1))).collect()),
             "tables": J::Object(SLOTS.iter().map(|s| (s.0.to_string(), table(&self.cfg["tables"], s.0))).collect()), "tier": self.cfg["safe"]["tier"],
             "found": self.found(), "way": self.way(), "caps": {"1": SAFE_SLOTS[0], "2": SAFE_SLOTS[1], "3": SAFE_SLOTS[2]}, "price": PRICE, "mini": self.mini(), "look": if self.cfg["look"].is_object() { self.cfg["look"].clone() } else { json!({}) },
-            "cfg": cfg, "keys": keys(&|a| self.key(a.0).into()), "defkeys": keys(&|a| a.2.into()), "news": news.get(text::lang()).unwrap_or(&news["en"]), "from": self.news_from, "text": words})
+            "cfg": cfg, "keys": keys(&|a| self.key(a.0).into()), "defkeys": keys(&|a| a.2.into()), "news": news.get(text::lang()).unwrap_or(&news["en"]), "from": self.news_from, "dc": self.dc_boot(), "text": words})
     }
     /// What changes while the macro works.
     pub fn state(&mut self) -> J {
@@ -244,7 +247,7 @@ impl St {
             "upd": [json!(self.upd.0), json!(self.upd.1), json!(if self.upd.0 == "load" { update::PART.load(Relaxed) } else { 0 })],
             "sure": [truthy(&safe["sure"]) || !any(&safe["in"]), self.money_sure || self.money == 0, truthy(&self.cfg["earned_sure"]) || earned == 0],
             "timers": J::Object(self.timers.iter().map(|(k, v)| (k.clone(), json!(round(v.as_f64().unwrap_or(0.0), 1)))).collect()), "tip": tip, "kind": kind, "step": step,
-            "warn": self.overlap(), "log": self.lines.back().map_or(0, |l| l.0), "ev": self.events.back().map_or(0, |l| l.0),
+            "warn": self.overlap(), "dc": self.dc_state(), "log": self.lines.back().map_or(0, |l| l.0), "ev": self.events.back().map_or(0, |l| l.0),
             "see": [sees, yn(inv, "otwarty", "zamknięty"), yn(comp, "widoczny", "nie widzę"), size, if m.c360 > 0.0 { tr("%.0f / obrót").replace("%.0f", &format!("{:.0}", m.c360)) } else { tr("zmierzę przy starcie") }, route]})
     }
     /// One sentence: what to do now. (text, "" / "hit" / "warn", step 1-3 or 0)
@@ -304,6 +307,7 @@ impl St {
             for (b, n) in self.bag.iter_mut().zip(n) { *b += n }
         }
         self.keep_timers();
+        self.tell_harvest();
         self.event("harvest", json!(slot));
     }
     /// The automatic mode looked at a table: what grows there and which boosts are on.
@@ -353,7 +357,7 @@ impl St {
             self.cfg["earned"] = json!(earned + worth);
         }
         self.keep_timers();
-        if sum != 0 { self.event("deposit", json!([sum, worth])) }
+        if sum != 0 { self.tell_deposit(); self.event("deposit", json!([sum, worth])) }
     }
 }
 fn clock() -> String { let t = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() }; format!("[{:02}:{:02}:{:02}]", t.wHour, t.wMinute, t.wSecond) }
@@ -363,7 +367,7 @@ impl App {
         let saved = read_value(&settings_file()).filter(J::is_object);
         text::set_lang(saved.as_ref().and_then(|s| text::known(s["lang"].as_str()?)).unwrap_or_else(text::of_windows));
         let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false, "auto_check": true,
-            "c360": null, "lang": text::lang(), "auto_update": true, "stats": true, "route": null, "look": {}, "total": 0, "safe": {}, "earned": 0});
+            "c360": null, "lang": text::lang(), "auto_update": true, "stats": true, "route": null, "look": {}, "total": 0, "safe": {}, "earned": 0, "dc": {}});
         let mut news_from = None;
         if let Some(J::Object(s)) = saved {
             for (k, v) in s { if k != "use_table2" { cfg[k] = v } }
@@ -382,10 +386,11 @@ impl App {
         let mut st = St {
             cfg, routes: vec![], route: None, m: Macro { c360, comp: 1.0, ..Default::default() }, running: false, testing: false, demo, target: 0, locked: false, top: 0, iconic: false, tab: false,
             game: Game::of((0, 0, size.0, size.1)), t0: None, elapsed: 0, base: [0; 3], packs: 0, money: 0, money_sure: true, bag: [0; 3], timers, lines: VecDeque::new(), events: VecDeque::new(), rev: 1, keys, held: vec![],
-            keys_open: false, want: None, seen: (None, None, None), news_from, upd: ("", String::new()), restart: false, resize: false, usage: J::Null, rec: (None, None, false), core_pid: 0,
+            keys_open: false, want: None, seen: (None, None, None), news_from, upd: ("", String::new()), restart: false, resize: false, usage: J::Null, rec: (None, None, false), core_pid: 0, dc: Default::default(),
         };
         st.load_routes();
-        Arc::new(App { s: Mutex::new(st), core: Core::default(), mark: rand_hex(8), leaving: AtomicBool::new(false), clients: AtomicI32::new(0), last_client: Mutex::new(None), stop: AtomicBool::new(false), done: AtomicBool::new(false), updating: Mutex::new(()) })
+        st.dc_load();
+        Arc::new(App { s: Mutex::new(st), core: Core::default(), mark: rand_hex(8), leaving: AtomicBool::new(false), clients: AtomicI32::new(0), last_client: Mutex::new(None), stop: AtomicBool::new(false), done: AtomicBool::new(false), updating: Mutex::new(()), dc_done: AtomicBool::new(false) })
     }
     pub fn st(&self) -> std::sync::MutexGuard<'_, St> { lock(&self.s) }
     pub fn left(&self) -> bool { self.leaving.load(Relaxed) }
@@ -466,6 +471,8 @@ impl App {
         self.stop.store(false, Relaxed);
         self.done.store(false, Relaxed);
         let (me, own, awake) = (self.clone(), s.top, s.is("keep_awake"));
+        let real = matches!(what, "run" | "auto");
+        if real { s.tell_start() }
         spawn(move || {
             let held = awake.then(win::Awake::new);
             if let Some(a) = &held { me.st().log(say!("Pilnuję, żeby Windows nie uśpił komputera: prośba do systemu%s + co ok. minutę znak aktywności podczas czekania.", if a.0 { String::new() } else { tr(" (odrzucona)") })) }
@@ -487,6 +494,7 @@ impl App {
             s.rev += 1;
             s.m.recording = false;
             s.m.status = tr("Zatrzymane");
+            if real { let asked = me.stop.load(Relaxed) || me.left(); s.tell_end(asked) }
         });
     }
     /// The game's window in front; if Windows did not let the program do it, the player has 20 seconds to click it.
@@ -606,7 +614,7 @@ impl App {
             "folder" => { let d = dir(); if let Err(e) = std::fs::create_dir_all(&d) { s.log(say!("Folder z trasami: %s (%s)", d.display(), e)) } else { spawn(move || { win::shell(d); }) } }
             "keysopen" => s.keys_open = truthy(&a["on"]),
             "keys" if a["keys"].is_object() => return Ok(json!(self.keys(s, &a["keys"]))),
-            _ => return Err(name.into()),
+            _ => return self.dc_command(s, name, a).ok_or_else(|| name.into()),
         }
         Ok(J::Null)
     }

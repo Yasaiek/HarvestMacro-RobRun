@@ -4,8 +4,8 @@
   const qs = new URLSearchParams(location.search), wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sec = () => Date.now() / 1000;
   let lang = qs.get('lang') || 'en', boot = null, es = null, job = 0, rev = 1, lineNo = 0, evNo = 0;
   const lines = [], evs = [], timers = {}, tables = { A1: [1, 1, 1, 0, 0, 0, 0, 0, 0], A2: [1, 1, 0, 1, 0, 0, 1, 2, 0], B1: [1, 0, 1, 2, 2, 2, 2, 2, 2], B2: [0, 1, 0, 1, 1, 0, 0, 1, 1], C1: [1, 1, 1, 1, 1, 1, 1, 1, 1], C2: [0, 0, 0, 0, -1, 0, 0, 0, -1] };
-  const D = { mini: qs.get('mini') === '1', route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
-  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], sure: [true, true, true], upd: ['', ''] };
+  const D = { mini: qs.get('mini') === '1', dc: null, route: 'builtin:6', hidden: new Set(), extra: [], names: {}, maps: {}, cfg: null, keys: null, tier: 1, safe: [112, 46, 38], look: { sound: 0 }, tables: Object.fromEntries(Object.entries(tables).map(([k, [fan, pump, lamp, ...plants]]) => [k, { fan, pump, lamp, plants }])) };
+  const S = { win: false, run: false, rec: false, status: '', act: '', at: null, n: [0, 0, 0], total: 27, time: 0, money: 0, dep: 0, earned: 1840000, tip: '', kind: '', step: 3, use: [.9, 182, 1.1, 181, 1.1], sure: [true, true, true], upd: ['', ''], dc: '' };
   try { const t = localStorage.getItem('demoTheme'); if (t) D.look.theme = t; } catch (e) {}
   const X = (k, ...a) => { let i = 0; return (boot.sim[k] || k).replace(/%[sd]/g, () => a[i++]); }, clock = () => new Date().toTimeString().slice(0, 8);
   const say = (t, kind = '') => { lines.push([++lineNo, `[${clock()}] ${t}`, kind]); if (lines.length > 80) lines.shift(); }, ev = (k, d) => evs.push([++evNo, k, d]);
@@ -61,10 +61,12 @@
     tier: (a) => { D.tier = a.tier; bump(); }, empty: () => { D.safe = [0, 0, 0]; bump(); }, timer: (a) => { if (a.start) timers[a.slot] = sec(); else delete timers[a.slot]; push(); }, keys: (a) => { D.keys = a.keys; bump(); },
     route: (a) => { if (!S.run) { D.route = a.id; D.cfg.auto = false; bump(); } }, hide: (a) => { if (S.run) stop(); for (const r of routes()) if (a.id ? r.id === a.id : r.builtin) D.hidden.add(r.id); if (D.hidden.has(D.route)) D.route = (routes().find((r) => !r.hidden) || { id: null }).id; bump(); }, unhide: (a) => { if (a.id) D.hidden.delete(a.id); else D.hidden.clear(); if (!D.route) D.route = a.id || (routes().find((r) => !r.hidden) || { id: null }).id; bump(); },
     rename: (a) => { if (a.id.startsWith('demo:')) { D.names[a.id] = String(a.name).slice(0, 40); bump(); } }, delete: (a) => { D.extra = D.extra.filter((r) => r.id !== a.id); if (D.route === a.id) D.route = 'builtin:6'; bump(); },
+    // Discord: only shown, what is typed here goes nowhere
+    hook: (a) => { D.dc.hook = 'url' in a; S.dc = D.dc.hook ? 'ok' : ''; bump(); }, hooknow: () => { S.dc = 'wait'; push(); setTimeout(() => { S.dc = 'ok'; push(); }, 900); }, dcset: (a) => { if (a.key === 'every') D.dc.every[D.dc.unit] = a.value; else if (a.key in D.dc.on) D.dc.on[a.key] = !!a.value; else D.dc[a.key] = a.value; },
     calibrate: () => { say(X('Tryb demo - bez gry nic nie uruchamiam.')); push(); }, diagnose: () => cmd.calibrate(),
   };
   const theme = () => { try { localStorage.setItem('demoTheme', D.look.theme); } catch (e) {} if (parent !== window) parent.postMessage({ harvestDemo: 'theme', key: D.look.theme }, location.origin); };
-  async function load(l) { const b = await (await (l === firstL ? first.then((r) => r.clone()) : real(`boot-${l}.json`))).json(); lang = l; boot = b; D.cfg = D.cfg || Object.assign({}, b.cfg); D.keys = D.keys || Object.assign({}, b.keys); }
+  async function load(l) { const b = await (await (l === firstL ? first.then((r) => r.clone()) : real(`boot-${l}.json`))).json(); lang = l; boot = b; D.dc = D.dc || JSON.parse(JSON.stringify(b.dc)); D.cfg = D.cfg || Object.assign({}, b.cfg); D.keys = D.keys || Object.assign({}, b.keys); }
   const json = (v) => new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }), real = window.fetch.bind(window), firstL = lang, first = real(`boot-${lang}.json`); first.catch(() => {});
   window.fetch = async (u, init) => {
     if (u === 'pics') { // postep dla paska ladowania na stronie
@@ -73,7 +75,7 @@
       const d = new Date(), m = d.getMonth(), xm = D.look.theme === 'xmas' || m === 11 || (m === 0 && d.getDate() <= 6); new Image().src = `hero_${xm ? 's' : 'c'}${qs.get('mini') === '1' ? '_m' : ''}.webp`;
       return new Response(new Blob(got), { headers: { 'Content-Type': 'application/json' } });
     }
-    if (u === 'boot') { if (!boot) { await load(lang).catch(() => load('en')); seed(); setInterval(tick, 250); } return json(Object.assign({}, boot, { rev, lang, routes: routes(), route: D.route, tables: D.tables, tier: D.tier, mini: D.mini, look: D.look, cfg: D.cfg, keys: D.keys, from: null, sim: undefined })); }
+    if (u === 'boot') { if (!boot) { await load(lang).catch(() => load('en')); seed(); setInterval(tick, 250); } return json(Object.assign({}, boot, { rev, lang, routes: routes(), route: D.route, tables: D.tables, tier: D.tier, mini: D.mini, look: D.look, cfg: D.cfg, keys: D.keys, dc: D.dc, from: null, sim: undefined })); }
     if (u === 'do') { const a = JSON.parse(init.body), f = cmd[a.do]; if (f) f(a); return json({ out: true, err: null }); }
     return real(u, init);
   };

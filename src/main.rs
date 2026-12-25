@@ -83,7 +83,7 @@ fn run(app: &Arc<App>, url: &str, args: &[String], only: Option<win::Only>) {
         app.st().tab = tab;
     } else if cfg!(debug_assertions) { let _ = std::fs::write(here().join("adres.txt"), url); } // tests only
     if !demo {
-        for f in [App::core_loop as fn(&Arc<App>), |a| a.update(false, false), |a| a.stats()] { let a = app.clone(); spawn(move || f(&a)) }
+        for f in [App::core_loop as fn(&Arc<App>), |a| a.update(false, false), |a| a.stats(), App::hook_loop] { let a = app.clone(); spawn(move || f(&a)) }
         update::clean();
         spawn(pack::clean);
     }
@@ -141,6 +141,8 @@ fn run(app: &Arc<App>, url: &str, args: &[String], only: Option<win::Only>) {
     // the macro lets go of the keys before the program ends
     let t = Instant::now();
     while app.st().running && t.elapsed().as_secs() < 3 { nap_ms(20) }
+    // and Discord hears that the program is closed
+    while !demo && !app.dc_done.load(Relaxed) && t.elapsed().as_secs() < 5 { nap_ms(20) }
     nap_ms(150);
 }
 /// The new version stands exactly where the old one's window was, and only then closes it.

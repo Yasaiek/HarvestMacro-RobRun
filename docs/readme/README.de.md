@@ -25,7 +25,8 @@
 - **Automatikmodus (Beta)**: ohne Route auszuwählen oder aufzunehmen. Er prüft, welche Tische du hast, liest Pflanzen und Upgrades aus, erntet und füllt den Tresor.
 - **Zeigt alles in 3D**: Dein Raum, die Figur, die Route, eine Uhr über jedem Tisch und der Wert des Tresors.
 - **Tische wie deine**: Klick einen Tisch an und ändere ihn sofort: Ventilator, Pumpe, UV-Lampe und jeden der 6 Plätze einzeln – grün, lila, gold oder leer.
-- **Tresor T1, T2 oder T3**: 54, 108 oder 162 Plätze, jeder höher als der vorige. Das Fenster rechnet aus, wie viele Beutel ungefähr drin sind und was sie wert sind.
+- **Tresor wie im Spiel**: Klick im 3D-Raum auf den Tresor und es öffnet sich ein Fenster mit Plätzen und Beuteln: wie viele von jeder Sorte und was sie wert sind. Für T1, T2 und T3 mit 54, 108 oder 162 Plätzen.
+- **Discord**: Füg eine Webhook-Adresse ein und das Programm schreibt in deinem Kanal, in seiner Sprache. Du bestimmst, wie oft und was: Wert des Tresors, wie voll er ist, Runden, Verdienst. Es meldet sich auch, wenn das Makro von selbst stoppt.
 - **12 Designs, Wetter und Effekte** oder alles aus mit einem Klick (*Optionen → Leistung*).
 - **Ein kleines Fenster**: Nur der 3D-Raum, was gerade passiert und welche Taste du drückst. Es bleibt über dem Spiel.
 - **Korrigiert sich selbst**: Prüft nach jedem Abschnitt den Kompass und die Hinweise, damit die Route nicht abdriftet.

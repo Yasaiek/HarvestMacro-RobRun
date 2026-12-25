@@ -25,7 +25,8 @@
 - **Automatic mode (beta)**: no route to pick or record. It checks which tables you have, reads the plants and upgrades, harvests and fills the safe.
 - **Shows everything in 3D**: your room, the character, the route, a clock above every table (digital or round) and where to stand before you start.
 - **Your tables**: click a table on the map to change its fan, water pump and UV lamp, and each of its 6 plants on its own (green, purple, gold or empty). The clocks follow the upgrades, from 60 down to 40 minutes.
-- **Safe T1, T2 or T3**: works out roughly how many packages are in the safe and what they are worth.
+- **Safe like in the game**: Click the safe in the 3D room and a window opens with its slots and bags: how many of each kind and what they are worth. Works for T1, T2 and T3, with 54, 108 or 162 slots.
+- **Discord**: Paste a webhook address and the program writes on your channel, in its own language. You choose how often and what: the value of the safe, how full it is, laps, earnings. It also tells you when the macro stops by itself.
 - **12 themes, weather and effects**, or everything off in one click (*Settings → Performance*).
 - **A small window** that stays on top of the game: the 3D room, what is happening now and which key to press.
 - **Corrects itself**: checks the compass and the on-screen prompts after every leg, so the route doesn't drift.

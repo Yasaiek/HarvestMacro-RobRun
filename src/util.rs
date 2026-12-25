@@ -57,3 +57,27 @@ pub fn ver_nums(v: &str) -> [u64; 3] {
 }
 /// a > b
 pub fn newer(a: &str, b: &str) -> bool { ver_nums(a) > ver_nums(b) }
+
+// ---- secrets: only this Windows account on this PC can read them back
+fn crypt(b: &[u8], seal: bool) -> Option<Vec<u8>> {
+    use windows::Win32::{Foundation::{LocalFree, HLOCAL}, Security::Cryptography::*};
+    let from = CRYPT_INTEGER_BLOB { cbData: b.len() as u32, pbData: b.as_ptr() as *mut u8 };
+    let mut to = CRYPT_INTEGER_BLOB::default();
+    unsafe {
+        if seal { CryptProtectData(&from, None, None, None, None, CRYPTPROTECT_UI_FORBIDDEN, &mut to) } else { CryptUnprotectData(&from, None, None, None, None, CRYPTPROTECT_UI_FORBIDDEN, &mut to) }.ok()?;
+        let out = std::slice::from_raw_parts(to.pbData, to.cbData as usize).to_vec();
+        LocalFree(Some(HLOCAL(to.pbData as _)));
+        Some(out)
+    }
+}
+pub fn seal(s: &str) -> String { crypt(s.as_bytes(), true).map_or(String::new(), |b| hex(&b)) }
+pub fn unseal(s: &str) -> String {
+    let b: Option<Vec<u8>> = (0..s.len() / 2).map(|i| s.get(2 * i..2 * i + 2).and_then(|x| u8::from_str_radix(x, 16).ok())).collect();
+    b.filter(|b| !b.is_empty()).and_then(|b| crypt(&b, false)).and_then(|b| String::from_utf8(b).ok()).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn keeps_a_secret() { let s = seal("zażółć:123"); assert!(s.len() > 40 && !s.contains("123:")); assert_eq!(unseal(&s), "zażółć:123"); assert_eq!(unseal("00ff"), ""); assert_eq!(unseal("zła"), "") }
+}

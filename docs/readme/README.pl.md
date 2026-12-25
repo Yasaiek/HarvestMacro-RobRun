@@ -25,7 +25,8 @@
 - **Tryb automatyczny (beta)**: bez wybierania i nagrywania trasy. Sprawdza, które stoły masz, odczytuje rośliny i ulepszenia, zbiera i odkłada do sejfu.
 - **Wszystko widać w 3D**: pokój, postać, trasa, zegar nad każdym stołem (cyfrowy albo okrągły) i miejsce, w którym masz stanąć przed startem.
 - **Twoje stoły**: klikasz stół na mapce i zmieniasz wiatrak, pompę wodną, lampę UV i każdą z 6 roślin osobno (zielona, fioletowa, złota albo puste miejsce). Zegary liczą czas według ulepszeń, od 60 do 40 minut.
-- **Sejf T1, T2 albo T3**: liczy, ile mniej więcej woreczków jest w sejfie i ile są warte.
+- **Sejf jak w grze**: Kliknij sejf w pokoju 3D, a otworzy się okno z miejscami i woreczkami: ile masz którego rodzaju i ile to jest warte. Działa dla T1, T2 i T3, czyli 54, 108 i 162 miejsc.
+- **Discord**: Wklej adres webhooka, a program będzie pisał na Twoim kanale, w swoim języku. Wybierasz, co ile i o czym: wartość sejfu, jego zapełnienie, okrążenia, zarobek. Da też znać, gdy makro samo się zatrzyma.
 - **12 motywów, pogoda i efekty** albo wszystko wyłączone jednym kliknięciem (*Ustawienia → Wydajność*).
 - **Małe okienko** na wierzchu gry: pokój w 3D, co się teraz dzieje i co wcisnąć.
 - **Samo się poprawia**: po każdym odcinku sprawdza kompas i ramki na ekranie, żeby trasa się nie rozjeżdżała.

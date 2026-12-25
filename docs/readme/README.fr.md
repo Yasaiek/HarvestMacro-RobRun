@@ -25,7 +25,8 @@
 - **Mode automatique (bêta)** : aucun trajet à choisir ni à enregistrer. Il vérifie quelles tables tu as, lit les plantes et les améliorations, récolte et remplit le coffre.
 - **Montre tout en 3D** : Ta pièce, le personnage, le trajet, une horloge au-dessus de chaque table et la valeur du coffre.
 - **Des tables comme les tiennes** : Clique sur une table et change-la tout de suite : ventilateur, pompe, lampe UV et chacun des 6 emplacements : vert, violet, or ou vide.
-- **Coffre T1, T2 ou T3** : 54, 108 ou 162 emplacements, chacun plus haut que le précédent. La fenêtre estime combien de sachets il contient et ce qu'ils valent.
+- **Un coffre comme dans le jeu**: Clique sur le coffre dans la pièce 3D : une fenêtre s'ouvre avec ses emplacements et ses sachets, combien de chaque sorte et ce qu'ils valent. Pour T1, T2 et T3, avec 54, 108 ou 162 emplacements.
+- **Discord**: Colle l'adresse d'un webhook et le programme écrit dans ton salon, dans sa langue. Tu choisis la fréquence et le contenu : valeur du coffre, remplissage, tours, gains. Il te prévient aussi quand la macro s'arrête toute seule.
 - **12 thèmes, météo et effets** ou tout désactivé en un clic (*Options → Performances*).
 - **Une petite fenêtre** : Juste la pièce en 3D, ce qui se passe et la touche à presser. Elle reste au-dessus du jeu.
 - **Se corrige toute seule** : Vérifie la boussole et les messages après chaque étape, pour que le trajet ne dévie pas.

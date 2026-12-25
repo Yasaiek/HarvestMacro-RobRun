@@ -25,7 +25,8 @@
 - **Modo automático (beta)**: sin elegir ni grabar rutas. Comprueba qué mesas tienes, lee las plantas y las mejoras, cosecha y llena la caja fuerte.
 - **Lo muestra todo en 3D**: Tu habitación, el personaje, la ruta, un reloj sobre cada mesa y el valor de la caja fuerte.
 - **Mesas como las tuyas**: Haz clic en una mesa y cámbiala al momento: ventilador, bomba, lámpara UV y cada uno de los 6 huecos por separado: verde, morado, dorado o vacío.
-- **Caja fuerte T1, T2 o T3**: 54, 108 o 162 huecos, cada una más alta. La ventana calcula más o menos cuántas bolsas hay dentro y cuánto valen.
+- **Caja fuerte como en el juego**: Haz clic en la caja fuerte de la habitación 3D y se abre una ventana con sus huecos y bolsas: cuántas hay de cada tipo y cuánto valen. Sirve para T1, T2 y T3, con 54, 108 o 162 huecos.
+- **Discord**: Pega la dirección de un webhook y el programa escribirá en tu canal, en su idioma. Tú eliges cada cuánto y qué: el valor de la caja fuerte, lo llena que está, vueltas, ganancias. También avisa si la macro se para sola.
 - **12 temas, clima y efectos** o todo apagado con un clic (*Ajustes → Rendimiento*).
 - **Una ventana pequeña**: Solo la habitación en 3D, qué pasa ahora y qué tecla pulsar. Se queda encima del juego.
 - **Se corrige sola**: Comprueba la brújula y los avisos tras cada tramo para que la ruta no se desvíe.

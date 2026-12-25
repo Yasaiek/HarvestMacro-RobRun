@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+- **A safe window like in the game**: Click the safe in the 3D room and a window with slots and bags opens: how many you have, which kinds and what they are worth.
+- **Notifications on Discord**: Paste a webhook address in Settings and the program writes on your channel, in its own language. You also get a message when the macro stops by itself or the safe is almost full.
+- **You choose what comes and when**: An update every few minutes, every lap, every table or after bags go into the safe. It shows what you tick: the value of the safe, how full it is in % or in numbers, laps, earnings and more.
+
 ## 1.7.5
 
 - **The program no longer opens twice**: Click it a second time and the window you already have open comes up, even if it was minimized. Before, a second one opened and both reacted to the same keys.
