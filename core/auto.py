@@ -417,7 +417,12 @@ class Auto(M.Macro):
                 log(_("Czekam przy: %s (jeszcze ok. %d min).") % (self.name("A1"), max(1, round(min(left) / 60.0))) if left else _("Czekam przy: %s.") % self.name("A1"))
             self.status = _("Czeka na ") + self.name(min([n for n in mine if self.due(n) is not None] or ["A1"], key=lambda n: self.due(n) or 0.0))
             left = min([self.when(n) for n in others if self.when(n) > 0] or [60.0])
-            if self.wait_ready(max(1.0, min(left, 60.0))):
+            self.at_home = True
+            try:
+                ready = self.wait_ready(max(1.0, min(left, 60.0)))
+            finally:
+                self.at_home = False
+            if ready:
                 self.cut("A1")
         far = [n for n in others if self.when(n) <= 90]
         return max([1] + [SLOTS.index(n) + 1 for n in far])
@@ -435,6 +440,7 @@ class Auto(M.Macro):
             raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
         M.beep(1000, 80)
         self._z_last = self.now()
+        self._step_next, self._drift, self.kept = None, {}, 0
         self.soft = True
         try:
             log(_("Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.") if self.check else _("Tryb automatyczny: bez sprawdzania stołów, od razu zbieram."))

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0
+
+- **A full safe swaps in pricier weed**: Turn on “Swap for pricier weed” in Settings or in the safe window. When space runs out, the macro looks through the whole safe, throws out the cheapest stacks and puts in pricier ones from the bag. It is off by default, because what is thrown out is gone for good.
+- **A small step while waiting**: While the macro waits at table 1, it takes a step every 2–7 minutes and goes straight back. It never does this while harvesting or walking. You can turn it off in Settings.
+- **An open safe is always recognized**: Sometimes the macro stood in front of an open safe and said that it did not open. Now it also recognizes it by its title, and a large safe (T3) is set in the program by itself.
+
 ## 1.8.1
 
 - **An empty table no longer stops automatic mode**: The macro closes the window of an empty table and moves on. Before, it left the window open, so the camera did not turn and it missed the safe.

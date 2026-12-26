@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Mensagens separadas",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "O endereço do webhook fica salvo de forma criptografada neste computador. Não mostre a ninguém.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "A sala está virada de outro jeito que na gravação (bússola %d°, gravação %d°): vou levar isso em conta.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Ainda não vejo o cofre: procurando numa área maior..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Ainda não vejo o cofre: procurando numa área maior...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Um passo %s e de volta %s, para o personagem não ficar sempre parado.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "O cofre está cheio e na mochila só ficou o que não compensa trocar (%d). Continuo colhendo.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "o cofre está cheio e não há mais espaço na mochila para a próxima colheita",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Janelas de outros programas cobrem o jogo ao lado do cofre: não tenho onde jogar a erva fora.",
+ "Sejf: wymienia na droższe": "Cofre: trocando por erva mais cara",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "Não consigo ver direito o que há no cofre: não jogo nada fora.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "Ainda há espaço no cofre: não jogo nada fora.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Não deu para jogar a erva do cofre fora: deixo o resto como está.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "O saquinho não entra no cofre: encerro a troca.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Troca no cofre: jogados fora %d, mais caros guardados %d, o cofre vale $%s a mais.",
+ "Wymieniaj na droższe": "Trocar por erva mais cara",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "quando o cofre está cheio, joga fora a erva mais barata para caber a mais cara da mochila; o que foi jogado fora não volta",
+ "Ruszaj się podczas czekania": "Mexer-se enquanto espera",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "a cada 2–7 minutos um passinho e volta na hora, só enquanto a macro espera na mesa 1"
 }

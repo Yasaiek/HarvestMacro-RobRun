@@ -35,6 +35,9 @@ KEEP_AWAKE = True           # [GUI] gdy makro dziala, popros Windows, zeby nie u
 AWAKE_EVERY = (45.0, 75.0)  # co ile sekund (losowo z zakresu) przypominac Windowsowi podczas czekania, ze ktos jest
 KEY_PERIODIC = "Z"          # klawisz klikany co jakis czas, gdy makro dziala
 Z_EVERY_MIN = 3.0           # [GUI] co ile minut klikac KEY_PERIODIC (0 = wylaczone)
+STEPS = True                # [GUI] podczas czekania przy stole 1 co jakis czas krok i od razu krok z powrotem
+STEPS_EVERY = (120.0, 420.0)   # co ile sekund (losowo z zakresu)
+SWAP = False                # [GUI] pelny sejf: wyrzuc z niego tansze ziolo, zeby zmiescilo sie drozsze z plecaka
 KEY_CLOSE = "ESC"           # zamkniecie ekwipunku
 KEY_QUICK = "CTRL"          # szybkie przenoszenie (Ctrl + klik)
 
@@ -375,12 +378,21 @@ def _patch_mean(buf, w, x0, y0, x1, y1):
 # =====================================================================================
 TAG_PRICE = (4000, 6000, 8000)           # cena jednego woreczka: zielony, fioletowy, zloty
 BAR_Y = (212, 272)                       # szary pasek z komunikatem gry zaslania pierwszy rzad slotow
+SAFE_TOTAL_X = 1055                      # to samo dla sejfu
 TOTAL_X, TOTAL_Y = 1537, 158             # ostatnia cyfra wartosci plecaka (pole 8x13)
 TAG_DATA = "eNqdk/tTE1cUx/8YJXeXvBMSyNlNQtisBadpbUUqVRyovLQKIiIYUAGF8KxFM1F5WR6RFBFCJIBAiIlLYEetjLTTDhWLgNj7X/TuOtT+4E89Mzuf3XvueXzPvWuAPWsdHO7iAbzCVFjsB5gPHcufWcyHQC/AaPSUtCNnOpQl8aZ4U8KV+NhnBEXhmSKCLx8kGqXVfrG7vLz8BCyKQiwW64R22aogda9O/YhsrfVjxGbEa9Kaazx8RGKN0CPv6RdqJHw7O26T6PlQEAKxcxLOxkflT5/YIeHz8MJJicXt7RKM8NE6/YPS2l1xKrzSDcfnQ9n50/NQ2u4BeBghjkNVbdEhwsa4OJYjKWzsin7ITWqBe4Ro9wtwYn6mrj46RdItLifmrhPnaU/Td2D6t0z2sKSoHr6LPA4Gg/VwPu7NcDoBLsc7Co/J/QfmHnsBbkze6Qgv1ckxbaJPppsMu3fkLFwjDXaJPedGV+oh6/6SEO+VvJfbyCD0/1F04GqfNJgbITFA2LTgl1lz+kw0IPv/L/Ok4e0nL1+E5LMu7on1FwLkhoSx5eAhaCHddost0LnSCZ6AD9yJ0Bk57nZssTdPeqkeSgRzoYQEd5NjGZ07DddXfHBHvH1uRGyF3LFlYem+nfTfEHYDpJAAhvmgqG1EUgRfh0TpJOCGKA4Sz7GwNzFItnhnLy4RFsz6qpcGSbn5IolMJDzkF+d6mPGJiZAYG2BYlq1ODDEkKUMogSlpb2aYNJArkUTue35vDsFi5KEYYJge0eMYTVRC//IlGBBroEkYuDwdPAik4+XoWfI3CP1NM5NHIBAtBe9yM/Mwks90iZ3MPfHW+YmlOqZgMiEIfSRvToOniuTXfVR0fWioVfqf4uFHQgeQyNKCuWD6yQi5WCPRU2UxP8CAUFERl3l+j9/HRgCGY2W5s0Hyw80fh2HB0yiQtYqp5cRsFTCQ5/GQE9FRiNLpaERRapvTadcgxPAsw1uRmstQqRycWs/bEbLxBgNvQ8jKG/eo36PTThG/XpXBqaWHxFtZnkGUiuU4q4qiKaTRIIo2IkTrtBRCCkO602nTImU6DyxvUxg5q0IO1qoVGs6hRMjA2J1mBULmDJ4jYUhBG5wOZbJehxR2Xm9yWhVKh1OrdvCslcQjg53LYNVkH6VRkyiLpEhLvpCGKGKVFOmSsfEWpHM6VFIBI1GH7E6dgSijHVLnvMnE8zqUyvMcz2koZEw1culS57SFxFE0Y+ftRAltdzAaAkqrIou02WBQJpU1JukNyeXRjVdHdaq8F1gMuXRJ43jalaw2Jr146xsfOKiu2MCvMV5AV7ZxX8fG7tWr79YVaAH3X9paNdAzeND1aquWEfEP+0bxagS/yKa4R+tvVtwqrY4qvqBWmwyHMg/UXXHR+oMNz3Z2fmlIPrqKwxH8PKULC/tL1v+60BwYpHJ+2yxTK1VKL07sS0nRFK6++5HS69l5PEHmTz3ATxmdTnF759fKZDq5ch3PTk1N/dTxZmuTmD+zWjanCQqaJdOnDf+9u7v7e2lqEE+Hw+FC0yxuSTGbwfh0q3ey18Syz/BbjMMpZv9cw63NTbeDNbOmp/ju4ZZrZvMT3F29/keJ6zluMT3BwiJ+/pW96Mmfb4SL1qx0c3llqi0rhePS9c3NLjvHWXzvXteynN0qYjIFLrXn/fZWLdi+ebm0tlWblubf8a1t1VlOronHCdmfcV/j2lar6yXe3sZ4o3wiFAqtvw8Vg8VymPhTMzP57LX1uoysrMy0GjfL6yliiCbnRa5DWnoauRXA8bxEG2uRqUYyyYZPkaZpidQn6ZRJKbVa6h9l09R/"
 SAFE_DATA = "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"
 SAFE_SLOT0 = (646, 229)                  # srodek pierwszego slotu sejfu; na ekranie widac 9 rzedow po 6
+TITLE_DATA = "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"
+SAFE_ROWS = 9                            # tyle rzedow sejfu widac naraz
+SAFE_VIEW = (192, 682)                   # gorna krawedz pierwszego rzedu i wysokosc widocznej czesci
+BAR_X, BAR_TOP = 1069, 195               # pasek przewijania sejfu
+SCROLL_AT = ((1077, 520), (646, 533))    # nad czym krecic kolkiem: margines panelu (bez dymka), a jak nie dziala - slot
+DROP_AT = ((545, 640), (560, 420), (500, 760), (540, 250))      # poza sejfem i plecakiem: tu upuszczony stos wypada
+CONFIRM_AT = (1180, 621)                 # przycisk CONFIRM w pytaniu DISCARD ITEM
 _TAG = []
 _SAFE = []
+_TITLES = []
 
 
 def _unit(p):
@@ -472,6 +484,14 @@ def _safe_glyphs():
     return _SAFE
 
 
+def _titles():
+    """Wzorce napisow BAG (34x24) i LARGE SAFE (90x24)."""
+    if not _TITLES:
+        raw = zlib.decompress(base64.b64decode(TITLE_DATA))
+        _TITLES.extend((_unit(raw[:34 * 24]), _unit(raw[34 * 24:])))
+    return _TITLES
+
+
 def match_box(green, w, x, y, cw, ch, tpl):
     """Zgodnosc wycinka z wzorcem (z luzem 1 px)."""
     best = 0.0
@@ -528,6 +548,13 @@ class Reader:
         return r, g, b
 
     def inventory_open(self):
+        return self._panels() or self.bag_title()
+
+    def bag_title(self):
+        """Czy widac napis BAG? Panele sa polprzezroczyste i przy jasnym tle ich kolor bywa inny niz zwykle."""
+        return match_box(bytes(self.s.grab(1108, 150, 42, 32)[1::4]), 42, 4, 4, 34, 24, _titles()[0]) >= 0.8
+
+    def _panels(self):
         hs = [self._pt(*p) for p in INV_HEADER_PTS]
         fs = [self._pt(*p) for p in INV_FOOTER_PTS]
         for c in hs + fs:
@@ -594,6 +621,96 @@ class Reader:
         """Czy otwarty jest sejf T2 (gra podpisuje go MEDIUM SAFE)?"""
         return match_box(bytes(self.s.grab(602, 150, 114, 32)[1::4]), 114, 4, 4, 106, 24, _safe_glyphs()[1]) >= 0.88
 
+    def safe_tier(self):
+        """2 = MEDIUM SAFE, 3 = LARGE SAFE, 0 = nie wiadomo."""
+        if self.safe_medium():
+            return 2
+        return 3 if match_box(bytes(self.s.grab(602, 150, 98, 32)[1::4]), 98, 4, 4, 90, 24, _titles()[1]) >= 0.88 else 0
+
+    def safe_total(self):
+        """Wartosc sejfu, ktora pokazuje gra (albo None)."""
+        x0, y0, w, h = SAFE_TOTAL_X - 100, TOTAL_Y - 4, 114, 22
+        return read_total(bytes(self.s.grab(x0, y0, w, h)[1::4]), w, h, SAFE_TOTAL_X - x0, TOTAL_Y - y0)
+
+    def safe_scroll(self):
+        """(ile rzedow ma sejf, o ile punktow jest przewiniety). None = nie da sie teraz odczytac."""
+        top, view = SAFE_VIEW
+        col = self.s.grab(BAR_X, BAR_TOP - 2, 1, 682)[1::4]
+        lit = [i for i, v in enumerate(col) if v >= 110]
+        if len(lit) < 40:                                      # bez paska przewijania: wszystko widac od razu
+            rows, near = SAFE_ROWS, 0.0
+        else:
+            size = lit[-1] - lit[0] + 1
+            if size > len(lit) + 3:
+                return None
+            rows = int(round(SAFE_ROWS * 674.0 / size))
+            if rows > 60:
+                return None
+            near = max(0.0, (lit[0] - 2.0) / size * view)
+        # dokladnie: odstepy miedzy rzedami maja ten sam kolor co margines panelu obok
+        x0, w = 598, 463
+        buf = self.s.grab(x0, top, w, view)[1::4]
+        diff = []
+        for y in range(view):
+            row = buf[y * w:(y + 1) * w]
+            edge = sum(row[1:8]) / 7.0
+            diff.append(sum(min(40.0, abs(v - edge)) for v in row[14::3]) / 150.0)
+        score = []
+        for p in range(BAG_PITCH):                             # p = o ile przesuniety jest pierwszy rzad
+            ys = [y for k in range(SAFE_ROWS + 1) for y in (74 + BAG_PITCH * k - p, 75 + BAG_PITCH * k - p) if 0 <= y < view]
+            score.append((sum(diff[y] for y in ys) / len(ys), p))
+        score.sort()
+        far = [v for v, p in score if min(abs(p - score[0][1]), BAG_PITCH - abs(p - score[0][1])) > 2]
+        if score[0][0] > 6 or far[0] - score[0][0] < 3:
+            return None
+        p = score[0][1]
+        k = int(round((near - p) / BAG_PITCH))
+        off = max(0, min((rows - SAFE_ROWS) * BAG_PITCH, k * BAG_PITCH + p))
+        return (rows, off) if abs(off - near) < 30 and off % BAG_PITCH == p % BAG_PITCH else None
+
+    def safe_view(self, off=0):
+        """Calkowicie widoczne sloty sejfu przewinietego o `off`: (rzad, kolumna) -> (roslina, ile), "free" albo "other"."""
+        top, view = SAFE_VIEW
+        x0, w, h = SAFE_SLOT0[0] - 40, BAG_PITCH * 6 + 10, view + 4
+        buf = self.s.grab(x0, top - 2, w, h)
+        green = bytes(buf[1::4])
+        out = {}
+        for r in range((off + BAG_PITCH - 1) // BAG_PITCH, (off + view + 2) // BAG_PITCH):
+            for c in range(6):
+                out[(r, c)] = self._slot(buf, green, w, h, 40 + BAG_PITCH * c, 2 + 37 + BAG_PITCH * r - off)
+        return out
+
+    @staticmethod
+    def _slot(buf, green, w, h, cx, cy):
+        kind = tag_kind(*_patch_mean(buf, w, cx - 32, cy + 22, cx - 22, cy + 31))
+        if kind is not None and match_box(green, w, cx - 18, cy - 22, 34, 34, _safe_glyphs()[0]) >= 0.85:
+            n = read_count(green, w, h, cx, cy)
+            return "other" if n is None else (kind, n or 1)
+        if kind is None:
+            step = [abs(green[y * w + x + 3] - green[y * w + x]) for y in range(cy - 26, cy + 27, 3) for x in range(cx - 26, cx + 24, 2)]
+            if sum(step) < 4 * len(step):                      # nic nie narysowane, najwyzej rozmyte tlo
+                return "free"
+        return "other"
+
+    def bag_view(self):
+        """To samo dla gornych rzedow plecaka. None = pierwszy rzad zaslania pasek z komunikatem."""
+        if self.bar():
+            return None
+        x0, y0 = BAG_SLOT0[0] - 40, BAG_SLOT0[1] - 40
+        w, h = BAG_PITCH * BAG_COLS + 10, BAG_PITCH * BAG_ROWS + 10
+        buf = self.s.grab(x0, y0, w, h)
+        green = bytes(buf[1::4])
+        return {(r, c): self._slot(buf, green, w, h, 40 + BAG_PITCH * c, 40 + BAG_PITCH * r) for r in range(BAG_ROWS) for c in range(BAG_COLS)}
+
+    def discard_ask(self):
+        """Czy gra pyta DISCARD ITEM (jasny pas przez caly ekran i zolto-zielony przycisk CONFIRM)?"""
+        for x, y in ((300, 450), (300, 560), (1700, 560)):
+            if min(self._pt(x, y)) < 200:
+                return False
+        if max(max(self._pt(x, 636)) for x in (300, 500)) > 60:
+            return False
+        return all(g > 200 and b < 110 and g > r + 20 for r, g, b in (self._pt(990, 606), self._pt(1290, 636)))
+
     def safe_bags(self):
         """Ile woreczkow kazdego rodzaju lezy w sejfie. None = nie widac wszystkiego (pasek, nieczytelna liczba, pelna strona)."""
         if self.bar():
@@ -607,8 +724,8 @@ class Reader:
             for c in range(6):
                 cx, cy = 40 + BAG_PITCH * c, 40 + BAG_PITCH * r
                 kind = tag_kind(*_patch_mean(buf, w, cx - 32, cy + 22, cx - 22, cy + 31))
-                if kind is None:
-                    free = True
+                if kind is None:                              # szare tlo maja tez np. naboje: to nie jest wolne miejsce
+                    free = free or self._slot(buf, green, w, h, cx, cy) == "free"
                 elif match_box(green, w, cx - 18, cy - 22, 34, 34, _safe_glyphs()[0]) >= 0.85:
                     n = read_count(green, w, h, cx, cy)
                     if n is None:
@@ -688,6 +805,7 @@ if IS_WIN:
     _proto(user32.SetForegroundWindow, wintypes.BOOL, wintypes.HWND)
     _proto(user32.IsWindow, wintypes.BOOL, wintypes.HWND)
     _proto(user32.IsIconic, wintypes.BOOL, wintypes.HWND)
+    _proto(user32.WindowFromPoint, wintypes.HWND, wintypes.POINT)
     _proto(user32.GetAncestor, wintypes.HWND, wintypes.HWND, wintypes.UINT)
     _proto(user32.GetClientRect, wintypes.BOOL, wintypes.HWND, ctypes.POINTER(wintypes.RECT))
     _proto(user32.GetWindowRect, wintypes.BOOL, wintypes.HWND, ctypes.POINTER(wintypes.RECT))
@@ -1003,6 +1121,12 @@ if IS_WIN:
             self.move_rel(1, 0)
             time.sleep(0.03)
             self.move_rel(-1, 0)
+
+        def over_game(self, x, y):
+            """Czy w tym punkcie ekranu jest okno gry, a nie np. okienko programu, ktore na nim lezy?"""
+            if not self.s.hwnd:
+                return True
+            return user32.GetAncestor(user32.WindowFromPoint(wintypes.POINT(int(x), int(y))), 2) == self.s.hwnd
 
         def mouse_down(self):
             self._mouse(0, 0, MOUSEEVENTF_LEFTDOWN)
@@ -1966,6 +2090,40 @@ class Macro:
         log(_("Klikam %s (co %g min).") % (KEY_PERIODIC, Z_EVERY_MIN))
         self.pause(0.15, 0.3)
 
+    at_home = False                  # czeka przy stole 1 (tylko wtedy wolno robic kroki)
+
+    def step_tick(self):
+        """Podczas czekania przy stole 1: co 2-7 minut krotki krok i od razu taki sam z powrotem. Ile naprawde trwal krok
+        w kazda strone, jest zapisywane, a nastepny powrot wyrownuje roznice - inaczej postac powoli by odplywala."""
+        if not STEPS or not self.at_home:
+            return
+        due = getattr(self, "_step_next", None)
+        if due is None:
+            self._step_next = self.now() + random.uniform(*STEPS_EVERY)
+            return
+        if self.now() < due or self.state() != "grow_wait":    # gotowe do zbioru albo cos nie tak: nie teraz
+            return
+        self._step_next = self.now() + random.uniform(*STEPS_EVERY)
+        there, back = random.choice(((KEY_LEFT, KEY_RIGHT), (KEY_RIGHT, KEY_LEFT), (KEY_BACK, KEY_FORWARD)))   # do przodu stoi stol
+        drift = self.__dict__.setdefault("_drift", {})         # klawisz -> o ile sekund szedl dluzej niz przeciwny
+        went = self.hold(there, random.uniform(0.07, 0.15))
+        self.pause(0.06, 0.2)                                  # po F8 albo alt-tab nie wciska juz niczego
+        owed = drift.get(there, 0.0) + went - drift.get(back, 0.0)
+        came = self.hold(back, max(0.03, min(0.25, owed)))
+        drift[there], drift[back] = max(-0.05, min(0.05, owed - came)), 0.0
+        log(_("Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.") % (there, back))
+        self.pause(0.2, 0.4)
+
+    def hold(self, key, t):
+        """Przytrzymaj klawisz ruchu przez t sekund. Zwraca, ile naprawde byl wcisniety."""
+        t0 = self.now()
+        self.inp.key_down(key)
+        try:
+            self._wait(t)
+        finally:
+            self.inp.key_up(key)
+        return self.now() - t0
+
     def wait_ready(self, max_t=None):
         t0 = self.now()
         lost_since = None
@@ -1993,6 +2151,7 @@ class Macro:
                 return False
             self.keep_awake_tick()
             self.periodic_key_tick()
+            self.step_tick()
             self.pause(0.3, 0.75)
 
     # ---- sejf -----------------------------------------------------------------------
@@ -2135,6 +2294,236 @@ class Macro:
         log(_("Zrzut z tej chwili jest obok programu: %s.") % "makro_harvest_sejf.png")
         raise Stop(_("sejf się nie otworzył"))
 
+    # ---- pelny sejf: tansze ziolo wylatuje, drozsze wchodzi na jego miejsce
+    kept = 0                         # ile stosow zostalo w plecaku po poprzednim sejfie
+    scroll_at = 0                    # nad ktorym miejscem dziala kolko (SCROLL_AT)
+
+    def park(self):
+        px, py = CURSOR_PARK
+        self.cursor_to(*self.s.to_screen(px + random.uniform(-40, 40), py + random.uniform(-25, 25)))
+        self.pause(0.12, 0.25)
+
+    def scrolled(self):
+        """Polozenie sejfu, gdy obraz juz sie nie rusza: (ile rzedow, o ile przewiniety) albo None."""
+        last = self.rd.safe_scroll()
+        for _i in range(12):
+            self.sleep(0.05)
+            now = self.rd.safe_scroll()
+            if now is not None and now == last:
+                return now
+            last = now
+        return None
+
+    def wheel_safe(self, n):
+        """Kolko nad sejfem (n > 0 = w dol). Zwraca nowe polozenie; jak nad marginesem nic nie daje, probuje nad slotem."""
+        was = self.scrolled()
+        for i in range(self.scroll_at, len(SCROLL_AT)):
+            x, y = SCROLL_AT[i]
+            self.cursor_to(*self.s.to_screen(x + random.uniform(-2, 2), y + random.uniform(-15, 15)))
+            for _k in range(abs(n)):
+                self.inp.wheel(-1 if n > 0 else 1)
+                self.pause(0.04, 0.09)
+            if i:
+                self.park()                                    # dymek przedmiotu zaslania sloty
+            self.pause(0.1, 0.15)
+            now = self.scrolled()
+            if now is not None and now != was:
+                self.scroll_at = i
+                if was is not None and 0 < now[1] < (now[0] - SAFE_ROWS) * BAG_PITCH:      # na koncach przewija mniej
+                    self.notch = max(self.notch or 0.0, abs(now[1] - was[1]) / float(abs(n)))
+                return now
+        return was if now is None else now
+
+    notch = None                     # o ile punktow przewija jeden zabek kolka (mierzone)
+
+    def notches(self, px):
+        """Ile zabkow na raz, zeby nie przejechac za daleko (px > 0 = w dol)."""
+        n = max(1, min(12, int(abs(px) / self.notch))) if self.notch else 1
+        return n if px > 0 else -n
+
+    def scroll_to(self, want):
+        """Przewin sejf tak, zeby `want(rows, off)` dalo 0 (inaczej: ile punktow brakuje, + = w dol). Zwraca polozenie albo None."""
+        at = self.scrolled()
+        for _i in range(80):
+            if at is None:
+                return None
+            d = want(*at)
+            if not d:
+                return at
+            now = self.wheel_safe(self.notches(d))
+            if now is None or now == at:
+                return None                                    # nie da sie dalej
+            at = now
+        return None
+
+    def show_row(self, r):
+        """Przewin tak, zeby rzad r bylo widac w calosci."""
+        high = SAFE_ROWS * BAG_PITCH
+        return self.scroll_to(lambda rows, off: min(0, r * BAG_PITCH - off) or max(0, (r + 1) * BAG_PITCH - high - off))
+
+    def scan_safe(self):
+        """Obejrzyj caly sejf, przewijajac go od gory do dolu: ((rzad, kolumna) -> co tam lezy, czy widzial wszystko)."""
+        self.park()
+        at = self.scrolled()
+        if at is None:
+            return {}, False
+        if at[1]:
+            at = self.scroll_to(lambda rows, off: -off) or self.scrolled()
+            if at is None or at[1]:
+                return {}, False
+        rows = at[0]
+        seen = self.rd.safe_view(0)
+        while True:
+            done = max(k[0] for k in seen) + 1                 # rzedy 0..done-1 juz znane
+            if done >= rows:
+                return seen, True
+            before = at
+            at = self.wheel_safe(self.notches(done * BAG_PITCH - at[1]))
+            if at is None or at == before or at[0] != rows or at[1] > done * BAG_PITCH:
+                if at is not None and at != before and at[0] == rows:      # przeskoczyl za daleko: wroc do pominietego rzedu
+                    at = self.show_row(done)
+                    if at is None:
+                        return seen, False
+                else:
+                    return seen, False
+            for k, v in self.rd.safe_view(at[1]).items():
+                seen.setdefault(k, v)
+
+    def toss(self, key, what):
+        """Wyrzuc z sejfu stos `what` ze slotu `key`: przeciagnij go poza okna. Zwraca, czy na pewno zniknal."""
+        at = self.show_row(key[0])
+        if at is None:
+            return False
+        self.park()
+        if self.rd.safe_view(at[1]).get(key) != what or self.rd.bar():      # w slocie musi lezec dokladnie to, co ma wyleciec
+            return False
+        free = getattr(self.inp, "over_game", None)
+        spots = [p for p in DROP_AT if free is None or free(*self.s.to_screen(*p))]
+        if not spots:
+            log(_("Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła."))
+            return False
+        worth = self.rd.safe_total()
+        x = SAFE_SLOT0[0] + BAG_PITCH * key[1] + random.uniform(-13, 13)
+        y = SAFE_SLOT0[1] + BAG_PITCH * key[0] - at[1] + random.uniform(-13, 13)
+        self.cursor_to(*self.s.to_screen(x, y))
+        self.pause(0.08, 0.18)
+        self.inp.mouse_down()
+        try:
+            self.pause(0.1, 0.18)
+            self.cursor_to(*self.s.to_screen(spots[0][0] + random.uniform(-12, 12), spots[0][1] + random.uniform(-20, 20)))
+            self.pause(0.1, 0.2)
+        finally:
+            self.inp.mouse_up()
+        t0 = self.now()
+        while self.now() - t0 < 1.0:
+            self.sleep(0.05)
+            if self.rd.discard_ask():                          # gra czasem pyta, czy na pewno
+                self.pause(0.2, 0.4)
+                self.cursor_to(*self.s.to_screen(CONFIRM_AT[0] + random.uniform(-60, 60), CONFIRM_AT[1] + random.uniform(-8, 8)))
+                self.pause(0.08, 0.16)
+                self.click()
+                t1 = self.now()
+                while self.rd.discard_ask():
+                    if self.now() - t1 > 2.0:
+                        self.tap(KEY_CLOSE)                    # nie przyjal: odwolaj
+                        self.pause(0.3, 0.5)
+                        return False
+                    self.sleep(0.05)
+                break
+        self.park()
+        self.pause(0.15, 0.25)
+        for _i in range(20):
+            now, at = self.rd.safe_total(), self.rd.safe_scroll()
+            if now is not None and worth is not None:          # najpewniej: o ile spadla wartosc sejfu, ktora pokazuje gra
+                if worth - now == what[1] * TAG_PRICE[what[0]]:
+                    return True
+            elif at is not None and self.rd.safe_view(at[1]).get(key) == "free":
+                return True
+            self.sleep(0.05)
+        return False
+
+    def swap(self):
+        """Sejf jest pelny, a w plecaku zostaly woreczki: dopoki sie oplaca, wyrzuc z sejfu najtanszy stos i wloz w jego miejsce
+        drozszy z plecaka. Wylatuje tylko tansza roslina i tylko wtedy, gdy caly stos jest wart mniej niz ten, ktory wchodzi.
+        Zwraca (co wlozyl: [(roslina, ile, cena)], co wyrzucil: [(roslina, ile)], ile czego jest teraz w sejfie albo None)."""
+        worth = lambda v: v[1] * TAG_PRICE[v[0]]
+        t0 = self.now()
+        self.park()
+        while self.rd.bar() and self.now() - t0 < 15:          # pasek z komunikatem gry zaslania pierwszy rzad
+            self.sleep(0.2)
+        bag = self.rd.bag_view()
+        if not bag:
+            return [], [], None
+        mine = sorted(((worth(v), k) for k, v in bag.items() if isinstance(v, tuple) and v[0] > 0), reverse=True)
+        if not mine:
+            return [], [], None
+        self.status = _("Sejf: wymienia na droższe")
+        seen, whole = self.scan_safe()
+        put, tossed = [], []
+        if not seen:
+            log(_("Nie widzę dobrze zawartości sejfu - nic nie wyrzucam."))
+        elif "free" in seen.values():
+            log(_("W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam."))
+        else:
+            for value, k in mine:
+                what = bag[k]
+                weak = [(worth(v), -s[0], s) for s, v in seen.items() if isinstance(v, tuple) and v[0] < what[0] and worth(v) < value]
+                if not weak:
+                    continue
+                _w, _r, spot = min(weak)
+                old = seen[spot]
+                if not self.toss(spot, old):
+                    log(_("Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest."))
+                    whole = False
+                    break
+                tossed.append(old)
+                at = self.scrolled()
+                if at is None or self.rd.safe_view(at[1]).get(spot) != "free":      # gra przesunela reszte: obejrzyj sejf od nowa
+                    seen, whole = self.scan_safe()
+                    spot = next((k2 for k2, v in seen.items() if v == "free"), None)
+                    if spot is None:
+                        whole = False
+                        break
+                seen[spot] = "free"
+                if not self.quick_move(k, what):
+                    log(_("Woreczek nie chce wejść do sejfu - kończę wymianę."))
+                    whole = False
+                    break
+                seen[spot] = what
+                put.append((what[0], what[1], value))
+                self.deposited += 1
+            if tossed:
+                gain = sum(p[2] for p in put) - sum(worth(v) for v in tossed)
+                log(_("Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.") % (len(tossed), len(put), "{:,}".format(gain).replace(",", ".")))
+        inside = None
+        if whole and seen:
+            inside = [sum(v[1] for v in seen.values() if isinstance(v, tuple) and v[0] == i) for i in range(3)]
+        return put, [list(v) for v in tossed], inside
+
+    def quick_move(self, k, what):
+        """Ctrl + klik na slocie plecaka. Zwraca, czy stos zniknal z plecaka."""
+        for _try in range(2):
+            now = self.rd.bag_view()
+            if now is not None and now.get(k) != what:
+                return now.get(k) == "free"
+            self.inp.key_down(KEY_QUICK)
+            try:
+                self.pause(0.08, 0.18)
+                self.cursor_to(*self.s.to_screen(BAG_SLOT0[0] + BAG_PITCH * k[1] + random.uniform(-13, 13), BAG_SLOT0[1] + BAG_PITCH * k[0] + random.uniform(-13, 13)))
+                self.pause(0.06, 0.14)
+                self.click()
+                self.pause(0.14, 0.3)
+            finally:
+                self.inp.key_up(KEY_QUICK)
+            self.park()
+            t0 = self.now()
+            while self.now() - t0 < 1.2:
+                now = self.rd.bag_view()
+                if now is not None and now.get(k) == "free":
+                    return True
+                self.sleep(0.05)
+        return False
+
     def _deposit(self, must_fit):
         """Otworz sejf i przeloz woreczki. Zwraca, ile zostalo w plecaku.
         must_fit=False: to nie ostatni sejf na trasie - reszta pojdzie do nastepnego."""
@@ -2147,7 +2536,7 @@ class Macro:
         tags = {}                                     # slot -> (roslina, ile sztuk) z ekranu gry
         before = self.look_total()
         self.save_bag()
-        for attempt in range(2):
+        for attempt in range(1 if self.kept else 2):  # self.kept: sejf byl juz pelny, starczy sprobowac raz
             slots = sorted(self.rd.bag_slots(), reverse=True)        # od prawej, od dolu - jak na nagraniu
             had = max(had, len(slots))
             if not slots:
@@ -2173,7 +2562,7 @@ class Macro:
             self.cursor_to(*self.s.to_screen(px + random.uniform(-40, 40), py + random.uniform(-25, 25)))
             self.pause(0.25, 0.45)
         left = self.rd.bag_slots()
-        log(_("Sejf: przełożone %d, zostało w plecaku %d.") % (moved, len(left)))
+        log(_("Sejf: przełożone %d, zostało w plecaku %d.") % (max(0, had - len(left)), len(left)))
         self.deposited += max(0, had - len(left)) - moved      # tylko to, co naprawde zniknelo z plecaka
         gone = [k for k in tags if k not in left]
         read = self.count_bags(tags, gone, before, self.look_total()) if gone else []
@@ -2182,12 +2571,24 @@ class Macro:
         elif gone:
             log(_("Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu."))
             self.write_shot()
+        put, tossed, whole = [], [], None
+        if left and must_fit and SWAP:
+            try:
+                put, tossed, whole = self.swap()
+            except Stop:
+                raise
+            except Exception as e:
+                log(_("BŁĄD: %r") % (e,))
+            finally:
+                self.inp.mouse_up()
+            left = self.rd.bag_slots()
         if self.on_deposit:
             try:
-                medium, inside = self.rd.safe_medium(), self.rd.safe_bags()
+                tier, inside = self.rd.safe_tier(), whole or self.rd.safe_bags()
             except Exception:
-                medium, inside = False, None
-            self.on_deposit(max(0, had - len(left)), read or (), inside, medium)      # do podsumowania w oknie
+                tier, inside = 0, None
+            moved_in = max(0, had - len(left))
+            self.on_deposit(moved_in, (list(read or ()) + put)[:max(moved_in, len(read or ()))], inside, tier, tossed)      # do podsumowania w oknie
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
             self.tap(KEY_CLOSE)
@@ -2196,6 +2597,13 @@ class Macro:
         if self.yaw != back:
             self.turn_counts(back - self.yaw)                  # rozgladal sie za sejfem: wroc na kierunek trasy
         self.carrying = bool(left)
+        fresh, self.kept = max(1, had - self.kept), len(left)
+        if left and must_fit and SWAP and len(left) + fresh <= BAG_ROWS * BAG_COLS:
+            self.carrying = False                              # sejf jest pelny, a w plecaku zostalo tansze: zbieraj dalej
+            log(_("Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.") % len(left))
+            return len(left)
+        if left and must_fit and SWAP:
+            raise Stop(_("sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory"))
         if left and must_fit:
             raise Stop(_("woreczki nie chcą wejść do sejfu (pełny sejf?)"))
         if left:
@@ -2638,6 +3046,7 @@ class Macro:
             raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
         beep(1000, 80)
         self._z_last = self.now()        # pierwsze Z po pelnym odstepie od startu
+        self._step_next, self._drift, self.kept = None, {}, 0
         self.leg_time = {}
         self.carrying = False
         rec = self.route_ok()
@@ -2673,7 +3082,11 @@ class Macro:
             self.periodic_key_tick()
             if not test:
                 self.status = _("Czeka na stół 1")
-                self.wait_ready()
+                self.at_home = True
+                try:
+                    self.wait_ready()
+                finally:
+                    self.at_home = False
             if test:
                 self.test_table(_("stół 1"))
             else:

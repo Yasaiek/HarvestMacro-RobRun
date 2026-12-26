@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Mensajes aparte",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "La dirección del webhook se guarda cifrada en este ordenador. No se la enseñes a nadie.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "La sala está girada de otra forma que en la grabación (brújula %d°, grabación %d°): lo tengo en cuenta.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Sigo sin ver la caja fuerte: busco en una zona más amplia..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Sigo sin ver la caja fuerte: busco en una zona más amplia...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Un paso %s y de vuelta %s, para que el personaje no esté siempre quieto.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "La caja fuerte está llena y en la mochila solo queda lo que no compensa cambiar (%d). Sigo cosechando.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "la caja fuerte está llena y en la mochila ya no cabe la próxima cosecha",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Las ventanas de otros programas tapan el juego junto a la caja fuerte: no tengo dónde tirar la hierba.",
+ "Sejf: wymienia na droższe": "Caja fuerte: cambia por hierba más cara",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "No veo bien lo que hay en la caja fuerte: no tiro nada.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "Aún queda sitio en la caja fuerte: no tiro nada.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "No se pudo tirar la hierba de la caja fuerte: dejo el resto como está.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "La bolsa no entra en la caja fuerte: termino el cambio.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Cambio en la caja fuerte: tiradas %d, más caras guardadas %d, la caja vale $%s más.",
+ "Wymieniaj na droższe": "Cambiar por hierba más cara",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "cuando la caja fuerte está llena, tira la hierba más barata para que quepa la más cara de la mochila; lo tirado no se recupera",
+ "Ruszaj się podczas czekania": "Moverse mientras espera",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "cada 2–7 minutos un pasito y vuelta enseguida, solo mientras la macro espera en la mesa 1"
 }

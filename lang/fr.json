@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Messages séparés",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "L'adresse du webhook est enregistrée chiffrée sur cet ordinateur. Ne la montre à personne.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "La pièce est orientée autrement que dans l'enregistrement (boussole %d°, enregistrement %d°) : j'en tiens compte.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Toujours pas de coffre en vue : je cherche plus loin..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Toujours pas de coffre en vue : je cherche plus loin...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Un pas %s puis retour %s, pour que le personnage ne reste pas toujours immobile.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "Le coffre est plein et il ne reste dans le sac que ce qui ne vaut pas l'échange (%d). Je continue à récolter.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "le coffre est plein et il n'y a plus de place dans le sac pour la prochaine récolte",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Des fenêtres d'autres programmes cachent le jeu à côté du coffre : je n'ai nulle part où jeter l'herbe.",
+ "Sejf: wymienia na droższe": "Coffre : échange contre plus cher",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "Je ne vois pas bien le contenu du coffre : je ne jette rien.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "Il reste de la place dans le coffre : je ne jette rien.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Impossible de jeter l'herbe du coffre : je laisse le reste tel quel.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "Le sachet ne veut pas entrer dans le coffre : j'arrête l'échange.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Échange dans le coffre : jetés %d, plus chers rangés %d, le coffre vaut $%s de plus.",
+ "Wymieniaj na droższe": "Échanger contre plus cher",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "quand le coffre est plein, jette l'herbe la moins chère pour faire entrer la plus chère du sac ; ce qui est jeté est perdu",
+ "Ruszaj się podczas czekania": "Bouger pendant l'attente",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "toutes les 2 à 7 minutes, un petit pas puis retour immédiat, seulement quand la macro attend à la table 1"
 }

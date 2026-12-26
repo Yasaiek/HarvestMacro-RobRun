@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Eigene Nachrichten",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Die Webhook-Adresse ist auf diesem PC verschlüsselt gespeichert. Zeig sie niemandem.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Der Raum ist anders gedreht als in der Aufnahme (Kompass %d°, Aufnahme %d°) - wird berücksichtigt.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Der Safe ist immer noch nicht zu sehen - ich suche weiter herum..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Der Safe ist immer noch nicht zu sehen - ich suche weiter herum...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Ein Schritt %s und zurück %s, damit die Figur nicht die ganze Zeit stillsteht.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "Der Safe ist voll, und im Rucksack liegt nur noch, was sich nicht zu tauschen lohnt (%d). Ich ernte weiter.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "der Safe ist voll und im Rucksack ist kein Platz mehr für die nächste Ernte",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Fenster anderer Programme verdecken das Spiel neben dem Safe - ich kann das Gras nirgends wegwerfen.",
+ "Sejf: wymienia na droższe": "Safe: tauscht gegen Teureres",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "Ich kann den Inhalt des Safes nicht sicher erkennen - ich werfe nichts weg.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "Im Safe ist noch Platz - ich werfe nichts weg.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Das Gras ließ sich nicht aus dem Safe werfen - der Rest bleibt, wie er ist.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "Der Beutel will nicht in den Safe - ich beende den Tausch.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Tausch im Safe: weggeworfen %d, teurere eingelegt %d, der Safe ist $%s mehr wert.",
+ "Wymieniaj na droższe": "Gegen Teureres tauschen",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "ist der Safe voll, fliegt billigeres Gras raus, damit teureres aus dem Rucksack reinpasst; Weggeworfenes ist endgültig weg",
+ "Ruszaj się podczas czekania": "Beim Warten bewegen",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "alle 2–7 Minuten ein kleiner Schritt und sofort zurück, nur während das Makro an Tisch 1 wartet"
 }

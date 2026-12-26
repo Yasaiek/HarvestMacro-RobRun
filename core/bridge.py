@@ -35,8 +35,8 @@ class Core:
         m = self.m
         m.on_harvest = lambda: send("harvest", at=m.at[0] if m.at is not None else None, slot=m.slot)
         m.on_table = lambda n, plants, boost: send("table", slot=n, plants=plants, boost=list(boost) if boost else None)
-        m.on_deposit = lambda slots, read=(), inside=None, medium=False: send(
-            "deposit", slots=slots, read=[list(x) for x in read], inside=list(inside) if inside is not None else None, medium=bool(medium))
+        m.on_deposit = lambda slots, read=(), inside=None, tier=0, tossed=(): send(
+            "deposit", slots=slots, read=[list(x) for x in read], inside=list(inside) if inside is not None else None, tier=int(tier), tossed=[list(x) for x in tossed])
         m.on_calibrated = lambda: send("calibrated", c360=m.c360, comp=m.rd.comp)
         m.on_recorded = lambda route: send("recorded", file=m.route_file)
         M.LOG_SINK = lambda line: send("log", s=line)

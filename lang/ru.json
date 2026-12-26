@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Отдельные сообщения",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адрес вебхука хранится на этом компьютере в зашифрованном виде. Никому его не показывай.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Комната повёрнута не так, как в записи (компас %d°, в записи %d°) - учитываю это.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа всё ещё не видно - ищу шире..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа всё ещё не видно - ищу шире...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Шаг %s и обратно %s, чтобы персонаж не стоял всё время на месте.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "Сейф полон, а в рюкзаке осталось только то, что менять невыгодно (%d). Собираю дальше.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "сейф полон, и в рюкзаке больше нет места для следующего сбора",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Окна других программ закрывают игру рядом с сейфом - некуда выбросить траву.",
+ "Sejf: wymienia na droższe": "Сейф: меняет на более дорогую",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "Не вижу чётко, что лежит в сейфе - ничего не выбрасываю.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "В сейфе ещё есть место - ничего не выбрасываю.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Не удалось выбросить траву из сейфа - оставляю остальное как есть.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "Пакетик не помещается в сейф - заканчиваю обмен.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Обмен в сейфе: выброшено %d, положено более дорогих %d, сейф дороже на $%s.",
+ "Wymieniaj na droższe": "Менять на более дорогую",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "когда сейф полон, выбрасывает из него дешёвую траву, чтобы поместилась более дорогая из рюкзака; выброшенное не вернуть",
+ "Ruszaj się podczas czekania": "Двигаться во время ожидания",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "каждые 2–7 минут маленький шаг и сразу обратно, только пока макрос ждёт у стола 1"
 }

@@ -445,5 +445,19 @@
  "Osobne wiadomości": "Окремі повідомлення",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "Адреса вебхука зберігається на цьому комп’ютері в зашифрованому вигляді. Нікому її не показуй.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "Кімната повернута не так, як у записі (компас %d°, у записі %d°) - враховую це.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа досі не видно - шукаю ширше..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Сейфа досі не видно - шукаю ширше...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "Крок %s і назад %s, щоб персонаж не стояв увесь час на місці.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "Сейф повний, а в рюкзаку лишилося тільки те, що міняти не вигідно (%d). Збираю далі.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "сейф повний, і в рюкзаку вже немає місця для наступного збору",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Вікна інших програм закривають гру біля сейфа - нікуди викинути траву.",
+ "Sejf: wymienia na droższe": "Сейф: міняє на дорожчу",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "Не бачу чітко, що лежить у сейфі - нічого не викидаю.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "У сейфі ще є місце - нічого не викидаю.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Не вдалося викинути траву із сейфа - лишаю решту як є.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "Пакетик не лізе в сейф - закінчую обмін.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Обмін у сейфі: викинуто %d, покладено дорожчих %d, сейф дорожчий на $%s.",
+ "Wymieniaj na droższe": "Міняти на дорожчу",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "коли сейф повний, викидає з нього дешевшу траву, щоб помістилася дорожча з рюкзака; викинуте не повернути",
+ "Ruszaj się podczas czekania": "Рухатися під час очікування",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "кожні 2–7 хвилин маленький крок і одразу назад, лише поки макрос чекає біля столу 1"
 }

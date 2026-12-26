@@ -505,5 +505,19 @@
  "Osobne wiadomości": "Separate messages",
  "Adres webhooka jest zapisany na tym komputerze w postaci zaszyfrowanej. Nikomu go nie pokazuj.": "The webhook address is stored encrypted on this computer. Do not show it to anyone.",
  "Pokój jest obrócony inaczej niż na nagraniu (kompas %d°, na nagraniu %d°) - uwzględniam to.": "The room is turned differently than in the recording (compass %d°, recording %d°) - taking that into account.",
- "Dalej nie widzę sejfu - szukam szerzej...": "Still no safe in sight - searching a wider area..."
+ "Dalej nie widzę sejfu - szukam szerzej...": "Still no safe in sight - searching a wider area...",
+ "Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.": "A step %s and back %s, so that the character does not stand still all the time.",
+ "Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.": "The safe is full and the bag only holds what is not worth swapping (%d). Harvesting on.",
+ "sejf jest pełny, a w plecaku nie ma już miejsca na następne zbiory": "the safe is full and there is no room in the bag for the next harvest",
+ "Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła.": "Windows of other programs cover the game next to the safe - there is nowhere to drop the weed.",
+ "Sejf: wymienia na droższe": "Safe: swapping for pricier weed",
+ "Nie widzę dobrze zawartości sejfu - nic nie wyrzucam.": "I cannot see clearly what is in the safe - not throwing anything out.",
+ "W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam.": "There is still free space in the safe - not throwing anything out.",
+ "Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest.": "Could not throw the weed out of the safe - leaving the rest as it is.",
+ "Woreczek nie chce wejść do sejfu - kończę wymianę.": "The bag does not want to go into the safe - ending the swap.",
+ "Wymiana w sejfie: wyrzucone %d, włożone droższe %d, sejf wart więcej o $%s.": "Swap in the safe: thrown out %d, pricier ones put in %d, the safe is worth $%s more.",
+ "Wymieniaj na droższe": "Swap for pricier weed",
+ "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "when the safe is full, throws cheaper weed out of it to fit pricier weed from the bag; what is thrown out is gone for good",
+ "Ruszaj się podczas czekania": "Move while waiting",
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "every 2–7 minutes a small step and straight back, only while the macro waits at table 1"
 }
