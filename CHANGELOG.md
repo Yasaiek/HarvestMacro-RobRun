@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.1
+
+- **The macro keeps harvesting even when the safe is full**: Turn on “Throw out of the bag too” under “Swap for pricier weed”. When the bag has no room for the next harvest, the macro throws the cheapest stacks out of it instead of stopping. It never throws out gold. It is off by default.
+- **Swapping also works in a safe full of one color**: When almost the whole safe was gold, the macro could not read it and swapped nothing.
+
 ## 1.9.0
 
 - **A full safe swaps in pricier weed**: Turn on “Swap for pricier weed” in Settings or in the safe window. When space runs out, the macro looks through the whole safe, throws out the cheapest stacks and puts in pricier ones from the bag. It is off by default, because what is thrown out is gone for good.

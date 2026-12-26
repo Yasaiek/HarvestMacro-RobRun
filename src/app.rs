@@ -3,7 +3,7 @@ mod discord;
 use crate::{core::Core, pack, routes::{self, *}, say, text, text::tr, update, util::*, win, VERSION};
 use std::{collections::VecDeque, fmt::Display, io::Write, path::PathBuf, sync::{atomic::{AtomicBool, AtomicI32, Ordering::*}, Arc, Mutex}, time::Instant};
 
-const TOGGLES: [&str; 10] = ["hold", "auto", "auto_check", "swap", "steps", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
+const TOGGLES: [&str; 11] = ["hold", "auto", "auto_check", "swap", "swap_bag", "steps", "use_route", "wait_tables", "keep_awake", "auto_update", "stats"];
 const NUMBERS: [(&str, f64, f64); 5] = [("z_every", 0.0, 60.0), ("speed", 0.6, 2.5), ("test_laps", 1.0, 10.0), ("turn_table2", -360.0, 360.0), ("turn_safe", -360.0, 360.0)];
 /// (name in the settings, name in the macro, the key at first)
 const HOTKEYS: [(&str, &str, &str); 7] = [("start", "KEY_START", "F8"), ("test", "KEY_TEST", "F5"), ("record", "KEY_RECORD", "F4"), ("finish", "KEY_FINISH", "F3"), ("calib", "KEY_CALIB", "F7"), ("diag", "KEY_DIAG", "F6"), ("quit", "KEY_QUIT", "F9")];
@@ -122,7 +122,7 @@ impl St {
         let mut s = json!({
             "HARVEST_MODE": if self.is("hold") { "hold" } else { "tap" }, "TURN_TABLE2": self.number("turn_table2", -174.0), "TURN_SAFE": self.number("turn_safe", -78.0),
             "SPEED": self.number("speed", 1.0), "TEST_LAPS": self.number("test_laps", 3.0).round_ties_even() as i64, "USE_ROUTE": self.is("use_route"), "KEEP_AWAKE": self.is("keep_awake"),
-            "WAIT_TABLES": self.is("wait_tables"), "AUTO_CHECK": self.is("auto_check"), "SWAP": self.is("swap"), "STEPS": self.is("steps"), "Z_EVERY_MIN": self.number("z_every", 3.0).max(0.0)});
+            "WAIT_TABLES": self.is("wait_tables"), "AUTO_CHECK": self.is("auto_check"), "SWAP": self.is("swap"), "SWAP_BAG": self.is("swap_bag"), "STEPS": self.is("steps"), "Z_EVERY_MIN": self.number("z_every", 3.0).max(0.0)});
         for a in HOTKEYS.iter().chain(&GAME_KEYS) { s[a.1] = json!(self.key(a.0)) }
         json!({"do": "cfg", "set": s, "c360": self.cfg["c360"].as_f64(), "comp": self.number("comp", 1.0).clamp(0.25, 4.0)})
     }
@@ -369,7 +369,7 @@ impl App {
     pub fn new(demo: bool) -> Arc<App> {
         let saved = read_value(&settings_file()).filter(J::is_object);
         text::set_lang(saved.as_ref().and_then(|s| text::known(s["lang"].as_str()?)).unwrap_or_else(text::of_windows));
-        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false, "auto_check": true, "swap": false, "steps": true,
+        let mut cfg = json!({"hold": true, "turn_table2": -174.0, "test_laps": 3, "use_route": true, "keep_awake": true, "wait_tables": true, "z_every": 3.0, "turn_safe": -78.0, "speed": 1.0, "mini": false, "auto": false, "auto_check": true, "swap": false, "swap_bag": false, "steps": true,
             "c360": null, "lang": text::lang(), "auto_update": true, "stats": true, "route": null, "look": {}, "total": 0, "safe": {}, "earned": 0, "dc": {}});
         let mut news_from = None;
         if let Some(J::Object(s)) = saved {

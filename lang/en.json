@@ -519,5 +519,10 @@
  "Wymieniaj na droższe": "Swap for pricier weed",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "when the safe is full, throws cheaper weed out of it to fit pricier weed from the bag; what is thrown out is gone for good",
  "Ruszaj się podczas czekania": "Move while waiting",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "every 2–7 minutes a small step and straight back, only while the macro waits at table 1"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "every 2–7 minutes a small step and straight back, only while the macro waits at table 1",
+ "Sejf: robi miejsce w plecaku": "Safe: making room in the bag",
+ "Nie udało się wyrzucić zioła z plecaka.": "Could not throw the weed out of the bag.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Cheapest stacks thrown out of the bag: %d. There is room for the next harvest.",
+ "Wyrzucaj też z plecaka": "Throw out of the bag too",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "when the safe is full and the bag cannot fit the next harvest, throws the cheapest weed out of it and harvests on; never touches gold"
 }

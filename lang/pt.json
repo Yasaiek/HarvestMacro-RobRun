@@ -459,5 +459,10 @@
  "Wymieniaj na droższe": "Trocar por erva mais cara",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "quando o cofre está cheio, joga fora a erva mais barata para caber a mais cara da mochila; o que foi jogado fora não volta",
  "Ruszaj się podczas czekania": "Mexer-se enquanto espera",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "a cada 2–7 minutos um passinho e volta na hora, só enquanto a macro espera na mesa 1"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "a cada 2–7 minutos um passinho e volta na hora, só enquanto a macro espera na mesa 1",
+ "Sejf: robi miejsce w plecaku": "Cofre: abrindo espaço na mochila",
+ "Nie udało się wyrzucić zioła z plecaka.": "Não deu para jogar a erva da mochila fora.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Pilhas mais baratas jogadas fora da mochila: %d. Há espaço para a próxima colheita.",
+ "Wyrzucaj też z plecaka": "Jogar fora também da mochila",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "quando o cofre está cheio e a próxima colheita não cabe na mochila, joga fora dela a erva mais barata e continua colhendo; na dourada não mexe"
 }

@@ -459,5 +459,10 @@
  "Wymieniaj na droższe": "Gegen Teureres tauschen",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "ist der Safe voll, fliegt billigeres Gras raus, damit teureres aus dem Rucksack reinpasst; Weggeworfenes ist endgültig weg",
  "Ruszaj się podczas czekania": "Beim Warten bewegen",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "alle 2–7 Minuten ein kleiner Schritt und sofort zurück, nur während das Makro an Tisch 1 wartet"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "alle 2–7 Minuten ein kleiner Schritt und sofort zurück, nur während das Makro an Tisch 1 wartet",
+ "Sejf: robi miejsce w plecaku": "Safe: schafft Platz im Rucksack",
+ "Nie udało się wyrzucić zioła z plecaka.": "Das Gras ließ sich nicht aus dem Rucksack werfen.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Billigste Stapel aus dem Rucksack geworfen: %d. Es ist Platz für die nächste Ernte.",
+ "Wyrzucaj też z plecaka": "Auch aus dem Rucksack werfen",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "ist der Safe voll und passt die nächste Ernte nicht mehr in den Rucksack, fliegt dort das billigste Gras raus und es geht weiter; goldenes bleibt immer drin"
 }

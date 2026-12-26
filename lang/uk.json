@@ -459,5 +459,10 @@
  "Wymieniaj na droższe": "Міняти на дорожчу",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "коли сейф повний, викидає з нього дешевшу траву, щоб помістилася дорожча з рюкзака; викинуте не повернути",
  "Ruszaj się podczas czekania": "Рухатися під час очікування",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "кожні 2–7 хвилин маленький крок і одразу назад, лише поки макрос чекає біля столу 1"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "кожні 2–7 хвилин маленький крок і одразу назад, лише поки макрос чекає біля столу 1",
+ "Sejf: robi miejsce w plecaku": "Сейф: звільняє місце в рюкзаку",
+ "Nie udało się wyrzucić zioła z plecaka.": "Не вдалося викинути траву з рюкзака.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Найдешевші стоси, викинуті з рюкзака: %d. Є місце для наступного збору.",
+ "Wyrzucaj też z plecaka": "Викидати й з рюкзака",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "коли сейф повний, а наступний збір не вміщається в рюкзак, викидає з нього найдешевшу траву і збирає далі; золотої не чіпає"
 }

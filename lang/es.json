@@ -459,5 +459,10 @@
  "Wymieniaj na droższe": "Cambiar por hierba más cara",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "cuando la caja fuerte está llena, tira la hierba más barata para que quepa la más cara de la mochila; lo tirado no se recupera",
  "Ruszaj się podczas czekania": "Moverse mientras espera",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "cada 2–7 minutos un pasito y vuelta enseguida, solo mientras la macro espera en la mesa 1"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "cada 2–7 minutos un pasito y vuelta enseguida, solo mientras la macro espera en la mesa 1",
+ "Sejf: robi miejsce w plecaku": "Caja fuerte: hace sitio en la mochila",
+ "Nie udało się wyrzucić zioła z plecaka.": "No se pudo tirar la hierba de la mochila.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Montones más baratos tirados de la mochila: %d. Hay sitio para la próxima cosecha.",
+ "Wyrzucaj też z plecaka": "Tirar también de la mochila",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "cuando la caja fuerte está llena y la próxima cosecha no cabe en la mochila, tira de ella la hierba más barata y sigue cosechando; la dorada no la toca"
 }

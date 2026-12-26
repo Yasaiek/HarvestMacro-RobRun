@@ -459,5 +459,10 @@
  "Wymieniaj na droższe": "Échanger contre plus cher",
  "gdy sejf jest pełny, wyrzuca z niego tańsze zioło, żeby zmieściło się droższe z plecaka; wyrzuconego nie da się odzyskać": "quand le coffre est plein, jette l'herbe la moins chère pour faire entrer la plus chère du sac ; ce qui est jeté est perdu",
  "Ruszaj się podczas czekania": "Bouger pendant l'attente",
- "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "toutes les 2 à 7 minutes, un petit pas puis retour immédiat, seulement quand la macro attend à la table 1"
+ "co 2–7 minut mały krok i od razu krok z powrotem, tylko gdy makro czeka przy stole 1": "toutes les 2 à 7 minutes, un petit pas puis retour immédiat, seulement quand la macro attend à la table 1",
+ "Sejf: robi miejsce w plecaku": "Coffre : fait de la place dans le sac",
+ "Nie udało się wyrzucić zioła z plecaka.": "Impossible de jeter l'herbe du sac.",
+ "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Piles les moins chères jetées du sac : %d. Il y a de la place pour la prochaine récolte.",
+ "Wyrzucaj też z plecaka": "Jeter aussi du sac",
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "quand le coffre est plein et que la prochaine récolte ne tient plus dans le sac, y jette l'herbe la moins chère et continue ; ne touche jamais à la dorée"
 }

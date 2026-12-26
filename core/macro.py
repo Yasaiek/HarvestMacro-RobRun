@@ -38,6 +38,7 @@ Z_EVERY_MIN = 3.0           # [GUI] co ile minut klikac KEY_PERIODIC (0 = wylacz
 STEPS = True                # [GUI] podczas czekania przy stole 1 co jakis czas krok i od razu krok z powrotem
 STEPS_EVERY = (120.0, 420.0)   # co ile sekund (losowo z zakresu)
 SWAP = False                # [GUI] pelny sejf: wyrzuc z niego tansze ziolo, zeby zmiescilo sie drozsze z plecaka
+SWAP_BAG = False            # [GUI] a gdy w plecaku braknie miejsca na nastepne zbiory, wyrzuc tez z niego najtansze (nigdy zlote)
 KEY_CLOSE = "ESC"           # zamkniecie ekwipunku
 KEY_QUICK = "CTRL"          # szybkie przenoszenie (Ctrl + klik)
 
@@ -649,24 +650,31 @@ class Reader:
             near = max(0.0, (lit[0] - 2.0) / size * view)
         # dokladnie: odstepy miedzy rzedami maja ten sam kolor co margines panelu obok
         x0, w = 598, 463
-        buf = self.s.grab(x0, top, w, view)[1::4]
-        diff = []
-        for y in range(view):
-            row = buf[y * w:(y + 1) * w]
-            edge = sum(row[1:8]) / 7.0
-            diff.append(sum(min(40.0, abs(v - edge)) for v in row[14::3]) / 150.0)
-        score = []
-        for p in range(BAG_PITCH):                             # p = o ile przesuniety jest pierwszy rzad
-            ys = [y for k in range(SAFE_ROWS + 1) for y in (74 + BAG_PITCH * k - p, 75 + BAG_PITCH * k - p) if 0 <= y < view]
-            score.append((sum(diff[y] for y in ys) / len(ys), p))
-        score.sort()
-        far = [v for v, p in score if min(abs(p - score[0][1]), BAG_PITCH - abs(p - score[0][1])) > 2]
-        if score[0][0] > 6 or far[0] - score[0][0] < 3:
+        raw = self.s.grab(x0, top, w, view)
+        diff = [0.0] * view
+        for ch in (0, 1):                                      # niebieski i zielony: zloty slot ma miejscami zielen jak margines
+            buf = raw[ch::4]
+            for y in range(view):
+                row = buf[y * w:(y + 1) * w]
+                edge = sum(row[1:8]) / 7.0
+                diff[y] += sum(min(40.0, abs(v - edge)) for v in row[14::3]) / 150.0
+        def best(vals, most, gap, near_by):
+            score = []
+            for p in range(BAG_PITCH):                         # p = o ile przesuniety jest pierwszy rzad
+                ys = [y for k in range(SAFE_ROWS + 1) for y in (74 + BAG_PITCH * k - p, 75 + BAG_PITCH * k - p) if 0 <= y < view]
+                score.append((sum(vals[y] for y in ys) / len(ys), sum(diff[y] for y in ys), p))
+            score.sort()
+            top_p = score[0][2]
+            far = [v for v, _d, p in score if min(abs(p - top_p), BAG_PITCH - abs(p - top_p)) > near_by]
+            return top_p if score[0][0] <= most and far[0] - score[0][0] >= gap else None
+        slip, p = 0, best(diff, 9, 3, 2)
+        if p is None:                                          # inna rozdzielczosc: odstep jest rozmyty albo o punkt obok
+            slip, p = 2, best([min(diff[max(0, y - 1):y + 2]) for y in range(view)], 12, 7, 4)
+        if p is None:
             return None
-        p = score[0][1]
-        k = int(round((near - p) / BAG_PITCH))
-        off = max(0, min((rows - SAFE_ROWS) * BAG_PITCH, k * BAG_PITCH + p))
-        return (rows, off) if abs(off - near) < 30 and off % BAG_PITCH == p % BAG_PITCH else None
+        raw_off = int(round((near - p) / BAG_PITCH)) * BAG_PITCH + p
+        off = max(0, min((rows - SAFE_ROWS) * BAG_PITCH, raw_off))
+        return (rows, off) if abs(off - near) < 30 and abs(off - raw_off) <= slip else None
 
     def safe_view(self, off=0):
         """Calkowicie widoczne sloty sejfu przewinietego o `off`: (rzad, kolumna) -> (roslina, ile), "free" albo "other"."""
@@ -2295,6 +2303,8 @@ class Macro:
         raise Stop(_("sejf się nie otworzył"))
 
     # ---- pelny sejf: tansze ziolo wylatuje, drozsze wchodzi na jego miejsce
+    full = False                     # czy przy tym odkladaniu widzial, ze sejf nie ma wolnych miejsc
+    dropped = 0                      # ile stosow wyrzucil teraz z plecaka
     kept = 0                         # ile stosow zostalo w plecaku po poprzednim sejfie
     scroll_at = 0                    # nad ktorym miejscem dziala kolko (SCROLL_AT)
 
@@ -2389,22 +2399,13 @@ class Macro:
             for k, v in self.rd.safe_view(at[1]).items():
                 seen.setdefault(k, v)
 
-    def toss(self, key, what):
-        """Wyrzuc z sejfu stos `what` ze slotu `key`: przeciagnij go poza okna. Zwraca, czy na pewno zniknal."""
-        at = self.show_row(key[0])
-        if at is None:
-            return False
-        self.park()
-        if self.rd.safe_view(at[1]).get(key) != what or self.rd.bar():      # w slocie musi lezec dokladnie to, co ma wyleciec
-            return False
+    def drag_out(self, x, y):
+        """Przeciagnij to, co lezy w punkcie (x, y), poza okna i potwierdz, jesli gra pyta. Zwraca, czy sie udalo tak zrobic."""
         free = getattr(self.inp, "over_game", None)
         spots = [p for p in DROP_AT if free is None or free(*self.s.to_screen(*p))]
         if not spots:
             log(_("Okna innych programów zasłaniają grę obok sejfu - nie mam gdzie wyrzucić zioła."))
             return False
-        worth = self.rd.safe_total()
-        x = SAFE_SLOT0[0] + BAG_PITCH * key[1] + random.uniform(-13, 13)
-        y = SAFE_SLOT0[1] + BAG_PITCH * key[0] - at[1] + random.uniform(-13, 13)
         self.cursor_to(*self.s.to_screen(x, y))
         self.pause(0.08, 0.18)
         self.inp.mouse_down()
@@ -2432,6 +2433,61 @@ class Macro:
                 break
         self.park()
         self.pause(0.15, 0.25)
+        return True
+
+    def toss_bag(self, k, what):
+        """Wyrzuc stos `what` ze slotu plecaka `k`. Zwraca, czy na pewno zniknal."""
+        self.park()
+        if (self.rd.bag_view() or {}).get(k) != what:
+            return False
+        worth = self.rd.bag_total()
+        if not self.drag_out(BAG_SLOT0[0] + BAG_PITCH * k[1] + random.uniform(-13, 13), BAG_SLOT0[1] + BAG_PITCH * k[0] + random.uniform(-13, 13)):
+            return False
+        for _i in range(20):
+            now = self.rd.bag_total()
+            if now is not None and worth is not None:
+                if worth - now == what[1] * TAG_PRICE[what[0]]:
+                    return True
+            elif (self.rd.bag_view() or {}).get(k) == "free":
+                return True
+            self.sleep(0.05)
+        return False
+
+    def make_room(self, need):
+        """Sejf jest pelny, a w plecaku nie zmieszcza sie nastepne zbiory: wyrzuc z plecaka `need` najtanszych stosow.
+        Zlotych nie rusza. Nic nie robi, dopoki nie widzi na wlasne oczy, ze sejf naprawde jest pelny."""
+        self.status = _("Sejf: robi miejsce w plecaku")
+        if not self.full:
+            seen, _whole = self.scan_safe()
+            self.full = bool(seen) and "free" not in seen.values()
+        if not self.full:
+            return
+        while self.dropped < need:
+            bag = self.rd.bag_view() or {}
+            cheap = sorted((v[0], v[1], k) for k, v in bag.items() if isinstance(v, tuple) and v[0] < 2)
+            if len(cheap) < need - self.dropped:               # i tak braknie miejsca: nie wyrzucaj na darmo
+                break
+            kind, n, k = cheap[0]
+            if not self.toss_bag(k, (kind, n)):
+                log(_("Nie udało się wyrzucić zioła z plecaka."))
+                break
+            self.dropped += 1
+        if self.dropped:
+            log(_("Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.") % self.dropped)
+
+    def toss(self, key, what):
+        """Wyrzuc z sejfu stos `what` ze slotu `key`: przeciagnij go poza okna. Zwraca, czy na pewno zniknal."""
+        at = self.show_row(key[0])
+        if at is None:
+            return False
+        self.park()
+        if self.rd.safe_view(at[1]).get(key) != what or self.rd.bar():      # w slocie musi lezec dokladnie to, co ma wyleciec
+            return False
+        worth = self.rd.safe_total()
+        x = SAFE_SLOT0[0] + BAG_PITCH * key[1] + random.uniform(-13, 13)
+        y = SAFE_SLOT0[1] + BAG_PITCH * key[0] - at[1] + random.uniform(-13, 13)
+        if not self.drag_out(x, y):
+            return False
         for _i in range(20):
             now, at = self.rd.safe_total(), self.rd.safe_scroll()
             if now is not None and worth is not None:          # najpewniej: o ile spadla wartosc sejfu, ktora pokazuje gra
@@ -2465,6 +2521,7 @@ class Macro:
         elif "free" in seen.values():
             log(_("W sejfie jest jeszcze wolne miejsce - nic nie wyrzucam."))
         else:
+            self.full = True
             for value, k in mine:
                 what = bag[k]
                 weak = [(worth(v), -s[0], s) for s, v in seen.items() if isinstance(v, tuple) and v[0] < what[0] and worth(v) < value]
@@ -2472,6 +2529,7 @@ class Macro:
                     continue
                 _w, _r, spot = min(weak)
                 old = seen[spot]
+                self.full = False                              # dopoki wymiana nie dojdzie do konca
                 if not self.toss(spot, old):
                     log(_("Nie udało się wyrzucić zioła z sejfu - zostawiam resztę tak, jak jest."))
                     whole = False
@@ -2489,7 +2547,7 @@ class Macro:
                     log(_("Woreczek nie chce wejść do sejfu - kończę wymianę."))
                     whole = False
                     break
-                seen[spot] = what
+                seen[spot], self.full = what, True
                 put.append((what[0], what[1], value))
                 self.deposited += 1
             if tossed:
@@ -2572,9 +2630,13 @@ class Macro:
             log(_("Nie widzę liczby sztuk w plecaku - liczę woreczki w przybliżeniu."))
             self.write_shot()
         put, tossed, whole = [], [], None
+        fresh, self.full, self.dropped = max(1, had - self.kept), False, 0      # tyle stosow przyniosly ostatnie zbiory
         if left and must_fit and SWAP:
             try:
                 put, tossed, whole = self.swap()
+                need = len(self.rd.bag_slots()) + fresh - BAG_ROWS * BAG_COLS
+                if SWAP_BAG and need > 0:
+                    self.make_room(need)
             except Stop:
                 raise
             except Exception as e:
@@ -2587,7 +2649,7 @@ class Macro:
                 tier, inside = self.rd.safe_tier(), whole or self.rd.safe_bags()
             except Exception:
                 tier, inside = 0, None
-            moved_in = max(0, had - len(left))
+            moved_in = max(0, had - len(left) - self.dropped)
             self.on_deposit(moved_in, (list(read or ()) + put)[:max(moved_in, len(read or ()))], inside, tier, tossed)      # do podsumowania w oknie
         self.tap(KEY_CLOSE)
         if not self.wait_inventory(False, 2.0):
@@ -2597,7 +2659,7 @@ class Macro:
         if self.yaw != back:
             self.turn_counts(back - self.yaw)                  # rozgladal sie za sejfem: wroc na kierunek trasy
         self.carrying = bool(left)
-        fresh, self.kept = max(1, had - self.kept), len(left)
+        self.kept = len(left)
         if left and must_fit and SWAP and len(left) + fresh <= BAG_ROWS * BAG_COLS:
             self.carrying = False                              # sejf jest pelny, a w plecaku zostalo tansze: zbieraj dalej
             log(_("Sejf jest pełny, a w plecaku zostało tylko to, czego nie opłaca się wymieniać (%d). Zbieram dalej.") % len(left))
