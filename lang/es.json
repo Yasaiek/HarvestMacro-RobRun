@@ -464,5 +464,9 @@
  "Nie udało się wyrzucić zioła z plecaka.": "No se pudo tirar la hierba de la mochila.",
  "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Montones más baratos tirados de la mochila: %d. Hay sitio para la próxima cosecha.",
  "Wyrzucaj też z plecaka": "Tirar también de la mochila",
- "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "cuando la caja fuerte está llena y la próxima cosecha no cabe en la mochila, tira de ella la hierba más barata y sigue cosechando; la dorada no la toca"
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "cuando la caja fuerte está llena y la próxima cosecha no cabe en la mochila, tira de ella la hierba más barata y sigue cosechando; la dorada no la toca",
+ "Nie widzę wyraźnie otoczenia, więc podczas tego czekania nie robię kroków.": "No veo bien el entorno, así que no doy pasos durante esta espera.",
+ "Po kroku nie udało się wrócić dokładnie na miejsce, więc do końca tego czekania stoję.": "Tras un paso no pude volver al sitio exacto, así que me quedo quieto el resto de esta espera.",
+ "Zniknęła ramka stołu 1 - wracam na miejsce...": "Desapareció el recuadro de la mesa 1 - vuelvo al sitio...",
+ "od 5 minut nie widzę ramki stołu i nie umiem sam do niego wrócić. Stań przy stole 1 i wystartuj ponownie": "llevo 5 minutos sin ver el recuadro de la mesa y no sé volver solo. Ponte junto a la mesa 1 y empieza de nuevo"
 }

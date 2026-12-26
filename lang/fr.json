@@ -464,5 +464,9 @@
  "Nie udało się wyrzucić zioła z plecaka.": "Impossible de jeter l'herbe du sac.",
  "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Piles les moins chères jetées du sac : %d. Il y a de la place pour la prochaine récolte.",
  "Wyrzucaj też z plecaka": "Jeter aussi du sac",
- "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "quand le coffre est plein et que la prochaine récolte ne tient plus dans le sac, y jette l'herbe la moins chère et continue ; ne touche jamais à la dorée"
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "quand le coffre est plein et que la prochaine récolte ne tient plus dans le sac, y jette l'herbe la moins chère et continue ; ne touche jamais à la dorée",
+ "Nie widzę wyraźnie otoczenia, więc podczas tego czekania nie robię kroków.": "Je ne vois pas bien les alentours, donc je ne fais pas de pas pendant cette attente.",
+ "Po kroku nie udało się wrócić dokładnie na miejsce, więc do końca tego czekania stoję.": "Après un pas, impossible de revenir exactement à la même place, donc je reste immobile jusqu'à la fin de cette attente.",
+ "Zniknęła ramka stołu 1 - wracam na miejsce...": "Le cadre de la table 1 a disparu - je reviens à ma place...",
+ "od 5 minut nie widzę ramki stołu i nie umiem sam do niego wrócić. Stań przy stole 1 i wystartuj ponownie": "je ne vois plus le cadre de la table depuis 5 minutes et je n'arrive pas à y revenir. Place-toi à la table 1 et relance"
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.2
+
+- **Steps while waiting no longer push you away from the table**: The character slowly slid off its spot until the macro lost table 1 and ended up somewhere else. Now it compares the picture after every step and moves back to where it stood. If it cannot check that, it does not move at all.
+- **A lost table no longer means hours of waiting**: When the frame of table 1 disappears, the macro looks for it right next to the spot and no longer walks forward. If it cannot find it for 5 minutes, it stops and says why.
+
 ## 1.9.1
 
 - **The macro keeps harvesting even when the safe is full**: Turn on “Throw out of the bag too” under “Swap for pricier weed”. When the bag has no room for the next harvest, the macro throws the cheapest stacks out of it instead of stopping. It never throws out gold. It is off by default.

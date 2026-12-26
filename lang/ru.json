@@ -464,5 +464,9 @@
  "Nie udało się wyrzucić zioła z plecaka.": "Не удалось выбросить траву из рюкзака.",
  "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Самые дешёвые стопки, выброшенные из рюкзака: %d. Есть место для следующего сбора.",
  "Wyrzucaj też z plecaka": "Выбрасывать и из рюкзака",
- "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "когда сейф полон, а следующий сбор не помещается в рюкзак, выбрасывает из него самую дешёвую траву и собирает дальше; золотую не трогает"
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "когда сейф полон, а следующий сбор не помещается в рюкзак, выбрасывает из него самую дешёвую траву и собирает дальше; золотую не трогает",
+ "Nie widzę wyraźnie otoczenia, więc podczas tego czekania nie robię kroków.": "Окружение видно плохо, поэтому во время этого ожидания шагов не делаю.",
+ "Po kroku nie udało się wrócić dokładnie na miejsce, więc do końca tego czekania stoję.": "После шага не удалось вернуться точно на место, поэтому до конца этого ожидания стою.",
+ "Zniknęła ramka stołu 1 - wracam na miejsce...": "Рамка стола 1 пропала - возвращаюсь на место...",
+ "od 5 minut nie widzę ramki stołu i nie umiem sam do niego wrócić. Stań przy stole 1 i wystartuj ponownie": "уже 5 минут не вижу рамку стола и не могу вернуться сам. Встань у стола 1 и запусти снова"
 }

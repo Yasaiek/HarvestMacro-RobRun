@@ -88,6 +88,10 @@ def _(text):
 
 # ---- geometria interfejsu gry (1920x1080) -------------------------------------------------------------------------
 PROMPT_REGION = (980, 596, 290, 190)        # tu szukana jest limonkowa ramka opcji (x, y, szer, wys)
+SPOT_REGIONS = ((300, 230, 330, 288), (1180, 230, 440, 288))   # tlo po lewej i prawej: po nim widac, czy postac stoi tam, gdzie stala
+SPOT_BAND = 96                              # kazde tlo dzieli sie na 3 pasy tej wysokosci
+SPOT_NEAR = 5                               # tyle punktow roznicy to jeszcze to samo miejsce
+LOST_MAX = 300.0                            # tyle sekund bez ramki stolu i makro sie zatrzymuje, zamiast czekac bez konca
 COMPASS_REGION = (700, 51, 520, 18)         # pasek z liczbami kompasu
 INV_HEADER_PTS = ((880, 165), (1250, 165))  # punkty na naglowkach paneli SMALL SAFE / BAG
 INV_FOOTER_PTS = ((850, 915), (1450, 915))  # punkty na stopkach paneli
@@ -521,6 +525,33 @@ def solve_stacks(kinds, money):
     return None
 
 
+def spot_shift(a, b, far=130):
+    """O ile punktow w prawo przesunal sie obraz `b` wzgledem `a` (profile z Reader.spot). Kazdy z 3 kawalkow szuka sie
+    osobno, bo rzeczy blizsze przesuwaja sie bardziej. Zwraca liste (przesuniecie, zgodnosc)."""
+    n = len(a)
+    k = n // 3
+    acc = [0.0]
+    for v in b:
+        acc.append(acc[-1] + v * v)
+    out = []
+    for i in range(3):
+        x = a[i * k:(i + 1) * k]
+        xx = sum(map(operator.mul, x, x))
+        if xx / k < 4.0:                                       # gladka sciana nic nie mowi
+            continue
+
+        def fit(sh):
+            p = i * k + sh
+            if p < 0 or p + k > n:
+                return -1.0
+            yy = acc[p + k] - acc[p]
+            return sum(map(operator.mul, x, b[p:p + k])) / math.sqrt(xx * yy) if yy > 1e-6 else -1.0
+        top = max((fit(sh), sh) for sh in range(-far, far + 1, 3))[1]
+        best = max((fit(sh), -abs(sh), sh) for sh in range(top - 2, top + 3))
+        out.append((best[2], best[0]))
+    return out
+
+
 class Reader:
     """Laczy zrzut ekranu z funkcjami czytajacymi. screen.grab(x, y, w, h) -> bajty BGRA (wspolrzedne 1080p)."""
 
@@ -535,6 +566,44 @@ class Reader:
     def wide(self):
         """Szerszy pasek w miejscu kompasu: do sprawdzenia, czy kamera zrobila dokladnie pelny obrot."""
         return compass_profile(self.s.grab(510, COMPASS_REGION[1], 900, COMPASS_REGION[3]), 900, COMPASS_REGION[3])
+
+    def spot(self):
+        """Jak wyglada tlo po obu stronach postaci: dla kazdej strony 3 pasy, kazdy to jasnosc kolumn bez powolnych zmian."""
+        out = []
+        for x, y, w, h in SPOT_REGIONS:
+            g = self.s.grab(x, y, w, h)[1::4]
+            side = []
+            for top in range(0, h, SPOT_BAND):
+                col = [sum(c) for c in zip(*[g[i * w:(i + 1) * w] for i in range(top, top + SPOT_BAND, 4)])]
+                acc = [0]
+                for v in col:
+                    acc.append(acc[-1] + v)
+                prof = []
+                for i, v in enumerate(col):
+                    lo, hi = max(0, i - 24), min(w, i + 25)
+                    prof.append((v - (acc[hi] - acc[lo]) / float(hi - lo)) / (SPOT_BAND / 4.0))
+                side.append(prof if sum(v * v for v in prof) / w > 2.0 else None)      # gladka sciana nic nie mowi
+            out.append(side)
+        return out
+
+    def spot_moved(self, ref, now=None):
+        """(w bok, w glab) w punktach: o ile postac stoi inaczej niz przy `ref`. W bok > 0 = za bardzo w lewo,
+        w glab > 0 = za bardzo z tylu. None = nie da sie tego pewnie stwierdzic."""
+        now = now or self.spot()
+        got = []
+        for a, b in zip(ref, now):
+            hit = [m for p, q in zip(a, b) if p and q for m in spot_shift(p, q) if m[1] >= 0.55]
+            best, vote = None, 0.0                             # liczy sie to, na co zgadza sie najwiecej kawalkow
+            for sh, _q in hit:
+                near = [m for m in hit if abs(m[0] - sh) <= 3 + abs(sh) * 0.12]
+                v = sum(m[1] - 0.4 for m in near)
+                if v > vote:
+                    best, vote = sum(m[0] * m[1] for m in near) / sum(m[1] for m in near), v
+            if best is None or vote < 0.45:
+                return None
+            got.append(best)
+        side, deep = (got[0] + got[1]) / 2.0, (got[0] - got[1]) / 2.0
+        return (side, deep) if abs(deep) <= 25 + abs(side) * 0.3 else None      # strony nie zgadzaja sie ze soba: pomylka
 
     def compass(self):
         x, y, w, h = COMPASS_REGION
@@ -1978,10 +2047,10 @@ class Macro:
             raise Stop(_("nie znalazłem stołu 1 przy powrocie - wklej dziennik, poprawię trasę"))
         self.legs = []
 
-    def side_search(self, want):
+    def side_search(self, want, times=(0.35, 0.7, 1.05, 1.4)):
         """Stol nie jest na wprost: szukaj go krokiem w bok, coraz szerzej w obie strony."""
         log(_("Nie widzę ramki na wprost - szukam krokiem w bok..."))
-        for key, t in ((KEY_RIGHT, 0.35), (KEY_LEFT, 0.7), (KEY_RIGHT, 1.05), (KEY_LEFT, 1.4)):
+        for key, t in zip((KEY_RIGHT, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT), times):
             t0 = self.now()
             self.inp.key_down(key)
             try:
@@ -2098,29 +2167,126 @@ class Macro:
         log(_("Klikam %s (co %g min).") % (KEY_PERIODIC, Z_EVERY_MIN))
         self.pause(0.15, 0.3)
 
+    spot_ref = None                  # jak wyglada otoczenie z miejsca, w ktorym postac czeka przy stole 1
+    still = False                    # podczas tego czekania juz sie nie rusza
+    blind = None                     # od kiedy nie widac ramki stolu
     at_home = False                  # czeka przy stole 1 (tylko wtedy wolno robic kroki)
 
     def step_tick(self):
-        """Podczas czekania przy stole 1: co 2-7 minut krotki krok i od razu taki sam z powrotem. Ile naprawde trwal krok
-        w kazda strone, jest zapisywane, a nastepny powrot wyrownuje roznice - inaczej postac powoli by odplywala."""
+        """Podczas czekania przy stole 1: co 2-7 minut krotki krok i od razu powrot. Postac w grze rozpedza sie i hamuje,
+        wiec "tyle samo z powrotem" nie wystarcza: o tym, czy wrocila, decyduje obraz po obu stronach ekranu."""
         if not STEPS or not self.at_home:
             return
         due = getattr(self, "_step_next", None)
         if due is None:
             self._step_next = self.now() + random.uniform(*STEPS_EVERY)
             return
-        if self.now() < due or self.state() != "grow_wait":    # gotowe do zbioru albo cos nie tak: nie teraz
+        if self.now() < due or self.still or self.state() != "grow_wait":      # gotowe do zbioru albo cos nie tak: nie teraz
             return
         self._step_next = self.now() + random.uniform(*STEPS_EVERY)
+        if not self.know_spot():                               # nie bedzie jak sprawdzic powrotu: lepiej stac
+            self.still = True
+            log(_("Nie widzę wyraźnie otoczenia, więc podczas tego czekania nie robię kroków."))
+            return
         there, back = random.choice(((KEY_LEFT, KEY_RIGHT), (KEY_RIGHT, KEY_LEFT), (KEY_BACK, KEY_FORWARD)))   # do przodu stoi stol
-        drift = self.__dict__.setdefault("_drift", {})         # klawisz -> o ile sekund szedl dluzej niz przeciwny
-        went = self.hold(there, random.uniform(0.07, 0.15))
+        went = self.hold(there, random.uniform(0.06, 0.1))
         self.pause(0.06, 0.2)                                  # po F8 albo alt-tab nie wciska juz niczego
-        owed = drift.get(there, 0.0) + went - drift.get(back, 0.0)
-        came = self.hold(back, max(0.03, min(0.25, owed)))
-        drift[there], drift[back] = max(-0.05, min(0.05, owed - came)), 0.0
+        self.hold(back, went)
         log(_("Krok %s i z powrotem %s, żeby postać nie stała cały czas bez ruchu.") % (there, back))
-        self.pause(0.2, 0.4)
+        if not self.back_to_spot() or self.state() not in self.TABLE:
+            self.still = True
+            log(_("Po kroku nie udało się wrócić dokładnie na miejsce, więc do końca tego czekania stoję."))
+
+    def look(self):
+        """Obraz tla bez kawalkow, ktore zaslania inne okno (np. miniokno programu): one stoja, choc postac idzie."""
+        img = self.rd.spot()
+        free = getattr(self.inp, "over_game", None)
+        if free is None:
+            return img
+        for (x, y, w, _h), side in zip(SPOT_REGIONS, img):
+            k = w // 3
+            for b, prof in enumerate(side):
+                for i in range(3):
+                    if prof and not all(free(*self.s.to_screen(x + i * k + dx, y + b * SPOT_BAND + dy))
+                                        for dx in (2, k // 2, k - 3) for dy in (2, SPOT_BAND // 2, SPOT_BAND - 3)):
+                        prof[i * k:(i + 1) * k] = [0.0] * k
+        return img
+
+    def still_view(self):
+        """Poczekaj, az postac i kamera stana. Zwraca obraz tla albo None, gdy ciagle sie zmienia."""
+        last = self.look()
+        for _i in range(8):
+            self.pause(0.18, 0.28)
+            now = self.look()
+            m = self.rd.spot_moved(last, now)
+            if m and abs(m[0]) <= 1 and abs(m[1]) <= 1:
+                return now
+            last = now
+        return None
+
+    def know_spot(self):
+        """Wzor miejsca przy stole 1: ten z poczatku czekania, a gdy juz nie pasuje (urosly rosliny) - nowy."""
+        now = self.still_view()
+        if now is None:
+            return False
+        if self.spot_ref is None or self.rd.spot_moved(self.spot_ref, now) is None:
+            self.spot_ref = now
+        return True
+
+    def back_to_spot(self):
+        """Krotkimi krokami wroc dokladnie tam, gdzie postac stala. Zwraca, czy na pewno stoi na miejscu."""
+        t, last, dead, feel = 0.05, None, set(), [KEY_LEFT, KEY_RIGHT, KEY_RIGHT, KEY_LEFT, KEY_FORWARD]
+        for _i in range(18):
+            now = self.still_view()
+            m = self.rd.spot_moved(self.spot_ref, now) if now else None
+            if m is None:                                      # nie poznaje: maly krok obok i jeszcze raz
+                if not feel:
+                    return False
+                self.hold(feel.pop(0), 0.06)
+                last = None
+                continue
+            if last:                                           # ile dal ostatni krok: droga rosnie z kwadratem czasu
+                key, axis, was = last
+                gone = abs(was - m[axis])
+                if gone < 1.5:
+                    if t >= 0.1:
+                        dead.add(axis)                         # sciana albo stol: dalej sie nie da
+                    t = min(0.12, t * 1.6)
+                else:
+                    t = max(0.02, min(0.12, t * math.sqrt(max(abs(m[axis]), 1.0) / gone)))
+            near = SPOT_NEAR if _i < 8 else 3 * SPOT_NEAR             # najkrotszy krok bywa dluzszy niz ta roznica
+            todo = [(abs(m[k]), k) for k in (0, 1) if abs(m[k]) > near and k not in dead]
+            if not todo:
+                return abs(m[0]) <= 3 * SPOT_NEAR and abs(m[1]) <= 6 * SPOT_NEAR
+            axis = max(todo)[1]
+            if last and last[1] != axis:
+                t = 0.05
+            key = ((KEY_RIGHT, KEY_LEFT), (KEY_FORWARD, KEY_BACK))[axis][0 if m[axis] > 0 else 1]
+            last = (key, axis, m[axis])
+            self.hold(key, t)
+        return False
+
+    def find_home(self):
+        """Przy stole 1 zniknela ramka: wroc na miejsce wedlug obrazu, a jak to nie pomoze, poszukaj tuz obok.
+        Nie idzie do przodu - tak mozna minac stol i skonczyc w innym miejscu pokoju."""
+        log(_("Zniknęła ramka stołu 1 - wracam na miejsce..."))
+        if self.spot_ref is not None:
+            self.back_to_spot()
+            if self.state() in self.TABLE:
+                return True
+        if self.seek(self.TABLE):
+            return True
+        for key, n in ((KEY_LEFT, 1), (KEY_RIGHT, 2), (KEY_LEFT, 1)):      # na koncu znow tu, gdzie zaczal
+            for _i in range(n):
+                self.hold(key, 0.09)
+                self.pause(0.3, 0.45)
+                if self.state() in self.TABLE:
+                    return True
+        if self.side_search(self.TABLE, (0.22, 0.44, 0.6, 0.76, 0.38)):          # gra sie przyciela i postac odjechala dalej
+            if self.spot_ref is not None:
+                self.back_to_spot()
+            return True
+        return False
 
     def hold(self, key, t):
         """Przytrzymaj klawisz ruchu przez t sekund. Zwraca, ile naprawde byl wcisniety."""
@@ -2137,8 +2303,23 @@ class Macro:
         lost_since = None
         warned = False
         tries = 0
+        if self.at_home and self.now() - getattr(self, "_home_last", -99.0) > 5:      # dopiero przyszedl pod stol 1
+            self.spot_ref, self.still = None, False
         while True:
             st = self.state()
+            if self.at_home:
+                self._home_last = self.now()
+            if st in self.TABLE:
+                self.blind = None
+                if self.at_home and self.spot_ref is None and self.now() - t0 > 1.5:
+                    try:
+                        self.spot_ref = self.look()
+                    except Exception:                          # czekanie na zbiory jest wazniejsze niz kroki
+                        self.spot_ref, self.still = [[], []], True
+            else:
+                self.blind = self.blind or self.now()
+                if self.now() - self.blind > LOST_MAX:
+                    raise Stop(_("od 5 minut nie widzę ramki stołu i nie umiem sam do niego wrócić. Stań przy stole 1 i wystartuj ponownie"))
             if st == "grow_ready":
                 self.pause(0.15, 0.5)            # czlowiek nie reaguje w tej samej klatce
                 if self.state() == "grow_ready":
@@ -2148,7 +2329,12 @@ class Macro:
                 if self.now() - lost_since > 2.5 and tries < 3:
                     tries += 1
                     lost_since = None
-                    self.reacquire(self.TABLE)
+                    if self.at_home:
+                        self.find_home()
+                    elif tries == 1:
+                        self.reacquire(self.TABLE)             # do przodu najwyzej raz, zeby nie minac stolu
+                    else:
+                        self.seek(self.TABLE)
                     continue
                 if lost_since and self.now() - lost_since > 4 and not warned:
                     warned = True
@@ -3108,7 +3294,7 @@ class Macro:
             raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
         beep(1000, 80)
         self._z_last = self.now()        # pierwsze Z po pelnym odstepie od startu
-        self._step_next, self._drift, self.kept = None, {}, 0
+        self._step_next, self.blind, self._home_last, self.kept = None, None, -99.0, 0
         self.leg_time = {}
         self.carrying = False
         rec = self.route_ok()

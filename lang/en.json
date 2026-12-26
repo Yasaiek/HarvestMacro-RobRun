@@ -524,5 +524,9 @@
  "Nie udało się wyrzucić zioła z plecaka.": "Could not throw the weed out of the bag.",
  "Wyrzucone z plecaka najtańsze stosy: %d. Jest miejsce na następne zbiory.": "Cheapest stacks thrown out of the bag: %d. There is room for the next harvest.",
  "Wyrzucaj też z plecaka": "Throw out of the bag too",
- "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "when the safe is full and the bag cannot fit the next harvest, throws the cheapest weed out of it and harvests on; never touches gold"
+ "gdy sejf jest pełny, a w plecaku nie zmieszczą się następne zbiory, wyrzuca z niego najtańsze zioło i zbiera dalej; złotego nie rusza": "when the safe is full and the bag cannot fit the next harvest, throws the cheapest weed out of it and harvests on; never touches gold",
+ "Nie widzę wyraźnie otoczenia, więc podczas tego czekania nie robię kroków.": "I cannot see the surroundings clearly, so I take no steps during this wait.",
+ "Po kroku nie udało się wrócić dokładnie na miejsce, więc do końca tego czekania stoję.": "Could not get back to the exact spot after a step, so I stand still for the rest of this wait.",
+ "Zniknęła ramka stołu 1 - wracam na miejsce...": "The frame of table 1 is gone - going back to the spot...",
+ "od 5 minut nie widzę ramki stołu i nie umiem sam do niego wrócić. Stań przy stole 1 i wystartuj ponownie": "I have not seen the table frame for 5 minutes and cannot get back to it on my own. Stand at table 1 and start again"
 }

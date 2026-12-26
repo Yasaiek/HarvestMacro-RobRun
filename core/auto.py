@@ -440,7 +440,7 @@ class Auto(M.Macro):
             raise Stop(_("stań przy stole 1 z celownikiem na stole (ma być widać ramkę 'Harvest'); teraz widzę: %s") % st)
         M.beep(1000, 80)
         self._z_last = self.now()
-        self._step_next, self._drift, self.kept = None, {}, 0
+        self._step_next, self.blind, self._home_last, self.kept = None, None, -99.0, 0
         self.soft = True
         try:
             log(_("Tryb automatyczny: pierwsze okrążenie, sprawdzam, które stoły masz.") if self.check else _("Tryb automatyczny: bez sprawdzania stołów, od razu zbieram."))
